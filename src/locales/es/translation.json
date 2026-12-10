@@ -136,6 +136,30 @@
     "rateFromPayslip": "La tarifa base se estimará del recibo: ~{{rate}}/h",
     "newWorkPremium": "Agregar un segundo trabajo requiere Premium"
   },
+  "payslipCalc": {
+    "subtitle": "Lo que pagaron tus recibos, período por período",
+    "manage": "Agregar o editar recibos en Documentos",
+    "hero": {
+      "periods": "Períodos de pago",
+      "all_one": "Todos",
+      "all_other": "Todos ({{count}})",
+      "allPeriods_one": "1 recibo",
+      "allPeriods_other": "Total de {{count}} recibos",
+      "takeHome": "Neto cobrado",
+      "perHour": "Neto / h",
+      "noHours": "Carga las horas del recibo para ver el neto por hora.",
+      "splitLabel": "{{net}}% neto, {{tax}}% impuesto"
+    },
+    "periods": {
+      "title": "Períodos de pago",
+      "subtitle_one": "1 recibo · tócalo para verlo arriba",
+      "subtitle_other": "{{count}} recibos · toca uno para verlo arriba",
+      "grossShort": "{{amount}} bruto"
+    },
+    "tax": {
+      "basedOn": "Estimación según los recibos cargados de este año fiscal."
+    }
+  },
   "yourHours": {
     "title": "Tus horas",
     "subtitle": "Horas del mes frente a tu meta",

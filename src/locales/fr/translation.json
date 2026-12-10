@@ -136,6 +136,30 @@
     "rateFromPayslip": "Le taux de base sera estimé à partir du bulletin : ~{{rate}}/h",
     "newWorkPremium": "Ajouter un deuxième travail nécessite Premium"
   },
+  "payslipCalc": {
+    "subtitle": "Ce que vos bulletins ont payé, période par période",
+    "manage": "Ajouter ou modifier des bulletins dans Documents",
+    "hero": {
+      "periods": "Périodes de paie",
+      "all_one": "Tous",
+      "all_other": "Tous ({{count}})",
+      "allPeriods_one": "1 bulletin",
+      "allPeriods_other": "Total de {{count}} bulletins",
+      "takeHome": "Net perçu",
+      "perHour": "Net / h",
+      "noHours": "Ajoutez les heures du bulletin pour voir le net par heure.",
+      "splitLabel": "{{net}} % net, {{tax}} % impôt"
+    },
+    "periods": {
+      "title": "Périodes de paie",
+      "subtitle_one": "1 bulletin · touchez-le pour le voir en haut",
+      "subtitle_other": "{{count}} bulletins · touchez-en un pour le voir en haut",
+      "grossShort": "{{amount}} brut"
+    },
+    "tax": {
+      "basedOn": "Estimation à partir des bulletins chargés pour cette année fiscale."
+    }
+  },
   "yourHours": {
     "title": "Vos heures",
     "subtitle": "Heures du mois face à votre objectif",

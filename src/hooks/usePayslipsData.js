@@ -49,7 +49,8 @@ export const usePayslipsData = () => {
   const currencyCode = { AU: 'AUD', NZ: 'NZD', GB: 'GBP', IE: 'EUR' }[country] || 'AUD';
   const formatMoney = useCallback((amount) => {
     try {
-      return new Intl.NumberFormat(undefined, {
+      // Same locale as the rest of the app (utils/currency.js, AnimatedNumber)
+      return new Intl.NumberFormat('en-AU', {
         style: 'currency',
         currency: currencyCode,
         maximumFractionDigits: 2,
@@ -103,6 +104,7 @@ export const usePayslipsData = () => {
     payslips,
     completePayslips,
     country,
+    currencyCode,
     formatMoney,
     aggregate,
     breakdown,

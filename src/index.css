@@ -481,3 +481,7 @@ input[type="month"]:focus {
 @media (prefers-reduced-motion: reduce) {
   .gradient-flow { animation: none; }
 }
+
+/* Horizontal chip rows that scroll without showing a scrollbar */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

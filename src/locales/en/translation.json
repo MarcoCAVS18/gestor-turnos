@@ -136,6 +136,30 @@
     "rateFromPayslip": "Base rate will be estimated from the payslip: ~{{rate}}/h",
     "newWorkPremium": "Adding a second job requires Premium"
   },
+  "payslipCalc": {
+    "subtitle": "What your payslips paid, period by period",
+    "manage": "Add or edit payslips in Documents",
+    "hero": {
+      "periods": "Pay periods",
+      "all_one": "All",
+      "all_other": "All ({{count}})",
+      "allPeriods_one": "1 payslip",
+      "allPeriods_other": "Total of {{count}} payslips",
+      "takeHome": "Take-home pay",
+      "perHour": "Take-home / h",
+      "noHours": "Add the payslip hours to see take-home per hour.",
+      "splitLabel": "{{net}}% take-home, {{tax}}% tax"
+    },
+    "periods": {
+      "title": "Pay periods",
+      "subtitle_one": "1 payslip · tap to see it above",
+      "subtitle_other": "{{count}} payslips · tap one to see it above",
+      "grossShort": "{{amount}} gross"
+    },
+    "tax": {
+      "basedOn": "Estimate from the payslips loaded for this tax year."
+    }
+  },
   "yourHours": {
     "title": "Your hours",
     "subtitle": "Monthly hours vs your goal",

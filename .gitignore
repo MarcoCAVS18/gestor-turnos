@@ -19,11 +19,11 @@
 # misc
 .DS_Store
 .env
-.env.example
 .env.local
 .env.development
 .env.production
 functions/.env*
+!functions/.env.example
 .env.development.local
 .env.test.local
 .env.production.local
