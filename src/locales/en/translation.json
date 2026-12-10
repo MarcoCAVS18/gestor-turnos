@@ -132,7 +132,6 @@
     "documents": "Documents",
     "calculations": "Calculations",
     "calculationsSubtitle": "Breakdown and fiscal-year projections of your payslips",
-    "empty": "Add payslips in Documents to see their calculations here.",
     "rateFromPayslip": "Base rate will be estimated from the payslip: ~{{rate}}/h",
     "newWorkPremium": "Adding a second job requires Premium"
   },

@@ -5,17 +5,17 @@
 //   2. ShiftsCheck   - the selected payslip against the shifts logged for it
 //   3. PayPeriods    - every payslip as a row (tap to select)
 //   4. TaxYearCard   - refund / owing estimate for the current tax year
-// Payslips are added and edited in /statistics/payslips (Documents).
+// Payslips are added and edited in /statistics/payslips (Documents), the only
+// upload screen: with no complete payslip this page redirects there.
 
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calculator, FileText, ChevronRight } from 'lucide-react';
+import { Calculator, ChevronRight } from 'lucide-react';
 import PageHeader from '../components/layout/PageHeader';
 import BackLink from '../components/ui/BackLink';
-import Button from '../components/ui/Button';
 import TakeHomeHero from '../components/stats/PayslipCalculations/TakeHomeHero';
 import ShiftsCheck from '../components/stats/PayslipCalculations/ShiftsCheck';
 import PayPeriods from '../components/stats/PayslipCalculations/PayPeriods';
@@ -31,9 +31,9 @@ const enter = (delay = 0) => ({
 
 const StatisticsPayslipsCalculations = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const colors = useThemeColors();
   const {
+    loaded,
     completePayslips: unsorted,
     country,
     currencyCode,
@@ -61,6 +61,10 @@ const StatisticsPayslipsCalculations = () => {
 
   const hasData = completePayslips.length > 0;
 
+  // Nothing to calculate yet: send the user to the one place that uploads.
+  // `replace` so Back doesn't bounce them here again.
+  if (loaded && !hasData) return <Navigate to="/statistics/payslips" replace />;
+
   return (
     <>
       <Helmet>
@@ -75,17 +79,7 @@ const StatisticsPayslipsCalculations = () => {
 
         <PageHeader icon={Calculator} title={t('payslipNav.calculations')} subtitle={t('payslipCalc.subtitle')} />
 
-        {!hasData ? (
-          <motion.div {...enter()} className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm p-8 text-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto" style={{ backgroundColor: colors.transparent10 }}>
-              <FileText size={26} style={{ color: colors.primary }} />
-            </div>
-            <p className="text-sm text-gray-500 dark:text-slate-400 max-w-sm mx-auto">{t('payslipNav.empty')}</p>
-            <Button onClick={() => navigate('/statistics/payslips')} themeColor={colors.primary} icon={ChevronRight} className="mx-auto">
-              {t('payslipNav.documents')}
-            </Button>
-          </motion.div>
-        ) : (
+        {hasData && (
           <>
             <motion.div {...enter()}>
               <TakeHomeHero

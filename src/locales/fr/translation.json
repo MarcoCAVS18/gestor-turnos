@@ -132,7 +132,6 @@
     "documents": "Documents",
     "calculations": "Calculs",
     "calculationsSubtitle": "Détail et projections d'année fiscale de vos bulletins",
-    "empty": "Ajoutez des bulletins dans Documents pour voir leurs calculs ici.",
     "rateFromPayslip": "Le taux de base sera estimé à partir du bulletin : ~{{rate}}/h",
     "newWorkPremium": "Ajouter un deuxième travail nécessite Premium"
   },

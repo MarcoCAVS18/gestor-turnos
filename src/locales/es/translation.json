@@ -132,7 +132,6 @@
     "documents": "Documentos",
     "calculations": "Cálculos",
     "calculationsSubtitle": "Desglose y proyecciones de año fiscal de tus recibos",
-    "empty": "Agrega recibos en Documentos para ver sus cálculos aquí.",
     "rateFromPayslip": "La tarifa base se estimará del recibo: ~{{rate}}/h",
     "newWorkPremium": "Agregar un segundo trabajo requiere Premium"
   },

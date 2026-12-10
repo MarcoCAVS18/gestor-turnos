@@ -4,11 +4,10 @@
 // turnos por período). La consumen la página Documentos (via PayslipCard) y
 // la página Cálculos.
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import { useAuth } from '../contexts/AuthContext';
+import { useMemo, useCallback } from 'react';
 import { useConfigContext } from '../contexts/ConfigContext';
 import { useDataContext } from '../contexts/DataContext';
-import * as firebaseService from '../services/firebaseService';
+import { usePayslipsSubscription } from './usePayslipsSubscription';
 import {
   calculateAggregateRefund,
   buildPayslipBreakdown,
@@ -19,24 +18,13 @@ import {
   getPayslipShiftCoverage,
 } from '../services/payslipService';
 import { isComplete, toNumeric } from '../components/stats/PayslipCard/helpers';
-import logger from '../utils/logger';
 
 export const usePayslipsData = () => {
-  const { currentUser } = useAuth() || {};
   const { holidayCountry } = useConfigContext() || {};
   const { shifts = [] } = useDataContext() || {};
 
   // Lista suscrita en tiempo real desde Firestore (cross-device)
-  const [payslips, setPayslips] = useState([]);
-
-  useEffect(() => {
-    if (!currentUser?.uid) return undefined;
-    const unsub = firebaseService.subscribeToPayslips(currentUser.uid, {
-      setPayslips: (next) => setPayslips(next),
-      setError: (err) => logger.warn('subscribeToPayslips error', err),
-    });
-    return unsub;
-  }, [currentUser?.uid]);
+  const { payslips, loaded } = usePayslipsSubscription();
 
   // País aplicable (solo los soportados por el parser de recibos)
   const country = useMemo(() => {
@@ -102,6 +90,7 @@ export const usePayslipsData = () => {
 
   return {
     payslips,
+    loaded,
     completePayslips,
     country,
     currencyCode,
