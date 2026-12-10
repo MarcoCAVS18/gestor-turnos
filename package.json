@@ -54,7 +54,7 @@
     "prebuild": "npm run gen:build-info && npm run prepare:ocr",
     "build": "react-scripts build",
     "prerender": "node scripts/prerender.js",
-    "build:prod": "npm run gen:build-info && npm run prepare:ocr && react-scripts build && node scripts/prerender.js",
+    "build:prod": "npm run gen:build-info && npm run prepare:ocr && GENERATE_SOURCEMAP=false react-scripts build && node scripts/prerender.js",
     "test": "react-scripts test",
     "test:tz": "for tz in Australia/Sydney America/Argentina/Buenos_Aires UTC; do echo \"== TZ=$tz ==\"; TZ=$tz CI=true react-scripts test --watchAll=false || exit 1; done",
     "eject": "react-scripts eject",
