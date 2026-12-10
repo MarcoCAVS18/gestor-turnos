@@ -103,6 +103,7 @@
     "newShift": "New shift",
     "newWork": "New work",
     "shiftsDisabledTooltip": "First create a job to add shifts",
+    "calculationsDisabledTooltip": "First add a payslip to see calculations",
     "paused": "Paused",
     "liveMode": "Live Mode",
     "share": "Share",

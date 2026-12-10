@@ -4,20 +4,19 @@ import React, { memo } from 'react';
 import { Home, Briefcase, Calendar, BarChart2, CalendarDays, FileText, Bike, Crown, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PREMIUM_COLORS } from '../../../contexts/PremiumContext';
+import NavDisabledHint from './NavDisabledHint';
 
 const NavMainLinks = memo(({
   navigateToView,
   currentView,
   currentPath,
   hasWorks,
+  hasPayslips,
   deliveryEnabled,
   australia88Enabled,
   isPremium,
   colors,
   t,
-  showTooltip,
-  handleShiftsMouseEnter,
-  handleShiftsMouseLeave,
   getActiveDesktopStyle,
 }) => {
   const isStatisticsActive = currentView === 'statistics';
@@ -78,11 +77,9 @@ const NavMainLinks = memo(({
         </motion.button>
 
         {/* Shifts button with validation and tooltip */}
-        <div className="relative">
+        <NavDisabledHint disabled={!hasWorks} hint={t('nav.shiftsDisabledTooltip')} id="shifts-disabled-tooltip">
           <motion.button
             onClick={() => navigateToView('shifts')}
-            onMouseEnter={handleShiftsMouseEnter}
-            onMouseLeave={handleShiftsMouseLeave}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all"
             style={getActiveDesktopStyle('shifts')}
             disabled={!hasWorks}
@@ -99,20 +96,7 @@ const NavMainLinks = memo(({
               </div>
             )}
           </motion.button>
-
-          {!hasWorks && (
-            <div
-              id="shifts-disabled-tooltip"
-              role="tooltip"
-              className={`absolute left-full ml-2 top-1/2 transform -translate-y-1/2 z-50 transition-opacity ${showTooltip ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-            >
-              <div className="bg-gray-800 text-white text-sm px-3 py-2 rounded-lg shadow-lg whitespace-nowrap">
-                {t('nav.shiftsDisabledTooltip')}
-                <div className="absolute top-1/2 left-0 transform -translate-y-1/2 -translate-x-1 w-0 h-0 border-t-4 border-b-4 border-r-4 border-transparent border-r-gray-800"></div>
-              </div>
-            </div>
-          )}
-        </div>
+        </NavDisabledHint>
 
         {/* Statistics + sub-menú expandible */}
         <div>
@@ -206,13 +190,23 @@ const NavMainLinks = memo(({
                       <span>{t('payslipNav.documents')}</span>
                     </button>
 
-                    <button
-                      onClick={() => navigateToView('statistics/payslips/calculations')}
-                      className="w-full flex items-center px-3 py-1.5 rounded-lg text-sm font-medium transition-all hover:bg-gray-50 dark:hover:bg-slate-800"
-                      style={getSubItemStyle('/statistics/payslips/calculations')}
+                    <NavDisabledHint
+                      disabled={!hasPayslips}
+                      hint={t('nav.calculationsDisabledTooltip')}
+                      id="calculations-disabled-tooltip"
                     >
-                      <span>{t('payslipNav.calculations')}</span>
-                    </button>
+                      <button
+                        onClick={() => navigateToView('statistics/payslips/calculations')}
+                        disabled={!hasPayslips}
+                        aria-describedby={!hasPayslips ? 'calculations-disabled-tooltip' : undefined}
+                        className={`w-full flex items-center px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${hasPayslips ? 'hover:bg-gray-50 dark:hover:bg-slate-800' : ''}`}
+                        style={hasPayslips
+                          ? getSubItemStyle('/statistics/payslips/calculations')
+                          : { color: '#9CA3AF', backgroundColor: 'transparent', cursor: 'not-allowed', opacity: 0.5 }}
+                      >
+                        <span>{t('payslipNav.calculations')}</span>
+                      </button>
+                    </NavDisabledHint>
                   </div>
 
                   {deliveryEnabled && (

@@ -103,6 +103,7 @@
     "newShift": "Nuevo turno",
     "newWork": "Nuevo trabajo",
     "shiftsDisabledTooltip": "Primero crea un trabajo para agregar turnos",
+    "calculationsDisabledTooltip": "Primero agrega un recibo para ver los cálculos",
     "paused": "Pausado",
     "liveMode": "Modo Live",
     "share": "Compartir",

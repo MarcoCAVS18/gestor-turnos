@@ -28,6 +28,7 @@ import {
 import { useApp } from '../contexts/AppContext';
 import { usePremium, PREMIUM_COLORS } from '../contexts/PremiumContext';
 import { useAustralia88 } from '../hooks/useAustralia88';
+import { useHasCompletePayslips } from '../hooks/useHasCompletePayslips';
 import PageHeader from '../components/layout/PageHeader';
 import MoreMenuRow from '../components/more/MoreMenuRow';
 
@@ -37,6 +38,7 @@ const More = () => {
   const { deliveryEnabled } = useApp();
   const { isPremium } = usePremium();
   const { isAustraliaMode, hasEligibleWorks } = useAustralia88();
+  const { hasComplete: hasPayslips } = useHasCompletePayslips();
 
   // Grupo expandido dentro de la sección Estadísticas ('summaries' | 'payslips')
   const [openGroup, setOpenGroup] = useState(null);
@@ -65,7 +67,12 @@ const More = () => {
       label: t('payslip.title'),
       children: [
         { label: t('payslipNav.documents'), to: '/statistics/payslips' },
-        { label: t('payslipNav.calculations'), to: '/statistics/payslips/calculations' },
+        {
+          label: t('payslipNav.calculations'),
+          to: '/statistics/payslips/calculations',
+          // same rule as the sidebar: nothing to calculate without a payslip
+          disabledHint: hasPayslips === false ? t('nav.calculationsDisabledTooltip') : null,
+        },
       ],
     },
   ];
@@ -91,16 +98,22 @@ const More = () => {
     },
   ];
 
-  const renderChildRow = ({ label, to, crown }) => (
+  // `disabledHint`: the row can't be used yet; no hover on touch, so the
+  // reason is shown under the label instead of in a tooltip.
+  const renderChildRow = ({ label, to, crown, disabledHint }) => (
     <button
       key={to}
       type="button"
       onClick={() => navigate(to)}
-      className="w-full flex items-center gap-3 pl-14 pr-4 py-3 text-left transition-colors active:bg-gray-50 dark:active:bg-slate-800"
+      disabled={Boolean(disabledHint)}
+      className={`w-full flex items-center gap-3 pl-14 pr-4 py-3 text-left transition-colors ${disabledHint ? 'cursor-not-allowed opacity-50' : 'active:bg-gray-50 dark:active:bg-slate-800'}`}
     >
-      <span className="flex-1 font-medium text-gray-700 dark:text-slate-200">{label}</span>
+      <span className="flex-1 min-w-0">
+        <span className="block font-medium text-gray-700 dark:text-slate-200">{label}</span>
+        {disabledHint && <span className="block text-xs text-gray-500 dark:text-slate-400 mt-0.5">{disabledHint}</span>}
+      </span>
       {crown && <Crown size={12} style={{ color: PREMIUM_COLORS.gold }} className="flex-shrink-0" />}
-      <ChevronRight size={16} className="text-gray-400 dark:text-slate-500 flex-shrink-0" />
+      {!disabledHint && <ChevronRight size={16} className="text-gray-400 dark:text-slate-500 flex-shrink-0" />}
     </button>
   );
 

@@ -103,6 +103,7 @@
     "newShift": "Nouveau quart",
     "newWork": "Nouveau travail",
     "shiftsDisabledTooltip": "Créez d'abord un travail pour ajouter des quarts",
+    "calculationsDisabledTooltip": "Ajoutez d'abord un bulletin pour voir les calculs",
     "paused": "En pause",
     "liveMode": "Mode Live",
     "share": "Partager",

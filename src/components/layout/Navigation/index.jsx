@@ -11,6 +11,7 @@ import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useLiveModeContext } from '../../../contexts/LiveModeContext';
 import { usePremium } from '../../../contexts/PremiumContext';
 import { useAustralia88 } from '../../../hooks/useAustralia88';
+import { useHasCompletePayslips } from '../../../hooks/useHasCompletePayslips';
 import LiveModeActiveModal from '../../modals/liveMode/LiveModeActiveModal';
 import PremiumModal from '../../modals/premium/PremiumModal';
 import logger from '../../../utils/logger';
@@ -36,7 +37,6 @@ const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
   const australia88Enabled = isAustraliaMode && hasEligibleWorks;
 
   const [isPhotoLoading, setIsPhotoLoading] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
   const [showPhotoEdit, setShowPhotoEdit] = useState(false);
   const [isLiveModalOpen, setIsLiveModalOpen] = useState(false);
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
@@ -79,6 +79,9 @@ const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
 
   const totalWorks = (works?.length || 0) + (deliveryWork?.length || 0);
   const hasWorks = totalWorks > 0;
+  // Calculations needs a complete payslip; enabled until the first snapshot
+  const { hasComplete } = useHasCompletePayslips();
+  const hasPayslips = hasComplete !== false;
 
   const navigateToView = useCallback((view) => {
     if (view === 'shifts' && !hasWorks) return;
@@ -118,8 +121,6 @@ const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
     borderColor: currentView === 'calendar' ? colors.primaryDark : 'white'
   };
 
-  const handleShiftsMouseEnter = useCallback(() => { if (!hasWorks) setShowTooltip(true); }, [hasWorks]);
-  const handleShiftsMouseLeave = useCallback(() => setShowTooltip(false), []);
   const handleLogoClick = useCallback(() => navigateToView('dashboard'), [navigateToView]);
 
   const handlePhotoUpload = useCallback(async (event) => {
@@ -171,6 +172,7 @@ const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
           openNewShiftModal={openNewShiftModal}
           openNewWorkModal={openNewWorkModal}
           hasWorks={hasWorks}
+          hasPayslips={hasPayslips}
           colors={colors}
           t={t}
         />
@@ -185,9 +187,6 @@ const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
           isPremium={isPremium}
           colors={colors}
           t={t}
-          showTooltip={showTooltip}
-          handleShiftsMouseEnter={handleShiftsMouseEnter}
-          handleShiftsMouseLeave={handleShiftsMouseLeave}
           getActiveDesktopStyle={getActiveDesktopStyle}
         />
 
