@@ -6,6 +6,7 @@ import { Pen, Plus } from 'lucide-react';
 import { useApp } from '../../../../contexts/AppContext';
 import { useIsMobile } from '../../../../hooks/useIsMobile';
 import { createSafeDate } from '../../../../utils/time';
+import { getDefaultWorkId } from '../../../../utils/shiftUtils';
 import BaseModal from '../../base/BaseModal';
 import ShiftForm from '../../../forms/shift/ShiftForm';
 import DeliveryShiftForm from '../../../forms/shift/DeliveryShiftForm';
@@ -76,7 +77,11 @@ const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
       setSelectedWorkId(shift.workId || '');
     } else if (workId) {
       setSelectedWorkId(workId);
+    } else {
+      // Quick add: preselect the job used last (or the only one)
+      setSelectedWorkId(getDefaultWorkId(shifts, allWorks));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- decide once per opening, not on every shift update
   }, [isOpen, shift, workId]);
 
   const handleSave = async (shiftData) => {

@@ -116,3 +116,64 @@ export const getTagForShift = (startTime, shiftRanges) => {
   }
   return 'Night';
 };
+// ---------------------------------------------------------------------------
+// Quick add (F-5): defaults for a new shift taken from what the user logs
+// ---------------------------------------------------------------------------
+
+// createdAt comes back from Firestore as a Timestamp, in memory as a Date
+const createdMillis = (shift) => {
+  const c = shift?.createdAt;
+  if (!c) return 0;
+  if (typeof c.toMillis === 'function') return c.toMillis();
+  if (c instanceof Date) return c.getTime();
+  return typeof c === 'number' ? c : 0;
+};
+
+// "Last logged" = most recently created; falls back to date + start time for
+// old shifts without createdAt. A roster loaded ahead doesn't win just for
+// being furthest in the future.
+const byMostRecentlyLogged = (a, b) =>
+  createdMillis(b) - createdMillis(a) ||
+  `${b.startDate || b.date || ''}T${b.startTime || ''}`.localeCompare(`${a.startDate || a.date || ''}T${a.startTime || ''}`);
+
+/**
+ * The most recently logged shift, optionally limited to one job.
+ * @param {object[]} shifts
+ * @param {string} [workId]
+ * @returns {object|null}
+ */
+export const getLastLoggedShift = (shifts = [], workId) => {
+  const pool = workId ? shifts.filter((s) => s.workId === workId) : shifts;
+  return pool.length ? [...pool].sort(byMostRecentlyLogged)[0] : null;
+};
+
+/**
+ * Job to preselect when adding a shift: the one used last, else the only
+ * active job, else none (the user picks). Archived jobs are never proposed.
+ * @param {object[]} shifts
+ * @param {object[]} works - every job, traditional and delivery
+ * @returns {string} workId or ''
+ */
+export const getDefaultWorkId = (shifts = [], works = []) => {
+  const active = works.filter((w) => w.active !== false);
+  const activeIds = new Set(active.map((w) => w.id));
+  const last = getLastLoggedShift(shifts.filter((s) => activeIds.has(s.workId)));
+  if (last) return last.workId;
+  return active.length === 1 ? active[0].id : '';
+};
+
+/**
+ * Times to propose for a new shift of a job: those of its last logged shift.
+ * @param {object[]} shifts
+ * @param {string} workId
+ * @returns {{startTime: string, endTime: string, hadBreak?: boolean, breakMinutes?: number}|null}
+ */
+export const getSuggestedShiftTimes = (shifts = [], workId) => {
+  if (!workId) return null;
+  const last = getLastLoggedShift(shifts.filter((s) => s.startTime && s.endTime), workId);
+  if (!last) return null;
+  const times = { startTime: last.startTime, endTime: last.endTime };
+  if (last.hadBreak !== undefined) times.hadBreak = last.hadBreak;
+  if (last.breakMinutes !== undefined) times.breakMinutes = last.breakMinutes;
+  return times;
+};

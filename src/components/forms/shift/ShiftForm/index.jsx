@@ -1,6 +1,6 @@
 // src/components/forms/shift/ShiftForm/index.jsx
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Briefcase, Calendar, Clock, FileText, Coffee, Pencil, Check } from 'lucide-react';
 import Switch from '../../../ui/Switch';
@@ -8,6 +8,7 @@ import { hapticMedium, hapticError } from '../../../../services/native/haptics';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import { useApp } from '../../../../contexts/AppContext';
 import { calculateShiftHours, toLocalDateKey, addDaysToDateKey } from '../../../../utils/time';
+import { getSuggestedShiftTimes } from '../../../../utils/shiftUtils';
 import BaseForm, { FormSection, FormGrid, FormField, FormLabel, FormError, getInputClasses } from '../../base/BaseForm';
 import Flex from '../../../ui/Flex';
 import BulkShiftOptions from '../BulkShiftOptions';
@@ -27,7 +28,7 @@ const ShiftForm = ({
 }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
-  const { smokoEnabled, smokoMinutes } = useApp(); // NEW
+  const { smokoEnabled, smokoMinutes, shifts = [] } = useApp();
 
   const [initialFormData, setInitialFormData] = useState(null);
   const [formData, setFormData] = useState({
@@ -169,7 +170,14 @@ const ShiftForm = ({
     }
   }, [errors, onWorkChange, smokoMinutes]);
 
-  // Initialize form - UPDATED
+  // Times proposed from the job's last shift (quick add). Kept so a job change
+  // can tell proposed times (safe to replace) from ones the user typed.
+  const suggestedRef = useRef(null);
+  const workIdRef = useRef(workId);
+  workIdRef.current = workId;
+
+  // Initialize form once per shift / opening. The job is read from a ref:
+  // a job change must not reset the date and times already entered.
   useEffect(() => {
     let initialData;
     if (shift) {
@@ -189,8 +197,12 @@ const ShiftForm = ({
         ? (initialDate instanceof Date ? toLocalDateKey(initialDate) : initialDate)
         : toLocalDateKey();
 
+      const currentWorkId = workIdRef.current || '';
+      const suggested = getSuggestedShiftTimes(shifts, currentWorkId);
+      suggestedRef.current = suggested;
+
       initialData = {
-        workId: workId || '',
+        workId: currentWorkId,
         startDate: dateStr,
         startTime: '',
         endTime: '',
@@ -198,12 +210,40 @@ const ShiftForm = ({
         endDate: '',
         hadBreak: true,
         breakMinutes: smokoMinutes,
-        notes: ''
+        notes: '',
+        ...suggested
       };
     }
     setFormData(initialData);
     setInitialFormData(initialData);
-  }, [shift, workId, initialDate, smokoMinutes]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- shifts/workId read at open time only, see above
+  }, [shift, initialDate, smokoMinutes]);
+
+  // Job changed (preselected by the modal or picked by the user) on a new
+  // shift: switch it and propose that job's last times, unless the user
+  // already typed their own.
+  useEffect(() => {
+    if (shift) return;
+    setFormData(prev => {
+      if ((workId || '') === prev.workId) return prev;
+      const previous = suggestedRef.current;
+      const untouched =
+        (!prev.startTime && !prev.endTime) ||
+        (previous && prev.startTime === previous.startTime && prev.endTime === previous.endTime);
+      const next = { ...prev, workId: workId || '' };
+      if (!untouched) return next;
+      const suggested = getSuggestedShiftTimes(shifts, workId);
+      suggestedRef.current = suggested;
+      return {
+        ...next,
+        startTime: suggested?.startTime || '',
+        endTime: suggested?.endTime || '',
+        hadBreak: suggested?.hadBreak ?? true,
+        breakMinutes: suggested?.breakMinutes ?? smokoMinutes,
+      };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- react to job changes only
+  }, [workId]);
 
   // Archived jobs are hidden from the picker, except the one this shift already uses
   const selectableWorks = works.filter(w => w.active !== false || w.id === formData.workId || w.id === shift?.workId);
