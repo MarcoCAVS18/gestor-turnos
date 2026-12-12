@@ -12,6 +12,7 @@ import PageHeader from '../components/layout/PageHeader';
 import { SHIFTS_QUERY_LIMIT } from '../services/firebaseService';
 import { List, Plus, Search } from 'lucide-react';
 import ShiftsEmptyState from '../components/shifts/ShiftsEmptyState';
+import { useLiveModeLauncher } from '../hooks/useLiveModeLauncher';
 import ShiftFilters from '../components/filters/ShiftFilters';
 import ShiftModal from '../components/modals/shift/ShiftModal';
 import DeleteAlert from '../components/alerts/DeleteAlert';
@@ -43,6 +44,7 @@ const Shifts = () => {
 
   // Specialized hooks for modal management
   const { isModalOpen, selectedShift, openNewModal, openEditModal, closeModal } = useTurnManager();
+  const { openLiveMode, liveModeModals } = useLiveModeLauncher();
 
   // Delete function
   const handleDeleteShift = async (shift) => {
@@ -212,6 +214,7 @@ const Shifts = () => {
           <ShiftsEmptyState
             allJobs={allJobs}
             onNewShift={openNewModal}
+            onLiveMode={openLiveMode}
             thematicColors={thematicColors}
           />
         ) : !hasShifts && hasActiveFilters ? (
@@ -301,6 +304,8 @@ const Shifts = () => {
         type="shift"
         details={deletionDetails}
       />
+
+      {liveModeModals}
     </div>
   );
 };

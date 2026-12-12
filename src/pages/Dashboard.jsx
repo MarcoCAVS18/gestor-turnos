@@ -29,12 +29,10 @@ import FooterSection from '../components/settings/FooterSection';
 
 import LiveModeCard from '../components/dashboard/LiveModeCard';
 import SuggestedActionCard from '../components/dashboard/SuggestedActionCard';
-import LiveModeStartModal from '../components/modals/liveMode/LiveModeStartModal';
-import LiveModeActiveModal from '../components/modals/liveMode/LiveModeActiveModal';
 import DemoModal from '../components/demos/DemoModal';
 
 import Flex from '../components/ui/Flex';
-import { useLiveMode } from '../hooks/useLiveMode';
+import { useLiveModeLauncher } from '../hooks/useLiveModeLauncher';
 import logger from '../utils/logger';
 import Australia88Ticker from '../components/australia88/Australia88Ticker';
 
@@ -45,13 +43,9 @@ const Dashboard = () => {
   const { currentUser } = useAuth();
   const { requestAustraliaGeodetection } = useConfigContext() || {};
   const stats = useDashboardStats();
-  const { isActive } = useLiveMode();
+  const { openLiveMode: handleOpenLiveMode, showActiveLiveMode: handleShowActiveLiveMode, liveModeModals } = useLiveModeLauncher();
 
   const [showSuggestion, setShowSuggestion] = useState(true);
-
-  // Live Mode modal states
-  const [isLiveStartModalOpen, setIsLiveStartModalOpen] = useState(false);
-  const [isLiveActiveModalOpen, setIsLiveActiveModalOpen] = useState(false);
 
   // Preload export resources when component mounts
   useEffect(() => {
@@ -59,18 +53,6 @@ const Dashboard = () => {
       logger.warn('Could not preload export resources:', err);
     });
   }, []);
-
-  const handleOpenLiveMode = () => {
-    if (isActive) {
-      setIsLiveActiveModalOpen(true);
-    } else {
-      setIsLiveStartModalOpen(true);
-    }
-  };
-
-  const handleShowActiveLiveMode = () => {
-    setIsLiveActiveModalOpen(true);
-  };
 
   const handleExport = async (format) => {
     try {
@@ -264,14 +246,7 @@ const Dashboard = () => {
       <DemoModal onComplete={() => { requestAustraliaGeodetection?.(); navigate('/settings'); }} />
 
       {/* Live Mode Modals */}
-      <LiveModeStartModal
-        isOpen={isLiveStartModalOpen}
-        onClose={() => setIsLiveStartModalOpen(false)}
-      />
-      <LiveModeActiveModal
-        isOpen={isLiveActiveModalOpen}
-        onClose={() => setIsLiveActiveModalOpen(false)}
-      />
+      {liveModeModals}
     </div>
   );
 };

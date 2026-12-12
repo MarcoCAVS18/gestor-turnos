@@ -6,7 +6,7 @@ import { Calendar, Briefcase, ArrowRight, Clock, Zap } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Card from '../../ui/Card';
 
-function ShiftsEmptyState({ allJobs, onNewShift, thematicColors }) {
+function ShiftsEmptyState({ allJobs, onNewShift, onLiveMode, thematicColors }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -95,7 +95,7 @@ function ShiftsEmptyState({ allJobs, onNewShift, thematicColors }) {
 
           {/* Live Mode option */}
           <button
-            onClick={() => navigate('/live')}
+            onClick={onLiveMode}
             className="p-4 rounded-xl border-2 border-dashed border-gray-200 dark:border-slate-600 hover:border-gray-300 dark:hover:border-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-all text-left group"
           >
             <div className="flex items-center gap-3 mb-2">
