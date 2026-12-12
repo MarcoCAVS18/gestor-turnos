@@ -1,7 +1,7 @@
 // Timezone-sensitive: run with `npm run test:tz`. Before 2026-11 the week key
 // came from toISOString(), so ahead of UTC every week was keyed (and labelled)
 // from Sunday instead of Monday.
-import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap } from '../australia88Service';
+import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap, buildVisaShareStats } from '../australia88Service';
 import { toLocalDateKey } from '../../utils/time';
 
 const works = [
@@ -209,5 +209,32 @@ describe('getFullWeekGap', () => {
   test('a full-time week has nothing missing', () => {
     const days = ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20'].map((date) => ({ date, hours: 8 }));
     expect(getFullWeekGap(days)).toMatchObject({ isFullTime: true, daysMissing: 0, hoursMissing: 0, gain: 0 });
+  });
+});
+
+describe('buildVisaShareStats (F-11)', () => {
+  const wk = (weekStart, visaDays, hours, isFullTime = false) => ({ weekStart: new Date(weekStart + 'T00:00:00'), visaDays, hours, isFullTime });
+
+  test('figures: weeks, full-time weeks, hours, best week, percent', () => {
+    const s = buildVisaShareStats({
+      days: 44, goal: 88, year: 1,
+      weeklyBreakdown: [wk('2026-11-02', 7, 40, true), wk('2026-11-09', 3, 22.4), wk('2026-11-16', 7, 39.6, true), wk('2026-11-23', 0, 0)],
+      projection: { rosterFinishDate: null, paceFinishDate: '2027-01-20', paceDaysPerWeek: 5.7 },
+    });
+    expect(s).toMatchObject({ days: 44, remaining: 44, percent: 50, weeksWorked: 3, fullTimeWeeks: 2, hours: 102, finishDate: '2027-01-20', finishIsEstimate: true, profile: 'fullTimer' });
+    expect(s.bestWeek.visaDays).toBe(7);
+  });
+
+  test('profiles: finisher, starter, steady, hunter', () => {
+    const base = { goal: 88, year: 1 };
+    expect(buildVisaShareStats({ ...base, days: 90 }).profile).toBe('finisher');
+    expect(buildVisaShareStats({ ...base, days: 10, weeklyBreakdown: [wk('2026-11-02', 4, 30)] }).profile).toBe('starter');
+    expect(buildVisaShareStats({ ...base, days: 30, weeklyBreakdown: [wk('2026-11-02', 4, 30)], projection: { paceDaysPerWeek: 3.5 } }).profile).toBe('steady');
+    expect(buildVisaShareStats({ ...base, days: 30, weeklyBreakdown: [wk('2026-11-02', 2, 15)], projection: { paceDaysPerWeek: 1.5 } }).profile).toBe('hunter');
+  });
+
+  test('days are capped at the goal and the roster date is not an estimate', () => {
+    const s = buildVisaShareStats({ days: 95, goal: 88, year: 1, projection: { rosterFinishDate: '2026-12-01' } });
+    expect(s).toMatchObject({ days: 88, remaining: 0, percent: 100, finishIsEstimate: false });
   });
 });

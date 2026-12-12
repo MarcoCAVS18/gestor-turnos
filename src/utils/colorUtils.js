@@ -123,6 +123,24 @@ export const hexToRgb = (hex) => {
   };
 
   /**
+   * Colour stops of Orary's brand gradient (dark → base → lighter → base →
+   * dark), seamless at both ends. Single source for the CSS `flowingGradient`
+   * and for SVG <linearGradient>s (share stories), so both look the same.
+   * @param {string} baseColor - hex colour
+   * @returns {Array<{ offset: number, color: string }>} offsets 0–1
+   */
+  export const brandGradientStops = (baseColor) => {
+    const p = generateColorVariations(baseColor) || { lighter: baseColor, dark: baseColor };
+    return [
+      { offset: 0, color: p.dark },
+      { offset: 0.25, color: baseColor },
+      { offset: 0.5, color: p.lighter },
+      { offset: 0.75, color: baseColor },
+      { offset: 1, color: p.dark },
+    ];
+  };
+
+  /**
    * Horizontal gradient that repeats seamlessly (it starts and ends on the same
    * colour), meant for the `.gradient-flow` class, which slides it left to right.
    * Pass it as `backgroundImage`, not `background`, so the class keeps its size.
@@ -130,7 +148,7 @@ export const hexToRgb = (hex) => {
    * @returns {string}
    */
   export const flowingGradient = (baseColor) => {
-    const p = generateColorVariations(baseColor) || { lighter: baseColor, dark: baseColor };
     const sheen = 'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.14) 100%)';
-    return `${sheen}, linear-gradient(90deg, ${p.dark} 0%, ${baseColor} 25%, ${p.lighter} 50%, ${baseColor} 75%, ${p.dark} 100%)`;
+    const stops = brandGradientStops(baseColor).map((s) => `${s.color} ${s.offset * 100}%`).join(', ');
+    return `${sheen}, linear-gradient(90deg, ${stops})`;
   };

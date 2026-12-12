@@ -426,3 +426,54 @@ export const projectVisaProgress = ({
     currentWeek,
   };
 };
+
+// ---------------------------------------------------------------------------
+// Share stories (F-11): the figures and the "profile" shown on the images
+// ---------------------------------------------------------------------------
+
+export const VISA_PROFILES = ['finisher', 'fullTimer', 'starter', 'steady', 'hunter'];
+
+/**
+ * Figures for the shareable progress stories, from data the tracker already has.
+ *
+ * Profile (one, first match): finisher (goal met) · fullTimer (half or more of
+ * the weeks worked were full-time, at least 2 weeks) · starter (under 15 days)
+ * · steady (pace of 3+ days a week) · hunter (everyone else).
+ *
+ * @param {object} p
+ * @param {number} p.days - days counted for the active year
+ * @param {number} p.goal - 88 or 179
+ * @param {1|2} p.year
+ * @param {Array} p.weeklyBreakdown - worked weeks of the active year ({ weekStart, hours, visaDays, isFullTime })
+ * @param {object|null} [p.projection] - projectVisaProgress result
+ */
+export const buildVisaShareStats = ({ days, goal, year, weeklyBreakdown = [], projection = null }) => {
+  const weeks = weeklyBreakdown.filter((w) => w.visaDays > 0);
+  const fullTimeWeeks = weeks.filter((w) => w.isFullTime).length;
+  const best = weeks.reduce((top, w) => (!top || w.visaDays > top.visaDays ? w : top), null);
+  const pace = projection?.paceDaysPerWeek ?? null;
+
+  let profile = 'hunter';
+  if (days >= goal) profile = 'finisher';
+  else if (weeks.length >= 2 && fullTimeWeeks / weeks.length >= 0.5) profile = 'fullTimer';
+  else if (days < 15) profile = 'starter';
+  else if (pace >= 3) profile = 'steady';
+
+  const finishDate = projection?.rosterFinishDate || projection?.paceFinishDate || null;
+
+  return {
+    days: roundVisaDays(Math.min(days, goal)),
+    goal,
+    year,
+    remaining: roundVisaDays(Math.max(0, goal - days)),
+    percent: Math.min(100, Math.round((days / goal) * 100)),
+    weeksWorked: weeks.length,
+    fullTimeWeeks,
+    hours: Math.round(weeks.reduce((sum, w) => sum + (w.hours || 0), 0)),
+    bestWeek: best ? { visaDays: best.visaDays, weekStart: best.weekStart } : null,
+    finishDate,
+    finishIsEstimate: !projection?.rosterFinishDate && !!projection?.paceFinishDate,
+    pace,
+    profile,
+  };
+};

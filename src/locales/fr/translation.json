@@ -1379,6 +1379,73 @@
         "sofar": "Compte {{days}} jours pour l'instant (travaillés et planifiés)."
       },
       "footnote": "Estimation selon la règle d'Orary : 5 jours avec des heures à temps plein comptent comme 7. Les shifts planifiés comptent une fois travaillés."
+    },
+    "share": {
+      "open": "Partager ma progression",
+      "title": "Partagez votre progression",
+      "subtitle": "Choisissez un design. Il est fait pour les stories (1080×1920).",
+      "designs": "Designs",
+      "design": {
+        "burst": "Ligne d'arrivée",
+        "count": "Grand chiffre",
+        "profile": "Votre profil",
+        "stats": "Vos chiffres"
+      },
+      "share": "Partager",
+      "download": "Télécharger le PNG",
+      "error": "Impossible de créer l'image. Réessayez.",
+      "message": "{{days}} jours de visa sur {{goal}}, suivis avec Orary",
+      "count": {
+        "aria": "{{days}} jours de visa sur {{goal}}",
+        "of": "sur {{goal}} jours de visa",
+        "sub": "Working holiday · Année {{year}} · {{percent}} %"
+      },
+      "burst": {
+        "of": "sur {{goal}} jours",
+        "title": "Mon visa working holiday · Année {{year}}",
+        "finish": "Arrivée : {{date}}",
+        "finishAbout": "Arrivée : ≈ {{date}}",
+        "done": "{{goal}} jours validés !",
+        "remaining_one": "Encore {{count}} jour",
+        "remaining_other": "Encore {{count}} jours"
+      },
+      "profile": {
+        "heading": "Mon profil visa",
+        "chipFullTime_one": "{{count}} semaine complète",
+        "chipFullTime_other": "{{count}} semaines complètes",
+        "chipWeeks_one": "{{count}} semaine · {{hours}} h",
+        "chipWeeks_other": "{{count}} semaines · {{hours}} h",
+        "finisher": {
+          "title": "Mission accomplie",
+          "desc": "Les jours sont là. Prochaine étape : la demande de visa."
+        },
+        "fullTimer": {
+          "title": "Temps plein",
+          "desc": "Des semaines complètes, à chaque fois. Chacune compte 7 jours."
+        },
+        "steady": {
+          "title": "Rythme régulier",
+          "desc": "Semaine après semaine, les jours s'additionnent."
+        },
+        "starter": {
+          "title": "Tout juste parti",
+          "desc": "Les premiers jours sont là. L'arrivée est plus proche qu'il n'y paraît."
+        },
+        "hunter": {
+          "title": "Chasseur de jours",
+          "desc": "Chaque shift compte, et vous les comptez tous."
+        }
+      },
+      "stats": {
+        "aria": "Mes chiffres de visa",
+        "heading": "Mon année {{year}} de visa en chiffres",
+        "days": "Jours de visa",
+        "finish": "Arrivée",
+        "weeks": "Semaines travaillées",
+        "hours": "Heures",
+        "fullWeeks": "Semaines complètes",
+        "bestWeek": "Meilleure semaine"
+      }
     }
   },
   "about": {

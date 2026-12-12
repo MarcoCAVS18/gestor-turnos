@@ -1444,6 +1444,73 @@
         "sofar": "Counts {{days}} days so far (worked and rostered)."
       },
       "footnote": "Estimate using Orary's rule: 5 days with full-time hours count as 7. Rostered shifts count once they're worked."
+    },
+    "share": {
+      "open": "Share my progress",
+      "title": "Share your progress",
+      "subtitle": "Pick a design. It's made for stories (1080×1920).",
+      "designs": "Designs",
+      "design": {
+        "burst": "Finish line",
+        "count": "Big number",
+        "profile": "Your profile",
+        "stats": "Your numbers"
+      },
+      "share": "Share",
+      "download": "Download PNG",
+      "error": "Couldn't create the image. Try again.",
+      "message": "{{days}} of {{goal}} visa days, tracked with Orary",
+      "count": {
+        "aria": "{{days}} of {{goal}} visa days",
+        "of": "of {{goal}} visa days",
+        "sub": "Working holiday · Year {{year}} · {{percent}}%"
+      },
+      "burst": {
+        "of": "of {{goal}} days",
+        "title": "My working holiday visa · Year {{year}}",
+        "finish": "Finish line: {{date}}",
+        "finishAbout": "Finish line: ≈ {{date}}",
+        "done": "{{goal}} days done!",
+        "remaining_one": "{{count}} day to go",
+        "remaining_other": "{{count}} days to go"
+      },
+      "profile": {
+        "heading": "My visa profile",
+        "chipFullTime_one": "{{count}} full-time week",
+        "chipFullTime_other": "{{count}} full-time weeks",
+        "chipWeeks_one": "{{count}} week · {{hours}} h",
+        "chipWeeks_other": "{{count}} weeks · {{hours}} h",
+        "finisher": {
+          "title": "Mission complete",
+          "desc": "The days are in. Next stop: the visa application."
+        },
+        "fullTimer": {
+          "title": "The Full-Timer",
+          "desc": "Full weeks, every time. Your weeks count as 7 days."
+        },
+        "steady": {
+          "title": "Steady Pace",
+          "desc": "Week after week, the days keep adding up."
+        },
+        "starter": {
+          "title": "Just Getting Started",
+          "desc": "The first days are in. The finish line is closer than it looks."
+        },
+        "hunter": {
+          "title": "Day Hunter",
+          "desc": "Every shift counts, and you're counting every one."
+        }
+      },
+      "stats": {
+        "aria": "My visa numbers",
+        "heading": "My visa year {{year}} in numbers",
+        "days": "Visa days",
+        "finish": "Finish line",
+        "weeks": "Weeks worked",
+        "hours": "Hours",
+        "fullWeeks": "Full-time weeks",
+        "bestWeek": "Best week"
+      }
     }
   },
   "about": {

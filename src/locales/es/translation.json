@@ -1379,6 +1379,73 @@
         "sofar": "Por ahora suma {{days}} días (trabajados y programados)."
       },
       "footnote": "Estimación con la regla de Orary: 5 días con horas de tiempo completo cuentan como 7. Los turnos programados suman cuando se trabajan."
+    },
+    "share": {
+      "open": "Compartir mi progreso",
+      "title": "Comparte tu progreso",
+      "subtitle": "Elige un diseño. Está hecho para historias (1080×1920).",
+      "designs": "Diseños",
+      "design": {
+        "burst": "Línea de meta",
+        "count": "Número grande",
+        "profile": "Tu perfil",
+        "stats": "Tus números"
+      },
+      "share": "Compartir",
+      "download": "Descargar PNG",
+      "error": "No se pudo crear la imagen. Intenta de nuevo.",
+      "message": "{{days}} de {{goal}} días de visa, registrados con Orary",
+      "count": {
+        "aria": "{{days}} de {{goal}} días de visa",
+        "of": "de {{goal}} días de visa",
+        "sub": "Working holiday · Año {{year}} · {{percent}}%"
+      },
+      "burst": {
+        "of": "de {{goal}} días",
+        "title": "Mi visa working holiday · Año {{year}}",
+        "finish": "Meta: {{date}}",
+        "finishAbout": "Meta: ≈ {{date}}",
+        "done": "¡{{goal}} días cumplidos!",
+        "remaining_one": "Falta {{count}} día",
+        "remaining_other": "Faltan {{count}} días"
+      },
+      "profile": {
+        "heading": "Mi perfil de visa",
+        "chipFullTime_one": "{{count}} semana completa",
+        "chipFullTime_other": "{{count}} semanas completas",
+        "chipWeeks_one": "{{count}} semana · {{hours}} h",
+        "chipWeeks_other": "{{count}} semanas · {{hours}} h",
+        "finisher": {
+          "title": "Misión cumplida",
+          "desc": "Los días están. Próxima parada: la solicitud de la visa."
+        },
+        "fullTimer": {
+          "title": "Semana completa",
+          "desc": "Semanas completas, una tras otra. Cada una cuenta como 7 días."
+        },
+        "steady": {
+          "title": "Ritmo constante",
+          "desc": "Semana a semana, los días se siguen sumando."
+        },
+        "starter": {
+          "title": "Recién empezando",
+          "desc": "Los primeros días ya están. La meta está más cerca de lo que parece."
+        },
+        "hunter": {
+          "title": "Cazador de días",
+          "desc": "Cada turno cuenta, y los estás contando todos."
+        }
+      },
+      "stats": {
+        "aria": "Mis números de visa",
+        "heading": "Mi año {{year}} de visa en números",
+        "days": "Días de visa",
+        "finish": "Meta",
+        "weeks": "Semanas trabajadas",
+        "hours": "Horas",
+        "fullWeeks": "Semanas completas",
+        "bestWeek": "Mejor semana"
+      }
     }
   },
   "about": {

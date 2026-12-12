@@ -5,9 +5,9 @@
 // its progress bar, and a stat row with Year 1 status, this week, and days
 // remaining. Self-contained: calls useAustralia88() internally.
 
-import React from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Globe, CalendarDays, Target, CheckCircle2 } from 'lucide-react';
+import { Globe, CalendarDays, Target, CheckCircle2, Share2 } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useAustralia88 } from '../../../hooks/useAustralia88';
 import Card from '../../ui/Card';
@@ -15,6 +15,10 @@ import ProgressBar from '../../ui/ProgressBar';
 import Australia88ActivateYear2 from '../Australia88ActivateYear2';
 import { YEAR1_TARGET_DAYS, YEAR2_TARGET_DAYS, roundVisaDays } from '../../../services/australia88Service';
 import AnimatedNumber from '../../ui/AnimatedNumber';
+import Button from '../../ui/Button';
+
+// Loaded on demand: the story templates and react-dom/server stay out of the main bundle
+const ShareVisaProgressModal = lazy(() => import('../../share/ShareVisaProgressModal'));
 
 const StatBox = ({ icon: Icon, label, value, highlight, colors }) => (
   <div
@@ -47,6 +51,7 @@ const Australia88ProgressSummary = () => {
     year2Complete,
     year2Days,
   } = useAustralia88();
+  const [shareOpen, setShareOpen] = useState(false);
 
   // The year currently being tracked — Year 2 only once explicitly declared.
   // Year 2's goal is 179 (6 months), not 88 (see Australia88DashboardCard header note).
@@ -86,6 +91,16 @@ const Australia88ProgressSummary = () => {
           </div>
         )}
 
+        <Button
+          onClick={() => setShareOpen(true)}
+          icon={Share2}
+          size="sm"
+          variant="outline"
+          themeColor={colors.primary}
+        >
+          {t('australia88.share.open')}
+        </Button>
+
         {/* Let the user declare Year 2 right here instead of going to Settings */}
         {!year2Active && year1Complete && <Australia88ActivateYear2 />}
       </div>
@@ -114,6 +129,11 @@ const Australia88ProgressSummary = () => {
           colors={colors}
         />
       </div>
+      {shareOpen && (
+        <Suspense fallback={null}>
+          <ShareVisaProgressModal isOpen={shareOpen} onClose={() => setShareOpen(false)} />
+        </Suspense>
+      )}
     </Card>
   );
 };
