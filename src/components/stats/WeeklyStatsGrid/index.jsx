@@ -16,7 +16,7 @@ const WeeklyStatsGrid = ({ currentData, thematicColors, loading, className = '' 
   };
 
   const stats = [
-    { icon: DollarSign, label: t('stats.weeklyStatsGrid.totalEarned'), value: <AnimatedNumber value={safeData.totalEarned} format="decimal2" /> },
+    { icon: DollarSign, label: t('stats.weeklyStatsGrid.totalEarned'), value: <AnimatedNumber value={safeData.totalEarned} format="currencyExact" /> },
     { icon: Clock, label: t('stats.weeklyStatsGrid.hoursWorked'), value: <AnimatedNumber value={safeData.hoursWorked} format="hours" suffix="h" /> },
     { icon: Target, label: t('stats.weeklyStatsGrid.totalShifts'), value: <AnimatedNumber value={safeData.totalShifts} /> },
     { icon: Activity, label: t('stats.weeklyStatsGrid.daysWorked'), value: `${safeData.daysWorked}/7` }
@@ -36,10 +36,10 @@ const WeeklyStatsGrid = ({ currentData, thematicColors, loading, className = '' 
         {stats.map((stat, index) => {
           const Icon = stat.icon;
           return (
-            <div key={index} className="text-center p-4 bg-gray-50 rounded-lg flex flex-col justify-center">
+            <div key={index} className="text-center p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg flex flex-col justify-center">
               <Flex variant="center" className="mb-2">
                 <Icon size={18} style={{ color: stat.color }} className="mr-1" />
-                <span className="text-sm text-gray-600">{stat.label}</span>
+                <span className="text-sm leading-tight text-gray-600 dark:text-gray-400">{stat.label}</span>
               </Flex>
               <p className="text-2xl font-bold" style={{ color: thematicColors?.base }}>
                 {stat.value}

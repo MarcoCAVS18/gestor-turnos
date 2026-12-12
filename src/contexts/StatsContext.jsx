@@ -74,14 +74,15 @@ export const StatsProvider = ({ children }) => {
     });
   }, [shifts, deliveryShifts, allWork, calculatePayment, shiftRanges, weekOffset]);
 
-  const previousData = useMemo(() => {
-    return calculationService.calculateWeeklyStats({
+  // Week vs previous week, same days of both while the week is in progress (UX-5)
+  const weekComparison = useMemo(() => {
+    return calculationService.calculateWeekComparison({
       shifts,
       deliveryShifts,
       allWork,
       calculatePayment,
       shiftRanges,
-      weekOffset: weekOffset - 1,
+      weekOffset,
     });
   }, [shifts, deliveryShifts, allWork, calculatePayment, shiftRanges, weekOffset]);
 
@@ -165,7 +166,7 @@ export const StatsProvider = ({ children }) => {
 
     // New data and functions for weekly statistics
     currentData,
-    previousData,
+    weekComparison,
     weekOffset,
     setWeekOffset,
     allWork,

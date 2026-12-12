@@ -7,8 +7,28 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { formatCurrency } from '../../../utils/currency';
 import Card from '../../ui/Card';
 
-const WeeklyComparison = ({ currentData, previousData, thematicColors, className = '' }) => {
-  const { t } = useTranslation();
+// Short weekday name of weekStart + n days, in the UI language ("Mon", "lun.")
+const weekdayName = (weekStart, n, lang) => {
+  const d = new Date(weekStart);
+  d.setDate(d.getDate() + n);
+  return d.toLocaleDateString(lang, { weekday: 'short' });
+};
+
+/**
+ * comparison: { current, previous, throughDay } from calculateWeekComparison.
+ * While the week is in progress both sides cover the same days (throughDay),
+ * so a Tuesday is not compared against a whole week (UX-5).
+ */
+const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
+  const { t, i18n } = useTranslation();
+  const currentData = comparison?.current;
+  const previousData = comparison?.previous;
+  const throughDay = comparison?.throughDay ?? null;
+  const isPartial = throughDay !== null && Boolean(currentData?.weekStart);
+  const partialRange = isPartial
+    ? [0, throughDay].filter((n, i, arr) => arr.indexOf(n) === i)
+      .map((n) => weekdayName(currentData.weekStart, n, i18n.language)).join('–')
+    : null;
   const [expandedIndex, setExpandedIndex] = useState(0); // Earnings open by default
 
   const hoursCurrent = currentData?.hoursWorked || 0;
@@ -22,9 +42,10 @@ const WeeklyComparison = ({ currentData, previousData, thematicColors, className
   const avgCurrent = currentData?.averagePerHour || 0;
   const avgPrevious = previousData?.averagePerHour || 0;
 
+  // Percent change; null when last week had nothing (a % of 0 means nothing).
+  // The sign still drives the colour through `direction`.
   const calculateChange = (current, previous) => {
-    if (previous === 0 && current === 0) return 0;
-    if (previous === 0) return 100;
+    if (previous === 0) return current === 0 ? 0 : null;
     return ((current - previous) / previous) * 100;
   };
 
@@ -124,18 +145,20 @@ const WeeklyComparison = ({ currentData, previousData, thematicColors, className
         <BarChart3 size={20} style={{ color: thematicColors?.base }} />
         {t('stats.weeklyComparison.title')}
         <span className="text-xs font-normal text-gray-400 dark:text-gray-500 ml-auto">
-          {t('stats.weeklyComparison.vsLastWeek')}
+          {isPartial
+            ? t('stats.weeklyComparison.vsLastWeekRange', { range: partialRange })
+            : t('stats.weeklyComparison.vsLastWeek')}
         </span>
       </h3>
 
       <div className="flex flex-col gap-2">
         {comparisons.map((comp, index) => {
           const isExpanded = expandedIndex === index;
-          const color = getColor(comp.change);
-          const absChange = Math.abs(comp.change);
-          const barWidth = Math.min(absChange, 100);
-          const isPositive = comp.change > 0;
-          const isNeutral = comp.change === 0;
+          const direction = comp.change === null ? 1 : Math.sign(comp.change);
+          const color = getColor(direction);
+          const barWidth = comp.change === null ? 100 : Math.min(Math.abs(comp.change), 100);
+          const isPositive = direction > 0;
+          const isNeutral = direction === 0;
 
           return (
             <motion.div
@@ -148,15 +171,15 @@ const WeeklyComparison = ({ currentData, previousData, thematicColors, className
             >
               {/* Main row */}
               <div
-                className={`flex items-center gap-3 p-3 ${getRowClass(comp.change)}`}
-                style={getRowStyle(comp.change)}
+                className={`flex items-center gap-3 p-3 ${getRowClass(direction)}`}
+                style={getRowStyle(direction)}
               >
                 {/* Icon */}
-                <comp.icon size={16} className="flex-shrink-0" style={{ color: getColor(comp.change) }} />
+                <comp.icon size={16} className="flex-shrink-0" style={{ color }} />
 
                 {/* Label */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">
+                  <p className="text-sm font-medium leading-tight text-gray-700 dark:text-gray-300">
                     {comp.label}
                   </p>
 
@@ -185,7 +208,7 @@ const WeeklyComparison = ({ currentData, previousData, thematicColors, className
 
                 {/* Percent */}
                 <span className="text-xs font-bold w-12 text-right flex-shrink-0" style={{ color }}>
-                  {isNeutral ? '0%' : `${isPositive ? '+' : ''}${comp.change.toFixed(1)}%`}
+                  {isNeutral ? '0%' : comp.change === null ? '—' : `${isPositive ? '+' : ''}${comp.change.toFixed(1)}%`}
                 </span>
 
                 {/* Expand chevron */}
@@ -236,6 +259,7 @@ const WeeklyComparison = ({ currentData, previousData, thematicColors, className
       </div>
 
       <p className="text-[10px] text-gray-400 dark:text-gray-600 text-center mt-3">
+        {isPartial && `${t('stats.weeklyComparison.partialHint')} `}
         {t('stats.weeklyComparison.tapHint')}
       </p>
     </Card>

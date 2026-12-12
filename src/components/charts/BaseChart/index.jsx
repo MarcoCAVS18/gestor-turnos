@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area, BarChart, Bar, RadialBarChart, RadialBar } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area, BarChart, Bar } from 'recharts';
 import Flex from '../../ui/Flex';
 import { getRechartsConfig, PIE_CHART_COLORS } from '../../../config/chartConfig';
 import { useThemeColors } from '../../../hooks/useThemeColors';
@@ -58,7 +58,7 @@ const BaseChart = ({
             {dataKeys.map((item, index) => (
               <Line
                 key={item.key}
-                type="monotone"
+                type="linear"
                 dataKey={item.key}
                 name={item.name || item.key}
                 stroke={item.stroke || thematicColors.primary || PIE_CHART_COLORS[index % PIE_CHART_COLORS.length]}
@@ -82,7 +82,7 @@ const BaseChart = ({
             {dataKeys.map((item, index) => (
               <Area
                 key={item.key}
-                type="monotone"
+                type="linear"
                 dataKey={item.key}
                 name={item.name || item.key}
                 stroke={item.stroke || thematicColors.primary || PIE_CHART_COLORS[index % PIE_CHART_COLORS.length]}
@@ -152,36 +152,6 @@ const BaseChart = ({
               );
             })}
           </BarChart>
-        );
-      case 'radialBar':
-        return (
-          <RadialBarChart
-            data={data}
-            cx="50%"
-            cy="50%"
-            innerRadius="20%"
-            outerRadius="100%"
-            startAngle={90}
-            endAngle={-270}
-          >
-            <RadialBar
-              dataKey={dataKeys} // Single value field, like pie
-              cornerRadius={6}
-              background={{ fill: 'rgba(148, 163, 184, 0.12)' }}
-              isAnimationActive
-              animationDuration={800}
-              animationEasing="ease-out"
-            >
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color || thematicColors.primary || PIE_CHART_COLORS[index % PIE_CHART_COLORS.length]} />
-              ))}
-            </RadialBar>
-            <Tooltip
-              formatter={tooltipFormatter}
-              content={customTooltipContent || chartConfig.customTooltip}
-              {...chartConfig.tooltip}
-            />
-          </RadialBarChart>
         );
       default:
         return (

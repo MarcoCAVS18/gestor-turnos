@@ -250,7 +250,7 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
                 contentStyle={{ backgroundColor: colors.white, border: `1px solid ${colors.borderGray}`, borderRadius: '8px', fontSize: '12px' }}
                 formatter={(v) => [`$${r2(v).toFixed(2)}`, i18n.t('reports.table.earnings')]}
               />
-              <Line type="monotone" dataKey="earnings" stroke={colors.brandAccent} strokeWidth={2.5} dot={{ fill: colors.brandAccent, r: 4, strokeWidth: 0 }} />
+              <Line type="linear" dataKey="earnings" stroke={colors.brandAccent} strokeWidth={2.5} dot={{ fill: colors.brandAccent, r: 4, strokeWidth: 0 }} />
             </LineChart>
           ) : (
             <div style={{ height: '200px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: colors.gray, fontSize: '13px' }}>

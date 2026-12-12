@@ -5,6 +5,7 @@ import {
   calculateDeliveryHourlyStats,
   calculateWeeklyHourlyDeliveryStats,
   calculateMonthlyStats,
+  calculateWeekComparison,
 } from '../calculationService';
 import { formatCurrency, formatCurrencyExact } from '../../utils/currency';
 
@@ -164,5 +165,29 @@ describe('equal start and end times are zero hours, not 24 (Live Mode bug, 2026-
   test('an explicitly overnight 24 h shift still counts', () => {
     const r = pay({ startDate: '2026-11-17', endDate: '2026-11-18', startTime: '07:00', endTime: '07:00', crossesMidnight: true, hadBreak: false });
     expect(r.hours).toBe(24);
+  });
+});
+
+describe('calculateWeekComparison (UX-5)', () => {
+  // Last week Mon 2026-11-09 … Sun 11-15; this week Mon 11-16 …
+  const shifts = ['2026-11-09', '2026-11-10', '2026-11-12', '2026-11-13', '2026-11-16', '2026-11-17']
+    .map((date, i) => ({ id: `s${i}`, workId: 'farm', type: 'regular', startDate: date, startTime: '07:00', endTime: '15:00' }));
+  const args = { shifts, deliveryShifts: [], allWork: [farm], calculatePayment: (s) => pay(s), shiftRanges: RANGES };
+
+  test('on a Tuesday it compares Mon–Tue with last Mon–Tue', () => {
+    const r = calculateWeekComparison({ ...args, now: new Date(2026, 10, 17, 9) });
+    expect(r.throughDay).toBe(1);
+    expect(r.current.totalShifts).toBe(2);
+    expect(r.previous.totalShifts).toBe(2);
+    expect(r.current.hoursWorked).toBe(r.previous.hoursWorked);
+  });
+
+  test('past weeks and Sundays compare whole weeks', () => {
+    const past = calculateWeekComparison({ ...args, weekOffset: -1, now: new Date(2026, 10, 17, 9) });
+    expect(past.throughDay).toBeNull();
+    expect(past.current.totalShifts).toBe(4);
+    const sunday = calculateWeekComparison({ ...args, now: new Date(2026, 10, 22, 9) });
+    expect(sunday.throughDay).toBeNull();
+    expect(sunday.previous.totalShifts).toBe(4);
   });
 });

@@ -1,7 +1,7 @@
 // src/components/australia88/Australia88MonthlyChart/index.jsx
-// Radial bar chart of visa days earned per calendar month (deliberately a
-// different chart geometry from the weekly bar chart, for visual variety),
-// plus the same values as a text grid (table view) — scoped to whichever
+// Bar chart of visa days earned per calendar month (bars instead of the old
+// unlabelled concentric rings, UX-6), plus the same values as a text grid
+// (table view) — scoped to whichever
 // year is selected (Y1/Y2 toggle, defaults to the currently active year).
 // Self-contained: calls useAustralia88() internally.
 
@@ -12,8 +12,11 @@ import { useAustralia88 } from '../../../hooks/useAustralia88';
 import Card from '../../ui/Card';
 import BaseChart from '../../charts/BaseChart';
 
+// Axis: "Sep". Tooltip and table: "Sep 2026" ("Sep 26" read like a day).
+const formatMonthShort = (monthStart, locale) =>
+  monthStart.toLocaleDateString(locale || 'en', { month: 'short' });
 const formatMonthLabel = (monthStart, locale) =>
-  monthStart.toLocaleDateString(locale || 'en', { month: 'short', year: '2-digit' });
+  monthStart.toLocaleDateString(locale || 'en', { month: 'short', year: 'numeric' });
 
 const Australia88MonthlyChart = () => {
   const { t, i18n } = useTranslation();
@@ -27,19 +30,18 @@ const Australia88MonthlyChart = () => {
   const monthlyBreakdown = viewYear === 2 ? year2MonthlyBreakdown : year1MonthlyBreakdown;
 
   const chartData = monthlyBreakdown.map((month) => ({
-    label: formatMonthLabel(month.monthStart, i18n.language),
+    label: formatMonthShort(month.monthStart, i18n.language),
+    fullLabel: formatMonthLabel(month.monthStart, i18n.language),
     visaDays: month.visaDays,
   }));
 
-  // Reads the label from the data row itself (payload[0].payload.label)
-  // rather than Recharts' top-level `label` arg, since RadialBarChart —
-  // unlike Cartesian charts with an XAxis — doesn't supply one.
+  // Full month + year from the data row (the axis only shows the month)
   const dayTooltip = ({ active, payload }) => {
     if (!active || !payload?.length) return null;
     const row = payload[0].payload;
     return (
       <div className="p-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 text-xs">
-        <p className="font-bold text-gray-800 dark:text-gray-100">{row.label}</p>
+        <p className="font-bold text-gray-800 dark:text-gray-100">{row.fullLabel}</p>
         <p style={{ color: colors.primary }}>{row.visaDays} {t('australia88.daysUnit')}</p>
       </div>
     );
@@ -84,14 +86,15 @@ const Australia88MonthlyChart = () => {
         </p>
       ) : (
         <>
-          <div className="h-80 min-h-0 min-w-0">
+          <div className="h-48 min-h-0 min-w-0">
             <BaseChart
               data={chartData}
-              chartType="radialBar"
-              dataKeys="visaDays"
+              chartType="bar"
+              dataKeys={[{ key: 'visaDays', name: t('australia88.stats.daysShort') }]}
               nameKey="label"
               showLegend={false}
               customTooltipContent={dayTooltip}
+              margin={{ top: 5, right: 10, left: -20, bottom: 5 }}
             />
           </div>
 

@@ -1537,6 +1537,7 @@
     "weeklyComparison": {
       "title": "Comparaison hebdomadaire",
       "vsLastWeek": "vs semaine dernière",
+      "vsLastWeekRange": "vs semaine dernière · {{range}}",
       "earnings": "Gains",
       "hoursWorked": "Heures travaillées",
       "avgPerHour": "Moy. par heure",
@@ -1546,7 +1547,8 @@
       "daysUnit": "jours",
       "thisWeek": "Cette semaine",
       "lastWeek": "Semaine dernière",
-      "tapHint": "Appuyez sur une ligne pour voir cette semaine vs la précédente"
+      "tapHint": "Appuyez sur une ligne pour voir cette semaine vs la précédente",
+      "partialHint": "Mêmes jours des deux semaines."
     },
     "dailyDistribution": {
       "title": "Distribution hebdomadaire",

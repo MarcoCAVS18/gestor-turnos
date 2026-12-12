@@ -60,7 +60,7 @@ export const WeeklyEvolutionChart = ({ data, primaryColor = CHART_COLORS.primary
           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '6px' }}
         />
         <Line
-          type="monotone"
+          type="linear"
           dataKey="earnings"
           stroke={primaryColor}
           strokeWidth={3}
@@ -144,7 +144,7 @@ export const DailyEarningsChart = ({ data, primaryColor = CHART_COLORS.primary, 
           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '6px' }}
         />
         <Area
-          type="monotone"
+          type="linear"
           dataKey="earnings"
           stroke={primaryColor}
           strokeWidth={2}
@@ -275,7 +275,7 @@ export const MonthlyTrendChart = ({ data, primaryColor = CHART_COLORS.primary, s
         <Legend />
         <Line
           yAxisId="left"
-          type="monotone"
+          type="linear"
           dataKey="earnings"
           name={i18n.t('reports.table.earnings')}
           stroke={primaryColor}
@@ -284,7 +284,7 @@ export const MonthlyTrendChart = ({ data, primaryColor = CHART_COLORS.primary, s
         />
         <Line
           yAxisId="right"
-          type="monotone"
+          type="linear"
           dataKey="hours"
           name={i18n.t('reports.table.hours')}
           stroke={secondaryColor}

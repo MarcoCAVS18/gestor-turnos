@@ -467,8 +467,33 @@ export const formatMinutesToHoursAndMinutes = (minutes) => {
   return `${hours}H ${remainingMinutes}M`;
 };
 
+/** Day index inside a Monday-first week: 0 = Monday … 6 = Sunday. */
+export const getWeekdayIndex = (date) => (date.getDay() + 6) % 7;
+
+/**
+ * The two weeks the weekly comparison shows (UX-5). For the week in progress
+ * both sides stop at today's weekday, so on a Tuesday it compares Mon–Tue with
+ * last week's Mon–Tue instead of a half week against a full one. Past weeks
+ * are compared whole.
+ * @returns {{ current: object, previous: object, throughDay: number|null }}
+ *   throughDay is set only when the comparison is partial.
+ */
+export const calculateWeekComparison = ({ weekOffset = 0, now = new Date(), ...args }) => {
+  const todayIndex = getWeekdayIndex(now);
+  const throughDay = weekOffset === 0 && todayIndex < 6 ? todayIndex : null;
+  return {
+    current: calculateWeeklyStats({ ...args, now, weekOffset, throughDay }),
+    previous: calculateWeeklyStats({ ...args, now, weekOffset: weekOffset - 1, throughDay }),
+    throughDay,
+  };
+};
+
 /**
  * Calculates a comprehensive set of weekly statistics based on shifts and other data.
+ * @param {number|null} throughDay - Optional cut-off inside the week (0 = Monday …
+ *   6 = Sunday). Only shifts up to that day count; used to compare the week in
+ *   progress against the same days of the previous week (UX-5).
+ * @param {Date} now - Reference "today" (for tests).
  */
 export const calculateWeeklyStats = ({
   shifts,
@@ -477,6 +502,8 @@ export const calculateWeeklyStats = ({
   calculatePayment,
   shiftRanges,
   weekOffset = 0,
+  throughDay = null,
+  now = new Date(),
 }) => {
   const traditionalShifts = Array.isArray(shifts) ? shifts : [];
   const validDeliveryShifts = Array.isArray(deliveryShifts) ? deliveryShifts : [];
@@ -484,14 +511,12 @@ export const calculateWeeklyStats = ({
   const validWorks = Array.isArray(allWork) ? allWork : [];
 
   const getWeekDates = (offset) => {
-    const today = new Date();
-    const dayOfWeek = today.getDay();
-    const startDiff = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+    const today = new Date(now);
     const startDate = new Date(today);
-    startDate.setDate(today.getDate() - startDiff + (offset * 7));
+    startDate.setDate(today.getDate() - getWeekdayIndex(today) + (offset * 7));
     startDate.setHours(0, 0, 0, 0);
     const endDate = new Date(startDate);
-    endDate.setDate(startDate.getDate() + 6);
+    endDate.setDate(startDate.getDate() + (throughDay ?? 6));
     endDate.setHours(23, 59, 59, 999);
     return { startDate, endDate };
   };

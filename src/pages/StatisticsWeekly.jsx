@@ -26,7 +26,7 @@ const StatisticsWeekly = () => {
   const {
     loading,
     currentData,
-    previousData,
+    weekComparison,
     weekOffset,
     setWeekOffset,
     weeklyHoursGoal,
@@ -85,7 +85,7 @@ const StatisticsWeekly = () => {
             {/* LEFT SECTION (2/3): Weekly Comparison + Shift Types side by side, Weekly Progress below */}
             <div className="lg:col-span-2 flex flex-col gap-6">
               <div className="grid grid-cols-2 gap-6 flex-1">
-                <WeeklyComparison currentData={currentData} previousData={previousData} thematicColors={thematicColors} className="h-full" />
+                <WeeklyComparison comparison={weekComparison} thematicColors={thematicColors} className="h-full" />
                 <ShiftTypeStats currentData={currentData} loading={loading} className="h-full" />
               </div>
               <StatsProgressBar currentData={currentData} weeklyHoursGoal={weeklyHoursGoal} />
@@ -117,7 +117,7 @@ const StatisticsWeekly = () => {
               shiftsWithBreak={currentData?.shifts?.filter(s => s.hadBreak || s.smoko)?.length || 0}
               smokoMinutes={smokoMinutes}
             />
-            <WeeklyComparison currentData={currentData} previousData={previousData} thematicColors={thematicColors} />
+            <WeeklyComparison comparison={weekComparison} thematicColors={thematicColors} />
             <ShiftTypeStats currentData={currentData} loading={loading} />
           </div>
         </div>
