@@ -1,7 +1,7 @@
 // Timezone-sensitive: run with `npm run test:tz`. Before 2026-11 the week key
 // came from toISOString(), so ahead of UTC every week was keyed (and labelled)
 // from Sunday instead of Monday.
-import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals } from '../australia88Service';
+import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap } from '../australia88Service';
 import { toLocalDateKey } from '../../utils/time';
 
 const works = [
@@ -105,7 +105,7 @@ describe('getVisaDaysForWeek', () => {
 
   test('per-job thresholds: a 35 h full-time industry', () => {
     const entries = week(7, 7, 7, 7, 7).map((e) => ({ ...e, fullTimeWeeklyHours: 35, standardDayHours: 7 }));
-    expect(getVisaDaysForWeek(entries)).toEqual({ visaDays: 7, daysWorked: 5, isFullTime: true });
+    expect(getVisaDaysForWeek(entries)).toMatchObject({ visaDays: 7, daysWorked: 5, isFullTime: true });
   });
 });
 
@@ -128,5 +128,86 @@ describe('estimateVisaDaysFromWeekTotals (public calculator)', () => {
     [5, 40, 7], [4, 36, 4], [1, 7.5, 1], [3, 12, 1.6], [5, 30, 3.9], [0, 10, 0], [3, 0, 0],
   ])('%p days / %p h -> %p', (days, hours, expected) => {
     expect(estimateVisaDaysFromWeekTotals(days, hours)).toBe(expected);
+  });
+});
+
+describe('finish line projection (F-1)', () => {
+  // Wednesday 2026-11-18, midday: Mon 16 and Tue 17 are worked, Wed 18 07–15 is not over yet
+  const now = new Date('2026-11-18T12:00:00');
+  const project = (shifts, currentDays, extra = {}) =>
+    projectVisaProgress({ shifts, works, currentDays, target: 88, now, ...extra });
+
+  test('roster: exact date the target is reached, one day per 8h shift', () => {
+    const shifts = ['2026-11-16', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-23', '2026-11-24'].map((d) => shift('farm', d));
+    const p = project(shifts, 85);
+    expect(p.rosterFinishDate).toBe('2026-11-23');
+    expect(p.scheduledDays).toBe(4);
+    expect(p.projectedDays).toBe(89);
+    expect(p.lastScheduledDate).toBe('2026-11-24');
+    expect(p.paceFinishDate).toBeNull();
+  });
+
+  test('roster: a week turning full-time jumps to 7 on its 5th day', () => {
+    const shifts = ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20'].map((d) => shift('farm', d));
+    const p = project(shifts, 83);
+    expect(p.rosterFinishDate).toBe('2026-11-20');
+    expect(p.scheduledDays).toBe(5);
+  });
+
+  test('pace: averages the last complete weeks (since the first one worked) when the roster falls short', () => {
+    const shifts = ['2026-10-26', '2026-10-27', '2026-11-02', '2026-11-03', '2026-11-09', '2026-11-10'].map((d) => shift('farm', d));
+    const p = project(shifts, 80);
+    expect(p.rosterFinishDate).toBeNull();
+    expect(p.paceWeeks).toBe(3);
+    expect(p.paceDaysPerWeek).toBe(2);
+    expect(p.paceFinishDate).toBe('2026-12-16'); // 8 days left at 2/week = 4 weeks from today
+  });
+
+  test('pace counts empty weeks as zero and ignores jobs that are not eligible', () => {
+    const shifts = [shift('farm', '2026-10-26'), shift('cafe', '2026-11-02'), shift('cafe', '2026-11-09')];
+    const p = project(shifts, 1);
+    expect(p.paceWeeks).toBe(3);
+    expect(p.paceDaysPerWeek).toBe(0.3);
+  });
+
+  test('this week: what is missing to count as a full-time week, and whether there is time left', () => {
+    const p = project([shift('farm', '2026-11-16'), shift('farm', '2026-11-17')], 10);
+    expect(p.currentWeek).toMatchObject({ weekKey: '2026-11-16', visaDays: 2, daysMissing: 3, hoursMissing: 22, gain: 5, freeDaysLeft: 5, reachable: true });
+  });
+
+  test('this week: not reachable when there are fewer free days than missing ones', () => {
+    const sunday = new Date('2026-11-22T09:00:00');
+    const p = projectVisaProgress({ shifts: [shift('farm', '2026-11-16')], works, currentDays: 1, target: 88, now: sunday });
+    expect(p.currentWeek.daysMissing).toBe(4);
+    expect(p.currentWeek.reachable).toBe(false);
+  });
+
+  test('already complete; no eligible job gives null', () => {
+    expect(project([], 90).complete).toBe(true);
+    expect(projectVisaProgress({ shifts: [], works: [{ id: 'cafe', type: 'regular' }], now })).toBeNull();
+  });
+
+  test('Year 2 window ignores shifts before the cutover', () => {
+    const shifts = [shift('farm', '2026-11-09'), shift('farm', '2026-11-19')];
+    const p = project(shifts, 0, { sinceDate: '2026-11-16', target: 179 });
+    expect(p.scheduledDays).toBe(1);
+    expect(p.paceWeeks).toBe(0);
+  });
+});
+
+describe('getFullWeekGap', () => {
+  test('hours missing are measured against the job with the most hours that week', () => {
+    const gap = getFullWeekGap([
+      { date: '2026-11-16', hours: 8, fullTimeWeeklyHours: 30 },
+      { date: '2026-11-17', hours: 8, fullTimeWeeklyHours: 30 },
+      { date: '2026-11-18', hours: 2 },
+    ]);
+    expect(gap.daysMissing).toBe(2);
+    expect(gap.hoursMissing).toBe(Math.round((1 - (16 / 30 + 2 / 38)) * 30 * 10) / 10);
+  });
+
+  test('a full-time week has nothing missing', () => {
+    const days = ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20'].map((date) => ({ date, hours: 8 }));
+    expect(getFullWeekGap(days)).toMatchObject({ isFullTime: true, daysMissing: 0, hoursMissing: 0, gain: 0 });
   });
 });

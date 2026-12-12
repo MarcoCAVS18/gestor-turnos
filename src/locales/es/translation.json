@@ -1354,6 +1354,31 @@
       "learnApplyTitle": "¿Listo para aplicar a tu próxima visa?",
       "learnApplyDesc": "Guía paso a paso para tu Segunda o Tercera Working Holiday Visa.",
       "readArticle": "Leer el artículo"
+    },
+    "finishLine": {
+      "title": "Línea de meta",
+      "subtitle": "Año {{year}} · meta {{goal}} días",
+      "withRoster": "Con tu roster llegas a {{goal}} el",
+      "atPace": "A tu ritmo (≈{{pace}} días/semana) llegarías a {{goal}} cerca del",
+      "noDataLabel": "Cuándo llegas",
+      "rosterAdds": "Tus turnos programados suman +{{days}} días ({{projected}} de {{goal}}).",
+      "rosterShort": "Tus turnos programados suman +{{days}} días, no alcanzan por sí solos.",
+      "bringForward": "Carga más turnos para adelantar esta fecha.",
+      "noData": "Carga tus próximos turnos para ver cuándo llegas a {{goal}}.",
+      "legendWorked": "Trabajados",
+      "legendRostered": "Programados",
+      "week": {
+        "fullTitle": "Semana completa",
+        "full": "Esta semana ya cuenta como 7 días de visa.",
+        "title": "Esta semana puede contar 7",
+        "daysAndHours_one": "Con {{count}} día más y {{hours}} h esta semana, cuenta como semana completa: +{{gain}} días de visa.",
+        "daysAndHours_other": "Con {{count}} días más y {{hours}} h esta semana, cuenta como semana completa: +{{gain}} días de visa.",
+        "days_one": "Con {{count}} día más esta semana, cuenta como semana completa: +{{gain}} días de visa.",
+        "days_other": "Con {{count}} días más esta semana, cuenta como semana completa: +{{gain}} días de visa.",
+        "hours": "Con {{hours}} h más esta semana, cuenta como semana completa: +{{gain}} días de visa.",
+        "sofar": "Por ahora suma {{days}} días (trabajados y programados)."
+      },
+      "footnote": "Estimación con la regla de Orary: 5 días con horas de tiempo completo cuentan como 7. Los turnos programados suman cuando se trabajan."
     }
   },
   "about": {

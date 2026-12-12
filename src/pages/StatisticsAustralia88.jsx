@@ -13,6 +13,7 @@ import { Globe } from 'lucide-react';
 import PageHeader from '../components/layout/PageHeader';
 import { useAustralia88 } from '../hooks/useAustralia88';
 import Australia88ProgressSummary from '../components/australia88/Australia88ProgressSummary';
+import Australia88FinishLine from '../components/australia88/Australia88FinishLine';
 import Australia88WeeklyChart from '../components/australia88/Australia88WeeklyChart';
 import Australia88MonthlyChart from '../components/australia88/Australia88MonthlyChart';
 import Australia88LearnMore from '../components/australia88/Australia88LearnMore';
@@ -39,6 +40,8 @@ const StatisticsAustralia88 = () => {
         />
 
         <Australia88ProgressSummary />
+
+        <Australia88FinishLine />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Australia88WeeklyChart />

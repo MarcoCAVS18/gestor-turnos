@@ -5,7 +5,7 @@
 import { useMemo } from 'react';
 import { useConfigContext } from '../contexts/ConfigContext';
 import { useDataContext } from '../contexts/DataContext';
-import { useStats } from '../contexts/StatsContext';
+import { useVisaShiftHours } from './useVisaShiftHours';
 import {
   calculateTotalVisaDays,
   getMonthlyBreakdown,
@@ -14,7 +14,7 @@ import {
   YEAR1_TARGET_DAYS,
   YEAR2_TARGET_DAYS,
 } from '../services/australia88Service';
-import { calculateShiftHours, toLocalDateKey } from '../utils/time';
+import { toLocalDateKey } from '../utils/time';
 
 /**
  * Provides all Australia 88-day visa tracking data to UI components.
@@ -37,17 +37,8 @@ import { calculateShiftHours, toLocalDateKey } from '../utils/time';
 export const useAustralia88 = () => {
   const { holidayCountry, australia88VisaYear, australia88ManualDays, australia88Year2StartDate } = useConfigContext();
   const { works, shifts } = useDataContext();
-  // Paid hours (unpaid breaks and Live Mode pauses deducted), the same figure
-  // the dashboard and weekly summary show. Falls back to start→end when the
-  // hook is used outside StatsProvider.
-  const stats = useStats();
-  const calculatePayment = stats?.calculatePayment;
-  const getShiftHours = useMemo(
-    () => (calculatePayment
-      ? (s) => calculatePayment(s).hours || 0
-      : (s) => calculateShiftHours(s.startTime, s.endTime)),
-    [calculatePayment]
-  );
+  // Paid hours per shift (see useVisaShiftHours)
+  const getShiftHours = useVisaShiftHours();
 
   // Australia mode is on when the user's location is set to Australia
   const isAustraliaMode = holidayCountry === 'AU';

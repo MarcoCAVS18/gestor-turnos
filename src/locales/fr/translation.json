@@ -1354,6 +1354,31 @@
       "learnApplyTitle": "Prêt à demander votre prochain visa ?",
       "learnApplyDesc": "Un guide étape par étape pour votre Deuxième ou Troisième Working Holiday Visa.",
       "readArticle": "Lire l'article"
+    },
+    "finishLine": {
+      "title": "Ligne d'arrivée",
+      "subtitle": "Année {{year}} · objectif {{goal}} jours",
+      "withRoster": "Avec votre planning, vous atteignez {{goal}} le",
+      "atPace": "À votre rythme (≈{{pace}} jours/semaine), vous atteindriez {{goal}} vers le",
+      "noDataLabel": "Quand vous y serez",
+      "rosterAdds": "Vos shifts planifiés ajoutent +{{days}} jours ({{projected}} sur {{goal}}).",
+      "rosterShort": "Vos shifts planifiés ajoutent +{{days}} jours, insuffisant à eux seuls.",
+      "bringForward": "Ajoutez des shifts pour avancer cette date.",
+      "noData": "Ajoutez vos prochains shifts pour voir quand vous atteindrez {{goal}}.",
+      "legendWorked": "Travaillés",
+      "legendRostered": "Planifiés",
+      "week": {
+        "fullTitle": "Semaine complète",
+        "full": "Cette semaine compte déjà comme 7 jours de visa.",
+        "title": "Cette semaine peut compter 7",
+        "daysAndHours_one": "Avec {{count}} jour de plus et {{hours}} h cette semaine, elle compte comme une semaine complète : +{{gain}} jours de visa.",
+        "daysAndHours_other": "Avec {{count}} jours de plus et {{hours}} h cette semaine, elle compte comme une semaine complète : +{{gain}} jours de visa.",
+        "days_one": "Avec {{count}} jour de plus cette semaine, elle compte comme une semaine complète : +{{gain}} jours de visa.",
+        "days_other": "Avec {{count}} jours de plus cette semaine, elle compte comme une semaine complète : +{{gain}} jours de visa.",
+        "hours": "Avec {{hours}} h de plus cette semaine, elle compte comme une semaine complète : +{{gain}} jours de visa.",
+        "sofar": "Compte {{days}} jours pour l'instant (travaillés et planifiés)."
+      },
+      "footnote": "Estimation selon la règle d'Orary : 5 jours avec des heures à temps plein comptent comme 7. Les shifts planifiés comptent une fois travaillés."
     }
   },
   "about": {

@@ -1419,6 +1419,31 @@
       "learnApplyTitle": "Ready to apply for your next visa?",
       "learnApplyDesc": "A step-by-step guide for your Second or Third Working Holiday Visa.",
       "readArticle": "Read the article"
+    },
+    "finishLine": {
+      "title": "Finish line",
+      "subtitle": "Year {{year}} · goal {{goal}} days",
+      "withRoster": "With your roster you reach {{goal}} on",
+      "atPace": "At your pace (≈{{pace}} days/week) you'd reach {{goal}} around",
+      "noDataLabel": "When you'll get there",
+      "rosterAdds": "Your rostered shifts add +{{days}} days ({{projected}} of {{goal}}).",
+      "rosterShort": "Your rostered shifts add +{{days}} days, not enough on their own.",
+      "bringForward": "Log more shifts to bring this date forward.",
+      "noData": "Add your upcoming shifts to see when you'll reach {{goal}}.",
+      "legendWorked": "Worked",
+      "legendRostered": "Rostered",
+      "week": {
+        "fullTitle": "Full-time week",
+        "full": "This week already counts as 7 visa days.",
+        "title": "This week can count as 7",
+        "daysAndHours_one": "Work {{count}} more day and {{hours}} h this week and it counts as a full-time week: +{{gain}} visa days.",
+        "daysAndHours_other": "Work {{count}} more days and {{hours}} h this week and it counts as a full-time week: +{{gain}} visa days.",
+        "days_one": "Work {{count}} more day this week and it counts as a full-time week: +{{gain}} visa days.",
+        "days_other": "Work {{count}} more days this week and it counts as a full-time week: +{{gain}} visa days.",
+        "hours": "{{hours}} h more this week and it counts as a full-time week: +{{gain}} visa days.",
+        "sofar": "Counts {{days}} days so far (worked and rostered)."
+      },
+      "footnote": "Estimate using Orary's rule: 5 days with full-time hours count as 7. Rostered shifts count once they're worked."
     }
   },
   "about": {

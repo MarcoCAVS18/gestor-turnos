@@ -3,7 +3,7 @@
 // No React dependencies — safe to import anywhere.
 
 import { calculateShiftHours } from '../utils/time';
-import { createSafeDate, toLocalDateKey } from '../utils/time';
+import { createSafeDate, toLocalDateKey, addDaysToDateKey } from '../utils/time';
 import { isShiftCompleted } from '../utils/shiftUtils';
 
 // Official Home Affairs definitions: "three months" of specified work = 88
@@ -49,7 +49,8 @@ export const getWorkVisaThresholds = (work) => {
  *
  * @param {Array<{ date: string, hours: number, fullTimeWeeklyHours?: number, standardDayHours?: number }>} entries
  *   One entry per shift (several shifts or employers on the same date are fine).
- * @returns {{ visaDays: number, daysWorked: number, isFullTime: boolean }}
+ * @returns {{ visaDays: number, daysWorked: number, isFullTime: boolean, fullTimeFraction: number }}
+ *   fullTimeFraction: share of a full-time week worked (1 = the threshold).
  */
 export const getVisaDaysForWeek = (entries = []) => {
   const dayFraction = new Map(); // date -> sum of hours / standard day
@@ -63,12 +64,12 @@ export const getVisaDaysForWeek = (entries = []) => {
 
   const daysWorked = dayFraction.size;
   if (daysWorked >= FULL_TIME_MIN_DAYS && fullTimeFraction >= 1 - 1e-9) {
-    return { visaDays: FULL_TIME_WEEK_VISA_DAYS, daysWorked, isFullTime: true };
+    return { visaDays: FULL_TIME_WEEK_VISA_DAYS, daysWorked, isFullTime: true, fullTimeFraction };
   }
 
   let visaDays = 0;
   dayFraction.forEach((fraction) => { visaDays += Math.min(1, fraction); });
-  return { visaDays: roundVisaDays(visaDays), daysWorked, isFullTime: false };
+  return { visaDays: roundVisaDays(visaDays), daysWorked, isFullTime: false, fullTimeFraction };
 };
 
 /**
@@ -136,12 +137,22 @@ const getWeekKey = (date) => {
  */
 const rawShiftHours = (s) => calculateShiftHours(s.startTime, s.endTime);
 
+/** Jobs that count for the visa, by id. */
+const getEligibleWorksMap = (works = []) => new Map(
+  works
+    .filter(w => w.type === 'regular' && w.australia88Eligible === true)
+    .map(w => [w.id, w])
+);
+
+/** One getVisaDaysForWeek entry for a shift, with its job's thresholds. */
+const toVisaEntry = (shift, eligibleWorks, getShiftHours) => ({
+  date: shift.startDate || shift.date,
+  hours: getShiftHours(shift) || 0,
+  ...getWorkVisaThresholds(eligibleWorks.get(shift.workId)),
+});
+
 export const calculateTotalVisaDays = (shifts, works, now = new Date(), getShiftHours = rawShiftHours) => {
-  const eligibleWorks = new Map(
-    works
-      .filter(w => w.type === 'regular' && w.australia88Eligible === true)
-      .map(w => [w.id, w])
-  );
+  const eligibleWorks = getEligibleWorksMap(works);
   const eligibleWorkIds = new Set(eligibleWorks.keys());
 
   if (eligibleWorkIds.size === 0) {
@@ -170,11 +181,7 @@ export const calculateTotalVisaDays = (shifts, works, now = new Date(), getShift
     weekEnd.setDate(weekStart.getDate() + 6);
     weekEnd.setHours(23, 59, 59, 999);
 
-    const entries = weekShifts.map((s) => ({
-      date: s.startDate || s.date,
-      hours: getShiftHours(s) || 0,
-      ...getWorkVisaThresholds(eligibleWorks.get(s.workId)),
-    }));
+    const entries = weekShifts.map((s) => toVisaEntry(s, eligibleWorks, getShiftHours));
     const totalHours = entries.reduce((sum, e) => sum + e.hours, 0);
     const { visaDays, daysWorked, isFullTime } = getVisaDaysForWeek(entries);
 
@@ -249,4 +256,173 @@ export const getMonthlyBreakdown = (weeklyBreakdown) => {
   });
 
   return Array.from(monthMap.values()).sort((a, b) => a.monthStart - b.monthStart);
+};
+
+// ---------------------------------------------------------------------------
+// Finish line (F-1): where the user lands if they work their roster, and what
+// would make the current week count as a full one.
+// ---------------------------------------------------------------------------
+
+const PACE_WEEKS = 4;
+
+/**
+ * What separates a week from counting as a full-time week (7 visa days).
+ * Hours are expressed against the full-time threshold of the job with the most
+ * hours that week (the job that sets the rule in practice).
+ *
+ * @param {Array} entries - getVisaDaysForWeek entries for one Mon–Sun week
+ * @returns {{ visaDays, daysWorked, isFullTime, daysMissing: number, hoursMissing: number, gain: number }}
+ *   gain: visa days added if the week became full-time.
+ */
+export const getFullWeekGap = (entries = []) => {
+  const week = getVisaDaysForWeek(entries);
+  if (week.isFullTime) return { ...week, daysMissing: 0, hoursMissing: 0, gain: 0 };
+
+  const hoursByThreshold = new Map();
+  entries.forEach(({ hours, fullTimeWeeklyHours = DEFAULT_FULL_TIME_WEEKLY_HOURS }) => {
+    if (hours > 0) hoursByThreshold.set(fullTimeWeeklyHours, (hoursByThreshold.get(fullTimeWeeklyHours) || 0) + hours);
+  });
+  let referenceFullTime = DEFAULT_FULL_TIME_WEEKLY_HOURS;
+  let most = -1;
+  hoursByThreshold.forEach((h, ft) => { if (h > most) { most = h; referenceFullTime = ft; } });
+
+  return {
+    ...week,
+    daysMissing: Math.max(0, FULL_TIME_MIN_DAYS - week.daysWorked),
+    hoursMissing: Math.round(Math.max(0, (1 - week.fullTimeFraction) * referenceFullTime) * 10) / 10,
+    gain: roundVisaDays(FULL_TIME_WEEK_VISA_DAYS - week.visaDays),
+  };
+};
+
+/**
+ * Projects visa progress from the user's own shifts.
+ *
+ * - Roster: shifts not worked yet are simulated with the real weekly rule, day
+ *   by day, so a week that turns full-time on its 5th day jumps to 7 on that
+ *   date. Gives the exact date the target is reached, if the roster gets there.
+ * - Pace: average visa days per week over the last complete weeks (up to 4,
+ *   never before the first worked week; empty weeks count as 0). Extends from
+ *   the end of the roster to estimate a date when the roster falls short.
+ *
+ * @param {object} params
+ * @param {Array} params.shifts
+ * @param {Array} params.works
+ * @param {number} params.currentDays - days already counted (manual days included)
+ * @param {number} params.target - 88 or 179
+ * @param {Date} [params.now]
+ * @param {Function} [params.getShiftHours]
+ * @param {string|null} [params.sinceDate] - "YYYY-MM-DD"; only shifts from this date (Year 2 cutover)
+ * @returns {null | {
+ *   complete: boolean, target: number, currentDays: number,
+ *   scheduledDays: number, projectedDays: number,
+ *   rosterFinishDate: string|null, lastScheduledDate: string|null,
+ *   paceDaysPerWeek: number|null, paceWeeks: number, paceFinishDate: string|null,
+ *   currentWeek: ReturnType<typeof getFullWeekGap> & { weekKey: string, freeDaysLeft: number, reachable: boolean }
+ * }} null when no job counts for the visa
+ */
+export const projectVisaProgress = ({
+  shifts = [],
+  works = [],
+  currentDays = 0,
+  target = YEAR1_TARGET_DAYS,
+  now = new Date(),
+  getShiftHours = rawShiftHours,
+  sinceDate = null,
+}) => {
+  const eligibleWorks = getEligibleWorksMap(works);
+  if (eligibleWorks.size === 0) return null;
+
+  const todayKey = toLocalDateKey(now);
+  const thisWeekKey = getWeekKey(now);
+  const pool = shifts.filter((s) => {
+    const d = s.startDate || s.date;
+    return d && s.type === 'regular' && eligibleWorks.has(s.workId) && (!sinceDate || d >= sinceDate);
+  });
+
+  // Group by week, each entry flagged worked / scheduled
+  const weeks = new Map();
+  pool.forEach((s) => {
+    const entry = { ...toVisaEntry(s, eligibleWorks, getShiftHours), worked: isShiftCompleted(s, now) };
+    const key = getWeekKey(createSafeDate(entry.date));
+    if (!weeks.has(key)) weeks.set(key, []);
+    weeks.get(key).push(entry);
+  });
+
+  // ── Roster simulation ──────────────────────────────────────────────────
+  let cumulative = currentDays;
+  let scheduledDays = 0;
+  let rosterFinishDate = currentDays >= target ? todayKey : null;
+  let lastScheduledDate = null;
+
+  [...weeks.keys()].sort().forEach((key) => {
+    const entries = weeks.get(key);
+    const scheduled = entries.filter((e) => !e.worked);
+    if (scheduled.length === 0) return;
+    const base = getVisaDaysForWeek(entries.filter((e) => e.worked)).visaDays;
+    const dates = [...new Set(scheduled.map((e) => e.date))].sort();
+    dates.forEach((date) => {
+      const prefix = entries.filter((e) => e.worked || e.date <= date);
+      const gained = Math.max(0, getVisaDaysForWeek(prefix).visaDays - base);
+      if (!rosterFinishDate && cumulative + gained >= target - 1e-9) rosterFinishDate = date;
+    });
+    const weekGain = Math.max(0, getVisaDaysForWeek(entries).visaDays - base);
+    cumulative += weekGain;
+    scheduledDays += weekGain;
+    const last = dates[dates.length - 1];
+    if (!lastScheduledDate || last > lastScheduledDate) lastScheduledDate = last;
+  });
+
+  // ── Pace over the last complete weeks ──────────────────────────────────
+  const workedWeekDays = new Map();
+  weeks.forEach((entries, key) => {
+    const worked = entries.filter((e) => e.worked);
+    if (worked.length) workedWeekDays.set(key, getVisaDaysForWeek(worked).visaDays);
+  });
+  const firstWorkedWeek = [...workedWeekDays.keys()].sort()[0];
+  let paceWeeks = 0;
+  let paceTotal = 0;
+  for (let i = 1; i <= PACE_WEEKS && firstWorkedWeek; i += 1) {
+    const key = addDaysToDateKey(thisWeekKey, -7 * i);
+    if (key < firstWorkedWeek) break;
+    paceTotal += workedWeekDays.get(key) || 0;
+    paceWeeks += 1;
+  }
+  const paceDaysPerWeek = paceWeeks > 0 ? roundVisaDays(paceTotal / paceWeeks) : null;
+
+  let paceFinishDate = null;
+  const remaining = target - cumulative;
+  if (!rosterFinishDate && remaining > 0 && paceDaysPerWeek > 0) {
+    const from = lastScheduledDate && lastScheduledDate > todayKey ? lastScheduledDate : todayKey;
+    paceFinishDate = addDaysToDateKey(from, Math.ceil((remaining / paceDaysPerWeek) * 7));
+  }
+
+  // ── This week: can it still become a full-time week? ───────────────────
+  const thisWeekEntries = weeks.get(thisWeekKey) || [];
+  const gap = getFullWeekGap(thisWeekEntries);
+  const busyDates = new Set(thisWeekEntries.map((e) => e.date));
+  let freeDaysLeft = 0;
+  for (let i = 0; i < 7; i += 1) {
+    const d = addDaysToDateKey(thisWeekKey, i);
+    if (d >= todayKey && !busyDates.has(d)) freeDaysLeft += 1;
+  }
+  const currentWeek = {
+    ...gap,
+    weekKey: thisWeekKey,
+    freeDaysLeft,
+    reachable: !gap.isFullTime && gap.daysMissing <= freeDaysLeft,
+  };
+
+  return {
+    complete: currentDays >= target,
+    target,
+    currentDays,
+    scheduledDays: roundVisaDays(scheduledDays),
+    projectedDays: roundVisaDays(cumulative),
+    rosterFinishDate,
+    lastScheduledDate,
+    paceDaysPerWeek,
+    paceWeeks,
+    paceFinishDate,
+    currentWeek,
+  };
 };
