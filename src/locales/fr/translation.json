@@ -673,12 +673,14 @@
     },
     "thisWeek": {
       "title": "Cette semaine",
-      "totalEarned": "Total gagné",
-      "progress": "Progrès",
-      "goal": "objectif",
-      "noGoalYet": "Pas encore d'objectif hebdomadaire ?",
-      "goalHelps": "En définir un vous aide à rester sur la bonne voie",
-      "setUp": "Configurer"
+      "earned": "Gagné",
+      "hours": "Heures",
+      "shiftsDays_one": "{{shifts}} quart · {{days}} jour travaillé",
+      "shiftsDays_other": "{{shifts}} quarts · {{days}} jours travaillés",
+      "empty": "Aucun quart enregistré cette semaine.",
+      "goalReached": "Objectif de {{goal}} h atteint",
+      "goalLeft": "Encore {{left}} h pour votre objectif de {{goal}} h",
+      "setGoal": "Fixez un objectif d'heures hebdomadaire"
     },
     "liveMode": {
       "title": "Mode Live",
@@ -733,7 +735,12 @@
       "nothingScheduledDesc": "Enregistrez un quart ou suivez-le en direct.",
       "noWorksDesc": "Ajoutez votre premier emploi pour enregistrer des quarts.",
       "startLive": "En direct",
-      "logShift": "Ajouter un quart"
+      "logShift": "Ajouter un quart",
+      "greeting": {
+        "morning": "Bonjour, {{name}} !",
+        "afternoon": "Bon après-midi, {{name}} !",
+        "evening": "Bonsoir, {{name}} !"
+      }
     },
     "more": {
       "title": "Plus sur votre travail",

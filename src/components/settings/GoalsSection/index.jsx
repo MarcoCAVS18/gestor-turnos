@@ -93,7 +93,7 @@ const GoalsSection = ({ className }) => {
   const weekdayAvg = weeklyHoursGoal ? (weeklyHoursGoal / 5).toFixed(1) : 0;
 
   return (
-    <SettingsSection icon={Target} title={t('settings.goals.title')} className={className}>
+    <SettingsSection icon={Target} title={t('settings.goals.title')} className={className} anchor="goals">
       <div className="space-y-4">
         <AnimatePresence mode="wait">
           {!editing ? (

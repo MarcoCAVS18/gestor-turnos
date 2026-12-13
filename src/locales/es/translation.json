@@ -673,12 +673,14 @@
     },
     "thisWeek": {
       "title": "Esta semana",
-      "totalEarned": "Total ganado",
-      "progress": "Progreso",
-      "goal": "meta",
-      "noGoalYet": "¿Aún sin meta semanal?",
-      "goalHelps": "Establecer una te ayuda a mantenerte en rumbo",
-      "setUp": "Configurar"
+      "earned": "Ganado",
+      "hours": "Horas",
+      "shiftsDays_one": "{{shifts}} turno · {{days}} día trabajado",
+      "shiftsDays_other": "{{shifts}} turnos · {{days}} días trabajados",
+      "empty": "Todavía no registraste turnos esta semana.",
+      "goalReached": "Meta de {{goal}} h cumplida",
+      "goalLeft": "Faltan {{left}} h para tu meta de {{goal}} h",
+      "setGoal": "Ponte una meta de horas semanal"
     },
     "liveMode": {
       "title": "Modo Live",
@@ -733,7 +735,12 @@
       "nothingScheduledDesc": "Registra un turno o síguelo en vivo.",
       "noWorksDesc": "Agrega tu primer trabajo para registrar turnos.",
       "startLive": "En vivo",
-      "logShift": "Registrar turno"
+      "logShift": "Registrar turno",
+      "greeting": {
+        "morning": "¡Buenos días, {{name}}!",
+        "afternoon": "¡Buenas tardes, {{name}}!",
+        "evening": "¡Buenas noches, {{name}}!"
+      }
     },
     "more": {
       "title": "Más de tu trabajo",

@@ -39,7 +39,7 @@ const ActionButton = ({ icon: Icon, children, onClick, solid, color }) => (
 const TodayCard = memo(({ nextShift, works = [], formatDate, hasWorks, onStartLive, onNewShift, onNewWork, className = '' }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
-  const { greeting, name, emoji } = useGreeting();
+  const { greeting, emoji } = useGreeting();
 
   const work = nextShift ? works.find((w) => w.id === nextShift.workId) : null;
   const inProgress = nextShift ? hasStarted(nextShift) : false;
@@ -52,7 +52,7 @@ const TodayCard = memo(({ nextShift, works = [], formatDate, hasWorks, onStartLi
     <BaseAnnouncementCard gradient={flowingGradient(colors.primary)} decorativeIcon={CalendarClock} className={className}>
       <div className="p-5 sm:p-6 flex flex-col gap-4 h-full">
         <p className="text-white/90 text-sm font-medium">
-          {greeting} {name && `${name} `}{emoji}
+          {greeting} {emoji}
         </p>
 
         <div className="flex-1">

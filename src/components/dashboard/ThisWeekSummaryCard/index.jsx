@@ -1,19 +1,20 @@
 // src/components/dashboard/ThisWeekSummaryCard/index.jsx
+// This week at a glance: earned and hours side by side, shifts and days below,
+// and the weekly goal as a single line + bar (or a one-line link to set one).
 
 import { useState, useCallback, memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Calendar, TrendingUp, Target, ArrowRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Calendar, Target, ChevronRight, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useThemeColors } from '../../../hooks/useThemeColors';
-import Flex from '../../ui/Flex';
 import { useApp } from '../../../contexts/AppContext';
+import { getLocaleFromI18n } from '../../../utils/locale';
 import Card from '../../ui/Card';
 import ProgressBar from '../../ui/ProgressBar';
-import Button from '../../ui/Button';
 import AnimatedNumber from '../../ui/AnimatedNumber';
 
-// Motivational phrases
+// Motivational phrases (tap to change), shown once the week is going well
 const MOTIVATIONAL_PHRASES = [
   { good: 'dashboard.motivation.keepGoing', excellent: 'dashboard.motivation.onFire' },
   { good: 'dashboard.motivation.niceWork', excellent: 'dashboard.motivation.crushingIt' },
@@ -27,187 +28,116 @@ const MOTIVATIONAL_PHRASES = [
   { good: 'dashboard.motivation.onTrack', excellent: 'dashboard.motivation.brilliant' },
 ];
 
-const ThisWeekSummaryCard = memo(({ stats, className }) => {
-  const { t } = useTranslation();
+// "Dec 7 – 13" for the Monday-first week containing today
+const weekRangeLabel = (locale, now = new Date()) => {
+  const start = new Date(now);
+  start.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  const fmt = (d, opts) => d.toLocaleDateString(locale, opts);
+  return start.getMonth() === end.getMonth()
+    ? `${fmt(start, { month: 'short', day: 'numeric' })} – ${end.getDate()}`
+    : `${fmt(start, { month: 'short', day: 'numeric' })} – ${fmt(end, { month: 'short', day: 'numeric' })}`;
+};
+
+const Kpi = ({ label, children, color }) => (
+  <div className="flex-1 min-w-0 rounded-xl px-3 py-2.5 bg-gray-50 dark:bg-white/5">
+    <p className="text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</p>
+    <p className="mt-0.5 text-2xl font-bold tabular-nums" style={{ color }}>{children}</p>
+  </div>
+);
+
+const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
+  const { t, i18n } = useTranslation();
   const colors = useThemeColors();
-  const navigate = useNavigate();
   const { weeklyHoursGoal } = useApp();
-
-  // State for motivational phrase animation
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
 
-  // Get data for this week from stats
-  const currentWeek = stats.currentWeek || {};
-  const totalWeek = currentWeek.totalEarned || 0;
-  const hoursWeek = currentWeek.hoursWorked || 0;
-  const shiftsWeek = currentWeek.totalShifts || 0;
+  const week = stats.currentWeek || {};
+  const earned = week.totalEarned || 0;
+  const hours = week.hoursWorked || 0;
+  const shifts = week.totalShifts || 0;
+  const days = week.daysWorked || 0;
 
-  // Use the user's goal or show call-to-action if there is no goal
-  const goalHours = weeklyHoursGoal;
-  const hasHoursGoal = goalHours && goalHours > 0;
+  const hasGoal = weeklyHoursGoal > 0;
+  const progress = hasGoal ? Math.min(Math.max((hours / weeklyHoursGoal) * 100, 0), 100) : 0;
+  const goalReached = hasGoal && hours >= weeklyHoursGoal;
+  const barColor = progress >= 75 ? '#10B981' : progress >= 50 ? colors.primary : '#F59E0B';
 
-  // Calculate progress only if there is a goal
-  const progressHours = hasHoursGoal ? (hoursWeek / goalHours) * 100 : 0;
-  const limitedProgress = Math.min(Math.max(progressHours, 0), 100);
-
-  // Get current phrase based on progress
-  const getCurrentPhrase = useCallback(() => {
-    const phrase = MOTIVATIONAL_PHRASES[phraseIndex];
-    return limitedProgress >= 75 ? phrase.excellent : phrase.good;
-  }, [phraseIndex, limitedProgress]);
-
-  // Handle click to change phrase with animation
-  const handlePhraseClick = useCallback(() => {
-    if (isAnimating) return;
-
-    setIsAnimating(true);
-
-    // Get next random phrase (different from current)
-    let newIndex;
-    do {
-      newIndex = Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length);
-    } while (newIndex === phraseIndex && MOTIVATIONAL_PHRASES.length > 1);
-
-    setPhraseIndex(newIndex);
-
-    // Reset animation state
-    setTimeout(() => setIsAnimating(false), 400);
-  }, [isAnimating, phraseIndex]);
-
-  // Function to navigate to settings
-  const goToSettings = () => {
-    navigate('/settings#smoko-section');
-  };
-
-  const getProgressBarColor = (progress) => {
-    if (progress >= 75) return '#10B981';
-    if (progress >= 50) return colors.primary;
-    return '#F59E0B';
-  };
+  const nextPhrase = useCallback(() => {
+    setPhraseIndex((i) => (i + 1 + Math.floor(Math.random() * (MOTIVATIONAL_PHRASES.length - 1))) % MOTIVATIONAL_PHRASES.length);
+  }, []);
+  const phrase = MOTIVATIONAL_PHRASES[phraseIndex][progress >= 75 ? 'excellent' : 'good'];
 
   return (
-    <Card className={className}>
-      <div className="flex flex-col h-full">
-        <div> {/* Content wrapper */}
-          <Flex variant="between" className="mb-4">
-            <h3 className="text-lg font-semibold flex items-center">
-              <Calendar size={20} style={{ color: colors.primary }} className="mr-2" />
-              {t('dashboard.thisWeek.title')}
-            </h3>
-          </Flex>
+    <Card className={`flex flex-col gap-4 ${className}`}>
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-lg font-semibold flex items-center text-gray-800 dark:text-gray-100">
+          <Calendar size={20} style={{ color: colors.primary }} className="mr-2" />
+          {t('dashboard.thisWeek.title')}
+        </h3>
+        <span className="text-xs text-gray-500 dark:text-gray-400 tabular-nums">
+          {weekRangeLabel(getLocaleFromI18n(i18n.language))}
+        </span>
+      </div>
 
-          <div className="space-y-4">
-            {/* Main earnings */}
-            <div className="text-center">
-              <p
-                className="text-2xl font-bold"
-                style={{ color: colors.primary }}
-              >
-                <AnimatedNumber value={totalWeek} format="currency" highlight />
-              </p>
-              <p className="text-sm text-gray-600">{t('dashboard.thisWeek.totalEarned')}</p>
-            </div>
+      <div className="flex gap-2">
+        <Kpi label={t('dashboard.thisWeek.earned')} color={colors.primary}>
+          <AnimatedNumber value={earned} format="currency" highlight />
+        </Kpi>
+        <Kpi label={t('dashboard.thisWeek.hours')} color={colors.text}>
+          <AnimatedNumber value={hours} format="hours" suffix="h" />
+        </Kpi>
+      </div>
 
-            {/* Hours progress - Only if there is a goal */}
-            {hasHoursGoal ? (
-              <div className="space-y-2">
-                <Flex variant="between" className="text-sm">
-                  <span className="text-gray-600">{t('dashboard.thisWeek.progress')}: </span>
-                  <span className="font-medium"><AnimatedNumber value={hoursWeek} format="hours" suffix="h" /> / {goalHours}h</span>
-                </Flex>
+      <p className="-mt-1 text-sm text-gray-500 dark:text-gray-400">
+        {shifts > 0
+          ? t('dashboard.thisWeek.shiftsDays', { shifts, days, count: shifts })
+          : t('dashboard.thisWeek.empty')}
+      </p>
 
-                <ProgressBar
-                  value={limitedProgress}
-                  color={getProgressBarColor(limitedProgress)}
-                />
-              </div>
-            ) : (
-              <div className="text-center">
-                <Flex variant="center" className="mb-2">
-                  <Target size={16} className="text-gray-400 mr-1" />
-                  <span className="text-lg font-semibold text-gray-700"><AnimatedNumber value={hoursWeek} format="hours" suffix="h" /></span>
-                </Flex>
-                <div
-                  className="p-2 rounded-lg border border-dashed transition-all duration-200"
-                  style={{
-                    borderColor: colors.transparent30,
-                    backgroundColor: colors.transparent5
-                  }}
-                >
-                  <p className="text-xs text-gray-600 mb-1">
-                    {t('dashboard.thisWeek.noGoalYet')}
-                  </p>
-                  <p className="text-xs text-gray-600 mb-2">
-                    {t('dashboard.thisWeek.goalHelps')}
-                  </p>
-                  <Button
-                    onClick={goToSettings}
-                    variant="ghost-animated"
-                    size="sm"
-                    icon={ArrowRight}
-                    iconPosition="right"
-                    themeColor={colors.primary}
-                    className="-ml-2"
-                  >
-                    {t('dashboard.thisWeek.setUp')}
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* Basic stats - Show shifts completed */}
-            <Flex variant="between" className=" text-sm">
-              <div className="text-center">
-                <p className="font-semibold text-gray-800">{shiftsWeek}</p>
-                <p className="text-xs text-gray-500">{t('common.shifts').toLowerCase()}</p>
-              </div>
-              
-              {hasHoursGoal && (
-                <div className="text-center">
-                  <p className="font-semibold text-gray-800">{Math.ceil(limitedProgress)}%</p>
-                  <p className="text-xs text-gray-500">{t('dashboard.thisWeek.goal')}</p>
-                </div>
-              )}
-              
-              <div className="text-center">
-                <p className="font-semibold text-gray-800">{hoursWeek.toFixed(1)}h</p>
-                <p className="text-xs text-gray-500">{t('common.hours').toLowerCase()}</p>
-              </div>
-            </Flex>
-
-            {/* Motivational message - Clickable */}
-            {totalWeek > 0 && hasHoursGoal && (
-              <motion.div
-                className="text-center p-2 rounded-lg cursor-pointer select-none"
-                style={{ backgroundColor: colors.transparent10 }}
-                onClick={handlePhraseClick}
-                whileTap={{ scale: 0.97 }}
-              >
-                <Flex variant="center">
-                  <TrendingUp size={12} style={{ color: colors.primary }} className="mr-1" />
-                  <AnimatePresence mode="wait">
-                    <motion.p
+      <div className="mt-auto">
+        {hasGoal ? (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2 text-sm">
+              <span className="flex items-center gap-1.5 text-gray-600 dark:text-gray-300">
+                {goalReached
+                  ? <Check size={14} className="text-emerald-500" />
+                  : <Target size={14} className="text-gray-400" />}
+                {goalReached
+                  ? t('dashboard.thisWeek.goalReached', { goal: weeklyHoursGoal })
+                  : t('dashboard.thisWeek.goalLeft', { left: (weeklyHoursGoal - hours).toFixed(1), goal: weeklyHoursGoal })}
+              </span>
+              {progress >= 50 && (
+                <button type="button" onClick={nextPhrase} className="text-xs font-medium" style={{ color: colors.primary }}>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
                       key={phraseIndex}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{
-                        opacity: 1,
-                        scale: isAnimating ? [1, 1.15, 1] : 1,
-                      }}
-                      exit={{ opacity: 0, scale: 0.8 }}
-                      transition={{ duration: 0.3 }}
-                      className="text-xs font-medium"
-                      style={{ color: colors.primary }}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      className="inline-block"
                     >
-                      {t(getCurrentPhrase())}
-                    </motion.p>
+                      {t(phrase)}
+                    </motion.span>
                   </AnimatePresence>
-                </Flex>
-              </motion.div>
-            )}
+                </button>
+              )}
+            </div>
+            <ProgressBar value={progress} color={barColor} />
           </div>
-        </div>
-        <div className="flex-grow" /> 
+        ) : (
+          <Link
+            to="/settings#goals"
+            className="flex items-center gap-2 rounded-xl px-3 py-2.5 border border-dashed text-sm transition-colors hover:bg-gray-50 dark:hover:bg-white/5"
+            style={{ borderColor: colors.transparent30 }}
+          >
+            <Target size={16} style={{ color: colors.primary }} className="flex-shrink-0" />
+            <span className="flex-1 text-gray-700 dark:text-gray-200">{t('dashboard.thisWeek.setGoal')}</span>
+            <ChevronRight size={16} className="text-gray-400" />
+          </Link>
+        )}
       </div>
     </Card>
   );

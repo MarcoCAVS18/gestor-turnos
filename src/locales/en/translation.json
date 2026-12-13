@@ -440,12 +440,14 @@
     },
     "thisWeek": {
       "title": "This week",
-      "totalEarned": "Total earned",
-      "progress": "Progress",
-      "noGoalYet": "No weekly goal yet?",
-      "goalHelps": "Setting one helps you stay on track",
-      "setUp": "Set up",
-      "goal": "goal"
+      "earned": "Earned",
+      "hours": "Hours",
+      "shiftsDays_one": "{{shifts}} shift · {{days}} day worked",
+      "shiftsDays_other": "{{shifts}} shifts · {{days}} days worked",
+      "empty": "No shifts logged this week yet.",
+      "goalReached": "Goal of {{goal}}h reached",
+      "goalLeft": "{{left}}h left for your {{goal}}h goal",
+      "setGoal": "Set a weekly hours goal"
     },
     "common": {
       "noDataYet": "No data yet",
@@ -497,7 +499,12 @@
       "nothingScheduledDesc": "Log a shift or track one live.",
       "noWorksDesc": "Add your first job to start logging shifts.",
       "startLive": "Go live",
-      "logShift": "Log shift"
+      "logShift": "Log shift",
+      "greeting": {
+        "morning": "Good morning, {{name}}",
+        "afternoon": "Good afternoon, {{name}}",
+        "evening": "Good evening, {{name}}"
+      }
     },
     "more": {
       "title": "More from your work",

@@ -16,6 +16,7 @@ import FooterSection from '../components/settings/FooterSection';
 import DeliverySection from '../components/settings/DeliverySection';
 import DeliveryPlatformsSection from '../components/settings/DeliveryPlatformsSection';
 import SmokoSection from '../components/settings/SmokoSection';
+import { useScrollToAnchor } from '../hooks/useScrollToAnchor';
 import NotificationsSection from '../components/settings/NotificationsSection';
 import HolidaySettingsSection from '../components/settings/HolidaySettingsSection';
 import IntegrationsBanner from '../components/settings/IntegrationsBanner';
@@ -27,6 +28,7 @@ import { requestNotificationPermission } from '../services/native/nativeNotifica
 
 const Settings = () => {
   const { t } = useTranslation();
+  useScrollToAnchor();
   const { deliveryEnabled, holidayCountry } = useApp();
   const isAustraliaMode = holidayCountry === 'AU';
   const [permissionsUpdated, setPermissionsUpdated] = useState(0);
