@@ -3,15 +3,20 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Briefcase, DollarSign, Palette, FileText, Clock, Check, ExternalLink, Calendar, Receipt } from 'lucide-react';
+import { ExternalLink, Receipt } from 'lucide-react';
 import { useFormValidation } from '../../../../hooks/useFormValidation';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import { useConfigContext } from '../../../../contexts/ConfigContext';
 import { useApp } from '../../../../contexts/AppContext';
 import { VALIDATION_RULES } from '../../../../constants/validation';
-import { PREDEFINED_COLORS } from '../../../../constants/colors';
 import ThemeInput from '../../../ui/ThemeInput';
-import BaseForm, { FormSection, FormGrid, FormField, FormLabel, FormError, getInputClasses } from '../../base/BaseForm';
+import BaseForm, { FormSection, FormGrid, FormField, FormError, getInputClasses } from '../../base/BaseForm';
+import MoneyInput from '../../fields/MoneyInput';
+import ColorSwatches from '../../fields/ColorSwatches';
+import Disclosure from '../../../ui/Disclosure';
+import Switch from '../../../ui/Switch';
+import WorkAvatar from '../../../work/WorkAvatar';
+import { formatCurrencyExact } from '../../../../utils/currency';
 import { DEFAULT_FULL_TIME_WEEKLY_HOURS, DEFAULT_STANDARD_DAY_HOURS } from '../../../../services/australia88Service';
 
 const WorkForm = ({
@@ -155,15 +160,18 @@ const WorkForm = ({
     onSubmit(completeData);
   };
 
-  // Rate type labels with translation
   const rateTypes = [
-    { key: 'day', label: t('stats.deliveryHourlyAnalysis.insights.periods.morning').split(' ')[0] },
-    { key: 'afternoon', label: t('stats.deliveryHourlyAnalysis.insights.periods.afternoon').split(' ')[0] },
+    { key: 'day', label: t('forms.work.rateDay') },
+    { key: 'afternoon', label: t('forms.work.rateAfternoon') },
     { key: 'night', label: t('forms.work.rates.night') },
     { key: 'saturday', label: t('forms.work.rates.saturday') },
     { key: 'sunday', label: t('forms.work.rates.sunday') },
-    { key: 'holidays', label: t('forms.work.rates.holiday') }
+    { key: 'holidays', label: t('forms.work.rates.holiday') },
   ];
+  // Rates differ from the base rate: open the section and say so
+  const customRates = rateTypes.filter(({ key }) => formData.rates[key] !== '' && formData.rates[key] !== formData.baseRate);
+  const rateErrors = rateTypes.some(({ key }) => errors[`rates.${key}`]);
+  const previewRate = parseDecimal(formData.baseRate);
 
   return (
     <BaseForm
@@ -171,77 +179,57 @@ const WorkForm = ({
       onSubmit={handleSubmit}
       isMobile={isMobile}
     >
-      {/* Company Name */}
+      {/* Live preview: how the job will look across the app */}
+      <div
+        className="flex items-center gap-3 rounded-2xl p-3"
+        style={{ background: `linear-gradient(135deg, ${formData.color}1F 0%, ${formData.color}08 100%)` }}
+        aria-hidden="true"
+      >
+        <WorkAvatar name={formData.name || '?'} color={formData.color} size="md" />
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-gray-900 dark:text-gray-100 truncate">{formData.name || t('forms.work.namePlaceholder')}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 tabular-nums">
+            {previewRate > 0 ? `${formatCurrencyExact(previewRate)}${t('cards.work.perHour')}` : t('forms.work.previewNoRate')}
+          </p>
+        </div>
+      </div>
+
+      {/* Name */}
       <FormSection>
-        <FormLabel icon={Briefcase}>{t('forms.work.companyName')} *</FormLabel>
+        <label htmlFor={`${id}-name`} className="block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
+          {t('forms.work.name')}
+        </label>
         <ThemeInput
+          id={`${id}-name`}
           type="text"
           value={formData.name}
           onChange={(e) => handleInputChange('name', e.target.value)}
-          className={`
-            w-full border rounded-lg transition-colors
-            ${isMobile ? 'p-3 text-base' : 'px-3 py-2 text-sm'}
-            ${errors.name ? 'border-red-500' : 'border-gray-300'}
-          `}
+          className={`rounded-xl ${isMobile ? 'p-3 text-base' : 'px-3 py-2.5 text-base'} ${errors.name ? 'border-red-500' : ''}`}
           placeholder={t('forms.work.namePlaceholder')}
+          autoComplete="organization"
           required
         />
         <FormError error={errors.name} size="sm" />
       </FormSection>
 
-      {/* Color */}
+      {/* Colour */}
       <FormSection>
-        <FormLabel icon={Palette}>{t('forms.work.workColor')}</FormLabel>
-        <div className="space-y-3">
-          <div className={`flex flex-wrap ${isMobile ? 'gap-3' : 'gap-2'}`}>
-            {PREDEFINED_COLORS.map(color => (
-              <button
-                key={color.value}
-                type="button"
-                onClick={() => handleInputChange('color', color.value)}
-                className={`
-                  rounded-full border-2 transition-all transform hover:scale-110
-                  ${isMobile ? 'w-10 h-10' : 'w-8 h-8'}
-                  ${formData.color === color.value 
-                    ? 'border-gray-800 scale-110 shadow-lg' 
-                    : 'border-gray-300 hover:border-gray-500'
-                  }
-                `}
-                style={{ backgroundColor: color.value }}
-                title={color.name}
-              />
-            ))}
-          </div>
-          <div className="flex items-center space-x-3">
-            <input
-              type="color"
-              value={formData.color}
-              onChange={(e) => handleInputChange('color', e.target.value)}
-              className={`border border-gray-300 rounded cursor-pointer ${isMobile ? 'w-20 h-10' : 'w-16 h-8'}`}
-            />
-            <span className="text-sm text-gray-500">{t('forms.work.customColor')}</span>
-          </div>
-        </div>
+        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{t('forms.work.workColor')}</p>
+        <ColorSwatches value={formData.color} onChange={(v) => handleInputChange('color', v)} ariaLabel={t('forms.work.workColor')} />
       </FormSection>
 
       {/* Base rate */}
       <FormSection>
-        <FormLabel icon={DollarSign}>{t('forms.work.baseHourlyRate')} *</FormLabel>
-        <ThemeInput
-          type="text"
-          inputMode="decimal"
+        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{t('forms.work.baseHourlyRate')}</p>
+        <MoneyInput
+          id={`${id}-base`}
           value={formData.baseRate}
-          onChange={(e) => handleInputChange('baseRate', e.target.value)}
-          className={`
-            w-full border rounded-lg transition-colors
-            ${isMobile ? 'p-3 text-base' : 'px-3 py-2 text-sm'}
-            ${errors.baseRate ? 'border-red-500' : 'border-gray-300'}
-          `}
-          placeholder={t('forms.work.baseRatePlaceholder')}
+          onChange={(v) => handleInputChange('baseRate', v)}
+          suffix={t('cards.work.perHour')}
+          error={errors.baseRate}
+          size="lg"
           required
         />
-        <FormError error={errors.baseRate} size="sm" />
-
         {isAdditionalWork && (
           <p className="mt-2 flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400">
             <Receipt size={13} className="flex-shrink-0 mt-0.5" style={{ color: colors.primary }} />
@@ -255,115 +243,66 @@ const WorkForm = ({
         )}
       </FormSection>
 
-      {/* Specific rates */}
-      <FormSection>
-        <FormLabel icon={Clock}>
-          {t('forms.work.ratesByShiftType')} *
-        </FormLabel>
-        <FormGrid columns={2}>
+      {/* Rates by time and day: filled from the base rate, open to tweak */}
+      <Disclosure
+        key={work?.id || 'new'}
+        label={t('forms.work.ratesByShiftType')}
+        hint={customRates.length ? t('forms.work.ratesCustomized', { count: customRates.length }) : t('forms.work.ratesSameAsBase')}
+        defaultOpen={customRates.length > 0 || rateErrors}
+        className="border-t border-gray-100 dark:border-slate-800 pt-1"
+      >
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {rateTypes.map(({ key, label }) => (
-            <div key={key}>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                {label}
-              </label>
-              <ThemeInput
-                type="text"
-                inputMode="decimal"
-                value={formData.rates[key]}
-                onChange={(e) => handleRateChange(key, e.target.value)}
-                className={`
-                  w-full border rounded-lg transition-colors
-                  ${isMobile ? 'p-3 text-base' : 'px-3 py-2 text-sm'}
-                  ${errors[`rates.${key}`] ? 'border-red-500' : 'border-gray-300'}
-                `}
-                placeholder={t('forms.work.baseRatePlaceholder')}
-                required
-              />
-              {errors[`rates.${key}`] && (
-                <p className="mt-1 text-xs text-red-600">{errors[`rates.${key}`]}</p>
-              )}
-            </div>
+            <MoneyInput
+              key={key}
+              id={`${id}-rate-${key}`}
+              label={label}
+              value={formData.rates[key]}
+              onChange={(v) => handleRateChange(key, v)}
+              error={errors[`rates.${key}`]}
+            />
           ))}
-        </FormGrid>
-      </FormSection>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400">{t('forms.work.ratesHint')}</p>
+      </Disclosure>
 
-      {/* Description */}
-      <FormSection>
-        <FormLabel icon={FileText}>{t('forms.work.descriptionOptional')}</FormLabel>
-        <textarea
-          value={formData.description}
-          onChange={(e) => handleInputChange('description', e.target.value)}
-          placeholder={t('forms.work.descriptionPlaceholder')}
-          rows={isMobile ? 4 : 3}
-          className={`
-            w-full border border-gray-300 rounded-lg transition-colors resize-none
-            ${isMobile ? 'p-3 text-base' : 'px-3 py-2 text-sm'}
-          `}
-          style={{
-            '--tw-ring-color': colors.primary
-          }}
-        />
-      </FormSection>
-
-      {/* Working Holiday Visa — only visible in Australia mode */}
+      {/* Working Holiday Visa — only in Australia mode */}
       {isAustraliaMode && (
-        <FormSection>
-          <FormLabel icon={Calendar}>{t('australia88.formLabel')}</FormLabel>
-
-          {/* Selectable card */}
-          <button
-            type="button"
-            onClick={() => handleInputChange('australia88Eligible', !formData.australia88Eligible)}
-            className={`
-              w-full text-left rounded-xl border-2 transition-all duration-200
-              ${isMobile ? 'p-4' : 'p-3'}
-              ${formData.australia88Eligible
-                ? 'border-current bg-opacity-5'
-                : 'border-gray-200 dark:border-gray-700 bg-transparent hover:border-gray-300 dark:hover:border-gray-600'
-              }
-            `}
-            style={formData.australia88Eligible ? {
-              borderColor: colors.primary,
-              backgroundColor: colors.transparent5
-            } : {}}
-          >
-            <div className="flex items-center gap-3">
-              {/* Custom checkbox indicator */}
-              <div
-                className="w-5 h-5 rounded flex-shrink-0 flex items-center justify-center border-2 transition-all duration-200"
-                style={formData.australia88Eligible
-                  ? { borderColor: colors.primary, backgroundColor: colors.primary }
-                  : { borderColor: '#d1d5db' }
-                }
-              >
-                {formData.australia88Eligible && <Check size={12} className="text-white" strokeWidth={3} />}
-              </div>
-
-              {/* Text */}
-              <div className="flex-1 min-w-0">
-                <p className={`font-medium text-gray-800 dark:text-gray-100 ${isMobile ? 'text-base' : 'text-sm'}`}>
-                  {t('australia88.qualifiesDescription')}
-                </p>
-                <p className={`text-gray-500 dark:text-gray-400 mt-0.5 ${isMobile ? 'text-sm' : 'text-xs'}`}>
-                  {t('australia88.regionalWork')}
-                </p>
-              </div>
-
-              {/* AU flag pill */}
-              <span className="flex-shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                🇦🇺 88 {t('australia88.daysUnit')}
-              </span>
+        <FormSection className="border-t border-gray-100 dark:border-slate-800 pt-3">
+          <div className="flex items-start gap-3">
+            <div className="flex-1 min-w-0">
+              <p className="font-medium text-sm text-gray-800 dark:text-gray-100">
+                🇦🇺 {t('australia88.qualifiesDescription')}
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                {t('australia88.regionalWork')}{' '}
+                <a
+                  href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 font-medium hover:underline"
+                  style={{ color: colors.primary }}
+                >
+                  {t('australia88.checkHomeAffairs')}
+                  <ExternalLink size={10} />
+                </a>
+              </p>
             </div>
-          </button>
+            <Switch
+              checked={formData.australia88Eligible}
+              onChange={(v) => handleInputChange('australia88Eligible', v)}
+            />
+          </div>
 
-          {/* Counting thresholds — only relevant once the job counts */}
           {formData.australia88Eligible && (
-            <div className="mt-3">
+            <Disclosure
+              label={t('forms.work.visaThresholds')}
+              defaultOpen={Boolean(formData.australia88FullTimeHours || formData.australia88StandardDayHours)}
+              className="mt-2"
+            >
               <FormGrid columns={2}>
                 <FormField>
-                  <label className={`block font-medium text-gray-600 dark:text-gray-300 mb-1 ${isMobile ? 'text-sm' : 'text-xs'}`}>
-                    {t('australia88.fullTimeHoursLabel')}
-                  </label>
+                  <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.fullTimeHoursLabel')}</label>
                   <input
                     type="text"
                     inputMode="decimal"
@@ -375,9 +314,7 @@ const WorkForm = ({
                   />
                 </FormField>
                 <FormField>
-                  <label className={`block font-medium text-gray-600 dark:text-gray-300 mb-1 ${isMobile ? 'text-sm' : 'text-xs'}`}>
-                    {t('australia88.standardDayHoursLabel')}
-                  </label>
+                  <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.standardDayHoursLabel')}</label>
                   <input
                     type="text"
                     inputMode="decimal"
@@ -389,29 +326,30 @@ const WorkForm = ({
                   />
                 </FormField>
               </FormGrid>
-              <p className={`mt-1.5 text-gray-500 dark:text-gray-400 ${isMobile ? 'text-sm' : 'text-xs'}`}>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 {t('australia88.thresholdsHint', { fullTime: DEFAULT_FULL_TIME_WEEKLY_HOURS, day: DEFAULT_STANDARD_DAY_HOURS })}
               </p>
-            </div>
+            </Disclosure>
           )}
-
-          {/* Home Affairs link */}
-          <p className={`mt-2 text-gray-500 dark:text-gray-400 ${isMobile ? 'text-sm' : 'text-xs'}`}>
-            {t('australia88.notSure')}{' '}
-            <a
-              href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium hover:underline"
-              style={{ color: colors.primary }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {t('australia88.checkHomeAffairs')}
-              <ExternalLink size={11} />
-            </a>
-          </p>
         </FormSection>
       )}
+
+      {/* Description */}
+      <Disclosure
+        label={t('forms.work.descriptionOptional')}
+        defaultOpen={Boolean(work?.description)}
+        className="border-t border-gray-100 dark:border-slate-800 pt-1"
+      >
+        <textarea
+          value={formData.description}
+          onChange={(e) => handleInputChange('description', e.target.value)}
+          placeholder={t('forms.work.descriptionPlaceholder')}
+          rows={2}
+          className={`${getInputClasses(isMobile)} resize-none`}
+          style={{ '--tw-ring-color': colors.primary }}
+          aria-label={t('forms.work.descriptionOptional')}
+        />
+      </Disclosure>
     </BaseForm>
   );
 };

@@ -97,9 +97,10 @@ const WorkModal = ({ isOpen, onClose, work, defaultWorkType = null }) => {
 
   return (
     <BaseModal
+      variant="sheet"
       isOpen={isOpen}
       onClose={handleClose}
-      title={work ? t('works.editWork') : t('works.addWork')}
+      title={work ? t('works.editWork') : t('nav.newWork')}
       icon={work ? Pen : Plus}
       loading={loading}
       maxWidth="lg"

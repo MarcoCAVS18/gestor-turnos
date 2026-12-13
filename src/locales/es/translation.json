@@ -1227,7 +1227,7 @@
       "baseRate": "Tarifa Base",
       "baseRatePlaceholder": "0.00",
       "differentTaxHint": "¿Este trabajo tiene una tasa de impuestos distinta a tus otros trabajos?",
-      "differentTaxHintLink": "Configurala por trabajo en Ajustes",
+      "differentTaxHintLink": "Configúrala por trabajo en Ajustes",
       "currency": "Moneda",
       "selectCurrency": "Seleccionar moneda",
       "rates": {
@@ -1257,7 +1257,15 @@
         "baseRateRequired": "La tarifa base es obligatoria",
         "selectPlatform": "Selecciona una plataforma",
         "selectVehicle": "Selecciona un vehículo"
-      }
+      },
+      "rateDay": "Día",
+      "rateAfternoon": "Tarde",
+      "previewNoRate": "Agrega la tarifa por hora",
+      "ratesSameAsBase": "Iguales a la tarifa base",
+      "ratesCustomized_one": "{{count}} tarifa distinta",
+      "ratesCustomized_other": "{{count}} tarifas distintas",
+      "ratesHint": "Se completan con la tarifa base. Cambia las que tu award paga distinto.",
+      "visaThresholds": "Umbrales de conteo"
     },
     "fields": {
       "job": "Trabajo",

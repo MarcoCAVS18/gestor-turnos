@@ -1322,7 +1322,15 @@
         "baseRateRequired": "Base rate is required",
         "selectPlatform": "Select a platform",
         "selectVehicle": "Select a vehicle"
-      }
+      },
+      "rateDay": "Day",
+      "rateAfternoon": "Afternoon",
+      "previewNoRate": "Add the hourly rate",
+      "ratesSameAsBase": "Same as the base rate",
+      "ratesCustomized_one": "{{count}} different rate",
+      "ratesCustomized_other": "{{count}} different rates",
+      "ratesHint": "Filled in from the base rate. Change the ones your award pays differently.",
+      "visaThresholds": "Counting thresholds"
     },
     "fields": {
       "job": "Job",

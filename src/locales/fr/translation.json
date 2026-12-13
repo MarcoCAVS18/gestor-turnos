@@ -1257,7 +1257,15 @@
         "baseRateRequired": "Le taux de base est obligatoire",
         "selectPlatform": "Veuillez sélectionner une plateforme",
         "selectVehicle": "Veuillez sélectionner un véhicule"
-      }
+      },
+      "rateDay": "Jour",
+      "rateAfternoon": "Après-midi",
+      "previewNoRate": "Ajoutez le taux horaire",
+      "ratesSameAsBase": "Identiques au taux de base",
+      "ratesCustomized_one": "{{count}} taux différent",
+      "ratesCustomized_other": "{{count}} taux différents",
+      "ratesHint": "Remplis avec le taux de base. Modifiez ceux que votre convention paie autrement.",
+      "visaThresholds": "Seuils de comptage"
     },
     "fields": {
       "job": "Emploi",
