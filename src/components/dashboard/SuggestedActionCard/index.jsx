@@ -89,34 +89,37 @@ const SuggestedActionCard = ({ onClose, className }) => {
         className="cursor-pointer h-full"
         decorativeIcon={ThumbsUp}
       >
-        {/* Close button */}
-        <button
-          onClick={handleClose}
-          className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
-        >
-          <X size={14} className="text-white" />
-        </button>
-
-        <div className="relative z-10 p-6 flex flex-col items-center justify-center text-center h-full min-h-[180px]">
+        {/* Compact row: it's a request, not content (UX-3) */}
+        <div className="relative z-10 p-4 pr-12 flex items-center gap-4">
           {/* Like icon with scroll-triggered bounce + card-hover spring */}
           <motion.div
             ref={thumbRef}
             initial={{ rotate: -12, scale: 1 }}
             animate={getAnimate()}
             transition={getTransition()}
-            className="mb-4"
+            className="flex-shrink-0"
           >
-            <ThumbsUp size={48} className="text-white" strokeWidth={1.5} />
+            <ThumbsUp size={30} className="text-white" strokeWidth={1.75} />
           </motion.div>
-
-          {/* Text */}
-          <h3 className="text-white font-bold text-lg leading-tight mb-2">
-            {t('dashboard.suggestedAction.title')}
-          </h3>
-          <p className="text-white/80 text-sm leading-relaxed max-w-[200px]">
-            {t('dashboard.suggestedAction.description')}
-          </p>
+          <div className="min-w-0">
+            <h3 className="text-white font-bold text-base leading-tight">
+              {t('dashboard.suggestedAction.title')}
+            </h3>
+            <p className="text-white/85 text-sm leading-snug mt-0.5">
+              {t('dashboard.suggestedAction.description')}
+            </p>
+          </div>
         </div>
+
+        {/* Close button */}
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label={t('common.close')}
+          className="absolute top-1/2 -translate-y-1/2 right-3 z-20 w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+        >
+          <X size={14} className="text-white" />
+        </button>
       </BaseAnnouncementCard>
     </div>
   );

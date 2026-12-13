@@ -723,6 +723,21 @@
     "suggestedAction": {
       "title": "¿Disfrutando Orary?",
       "description": "Comparte tu experiencia y ayúdanos a mejorar"
+    },
+    "today": {
+      "nextShift": "Próximo turno",
+      "inProgress": "En turno ahora",
+      "until": "Hasta las {{time}}",
+      "shift": "Turno",
+      "nothingScheduled": "Nada programado",
+      "nothingScheduledDesc": "Registra un turno o síguelo en vivo.",
+      "noWorksDesc": "Agrega tu primer trabajo para registrar turnos.",
+      "startLive": "En vivo",
+      "logShift": "Registrar turno"
+    },
+    "more": {
+      "title": "Más de tu trabajo",
+      "summary": "Totales, proyección, mejor trabajo, exportar y novedades"
     }
   },
   "settings": {

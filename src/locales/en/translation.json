@@ -487,6 +487,21 @@
       "title": "Quick actions",
       "newShift": "New shift",
       "newWork": "New work"
+    },
+    "today": {
+      "nextShift": "Next shift",
+      "inProgress": "On shift now",
+      "until": "Until {{time}}",
+      "shift": "Shift",
+      "nothingScheduled": "Nothing scheduled",
+      "nothingScheduledDesc": "Log a shift or track one live.",
+      "noWorksDesc": "Add your first job to start logging shifts.",
+      "startLive": "Go live",
+      "logShift": "Log shift"
+    },
+    "more": {
+      "title": "More from your work",
+      "summary": "Totals, projection, top job, export and what's new"
     }
   },
   "deliveryVehicle": {

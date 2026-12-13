@@ -92,7 +92,7 @@ const Australia88DashboardCard = () => {
   const canActivateYear2 = viewYear === 1 && year1Complete && !year2Active;
 
   return (
-    <Card className="flex flex-col overflow-hidden">
+    <Card className="flex flex-col overflow-hidden h-full">
 
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <Flex variant="between" className="mb-3 flex-nowrap gap-2">
@@ -139,7 +139,7 @@ const Australia88DashboardCard = () => {
       </Flex>
 
       {/* ── Body: split on desktop, stacked on mobile ──────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:gap-5">
+      <div className="flex-1 flex flex-col sm:flex-row sm:items-center sm:gap-5">
 
         {/* Left / Top — accumulated days + progress bar */}
         <div className="sm:flex-1 text-center mb-4 sm:mb-0">

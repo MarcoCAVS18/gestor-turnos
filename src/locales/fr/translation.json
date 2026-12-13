@@ -723,6 +723,21 @@
     "suggestedAction": {
       "title": "Vous appréciez Orary ?",
       "description": "Partagez votre expérience et aidez-nous à nous améliorer"
+    },
+    "today": {
+      "nextShift": "Prochain quart",
+      "inProgress": "En quart",
+      "until": "Jusqu'à {{time}}",
+      "shift": "Quart",
+      "nothingScheduled": "Rien de prévu",
+      "nothingScheduledDesc": "Enregistrez un quart ou suivez-le en direct.",
+      "noWorksDesc": "Ajoutez votre premier emploi pour enregistrer des quarts.",
+      "startLive": "En direct",
+      "logShift": "Ajouter un quart"
+    },
+    "more": {
+      "title": "Plus sur votre travail",
+      "summary": "Totaux, projection, meilleur emploi, export et nouveautés"
     }
   },
   "settings": {

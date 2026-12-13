@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LayoutDashboard } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { LayoutDashboard, LayoutGrid } from 'lucide-react';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import PageHeader from '../components/layout/PageHeader';
@@ -14,15 +14,15 @@ import { useAuth } from '../contexts/AuthContext';
 import { useConfigContext } from '../contexts/ConfigContext';
 import { exportReport, preloadExportResources } from '../services/export';
 import Loader from '../components/other/Loader';
-import WelcomeCard from '../components/dashboard/WelcomeCard';
+import TotalEarnedCard from '../components/dashboard/TotalEarnedCard';
 import QuickStatsGrid from '../components/dashboard/QuickStatsGrid';
 import ThisWeekSummaryCard from '../components/dashboard/ThisWeekSummaryCard';
 import RecentActivityCard from '../components/dashboard/RecentActivityCard';
-import NextShiftCard from '../components/dashboard/NextShiftCard';
 import TopWorkCard from '../components/dashboard/TopWorkCard';
 import FavoriteWorksCard from '../components/dashboard/FavoriteWorksCard';
 import ProjectionCard from '../components/dashboard/ProjectionCard';
-import QuickActionsCard from '../components/dashboard/QuickActionsCard';
+import TodayCard from '../components/dashboard/TodayCard';
+import CollapsibleSection from '../components/ui/CollapsibleSection';
 import ExportReportCard from '../components/dashboard/ExportReportCard';
 import NovedadesCard from '../components/dashboard/NovedadesCard';
 import FooterSection from '../components/settings/FooterSection';
@@ -33,8 +33,12 @@ import DemoModal from '../components/demos/DemoModal';
 
 import Flex from '../components/ui/Flex';
 import { useLiveModeLauncher } from '../hooks/useLiveModeLauncher';
+import { useLiveMode } from '../hooks/useLiveMode';
 import logger from '../utils/logger';
 import Australia88Ticker from '../components/australia88/Australia88Ticker';
+
+const REVIEW_CARD_DISMISSED_KEY = 'orary_review_card_dismissed';
+const REVIEW_CARD_MIN_SHIFTS = 10;
 
 const Dashboard = () => {
   const { t } = useTranslation();
@@ -45,7 +49,17 @@ const Dashboard = () => {
   const stats = useDashboardStats();
   const { openLiveMode: handleOpenLiveMode, showActiveLiveMode: handleShowActiveLiveMode, liveModeModals } = useLiveModeLauncher();
 
-  const [showSuggestion, setShowSuggestion] = useState(true);
+  const { isActive: isLiveActive } = useLiveMode();
+  const { openNewShiftModal, openNewWorkModal } = useOutletContext() || {};
+
+  // Review card: only once the user has some history, and gone for good once closed
+  const [showSuggestion, setShowSuggestion] = useState(() => {
+    try { return localStorage.getItem(REVIEW_CARD_DISMISSED_KEY) !== '1'; } catch { return true; }
+  });
+  const dismissSuggestion = () => {
+    setShowSuggestion(false);
+    try { localStorage.setItem(REVIEW_CARD_DISMISSED_KEY, '1'); } catch { /* private mode */ }
+  };
 
   // Preload export resources when component mounts
   useEffect(() => {
@@ -113,127 +127,83 @@ const Dashboard = () => {
         icon={LayoutDashboard}
       />
 
-      <div className="space-y-6">
-        {/* --- DESKTOP TOP SECTION --- */}
-        <div className="hidden lg:grid lg:grid-cols-5 lg:auto-rows-max lg:gap-6">
-          <motion.div className="lg:col-span-4 h-full" variants={headerVariants} initial="hidden" animate="visible">
+      {/*
+        Order (UX-3): what's next → this week → visa → recent activity. Totals,
+        projection, export and news live in a folded section below.
+          lg: ┌──────────── Today (3) ────────────┬──── This week (2) ────┐
+              ├──────────── Visa / works (3) ─────┼──── Recent (2) ───────┤
+              └──────────── More (folded, full width) ────────────────────┘
+      */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 lg:gap-6">
+        <motion.div className="lg:col-span-3" variants={headerVariants} initial="hidden" animate="visible">
+          {isLiveActive ? (
             <LiveModeCard onClick={handleOpenLiveMode} onShowActive={handleShowActiveLiveMode} className="h-full" />
-          </motion.div>
-          <motion.div className="lg:col-span-1 h-full" variants={headerVariants} initial="hidden" animate="visible">
-            <WelcomeCard totalEarned={stats.totalEarned} isFeatureVisible={true} className="h-full" />
-          </motion.div>
-
-          <div className="lg:col-span-4 h-full">
-            <QuickStatsGrid
-              stats={stats}
-              allShifts={stats.allShifts}
-              allWorks={stats.allWorks}
+          ) : (
+            <TodayCard
+              nextShift={stats.nextShift}
+              works={stats.allWorks}
+              formatDate={stats.formatDate}
+              hasWorks={(stats.allWorks || []).length > 0}
+              onStartLive={handleOpenLiveMode}
+              onNewShift={openNewShiftModal}
+              onNewWork={openNewWorkModal}
               className="h-full"
             />
-          </div>
-          <div className="lg:col-span-1 h-full">
-            <ThisWeekSummaryCard stats={stats} className="h-full" />
-          </div>
+          )}
+        </motion.div>
+
+        <div className="lg:col-span-2">
+          <ThisWeekSummaryCard stats={stats} className="h-full" />
         </div>
 
-        {/* --- MOBILE SECTION --- */}
-        <div className="block lg:hidden space-y-4">
-          <motion.div variants={headerVariants} initial="hidden" animate="visible">
-            <LiveModeCard onClick={handleOpenLiveMode} onShowActive={handleShowActiveLiveMode} />
-          </motion.div>
-          <motion.div variants={headerVariants} initial="hidden" animate="visible">
-            <WelcomeCard totalEarned={stats.totalEarned} />
-          </motion.div>
-          
-          <QuickStatsGrid 
-            stats={stats} 
-            allShifts={stats.allShifts}
+        <div className="lg:col-span-3">
+          <FavoriteWorksCard favoriteWorks={stats.favoriteWorks} />
+        </div>
+
+        <div className="lg:col-span-2">
+          <RecentActivityCard
+            stats={stats}
             allWorks={stats.allWorks}
+            allShifts={stats.allShifts}
+            calculatePayment={calculatePayment}
           />
-          
-          <ThisWeekSummaryCard stats={stats} />
         </div>
 
-        {/* --- BOTTOM ROW (Common) --- */}
-        {/*
-          lg layout (per design sketch):
-            ┌──────────┬───────────────────────┐
-            │ Activity │ Working Holiday Visa   │   (WHV spans the 2 middle cols)
-            │ Recent   ├───────────┬───────────┤
-            │ (rows    │ Top work  │ Enjoying  │   (Suggested is tall: rows 2-3)
-            ├──────────┴───────────┤  Orary?   │
-            │ Next shift (cols 1-2)│           │
-            └──────────────────────┴───────────┘   + right column (utilities) untouched
-          Left region is a 3-col / 3-row grid; the right column keeps the utility
-          cards unchanged.
-        */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-
-          {/* LEFT region — 2D grid of the five content cards */}
-          <div className="lg:col-span-3 grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[auto_auto_1fr] gap-6">
-
-            {/* Actividad reciente — col 1, spans the top two rows so it matches the
-                bottom of the WHV + Top-work stack (Trabajo más rentable). */}
-            <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
-              <RecentActivityCard
-                stats={stats}
-                allWorks={stats.allWorks}
-                allShifts={stats.allShifts}
-                calculatePayment={calculatePayment}
-              />
+        <CollapsibleSection
+          className="lg:col-span-5"
+          title={t('dashboard.more.title')}
+          summary={t('dashboard.more.summary')}
+          icon={LayoutGrid}
+          storageKey="orary_dashboard_more_open"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+            <div className="lg:col-span-2">
+              <QuickStatsGrid stats={stats} allShifts={stats.allShifts} allWorks={stats.allWorks} className="h-full" />
             </div>
-
-            {/* Working Holiday Visa / favorite works — row 1, spans cols 2-3 */}
-            <div className="lg:col-start-2 lg:row-start-1 lg:col-span-2 lg:self-start">
-              <FavoriteWorksCard favoriteWorks={stats.favoriteWorks} />
-            </div>
-
-            {/* Trabajo más rentable — col 2, row 2 */}
-            <div className="lg:col-start-2 lg:row-start-2 lg:self-start">
-              <TopWorkCard mostProfitableWork={stats.mostProfitableWork} />
-            </div>
-
-            {/* ¿Disfrutando Orary? — col 3, spans rows 2-3 (tall) */}
-            <AnimatePresence>
-              {showSuggestion && (
-                <motion.div
-                  initial={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
-                  className="lg:col-start-3 lg:row-start-2 lg:row-span-2"
-                >
-                  <SuggestedActionCard onClose={() => setShowSuggestion(false)} className="h-full" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Próximo turno — row 3, spans cols 1-2; grows to the bottom */}
-            <div className="lg:col-start-1 lg:row-start-3 lg:col-span-2 flex">
-              <NextShiftCard
-                nextShift={stats.nextShift}
-                formatDate={stats.formatDate}
-                className="w-full h-full"
-              />
-            </div>
-
-          </div>
-
-          {/* RIGHT region — utilities */}
-          <div className="lg:col-span-2 flex flex-col gap-6">
+            <TotalEarnedCard totalEarned={stats.totalEarned} className="h-full" />
             <ProjectionCard
               monthlyProjection={stats.monthlyProjection}
               projectedHours={stats.monthlyHoursProjection}
               hasLoggedShifts={(stats.totalShifts || 0) > 0}
             />
+            <TopWorkCard mostProfitableWork={stats.mostProfitableWork} />
             <ExportReportCard onExport={handleExport} />
-            {/* Novedades — solid white, flips to "Próximamente" on click; fills the
-                remaining height on desktop so the column ends level with the left region */}
-            <NovedadesCard className="lg:flex-grow" />
-            {/* Quick actions only on mobile/tablet — hidden on desktop */}
-            <QuickActionsCard className="lg:hidden" onOpenLiveMode={handleOpenLiveMode} />
+            <NovedadesCard className="lg:col-span-3" />
           </div>
+        </CollapsibleSection>
 
-        </div>
+        <AnimatePresence>
+          {showSuggestion && (stats.totalShifts || 0) >= REVIEW_CARD_MIN_SHIFTS && (
+            <motion.div
+              className="lg:col-span-5"
+              initial={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+            >
+              <SuggestedActionCard onClose={dismissSuggestion} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <Flex variant="end">

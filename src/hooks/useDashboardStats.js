@@ -162,9 +162,11 @@ export const useDashboardStats = () => {
         .slice(0, 3);
 
       const todayKey = toLocalDateKey();
+      // Next shift that hasn't ended yet (a shift that finished this morning is not "next")
+      const startKey = (t) => `${t.startDate || t.date} ${t.startTime || ''}`;
       const nextShift = allShifts
-        .filter(t => (t.startDate || t.date) >= todayKey)
-        .sort((a, b) => (a.startDate || a.date).localeCompare(b.startDate || b.date))[0] || null;
+        .filter(t => (t.startDate || t.date) >= todayKey && !isShiftCompleted(t, now))
+        .sort((a, b) => startKey(a).localeCompare(startKey(b)))[0] || null;
 
       // Simple projection based on month progress (daily average * total days in month)
       const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();

@@ -127,7 +127,7 @@ function AppLayout() {
         style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))' }}
       >
         <Suspense fallback={null}>
-          <Outlet context={{ openEditWorkModal, openEditShiftModal }} />
+          <Outlet context={{ openEditWorkModal, openEditShiftModal, openNewShiftModal, openNewWorkModal }} />
         </Suspense>
       </main>
 
