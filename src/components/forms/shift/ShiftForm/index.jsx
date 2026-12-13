@@ -2,16 +2,25 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Briefcase, Calendar, Clock, FileText, Coffee, Pencil, Check } from 'lucide-react';
-import Switch from '../../../ui/Switch';
+import { Calendar, FileText } from 'lucide-react';
 import { hapticMedium, hapticError } from '../../../../services/native/haptics';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import { useApp } from '../../../../contexts/AppContext';
-import { calculateShiftHours, toLocalDateKey, addDaysToDateKey } from '../../../../utils/time';
+import { calculateShiftHours, toLocalDateKey, addDaysToDateKey, createSafeDate } from '../../../../utils/time';
+import { getLocaleFromI18n } from '../../../../utils/locale';
 import { getSuggestedShiftTimes } from '../../../../utils/shiftUtils';
-import BaseForm, { FormSection, FormGrid, FormField, FormLabel, FormError, getInputClasses } from '../../base/BaseForm';
-import Flex from '../../../ui/Flex';
+import BaseForm, { FormSection, FormLabel, FormError, getInputClasses } from '../../base/BaseForm';
+import ChipGroup from '../../fields/ChipGroup';
+import TimeRangeField from '../../fields/TimeRangeField';
+import Disclosure from '../../../ui/Disclosure';
 import BulkShiftOptions from '../BulkShiftOptions';
+
+const OTHER_DATE = '__other';
+const MAX_JOB_CHIPS = 8; // beyond this a <select> scans better than chips
+
+const SectionLabel = ({ children }) => (
+  <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{children}</p>
+);
 
 const ShiftForm = ({
   id,
@@ -24,11 +33,14 @@ const ShiftForm = ({
   onBulkToggle,
   isBulkEnabled = false,
   isMobile = false,
-  initialDate
+  initialDate,
+  onSummaryChange,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const colors = useThemeColors();
-  const { smokoEnabled, smokoMinutes, shifts = [] } = useApp();
+  const { smokoEnabled, smokoMinutes, shifts = [], calculatePayment } = useApp();
+  const [showDateInput, setShowDateInput] = useState(false);
+  const dateInputRef = useRef(null);
 
   const [initialFormData, setInitialFormData] = useState(null);
   const [formData, setFormData] = useState({
@@ -43,7 +55,6 @@ const ShiftForm = ({
     notes: ''
   });
 
-  const [isEditingBreak, setIsEditingBreak] = useState(false);
   const [errors, setErrors] = useState({});
 
   // Effect to detect if the form is "dirty" (modified)
@@ -245,10 +256,62 @@ const ShiftForm = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- react to job changes only
   }, [workId]);
 
+  // Live summary for the modal footer: paid time and estimated pay
+  useEffect(() => {
+    if (!onSummaryChange) return;
+    if (!duration || !formData.workId) { onSummaryChange(null); return; }
+    const estimate = calculatePayment?.({ ...formData, type: 'regular', date: formData.startDate });
+    onSummaryChange({
+      paidMinutes: duration.actualMinutes,
+      breakMinutes: duration.smokoApplied ? duration.minutesDiscounted : 0,
+      earnings: estimate?.totalWithDiscount ?? null,
+    });
+  }, [duration?.actualMinutes, duration?.smokoApplied, formData, calculatePayment, onSummaryChange]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Archived jobs are hidden from the picker, except the one this shift already uses
   const selectableWorks = works.filter(w => w.active !== false || w.id === formData.workId || w.id === shift?.workId);
   const traditionalWorks = selectableWorks.filter(w => w.type !== 'delivery');
   const deliveryWork = selectableWorks.filter(w => w.type === 'delivery');
+
+  // ── Quick picks ─────────────────────────────────────────────────────────
+  const todayKey = toLocalDateKey();
+  const quickDates = [
+    { value: addDaysToDateKey(todayKey, -1), label: t('forms.fields.yesterday') },
+    { value: todayKey, label: t('forms.fields.today') },
+    { value: addDaysToDateKey(todayKey, 1), label: t('forms.fields.tomorrow') },
+  ];
+  const isQuickDate = quickDates.some((d) => d.value === formData.startDate);
+  const otherDateLabel = formData.startDate && !isQuickDate
+    ? createSafeDate(formData.startDate).toLocaleDateString(getLocaleFromI18n(i18n.language), { weekday: 'short', day: 'numeric', month: 'short' })
+    : t('forms.fields.pickDate');
+  const dateOptions = [...quickDates, { value: OTHER_DATE, label: otherDateLabel, icon: Calendar }];
+
+  const pickDate = (value) => {
+    if (value === OTHER_DATE) {
+      setShowDateInput(true);
+      requestAnimationFrame(() => {
+        const el = dateInputRef.current;
+        el?.focus();
+        try { el?.showPicker?.(); } catch { /* not supported */ }
+      });
+      return;
+    }
+    setShowDateInput(false);
+    handleInputChange('startDate', value);
+  };
+
+  const breakValues = [0, 15, 30, 45, 60];
+  const currentBreak = formData.hadBreak ? Number(formData.breakMinutes) || 0 : 0;
+  if (!breakValues.includes(currentBreak)) breakValues.push(currentBreak);
+  const breakOptions = breakValues.sort((x, y) => x - y).map((m) => ({
+    value: m,
+    label: m === 0 ? t('forms.fields.noBreak') : t('forms.fields.minutes', { n: m }),
+  }));
+  const setBreak = (m) => {
+    setFormData((prev) => ({ ...prev, hadBreak: m > 0, breakMinutes: m > 0 ? m : prev.breakMinutes }));
+  };
+
+  const jobOptions = selectableWorks.map((w) => ({ value: w.id, label: w.name, color: w.color || w.avatarColor || colors.primary }));
 
   return (
     <BaseForm
@@ -256,220 +319,108 @@ const ShiftForm = ({
       onSubmit={handleSubmit}
       isMobile={isMobile}
     >
-      {/* Work selection */}
+      {/* Job */}
       <FormSection>
-        <FormLabel icon={Briefcase}>{t('forms.shift.work')}</FormLabel>
-        <select
-          value={formData.workId}
-          onChange={(e) => handleInputChange('workId', e.target.value)}
-          className={getInputClasses(isMobile, errors.workId)}
-          style={{ '--tw-ring-color': colors.primary }}
-          required
-        >
-          <option value="">{t('forms.shift.selectWork')}</option>
-
-          {traditionalWorks.length > 0 && (
-            <optgroup label={t('forms.shift.traditionalWorks')}>
-              {traditionalWorks.map(work => (
-                <option key={work.id} value={work.id}>
-                  {work.name}
-                </option>
-              ))}
-            </optgroup>
-          )}
-
-          {deliveryWork.length > 0 && (
-            <optgroup label={t('forms.shift.deliveryWorks')}>
-              {deliveryWork.map(work => (
-                <option key={work.id} value={work.id}>
-                  {work.name}
-                </option>
-              ))}
-            </optgroup>
-          )}
-        </select>
+        <SectionLabel>{t('forms.fields.job')}</SectionLabel>
+        {jobOptions.length <= MAX_JOB_CHIPS ? (
+          <ChipGroup
+            options={jobOptions}
+            value={formData.workId}
+            onChange={(v) => handleInputChange('workId', v)}
+            ariaLabel={t('forms.fields.job')}
+          />
+        ) : (
+          <select
+            value={formData.workId}
+            onChange={(e) => handleInputChange('workId', e.target.value)}
+            className={getInputClasses(isMobile, errors.workId)}
+            style={{ '--tw-ring-color': colors.primary }}
+            aria-label={t('forms.fields.job')}
+            required
+          >
+            <option value="">{t('forms.shift.selectWork')}</option>
+            {traditionalWorks.length > 0 && (
+              <optgroup label={t('forms.shift.traditionalWorks')}>
+                {traditionalWorks.map(work => <option key={work.id} value={work.id}>{work.name}</option>)}
+              </optgroup>
+            )}
+            {deliveryWork.length > 0 && (
+              <optgroup label={t('forms.shift.deliveryWorks')}>
+                {deliveryWork.map(work => <option key={work.id} value={work.id}>{work.name}</option>)}
+              </optgroup>
+            )}
+          </select>
+        )}
         <FormError error={errors.workId} />
       </FormSection>
 
-      {/* RESPONSIVE DATE CONTAINER */}
-      <FormGrid columns={2}>
-        {/* Start date */}
-        <FormField className={!formData.crossesMidnight ? 'col-span-2' : ''}>
-          <FormLabel icon={Calendar}>{t('forms.shift.startDate')}</FormLabel>
-          <input
-            type="date"
-            value={formData.startDate}
-            onChange={(e) => handleInputChange('startDate', e.target.value)}
-            className={getInputClasses(isMobile, errors.startDate)}
-            style={{ '--tw-ring-color': colors.primary }}
-            required
-          />
-          <FormError error={errors.startDate} />
-        </FormField>
-
-        {/* End date - only show if it's a night shift */}
-        {formData.crossesMidnight && (
-          <FormField>
-            <FormLabel icon={Calendar}>{t('forms.shift.endDate')}</FormLabel>
-            <input
-              type="date"
-              value={formData.endDate || calculateEndDate(formData.startDate)}
-              onChange={(e) => handleInputChange('endDate', e.target.value)}
-              className={getInputClasses(isMobile)}
-              style={{ '--tw-ring-color': colors.primary }}
-              disabled
-            />
-          </FormField>
-        )}
-      </FormGrid>
-
-      {/* RESPONSIVE TIME CONTAINER */}
-      <FormGrid columns={2}>
-        {/* Start time */}
-        <FormField>
-          <FormLabel icon={Clock}>{t('forms.shift.startTime')}</FormLabel>
-          <input
-            type="time"
-            value={formData.startTime}
-            onChange={(e) => handleInputChange('startTime', e.target.value)}
-            className={getInputClasses(isMobile, errors.startTime)}
-            style={{ '--tw-ring-color': colors.primary }}
-            required
-          />
-          <FormError error={errors.startTime} />
-        </FormField>
-
-        {/* End time */}
-        <FormField>
-          <FormLabel icon={Clock}>{t('forms.shift.endTime')}</FormLabel>
-          <input
-            type="time"
-            value={formData.endTime}
-            onChange={(e) => handleInputChange('endTime', e.target.value)}
-            className={getInputClasses(isMobile, errors.endTime)}
-            style={{ '--tw-ring-color': colors.primary }}
-            required
-          />
-          <FormError error={errors.endTime} />
-        </FormField>
-      </FormGrid>
-
-{/* BREAK (SMOKO) SECTION - SIMPLIFIED */}
-{smokoEnabled && duration && duration.totalMinutes > 0 && (
-  <div className="w-full">
-    <div
-      className="rounded-lg border p-3"
-      style={{
-        backgroundColor: colors.surface,
-        borderColor: colors.border
-      }}
-    >
-      {/* Header with toggle */}
-      <Flex variant="between" className="mb-3">
-        <div className="flex items-center gap-2">
-          <Coffee
-            size={16}
-            style={{ color: colors.primary }}
-          />
-          <span className="text-sm font-medium" style={{ color: colors.text }}>
-            {t('forms.shift.break')}
-          </span>
-        </div>
-
-        {/* Toggle Switch */}
-        <Switch
-          checked={formData.hadBreak}
-          onChange={(v) => handleInputChange('hadBreak', v)}
-        />
-      </Flex>
-
-      {/* Break configuration - Only show if enabled */}
-      {formData.hadBreak && (
-        <div className="space-y-2">
-          {/* Break minutes editor */}
-          <div className="flex items-center justify-between p-2 rounded" style={{ backgroundColor: colors.surface2 }}>
-            <span className="text-xs" style={{ color: colors.textSecondary }}>
-              {t('forms.shift.breakDuration')}
-            </span>
-            {isEditingBreak ? (
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  value={formData.breakMinutes}
-                  onChange={(e) => handleInputChange('breakMinutes', e.target.value === '' ? 0 : parseInt(e.target.value, 10))}
-                  className="py-1 px-2 w-16 text-center text-xs font-semibold rounded border"
-                  style={{
-                    backgroundColor: colors.surface,
-                    color: colors.text,
-                    borderColor: colors.border
-                  }}
-                  autoFocus
-                  onBlur={() => setIsEditingBreak(false)}
-                />
-                <button
-                  type="button"
-                  onClick={() => setIsEditingBreak(false)}
-                  style={{ color: colors.primary }}
-                >
-                  <Check size={16} />
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold" style={{ color: colors.text }}>
-                  {formData.breakMinutes} {t('settings.smoko.minutes')}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIsEditingBreak(true)}
-                  style={{ color: colors.textSecondary }}
-                  className="hover:opacity-70"
-                >
-                  <Pencil size={12} />
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Paid time result */}
-          <div className="flex items-center justify-between p-2 rounded border" style={{
-            backgroundColor: colors.surface2,
-            borderColor: colors.primary + '20'
-          }}>
-            <span className="text-xs font-medium" style={{ color: colors.primary }}>
-              {t('forms.shift.paidTime')}
-            </span>
-            <span className="text-xs font-bold" style={{ color: colors.primary }}>
-              {duration.hours}h {duration.minutes}min
-            </span>
-          </div>
-        </div>
-      )}
-    </div>
-  </div>
-)}
-
-      {/* Notes field */}
+      {/* Date */}
       <FormSection>
-        <FormLabel icon={FileText}>{t('forms.shift.notes')}</FormLabel>
-        <textarea
-          value={formData.notes}
-          onChange={(e) => handleInputChange('notes', e.target.value)}
-          placeholder={t('forms.shift.notesPlaceholder')}
-          className={`${getInputClasses(isMobile)} border-gray-300 resize-none`}
+        <SectionLabel>{t('forms.fields.date')}</SectionLabel>
+        <ChipGroup
+          options={dateOptions}
+          value={isQuickDate && !showDateInput ? formData.startDate : OTHER_DATE}
+          onChange={pickDate}
+          ariaLabel={t('forms.fields.date')}
+        />
+        <input
+          ref={dateInputRef}
+          type="date"
+          value={formData.startDate}
+          onChange={(e) => handleInputChange('startDate', e.target.value)}
+          className={`${getInputClasses(isMobile, errors.startDate)} mt-2 ${showDateInput ? '' : 'sr-only'}`}
           style={{ '--tw-ring-color': colors.primary }}
-          rows={3}
+          aria-label={t('forms.shift.startDate')}
+          tabIndex={showDateInput ? 0 : -1}
+          required
+        />
+        <FormError error={errors.startDate} />
+      </FormSection>
+
+      {/* Times */}
+      <FormSection>
+        <TimeRangeField
+          idPrefix={id || 'shift'}
+          start={formData.startTime}
+          end={formData.endTime}
+          onStartChange={(v) => handleInputChange('startTime', v)}
+          onEndChange={(v) => handleInputChange('endTime', v)}
+          startError={errors.startTime}
+          endError={errors.endTime}
         />
       </FormSection>
 
-      {/* Bulk Shift Options - Only show for new shifts (not editing), placed after Notes */}
-      {!shift && onBulkToggle && (
-        <BulkShiftOptions
-          isEnabled={isBulkEnabled}
-          onToggle={onBulkToggle}
-        />
+      {/* Break */}
+      {smokoEnabled && (
+        <FormSection>
+          <SectionLabel>{t('forms.shift.break')}</SectionLabel>
+          <ChipGroup options={breakOptions} value={currentBreak} onChange={setBreak} ariaLabel={t('forms.shift.break')} />
+        </FormSection>
       )}
 
+      {/* Optional: notes and repeat */}
+      <Disclosure
+        label={t('forms.fields.moreOptions')}
+        hint={!shift && onBulkToggle ? t('forms.fields.moreOptionsHint') : t('forms.shift.notes')}
+        defaultOpen={Boolean(shift?.notes) || isBulkEnabled}
+        className="border-t border-gray-100 dark:border-slate-800 pt-1"
+      >
+        <FormSection>
+          <FormLabel icon={FileText}>{t('forms.shift.notes')}</FormLabel>
+          <textarea
+            value={formData.notes}
+            onChange={(e) => handleInputChange('notes', e.target.value)}
+            placeholder={t('forms.shift.notesPlaceholder')}
+            className={`${getInputClasses(isMobile)} border-gray-300 resize-none`}
+            style={{ '--tw-ring-color': colors.primary }}
+            rows={2}
+          />
+        </FormSection>
+
+        {!shift && onBulkToggle && (
+          <BulkShiftOptions isEnabled={isBulkEnabled} onToggle={onBulkToggle} />
+        )}
+      </Disclosure>
     </BaseForm>
   );
 };

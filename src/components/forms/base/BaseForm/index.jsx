@@ -41,7 +41,7 @@ const BaseForm = ({
       {isMobile && (
         <style>{`
           .mobile-form input[type="date"],
-          .mobile-form input[type="time"],
+          .mobile-form input[type="time"]:not(.field-bare),
           .mobile-form input[type="number"],
           .mobile-form input[type="text"],
           .mobile-form select,

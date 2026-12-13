@@ -11,6 +11,7 @@ import BaseModal from '../../base/BaseModal';
 import ShiftForm from '../../../forms/shift/ShiftForm';
 import DeliveryShiftForm from '../../../forms/shift/DeliveryShiftForm';
 import BulkShiftConfirmModal from '../BulkShiftConfirmModal';
+import ShiftSummary from '../../../forms/fields/ShiftSummary';
 import logger from '../../../../utils/logger';
 
 const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
@@ -33,6 +34,7 @@ const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
   const [isBulkEnabled, setIsBulkEnabled] = useState(false);
   const [showBulkConfirm, setShowBulkConfirm] = useState(false);
   const [pendingShiftData, setPendingShiftData] = useState(null);
+  const [summary, setSummary] = useState(null);
   const isMobile = useIsMobile();
   const formId = useId();
 
@@ -73,6 +75,7 @@ const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
       setIsBulkEnabled(false);
       setShowBulkConfirm(false);
       setPendingShiftData(null);
+      setSummary(null);
     } else if (shift) {
       setSelectedWorkId(shift.workId || '');
     } else if (workId) {
@@ -219,6 +222,8 @@ const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
       formId={formId}
       saveText={getSaveText()}
       isSaveDisabled={shift ? !isFormDirty : false}
+      variant="sheet"
+      footerSummary={formType === 'traditional' ? <ShiftSummary summary={summary} /> : null}
     >
       {formType === 'delivery' ? (
         <DeliveryShiftForm
@@ -245,6 +250,7 @@ const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
           isBulkEnabled={isBulkEnabled}
           isMobile={isMobile}
           initialDate={initialDate}
+          onSummaryChange={setSummary}
         />
       )}
 

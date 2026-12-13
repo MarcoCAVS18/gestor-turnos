@@ -1323,6 +1323,22 @@
         "selectPlatform": "Select a platform",
         "selectVehicle": "Select a vehicle"
       }
+    },
+    "fields": {
+      "job": "Job",
+      "date": "Date",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "tomorrow": "Tomorrow",
+      "pickDate": "Other date",
+      "duration": "{{hours}} h shift",
+      "nextDay": "ends next day",
+      "noBreak": "No break",
+      "minutes": "{{n}} min",
+      "moreOptions": "More options",
+      "moreOptionsHint": "Notes, repeat on several days",
+      "paid": "{{time}} paid",
+      "breakDeducted": "−{{n}} min break"
     }
   },
   "modals": {

@@ -104,7 +104,8 @@ input[type="month"]:focus {
 /* Optimizaciones para formularios móviles */
 @media (max-width: 767px) {
   /* Inputs más grandes en móvil */
-  .mobile-form input,
+  /* .field-bare: inputs that bring their own sizing (TimeRangeField) */
+  .mobile-form input:not(.field-bare),
   .mobile-form select,
   .mobile-form textarea {
     min-height: 44px; /* Apple recomienda mínimo 44px para touch targets */
@@ -121,7 +122,8 @@ input[type="month"]:focus {
   }
 
   /* Botones más grandes y accesibles — excluir switches (role=switch) */
-  .mobile-form button:not([role="switch"]) {
+  /* Chips (role=radio) have their own touch-size rules */
+  .mobile-form button:not([role="switch"]):not([role="radio"]):not([data-bare]) {
     min-height: 48px;
     font-size: 16px;
     font-weight: 600;
