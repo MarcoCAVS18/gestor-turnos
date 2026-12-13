@@ -1,40 +1,15 @@
 // src/components/layout/AuthLayout/index.jsx
 // Shared layout for all auth pages (Login, Register, ForgotPassword, ResetPassword)
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Trans } from 'react-i18next';
+import BrandVideoBackground from '../../ui/BrandVideoBackground';
 
 const AuthLayout = ({ children, title, subtitle }) => {
-  const [{ isPortrait, reduceMotion }] = useState(() => ({
-    isPortrait: window.matchMedia?.('(orientation: portrait)').matches ?? false,
-    reduceMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-  }));
-
   return (
     <div className="fixed inset-0">
-      {/* Background: Orary's own looping video (portrait/landscape) over its first frame as a still;
-          only the still with reduced motion. A video shows nothing until its first frame, so no fade is needed. */}
-      <div className="absolute inset-0 z-0 bg-[#2b0a22]">
-        <img
-          src={isPortrait ? '/assets/images/auth-bg-port.jpg' : '/assets/images/auth-bg-land.jpg'}
-          alt=""
-          className="absolute object-cover w-full h-full"
-        />
-        {!reduceMotion && (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute object-cover w-full h-full"
-          >
-            <source src="/assets/videos/auth-bg-port.mp4" type="video/mp4" media="(orientation: portrait)" />
-            <source src="/assets/videos/auth-bg-land.mp4" type="video/mp4" />
-          </video>
-        )}
-        <div className="absolute inset-0 bg-black/25" />
-      </div>
+      <BrandVideoBackground />
 
       {/* Content */}
       <div className="fixed inset-0 z-20 flex flex-col items-center justify-center p-4 md:py-10 overflow-y-auto"

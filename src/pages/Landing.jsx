@@ -2,7 +2,7 @@
 // Public landing page at orary.app/
 // Full-screen on mobile (no scroll needed). Pre-rendered for SEO.
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
@@ -10,6 +10,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { motion } from 'framer-motion';
 import { TrendingUp, Zap, ArrowRight } from 'lucide-react';
 import New from '../components/ui/New';
+import BrandVideoBackground from '../components/ui/BrandVideoBackground';
 
 const PINK = '#db2777'; // pink-600: 4.6:1 contrast ratio with white (WCAG AA)
 
@@ -79,16 +80,6 @@ const Landing = ({ lang }) => {
   const meta = SEO_META[lang] || SEO_META.en;
   const { currentUser, loading } = useAuth();
   const navigate = useNavigate();
-  const [videoReady, setVideoReady] = useState(false);
-  // Inject the <source> only for real visitors, skipping the prerender headless
-  // browser (UA 'OraryPrerender', same marker AuthContext uses). This keeps the
-  // video URL out of the prerendered HTML so the decorative background stays out
-  // of Google's video index, while real users still get the video.
-  const [videoMounted, setVideoMounted] = useState(false);
-  useEffect(() => {
-    if (navigator.userAgent !== 'OraryPrerender') setVideoMounted(true);
-  }, []);
-
   // Just the three real differentiators — earnings calculator, live timer and
   // the 88-day visa tracker (the moat). The full feature list stays in the
   // sr-only <h2> below so SEO keyword coverage is unaffected.
@@ -157,24 +148,7 @@ const Landing = ({ lang }) => {
         <script type="application/ld+json">{buildJsonLd(lang || 'en')}</script>
       </Helmet>
 
-      {/* Background video */}
-      <div className="absolute inset-0 z-0 bg-slate-900">
-        <div className="absolute inset-0 bg-black opacity-50 z-10" />
-        <video
-          autoPlay
-          loop
-          muted
-          defaultMuted
-          playsInline
-          controls={false}
-          disablePictureInPicture
-          preload="auto"
-          onCanPlay={(e) => { setVideoReady(true); e.currentTarget.play().catch(() => {}); }}
-          className={`absolute object-cover w-full h-full transition-opacity duration-700 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-        >
-          {videoMounted && <source src="/assets/videos/sample_0.mp4" type="video/mp4" />}
-        </video>
-      </div>
+      <BrandVideoBackground dim="strong" />
 
       {/* Content — vertically centered, fits mobile viewport */}
       <main className="fixed inset-0 z-20 flex flex-col items-center justify-center px-4 py-4 overflow-y-auto">
