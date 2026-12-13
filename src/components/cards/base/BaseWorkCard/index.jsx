@@ -8,7 +8,6 @@ import Card from '../../../ui/Card';
 import WorkAvatar from '../../../work/WorkAvatar';
 import ActionsMenu from '../../../ui/ActionsMenu';
 import Badge from '../../../ui/Badge';
-import Flex from '../../../ui/Flex';
 import { DELIVERY_VEHICLES, DELIVERY_PLATFORMS_AUSTRALIA } from '../../../../constants/delivery';
 import { useConfigContext } from '../../../../contexts/ConfigContext';
 
@@ -112,109 +111,63 @@ const BaseWorkCard = ({
 
   const BadgeIcon = currentConfig.badge.icon;
 
+  // Footer line: description, or the platform when it says something the name doesn't
+  const footer = type === 'delivery'
+    ? (work.platform && work.platform !== workName ? work.platform : null)
+    : work.description || null;
+
+  // Compact card (UX-4): identity and actions in one row, rates below.
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      whileHover={{ y: -4 }}
-      className="h-full min-h-[280px]"
+      transition={{ duration: 0.25 }}
+      className="h-full"
     >
       <Card
-        className={`h-full flex flex-col overflow-hidden border-2 transition-all duration-300 hover:shadow-xl ${
+        padding="none"
+        className={`h-full flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg ${
           isSharing ? 'opacity-70' : ''
         }`}
-        style={{ borderColor: `${workColor}15` }}
       >
-        {/* Header with gradient background */}
+        {/* Header: tinted with the job colour */}
         <div
-          className="relative p-6 pb-16"
-          style={{
-            background: `linear-gradient(135deg, ${workColor}15 0%, ${workColor}05 100%)`
-          }}
+          className="flex items-center gap-3 px-4 py-3"
+          style={{ background: `linear-gradient(135deg, ${workColor}18 0%, ${workColor}05 100%)` }}
         >
-          {/* Actions menu - top right */}
-          {showActions && (
-            <div className="absolute top-3 right-3">
-              <ActionsMenu
-                actions={actions}
-                trigger={
-                  <button className="p-2 rounded-full hover:bg-white/50 transition-colors">
-                    <MoreVertical size={18} className="text-gray-600" />
-                  </button>
-                }
-              />
-            </div>
-          )}
+          <WorkAvatar name={workName} color={workColor} iconName={iconName} size="md" />
 
-          {/* Avatar centered */}
-          <Flex variant="center" className="flex-col">
-            <div className="mb-3">
-              <WorkAvatar
-                name={workName}
-                color={workColor}
-                iconName={iconName}
-                size="xl"
-              />
-            </div>
-
-            {/* Work name */}
-            <h3 className="font-bold text-lg text-gray-800 text-center truncate max-w-full px-2">
-              {workName}
-            </h3>
-
-            {/* Type badge(s) */}
-            <div className="mt-2 flex items-center gap-1.5 flex-wrap justify-center">
-              <Badge
-                variant={currentConfig.badge.variant}
-                size="sm"
-                rounded
-                className="flex items-center gap-1"
-              >
-                <BadgeIcon size={12} />
+          <div className="flex-1 min-w-0">
+            <h3 className="font-bold text-base text-gray-800 dark:text-gray-100 truncate">{workName}</h3>
+            <div className="mt-0.5 flex items-center gap-1.5 flex-wrap">
+              <Badge variant={currentConfig.badge.variant} size="xs" rounded className="flex items-center gap-1">
+                <BadgeIcon size={10} />
                 {currentConfig.badge.label}
               </Badge>
-
               {type === 'traditional' && work.australia88Eligible && isAustraliaMode && (
-                <Badge
-                  variant="info"
-                  size="sm"
-                  rounded
-                  className="flex items-center gap-1"
-                >
-                  🇦🇺 88 days
+                <Badge variant="info" size="xs" rounded className="flex items-center gap-1">
+                  🇦🇺 {t('works.days88Badge')}
                 </Badge>
               )}
             </div>
-          </Flex>
-        </div>
-
-        {/* Stats/Content section - overlapping card */}
-        <div className="px-6 -mt-10 relative z-10 flex-grow">
-          <div className="bg-white rounded-xl shadow-md border border-gray-100 p-4 min-h-[120px] flex flex-col justify-center">
-            {children}
           </div>
+
+          {showActions && (
+            <ActionsMenu
+              actions={actions}
+              trigger={
+                <button type="button" aria-label={t('common.actions')} className="p-2 rounded-full hover:bg-white/60 dark:hover:bg-white/10 transition-colors">
+                  <MoreVertical size={18} className="text-gray-600 dark:text-gray-300" />
+                </button>
+              }
+            />
+          )}
         </div>
 
-        {/* Footer - description or platform. Fixed min-height so a 1-line
-            footer (e.g. "No description") and a 2-line one ("Platform / name")
-            keep the card the exact same height across traditional/delivery. */}
-        <div className="px-6 pb-6 mt-4 min-h-[72px] flex flex-col justify-center">
-          {type === 'delivery' && work.platform ? (
-            <div className="text-center">
-              <p className="text-xs text-gray-500 mb-1">{t('works.platform')}</p>
-              <p className="text-sm font-semibold" style={{ color: workColor }}>
-                {work.platform}
-              </p>
-            </div>
-          ) : work.description ? (
-            <p className="text-xs text-gray-600 text-center line-clamp-2 italic">
-              {work.description}
-            </p>
-          ) : (
-            <p className="text-xs text-gray-400 text-center italic">
-              {t('works.noDescription')}
-            </p>
+        <div className="px-4 py-3 flex-grow flex flex-col justify-center gap-2">
+          {children}
+          {footer && (
+            <p className="text-xs text-gray-500 dark:text-gray-400 italic truncate">{footer}</p>
           )}
         </div>
       </Card>

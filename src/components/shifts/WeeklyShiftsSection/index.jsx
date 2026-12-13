@@ -133,7 +133,7 @@ const WeeklyShiftsSection = ({
                     </div>
 
                     {/* Shift cards — single column on mobile, grid on desktop */}
-                    <div className="px-4 pb-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+                    <div className="px-4 pb-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 items-start">
                       {dayShifts.map(shift => {
                         const work = allJobs.find(w => w.id === shift.workId);
                         if (shift.type === 'delivery') {

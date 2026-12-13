@@ -88,7 +88,8 @@
       "Fri": "Vie",
       "Sat": "Sáb",
       "Sun": "Dom"
-    }
+    },
+    "actions": "Acciones"
   },
   "nav": {
     "home": "Inicio",
@@ -1085,7 +1086,8 @@
     "archive": "Archivar",
     "restore": "Restaurar",
     "archivedSection": "Archivados ({{count}})",
-    "archivedHint": "Los trabajos archivados ya no aparecen al cargar un turno. Sus turnos siguen contando en tus estadísticas y en el tracker de visa."
+    "archivedHint": "Los trabajos archivados ya no aparecen al cargar un turno. Sus turnos siguen contando en tus estadísticas y en el tracker de visa.",
+    "days88Badge": "88 días"
   },
   "statistics": {
     "tabs": {

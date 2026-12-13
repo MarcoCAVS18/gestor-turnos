@@ -49,29 +49,22 @@ const DeliveryWorkCard = (props) => {
 
   return (
     <BaseWorkCard {...props} type="delivery">
-      <div className="space-y-3">
-        {/* Shifts counter */}
-        <Flex variant="between" className="text-sm">
-          <Flex variant="center">
-            <Calendar size={14} style={{ color: workColor }} className="mr-2" />
-            <span className="text-gray-600">{t('cards.deliveryWork.shifts')}:</span>
-          </Flex>
-          <span className="font-semibold text-lg" style={{ color: workColor }}>
-            {shiftsCount}
-          </span>
+      <Flex variant="between" className="text-sm">
+        <Flex variant="center">
+          <Calendar size={14} style={{ color: workColor }} className="mr-2" />
+          <span className="text-gray-600 dark:text-gray-400">{t('cards.deliveryWork.shifts')}</span>
         </Flex>
-
-        {/* Vehicle info */}
-        {work?.vehicle && (
-          <Flex variant="between" className="text-xs pt-2 border-t border-gray-100">
-            <Flex variant="center">
-              {getVehicleIcon(getVehicleId(work.vehicle))}
-              <span className="text-gray-600 ml-2">{t('cards.deliveryWork.vehicle')}:</span>
-            </Flex>
-            <span className="font-medium">{t(`forms.work.delivery.vehicles.${getVehicleId(work.vehicle)}`)}</span>
+        <span className="font-bold text-base" style={{ color: workColor }}>{shiftsCount}</span>
+      </Flex>
+      {work?.vehicle && (
+        <Flex variant="between" className="text-xs">
+          <Flex variant="center">
+            {getVehicleIcon(getVehicleId(work.vehicle))}
+            <span className="text-gray-600 dark:text-gray-400 ml-2">{t('cards.deliveryWork.vehicle')}</span>
           </Flex>
-        )}
-      </div>
+          <span className="font-medium dark:text-gray-100">{t(`forms.work.delivery.vehicles.${getVehicleId(work.vehicle)}`)}</span>
+        </Flex>
+      )}
     </BaseWorkCard>
   );
 };

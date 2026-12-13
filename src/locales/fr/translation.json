@@ -88,7 +88,8 @@
       "Fri": "Ven",
       "Sat": "Sam",
       "Sun": "Dim"
-    }
+    },
+    "actions": "Actions"
   },
   "nav": {
     "home": "Accueil",
@@ -1085,7 +1086,8 @@
     "archive": "Archiver",
     "restore": "Restaurer",
     "archivedSection": "Archivés ({{count}})",
-    "archivedHint": "Les emplois archivés n’apparaissent plus quand vous ajoutez un service. Leurs services comptent toujours dans vos statistiques et le suivi de visa."
+    "archivedHint": "Les emplois archivés n’apparaissent plus quand vous ajoutez un service. Leurs services comptent toujours dans vos statistiques et le suivi de visa.",
+    "days88Badge": "88 jours"
   },
   "statistics": {
     "tabs": {

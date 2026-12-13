@@ -1,6 +1,6 @@
 // src/components/cards/base/BaseShiftCard/index.jsx
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Edit, Edit2, Trash2, Clock, Briefcase, Bike, ChevronDown, DollarSign, CircleDotDashed, Repeat } from 'lucide-react';
 import DeletedShiftCard from '../../shift/DeletedShiftCard';
@@ -35,7 +35,6 @@ const BaseShiftCard = ({
   const colors = useThemeColors();
   const cardWrapperRef = useRef(null);
   const [showDetails, setShowDetails] = React.useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
 
   if (!shift) {
     return (
@@ -108,16 +107,9 @@ const BaseShiftCard = ({
 
   const BadgeIcon = currentConfig.badgeIcon;
 
-  const variants = {
-    initial: { opacity: 0, scale: 0.95, filter: 'blur(4px)' },
-    animate: { opacity: 1, scale: 1, filter: 'blur(0px)' },
-    exit: { opacity: 0, scale: 1.05, filter: 'blur(4px)' }
-  };
-
   // Check creation method
   const isLiveShift = shift.isLive === true;
   const isBulkShift = shift.createdWith === 'bulk';
-  const hasCreationBadge = isLiveShift || isBulkShift;
 
   const getCreationBadgeConfig = () => {
     if (isLiveShift) {
@@ -139,153 +131,74 @@ const BaseShiftCard = ({
 
   const badgeConfig = getCreationBadgeConfig();
 
+  // Breakdown block only when there's something in it
+  const hasBreakdown = Boolean(shiftData) && (
+    shiftData.baseAmount !== undefined
+    || ['nightAmount', 'saturdayAmount', 'sundayAmount', 'holidayAmount'].some((k) => shiftData[k] > 0)
+  );
+
+  const timeRange = shift.startTime ? `${shift.startTime}${shift.endTime ? `–${shift.endTime}` : ''}` : null;
+
+  // Compact row (UX-4): job colour, name, time, hours and amount at a glance;
+  // tap to unfold the breakdown and the edit/delete actions.
   const cardContent = (
     <Card
       variant="surface2"
-      className="h-full min-h-[220px] relative overflow-hidden cursor-pointer group hover:shadow-lg transition-all duration-300 border-b-4 select-none"
-      style={{ borderBottomColor: showDetails ? 'transparent' : avatarColor }}
-      onClick={() => setShowDetails(!showDetails)}
+      padding="none"
+      className="relative overflow-hidden transition-shadow duration-200 hover:shadow-md select-none border-l-4"
+      style={{ borderLeftColor: avatarColor }}
     >
-      {/* Creation method indicator - absolute positioned */}
-      {hasCreationBadge && badgeConfig && (
-        <div
-          className="absolute top-2 right-2 z-[5] group/badge"
-          onMouseEnter={() => setShowTooltip(true)}
-          onMouseLeave={() => setShowTooltip(false)}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className={`w-6 h-6 ${badgeConfig.color} rounded-full flex items-center justify-center shadow-md border-2 border-white cursor-help transition-transform hover:scale-110`}>
-            <badgeConfig.icon size={12} className="text-white" />
-          </div>
+      <button
+        type="button"
+        onClick={() => setShowDetails((v) => !v)}
+        aria-expanded={showDetails}
+        className="w-full flex items-center gap-3 px-3 py-2.5 text-left"
+      >
+        <WorkAvatar name={jobData.name} color={avatarColor} iconName={iconName} size="sm" />
 
-          {/* Tooltip */}
-          {showTooltip && (
-            <div
-              className="absolute top-full right-0 mt-2 px-3 py-1.5 rounded-lg shadow-lg whitespace-nowrap text-xs font-medium pointer-events-none z-50"
-              style={{
-                backgroundColor: colors.surface,
-                color: colors.text,
-                border: `1px solid ${colors.border}`
-              }}
-            >
-              {badgeConfig.label}
-              <div
-                className="absolute bottom-full right-3 w-0 h-0"
-                style={{
-                  borderLeft: '4px solid transparent',
-                  borderRight: '4px solid transparent',
-                  borderBottom: `4px solid ${colors.border}`
-                }}
-              />
-            </div>
-          )}
-        </div>
-      )}
-
-      <AnimatePresence mode="wait" initial={false}>
-        {!showDetails ? (
-          // --- SUMMARY VIEW - Horizontal layout ---
-          <motion.div
-            key="summary"
-            variants={variants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 flex flex-col p-4"
-          >
-            {/* Top section - Avatar + Work info */}
-            <div className="flex items-start gap-3 mb-4">
-              <div
-                className="p-2 rounded-lg flex-shrink-0"
-                style={{ backgroundColor: `${avatarColor}15` }}
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <h3 className="font-semibold text-sm text-gray-800 dark:text-gray-100 truncate">{jobData.name}</h3>
+            {badgeConfig && (
+              <span
+                className={`w-4 h-4 ${badgeConfig.color} rounded-full flex items-center justify-center flex-shrink-0`}
+                title={badgeConfig.label}
+                aria-label={badgeConfig.label}
               >
-                <WorkAvatar
-                  name={jobData.name}
-                  color={avatarColor}
-                  iconName={iconName}
-                  size="md"
-                />
-              </div>
+                <badgeConfig.icon size={9} className="text-white" />
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-gray-500 dark:text-gray-400 tabular-nums truncate">
+            {[timeRange, `${shiftData?.hours?.toFixed(1) || '0.0'}h`].filter(Boolean).join(' · ')}
+          </p>
+        </div>
 
-              <div className="flex-1 min-w-0">
-                <h3 className="font-bold text-gray-800 truncate text-sm mb-1">
-                  {jobData.name}
-                </h3>
-                <Badge
-                  variant={currentConfig.badgeVariant}
-                  size="xs"
-                  rounded
-                  className="flex items-center gap-1 w-fit"
-                >
-                  <BadgeIcon size={10} />
-                  {currentConfig.badgeLabel}
-                </Badge>
-              </div>
-            </div>
+        {earningValue !== undefined && (
+          <span className="text-sm font-bold text-green-600 dark:text-green-400 tabular-nums flex-shrink-0">
+            {formatCurrency(earningValue, currencySymbol)}
+          </span>
+        )}
+        <motion.span animate={{ rotate: showDetails ? 180 : 0 }} transition={{ duration: 0.2 }} className="flex-shrink-0">
+          <ChevronDown size={16} className="text-gray-400" />
+        </motion.span>
+      </button>
 
-            {/* Middle section - Hours & Earnings horizontal */}
-            <div className="flex-grow flex items-center justify-around gap-4 py-3">
-              {/* Hours */}
-              <div className="text-center">
-                <div className="text-4xl font-black mb-1" style={{ color: avatarColor }}>
-                  {shiftData?.hours?.toFixed(1) || '0.0'}
-                </div>
-                <div className="text-xs text-gray-500 uppercase tracking-wide">{t('common.hours')}</div>
-              </div>
-
-              {/* Divider */}
-              <div className="h-16 w-px bg-gray-200" />
-
-              {/* Earnings */}
-              {earningValue !== undefined && (
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-green-600 mb-1">
-                    {formatCurrency(earningValue, currencySymbol)}
-                  </div>
-                  <div className="text-xs text-gray-500 uppercase tracking-wide">{t('common.earnings')}</div>
-                </div>
-              )}
-            </div>
-
-            {/* Bottom indicator */}
-            <div className="mt-auto pt-3 border-t border-gray-100 flex flex-col items-center opacity-60 group-hover:opacity-100 transition-opacity">
-              <span className="text-[10px] text-gray-400 font-medium mb-0.5">{t('common.viewDetails')}</span>
-              <ChevronDown size={12} className="text-gray-400 animate-bounce" />
-            </div>
-          </motion.div>
-        ) : (
-          // --- DETAIL VIEW - Complete breakdown ---
+      <AnimatePresence initial={false}>
+        {showDetails && (
           <motion.div
             key="details"
-            variants={variants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-gray-50 dark:bg-slate-900 flex flex-col p-3"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeInOut' }}
+            className="overflow-hidden"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between mb-2 pb-2 border-b border-gray-200/50 shrink-0">
-              <Flex variant="center" className="gap-2">
-                <WorkAvatar
-                  name={jobData.name}
-                  color={avatarColor}
-                  iconName={iconName}
-                  size="xs"
-                />
-                <div>
-                  <div className="text-xs font-bold text-gray-800">{jobData.name}</div>
-                  <Badge variant={currentConfig.badgeVariant} size="xs" rounded className="mt-0.5">
-                    <BadgeIcon size={8} className="mr-1" />
-                    <span className="text-[9px]">{currentConfig.badgeLabel}</span>
-                  </Badge>
-                </div>
-              </Flex>
-            </div>
-
-            {/* Content - scrollable */}
-            <div className="flex-grow overflow-y-auto space-y-2 pr-1">
+            <div className="px-3 pb-3 pt-1 space-y-2">
+              <Badge variant={currentConfig.badgeVariant} size="xs" rounded className="flex items-center gap-1 w-fit">
+                <BadgeIcon size={10} />
+                {currentConfig.badgeLabel}
+              </Badge>
               {/* Time & Schedule */}
               <Card variant="surface" padding="sm" className="space-y-1.5">
                 <div className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">{t('shifts.schedule')}</div>
@@ -326,7 +239,7 @@ const BaseShiftCard = ({
                   </Flex>
 
                   {/* Calculation breakdown - if available in shiftData */}
-                  {shiftData && (
+                  {hasBreakdown && (
                     <div className="space-y-1 pt-2 border-t border-gray-100 dark:border-[rgba(255,255,255,0.08)] text-xs">
                       {shiftData.baseAmount !== undefined && (
                         <Flex variant="between">

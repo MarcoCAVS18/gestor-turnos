@@ -88,7 +88,8 @@
       "Fri": "Fri",
       "Sat": "Sat",
       "Sun": "Sun"
-    }
+    },
+    "actions": "Actions"
   },
   "nav": {
     "home": "Home",
@@ -1150,7 +1151,8 @@
     "archive": "Archive",
     "restore": "Restore",
     "archivedSection": "Archived ({{count}})",
-    "archivedHint": "Archived jobs no longer appear when you add a shift. Their shifts still count in your stats and visa tracker."
+    "archivedHint": "Archived jobs no longer appear when you add a shift. Their shifts still count in your stats and visa tracker.",
+    "days88Badge": "88 days"
   },
   "statistics": {
     "tabs": {

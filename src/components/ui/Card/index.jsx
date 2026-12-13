@@ -26,7 +26,8 @@ const Card = ({
       lg: 'p-6',
       xl: 'p-8'
     };
-    return paddings[padding] || paddings.md;
+    // `in`, not `||`: 'none' maps to '' (falsy) and used to fall back to p-4
+    return padding in paddings ? paddings[padding] : paddings.md;
   };
 
   const getShadowClasses = () => {
