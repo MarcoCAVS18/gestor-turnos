@@ -6,24 +6,34 @@ import { Link } from 'react-router-dom';
 import { Trans } from 'react-i18next';
 
 const AuthLayout = ({ children, title, subtitle }) => {
-  const [videoReady, setVideoReady] = useState(false);
+  const [{ isPortrait, reduceMotion }] = useState(() => ({
+    isPortrait: window.matchMedia?.('(orientation: portrait)').matches ?? false,
+    reduceMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+  }));
 
   return (
     <div className="fixed inset-0">
-      {/* Background video — dark fallback while loading, fade in when ready */}
-      <div className="absolute inset-0 z-0 bg-slate-900">
-        <div className="absolute inset-0 bg-black opacity-50 z-10" />
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/assets/images/logo2.png"
-          onCanPlay={() => setVideoReady(true)}
-          className={`absolute object-cover w-full h-full transition-opacity duration-700 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-        >
-          <source src="/assets/videos/sample_0.mp4" type="video/mp4" />
-        </video>
+      {/* Background: Orary's own looping video (portrait/landscape) over its first frame as a still;
+          only the still with reduced motion. A video shows nothing until its first frame, so no fade is needed. */}
+      <div className="absolute inset-0 z-0 bg-[#2b0a22]">
+        <img
+          src={isPortrait ? '/assets/images/auth-bg-port.jpg' : '/assets/images/auth-bg-land.jpg'}
+          alt=""
+          className="absolute object-cover w-full h-full"
+        />
+        {!reduceMotion && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute object-cover w-full h-full"
+          >
+            <source src="/assets/videos/auth-bg-port.mp4" type="video/mp4" media="(orientation: portrait)" />
+            <source src="/assets/videos/auth-bg-land.mp4" type="video/mp4" />
+          </video>
+        )}
+        <div className="absolute inset-0 bg-black/25" />
       </div>
 
       {/* Content */}
