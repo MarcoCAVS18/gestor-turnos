@@ -3,6 +3,7 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Trans } from 'react-i18next';
 
 const AuthLayout = ({ children, title, subtitle }) => {
   const [videoReady, setVideoReady] = useState(false);
@@ -54,10 +55,13 @@ const AuthLayout = ({ children, title, subtitle }) => {
         {/* Legal footer */}
         <div className="mt-4 flex-shrink-0 text-center">
           <p className="text-white/60 text-xs">
-            By using Orary you agree to our{' '}
-            <Link to="/privacy" state={{ from: 'Login' }} className="text-white/90 underline hover:text-white">Privacy Policy</Link>
-            {' '}and{' '}
-            <Link to="/terms" state={{ from: 'Login' }} className="text-white/90 underline hover:text-white">Terms of Service</Link>
+            <Trans
+              i18nKey="auth.legal"
+              components={{
+                privacy: <Link to="/privacy" state={{ from: 'Login' }} className="text-white/90 underline hover:text-white" />,
+                terms: <Link to="/terms" state={{ from: 'Login' }} className="text-white/90 underline hover:text-white" />,
+              }}
+            />
           </p>
         </div>
       </div>

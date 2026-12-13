@@ -740,7 +740,11 @@
       "passwordsMismatch": "Passwords do not match",
       "biometricFailed": "Biometric verification failed. Try your password instead.",
       "sessionExpired": "Please log in with your email or Google to continue."
-    }
+    },
+    "orWithEmail": "or with email",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "legal": "By using Orary you agree to our <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms>"
   },
   "landing": {
     "brandName": "Orary",

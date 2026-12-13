@@ -407,7 +407,11 @@
       "passwordsMismatch": "Las contraseñas no coinciden",
       "biometricFailed": "La verificación biométrica falló. Intenta con tu contraseña.",
       "sessionExpired": "Por favor inicia sesión con tu correo o Google para continuar."
-    }
+    },
+    "orWithEmail": "o con tu email",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "legal": "Al usar Orary aceptas nuestra <privacy>Política de privacidad</privacy> y los <terms>Términos del servicio</terms>"
   },
   "landing": {
     "brandName": "Orary",

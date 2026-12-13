@@ -4,23 +4,22 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { hasProfanity } from '../../utils/profanityFilter';
 import Button from '../../components/ui/Button';
 import AuthLayout from '../../components/layout/AuthLayout';
-import GoogleIcon from '../../components/icons/GoogleIcon';
+import GoogleAuthButton from '../../components/auth/GoogleAuthButton';
+import AuthDivider from '../../components/auth/AuthDivider';
+import PasswordInput from '../../components/auth/PasswordInput';
 
 const Register = () => {
   const { t } = useTranslation();
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
   const { signup, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -35,7 +34,6 @@ const Register = () => {
     hasLowerCase: false,
     hasNumber: false
   });
-  const [passwordsMatch, setPasswordsMatch] = useState(true);
   const [nameValid, setNameValid] = useState(true);
 
   useEffect(() => {
@@ -81,14 +79,6 @@ const Register = () => {
     }
   }, [password]);
 
-  useEffect(() => {
-    if (confirmPassword) {
-      setPasswordsMatch(password === confirmPassword);
-    } else {
-      setPasswordsMatch(true);
-    }
-  }, [password, confirmPassword]);
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -96,7 +86,6 @@ const Register = () => {
     if (hasProfanity(displayName)) return setError(t('auth.errors.inappropriateName'));
     if (!emailValid) return setError(t('auth.errors.invalidEmail'));
     if (!passwordStrength.isValid) return setError(t('auth.errors.passwordRequirements'));
-    if (password !== confirmPassword) return setError(t('auth.errors.passwordsMismatch'));
 
     try {
       setError('');
@@ -147,7 +136,14 @@ const Register = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-3">
+      {/* Google first: one tap, no password to make up (UX-8) */}
+      <GoogleAuthButton onClick={handleGoogleRegister} loading={googleLoading}>
+        {t('auth.register.registerWithGoogle')}
+      </GoogleAuthButton>
+
+      <AuthDivider label={t('auth.orWithEmail')} />
+
+      <form onSubmit={handleSubmit} className="space-y-3 mb-4">
         <div>
           <label htmlFor="displayName" className="block text-sm font-medium text-gray-700 mb-1">
             {t('auth.register.name')}
@@ -192,27 +188,16 @@ const Register = () => {
           <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
             {t('auth.register.password')}
           </label>
-          <div className="relative">
-            <input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-offset-0 transition-colors ${
-                password && !passwordStrength.isValid ? 'border-red-500' : 'border-gray-300'
-              }`}
-              placeholder={t('auth.register.passwordPlaceholder')}
-              required
-              minLength={6}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-2.5 text-gray-500 hover:text-gray-700"
-            >
-              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-            </button>
-          </div>
+          <PasswordInput
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            invalid={Boolean(password) && !passwordStrength.isValid}
+            placeholder={t('auth.register.passwordPlaceholder')}
+            autoComplete="new-password"
+            required
+            minLength={6}
+          />
 
           {password && (
             <div className="mt-1.5 text-xs space-y-0.5">
@@ -232,66 +217,15 @@ const Register = () => {
           )}
         </div>
 
-        <div>
-          <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
-            {t('auth.register.confirmPassword')}
-          </label>
-          <div className="relative">
-            <input
-              id="confirmPassword"
-              type={showPassword ? "text" : "password"}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-offset-0 transition-colors ${
-                !passwordsMatch && confirmPassword ? 'border-red-500' : 'border-gray-300'
-              }`}
-              placeholder={t('auth.register.confirmPasswordPlaceholder')}
-              required
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-2.5 text-gray-500 hover:text-gray-700"
-            >
-              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-            </button>
-          </div>
-          {!passwordsMatch && confirmPassword && (
-            <p className="mt-1 text-xs text-red-500">{t('auth.errors.passwordsMismatch')}</p>
-          )}
-        </div>
-
         <Button
           type="submit"
-          disabled={loading || !emailValid || !passwordStrength.isValid || !passwordsMatch || !nameValid}
+          disabled={loading || !emailValid || !passwordStrength.isValid || !nameValid}
           loading={loading}
           className="w-full"
         >
           {t('auth.register.register')}
         </Button>
       </form>
-
-      <div className="relative my-4">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-gray-300" />
-        </div>
-        <div className="relative flex justify-center">
-          <span className="bg-white px-3 text-gray-500 text-sm">{t('common.or')}</span>
-        </div>
-      </div>
-
-      <Button
-        onClick={handleGoogleRegister}
-        loading={googleLoading}
-        variant="secondary"
-        className="w-full mb-3"
-        icon={GoogleIcon}
-        iconPosition="left"
-        bgColor="#121212"
-        textColor="white"
-      >
-        {t('auth.register.registerWithGoogle')}
-      </Button>
 
       <div className="text-center">
         <p className="text-gray-600 text-sm mb-1">{t('auth.register.haveAccount')}</p>
