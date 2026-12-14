@@ -101,11 +101,11 @@ const AUSTRALIA_FAQS = [
   },
   {
     q: 'Are the 88 days calendar days or working days?',
-    a: "A bit of both. Home Affairs asks for as many normal work days as a full-time worker in your industry would do in 88 calendar days. A full-time week (5 or more days at the industry's full-time hours, commonly 38) counts all 7 calendar days, weekend included. Part-time and casual work count only the days you actually worked, and a long day never counts as two.",
+    a: "A bit of both. Home Affairs counts calendar days, not shifts: you need as many normal work days as a full-time worker in your role would do in 88 (or 120) calendar days. With a 5-day full-time week, each normal day you work is worth 7 ÷ 5 = 1.4 calendar days, weekend included, and a full-time week counts all 7. Part-time and casual work count the same way, it just takes longer. A long day never counts as two.",
   },
   {
     q: 'How many hours per week do I need to earn visa days?',
-    a: "There is no official hours-per-week table. A week counts as 7 visa days when you work 5 or more days and at least the industry's full-time hours (commonly 38). Below that, each day you worked counts once at most, in proportion to a standard day (7.6 h by default): four 9-hour days are 4 visa days, three 4-hour days are about 1.6.",
+    a: "There is no official hours-per-week table. What counts is normal work days: each day you work counts as one at most, in proportion to a normal day for your role (7.6 h by default), and with a 5-day full-time week each one is worth 1.4 calendar days, up to 7 a week. Four 9-hour days are 5.6 visa days; three 4-hour days are about 2.2. If full-time in your role is fewer days (three 12-hour shifts, for example), set it on the job in Orary.",
   },
   {
     q: 'What counts as specified work for the 88 days?',
@@ -133,7 +133,7 @@ const AUSTRALIA_FAQS = [
   },
   {
     q: 'What is the minimum to earn any visa days at all?',
-    a: "There is no fixed weekly minimum. Every day of specified work counts, in proportion to a standard day: a 3.8-hour day is half a day. What doesn't count is time off: unpaid days, including days lost to bad weather, add nothing. Paid public holidays and paid sick leave do count.",
+    a: "There is no fixed weekly minimum. Every day of specified work counts, in proportion to a normal day: a 3.8-hour day is half a normal day, about 0.7 visa days. What doesn't count is time off: unpaid days, including days lost to bad weather, add nothing. Paid public holidays and paid sick leave do count.",
   },
   {
     q: 'Does Orary automatically track my 88-day progress?',
@@ -141,7 +141,7 @@ const AUSTRALIA_FAQS = [
   },
   {
     q: 'Can casual or part-time farm work count toward the 88 days?',
-    a: "Yes. Casual and part-time hours count as long as the work is in a qualifying specified-work category and approved regional area. Four 5-hour days earn about 2.6 visa days that week (4 × 5 ÷ 7.6). Part-time work counts, it just takes longer to reach 88.",
+    a: "Yes. Casual and part-time hours count as long as the work is in a qualifying specified-work category and approved regional area. Four 5-hour days earn about 3.7 visa days that week (4 × 5 ÷ 7.6 × 1.4). Part-time work counts, it just takes longer to reach 88.",
   },
   {
     q: 'What if I do not complete the 88 days before my visa expires?',

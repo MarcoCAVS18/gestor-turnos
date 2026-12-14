@@ -17,7 +17,7 @@ import Disclosure from '../../../ui/Disclosure';
 import Switch from '../../../ui/Switch';
 import WorkAvatar from '../../../work/WorkAvatar';
 import { formatCurrencyExact } from '../../../../utils/currency';
-import { DEFAULT_FULL_TIME_WEEKLY_HOURS, DEFAULT_STANDARD_DAY_HOURS } from '../../../../services/australia88Service';
+import { DEFAULT_FULL_TIME_DAYS, DEFAULT_STANDARD_DAY_HOURS, getWorkVisaThresholds } from '../../../../services/australia88Service';
 
 const WorkForm = ({
   id,
@@ -40,7 +40,7 @@ const WorkForm = ({
     color: colors.primary,
     baseRate: '',
     australia88Eligible: false,
-    australia88FullTimeHours: '',
+    australia88FullTimeDays: '',
     australia88StandardDayHours: '',
     rates: {
       day: '',
@@ -73,7 +73,9 @@ const WorkForm = ({
         color: work.color || colors.primary,
         baseRate: work.baseRate?.toString() || '',
         australia88Eligible: work.australia88Eligible || false,
-        australia88FullTimeHours: work.australia88FullTimeHours?.toString() || '',
+        // Legacy jobs stored full-time hours: show the days they translate to.
+        australia88FullTimeDays: work.australia88FullTimeDays?.toString()
+          || (work.australia88FullTimeHours ? String(getWorkVisaThresholds(work).fullTimeDays) : ''),
         australia88StandardDayHours: work.australia88StandardDayHours?.toString() || '',
         rates: {
           day: work.rates?.day?.toString() || '',
@@ -144,7 +146,7 @@ const WorkForm = ({
 
     const completeData = {
       ...formData,
-      australia88FullTimeHours: parseThreshold(formData.australia88FullTimeHours),
+      australia88FullTimeDays: formData.australia88FullTimeDays ? parseInt(formData.australia88FullTimeDays, 10) : null,
       australia88StandardDayHours: parseThreshold(formData.australia88StandardDayHours),
       baseRate: parseDecimal(formData.baseRate),
       rates: {
@@ -297,21 +299,23 @@ const WorkForm = ({
           {formData.australia88Eligible && (
             <Disclosure
               label={t('forms.work.visaThresholds')}
-              defaultOpen={Boolean(formData.australia88FullTimeHours || formData.australia88StandardDayHours)}
+              defaultOpen={Boolean(formData.australia88FullTimeDays || formData.australia88StandardDayHours)}
               className="mt-2"
             >
               <FormGrid columns={2}>
                 <FormField>
-                  <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.fullTimeHoursLabel')}</label>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={formData.australia88FullTimeHours}
-                    onChange={(e) => handleInputChange('australia88FullTimeHours', e.target.value)}
-                    placeholder={String(DEFAULT_FULL_TIME_WEEKLY_HOURS)}
+                  <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.fullTimeDaysLabel')}</label>
+                  <select
+                    value={formData.australia88FullTimeDays}
+                    onChange={(e) => handleInputChange('australia88FullTimeDays', e.target.value)}
                     className={getInputClasses(isMobile)}
                     style={{ '--tw-ring-color': colors.primary }}
-                  />
+                  >
+                    <option value="">{t('australia88.fullTimeDaysDefault', { count: DEFAULT_FULL_TIME_DAYS })}</option>
+                    {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                      <option key={n} value={String(n)}>{t('australia88.fullTimeDaysOption', { count: n })}</option>
+                    ))}
+                  </select>
                 </FormField>
                 <FormField>
                   <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.standardDayHoursLabel')}</label>
@@ -327,7 +331,7 @@ const WorkForm = ({
                 </FormField>
               </FormGrid>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                {t('australia88.thresholdsHint', { fullTime: DEFAULT_FULL_TIME_WEEKLY_HOURS, day: DEFAULT_STANDARD_DAY_HOURS })}
+                {t('australia88.thresholdsHint', { fullTime: DEFAULT_FULL_TIME_DAYS, day: DEFAULT_STANDARD_DAY_HOURS })}
               </p>
             </Disclosure>
           )}

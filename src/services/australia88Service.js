@@ -42,21 +42,26 @@ export const getYear1TargetDays = (rule, todayKey = toLocalDateKey(new Date())) 
     : SECOND_VISA_DAYS;
 
 // ── How visa days are counted ────────────────────────────────────────────────
-// Home Affairs asks for "the same number of normal work days or shifts as a
+// Home Affairs ("Specified work" pages, 417 and 462, checked 2026-12-14):
+// you must complete "the same number of normal work days or shifts as a
 // full-time employee in that role and industry would normally work" in the
-// 88/120 (or 179) calendar-day period. In practice:
-//   • A full-time week (5+ days and the industry's full-time hours) counts all
-//     7 calendar days, weekend included.
-//   • Otherwise only days actually worked count, and one calendar day never
-//     counts as more than one day, however long it was.
-//   • Part-time days count pro rata: half a standard day is half a day.
-// Until 2026-11 Orary used an hours→days table that ignored the number of
-// days worked (one 7.5 h shift = 2 days, four 9 h shifts = 7 days). It
-// overcounted and was replaced by the method below (audit item V88-1).
-// Thresholds are per job (industries differ) with these defaults.
-export const DEFAULT_FULL_TIME_WEEKLY_HOURS = 38;
+// 88/120 (or 179) calendar-day period, and the requirement is "based on
+// eligible calendar days of specified work rather than simply the number of
+// shifts". Its examples: 5 days a week for 88 days meets 88; 5 days a
+// fortnight for 122 days counts 61; three 12-hour nursing shifts a week (full
+// time for that role) meet it; one calendar day never counts as two.
+//
+// So, per Monday–Sunday week:
+//   • each date worked counts at most one normal day, in proportion to the
+//     job's normal day (short days count less, long days still count one);
+//   • normal days are turned into calendar days at 7 ÷ the job's full-time
+//     days per week (usually 5, so one day = 1.4; 3 for 12-hour rosters);
+//   • a week never counts more than 7.
+// Until 2026-11 Orary used an hours→days table (overcounted); until 2026-12 a
+// 38 h full-time threshold with one day = one visa day (undercounted
+// part-time work). Audit item V88-1.
+export const DEFAULT_FULL_TIME_DAYS = 5;
 export const DEFAULT_STANDARD_DAY_HOURS = 7.6;
-export const FULL_TIME_MIN_DAYS = 5;
 export const FULL_TIME_WEEK_VISA_DAYS = 7;
 
 /** Rounds a day count to one decimal, the precision shown in the UI. */
@@ -64,57 +69,71 @@ export const roundVisaDays = (n) => Math.round((Number(n) || 0) * 10) / 10;
 
 /** Per-job thresholds, falling back to the defaults for missing/invalid values. */
 export const getWorkVisaThresholds = (work) => {
-  const ft = Number(work?.australia88FullTimeHours);
   const day = Number(work?.australia88StandardDayHours);
+  const standardDayHours = day > 0 ? day : DEFAULT_STANDARD_DAY_HOURS;
+  let days = Math.round(Number(work?.australia88FullTimeDays));
+  // Jobs saved before 2026-12 stored full-time HOURS (australia88FullTimeHours):
+  // derive the days from them (36 h of 12 h days = 3).
+  const legacyHours = Number(work?.australia88FullTimeHours);
+  if (!(days >= 1 && days <= 7) && legacyHours > 0) days = Math.round(legacyHours / standardDayHours);
   return {
-    fullTimeWeeklyHours: ft > 0 ? ft : DEFAULT_FULL_TIME_WEEKLY_HOURS,
-    standardDayHours: day > 0 ? day : DEFAULT_STANDARD_DAY_HOURS,
+    fullTimeDays: days >= 1 && days <= 7 ? days : DEFAULT_FULL_TIME_DAYS,
+    standardDayHours,
   };
 };
 
 /**
  * Visa days earned in one Monday–Sunday week.
  *
- * @param {Array<{ date: string, hours: number, fullTimeWeeklyHours?: number, standardDayHours?: number }>} entries
+ * @param {Array<{ date: string, hours: number, fullTimeDays?: number, standardDayHours?: number }>} entries
  *   One entry per shift (several shifts or employers on the same date are fine).
  * @returns {{ visaDays: number, daysWorked: number, isFullTime: boolean, fullTimeFraction: number }}
- *   fullTimeFraction: share of a full-time week worked (1 = the threshold).
+ *   fullTimeFraction: share of a full-time week worked (1 = counts all 7 days).
  */
 export const getVisaDaysForWeek = (entries = []) => {
-  const dayFraction = new Map(); // date -> sum of hours / standard day
-  let fullTimeFraction = 0;      // sum of hours / full-time week
-
-  entries.forEach(({ date, hours, fullTimeWeeklyHours = DEFAULT_FULL_TIME_WEEKLY_HOURS, standardDayHours = DEFAULT_STANDARD_DAY_HOURS }) => {
+  // date -> { fraction: normal days worked, weighted: the same × 7/fullTimeDays }
+  const byDate = new Map();
+  entries.forEach(({ date, hours, fullTimeDays = DEFAULT_FULL_TIME_DAYS, standardDayHours = DEFAULT_STANDARD_DAY_HOURS }) => {
     if (!date || !(hours > 0)) return;
-    dayFraction.set(date, (dayFraction.get(date) || 0) + hours / standardDayHours);
-    fullTimeFraction += hours / fullTimeWeeklyHours;
+    const fraction = hours / standardDayHours;
+    const d = byDate.get(date) || { fraction: 0, weighted: 0 };
+    d.fraction += fraction;
+    d.weighted += fraction * (FULL_TIME_WEEK_VISA_DAYS / fullTimeDays);
+    byDate.set(date, d);
   });
 
-  const daysWorked = dayFraction.size;
-  if (daysWorked >= FULL_TIME_MIN_DAYS && fullTimeFraction >= 1 - 1e-9) {
-    return { visaDays: FULL_TIME_WEEK_VISA_DAYS, daysWorked, isFullTime: true, fullTimeFraction };
-  }
+  let raw = 0;
+  byDate.forEach(({ fraction, weighted }) => {
+    // A date is one normal day at most, whatever the hours or employers.
+    raw += fraction > 1 ? weighted / fraction : weighted;
+  });
 
-  let visaDays = 0;
-  dayFraction.forEach((fraction) => { visaDays += Math.min(1, fraction); });
-  return { visaDays: roundVisaDays(visaDays), daysWorked, isFullTime: false, fullTimeFraction };
+  const visaDays = roundVisaDays(Math.min(FULL_TIME_WEEK_VISA_DAYS, raw));
+  const fullTimeFraction = Math.min(1, raw / FULL_TIME_WEEK_VISA_DAYS);
+  return {
+    visaDays,
+    daysWorked: byDate.size,
+    isFullTime: raw >= FULL_TIME_WEEK_VISA_DAYS - 1e-9,
+    fullTimeFraction,
+  };
 };
 
 /**
  * Estimate for a week known only by totals (the public calculator), assuming
- * the hours are spread evenly over the days worked.
+ * the hours are spread evenly over the days worked and the default job
+ * (5 full-time days, 7.6 h normal day).
  * @param {number} daysWorked
  * @param {number} hours
  */
 export const estimateVisaDaysFromWeekTotals = (daysWorked, hours, {
-  fullTimeWeeklyHours = DEFAULT_FULL_TIME_WEEKLY_HOURS,
+  fullTimeDays = DEFAULT_FULL_TIME_DAYS,
   standardDayHours = DEFAULT_STANDARD_DAY_HOURS,
 } = {}) => {
   const days = Math.min(7, Math.max(0, Math.floor(Number(daysWorked) || 0)));
   const h = Math.max(0, Number(hours) || 0);
   if (days === 0 || h === 0) return 0;
-  if (days >= FULL_TIME_MIN_DAYS && h >= fullTimeWeeklyHours) return FULL_TIME_WEEK_VISA_DAYS;
-  return roundVisaDays(Math.min(days, h / standardDayHours));
+  const perDay = Math.min(1, h / days / standardDayHours);
+  return roundVisaDays(Math.min(FULL_TIME_WEEK_VISA_DAYS, days * perDay * (FULL_TIME_WEEK_VISA_DAYS / fullTimeDays)));
 };
 
 /**
@@ -288,9 +307,9 @@ export const getMonthlyBreakdown = (weeklyBreakdown) => {
 const PACE_WEEKS = 4;
 
 /**
- * What separates a week from counting as a full-time week (7 visa days).
- * Hours are expressed against the full-time threshold of the job with the most
- * hours that week (the job that sets the rule in practice).
+ * What separates a week from counting all 7 visa days, in the terms of the job
+ * with the most hours that week: whole normal days missing, then the hours
+ * left over (when less than a normal day is missing).
  *
  * @param {Array} entries - getVisaDaysForWeek entries for one Mon–Sun week
  * @returns {{ visaDays, daysWorked, isFullTime, daysMissing: number, hoursMissing: number, gain: number }}
@@ -300,18 +319,26 @@ export const getFullWeekGap = (entries = []) => {
   const week = getVisaDaysForWeek(entries);
   if (week.isFullTime) return { ...week, daysMissing: 0, hoursMissing: 0, gain: 0 };
 
-  const hoursByThreshold = new Map();
-  entries.forEach(({ hours, fullTimeWeeklyHours = DEFAULT_FULL_TIME_WEEKLY_HOURS }) => {
-    if (hours > 0) hoursByThreshold.set(fullTimeWeeklyHours, (hoursByThreshold.get(fullTimeWeeklyHours) || 0) + hours);
+  const hoursByJob = new Map();
+  entries.forEach(({ hours, fullTimeDays = DEFAULT_FULL_TIME_DAYS, standardDayHours = DEFAULT_STANDARD_DAY_HOURS }) => {
+    if (!(hours > 0)) return;
+    const key = `${fullTimeDays}|${standardDayHours}`;
+    const prev = hoursByJob.get(key) || { hours: 0, fullTimeDays, standardDayHours };
+    prev.hours += hours;
+    hoursByJob.set(key, prev);
   });
-  let referenceFullTime = DEFAULT_FULL_TIME_WEEKLY_HOURS;
-  let most = -1;
-  hoursByThreshold.forEach((h, ft) => { if (h > most) { most = h; referenceFullTime = ft; } });
+  let ref = { hours: -1, fullTimeDays: DEFAULT_FULL_TIME_DAYS, standardDayHours: DEFAULT_STANDARD_DAY_HOURS };
+  hoursByJob.forEach((job) => { if (job.hours > ref.hours) ref = job; });
+
+  // Normal days of the reference job still needed to reach 7.
+  const missingNormalDays = Math.max(0, (1 - week.fullTimeFraction) * ref.fullTimeDays);
+  const daysMissing = Math.floor(missingNormalDays + 1e-6);
+  const hoursMissing = Math.round((missingNormalDays - daysMissing) * ref.standardDayHours * 10) / 10;
 
   return {
     ...week,
-    daysMissing: Math.max(0, FULL_TIME_MIN_DAYS - week.daysWorked),
-    hoursMissing: Math.round(Math.max(0, (1 - week.fullTimeFraction) * referenceFullTime) * 10) / 10,
+    daysMissing,
+    hoursMissing: hoursMissing >= 0.1 ? hoursMissing : 0,
     gain: roundVisaDays(FULL_TIME_WEEK_VISA_DAYS - week.visaDays),
   };
 };

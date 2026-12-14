@@ -78,6 +78,7 @@ const WeekBooster = ({ week, colors, t }) => {
     );
   }
   if (!week.reachable || week.gain <= 0 || week.daysWorked === 0) return null;
+  if (week.daysMissing === 0 && week.hoursMissing === 0) return null;
 
   const params = { count: week.daysMissing, hours: week.hoursMissing, gain: week.gain };
   const message = week.daysMissing > 0 && week.hoursMissing > 0

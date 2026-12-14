@@ -306,7 +306,7 @@ export const addJob = async (userUid, newJob, isDelivery = false) => {
       jobData.australia88Eligible = newJob.australia88Eligible;
     }
     // Optional per-job visa thresholds (industries differ); null = defaults
-    ['australia88FullTimeHours', 'australia88StandardDayHours'].forEach((key) => {
+    ['australia88FullTimeDays', 'australia88StandardDayHours'].forEach((key) => {
       if (newJob[key] !== undefined) jobData[key] = newJob[key];
     });
   }

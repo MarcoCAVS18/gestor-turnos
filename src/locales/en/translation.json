@@ -1467,9 +1467,8 @@
     "formLabel": "Working Holiday Visa (88 days)",
     "qualifiesDescription": "Qualifies for Working Holiday Visa extension",
     "regionalWork": "Work in regional or critical areas of Australia",
-    "fullTimeHoursLabel": "Full-time week (hours)",
-    "standardDayHoursLabel": "Standard day (hours)",
-    "thresholdsHint": "Used to count your visa days: a week with 5 or more days and at least the full-time hours counts as 7 days. Otherwise each day worked counts once at most, in proportion to a standard day. Leave blank to use {{fullTime}} h and {{day}} h.",
+    "standardDayHoursLabel": "Normal day (hours)",
+    "thresholdsHint": "How many days a full-time worker in this role works per week, and how long a normal day is. Each day you work counts up to one normal day, and one day is worth 7 ÷ full-time days in calendar days (1.4 with 5 days), up to 7 a week. Use 3 for 12-hour rosters like nursing. Casual, part-time and piecework count the same way: this is the reference for the role, not your contract. Leave blank for {{fullTime}} days and {{day}} h.",
     "notSure": "Not sure if your work qualifies?",
     "checkHomeAffairs": "Check on Home Affairs",
     "evidenceTooltip": "Payslip on file for this week — tap to view it as evidence",
@@ -1514,7 +1513,7 @@
         "hours": "{{hours}} h more this week and it counts as a full-time week: +{{gain}} visa days.",
         "sofar": "Counts {{days}} days so far (worked and rostered)."
       },
-      "footnote": "Estimate using Orary's rule: 5 days with full-time hours count as 7. Rostered shifts count once they're worked."
+      "footnote": "Estimate with Home Affairs' method: each normal day counts 1.4 calendar days with a 5-day full-time week, up to 7 a week. Rostered shifts count once they're worked."
     },
     "share": {
       "open": "Share my progress",
@@ -1591,7 +1590,11 @@
       "legacyDesc": "If you finish 88 days and lodge by then, the old rule applies.",
       "readGuide": "What changed",
       "closedNote": "A second visa now needs {{days}} days of specified work."
-    }
+    },
+    "fullTimeDaysLabel": "Full-time days per week",
+    "fullTimeDaysDefault": "Default ({{count}} days)",
+    "fullTimeDaysOption_one": "{{count}} day",
+    "fullTimeDaysOption_other": "{{count}} days"
   },
   "about": {
     "hero": {
@@ -2076,21 +2079,21 @@
     },
     "formula": {
       "title": "How visa days are calculated",
-      "subtitle": "Home Affairs doesn't publish an hours-to-days table. Its guidance comes down to three rules, which is what Orary applies to each Monday–Sunday week:",
-      "rule1": "Full-time week: 5 or more days and at least the industry's full-time hours (commonly 38 h) count as all 7 calendar days, weekend included.",
-      "rule2": "Otherwise only the days you actually worked count, and one calendar day never counts as more than one day, however long it was or however many employers you worked for.",
-      "rule3": "Short days count in proportion to a standard day (38 h ÷ 5 = 7.6 h by default): a 3.8 h day is half a day.",
+      "subtitle": "Home Affairs counts calendar days, not shifts: you need as many normal work days as a full-time worker in your role would do in the period. Orary applies it to each Monday–Sunday week:",
+      "rule1": "Each day you work counts as one normal day at most, however long it was or however many employers you worked for. A shorter day counts in proportion to a normal day (7.6 h by default).",
+      "rule2": "Normal days become calendar days, weekend included: with a 5-day full-time week, each one is worth 7 ÷ 5 = 1.4. A full-time week counts all 7.",
+      "rule3": "A week never counts more than 7. If full-time in your role is fewer days (three 12-hour shifts, for example), set it on the job and each day is worth more.",
       "col1": "Your week",
       "col2": "Visa days",
       "ex1Week": "5 days of 8 h (40 h)",
       "ex1Days": "7 days",
       "ex2Week": "4 days of 9 h (36 h)",
-      "ex2Days": "4 days",
+      "ex2Days": "5.6 days",
       "ex3Week": "1 long day of 12 h",
-      "ex3Days": "1 day",
+      "ex3Days": "1.4 days",
       "ex4Week": "3 days of 4 h",
-      "ex4Days": "1.6 days",
-      "note": "Paid public holidays and paid sick leave count; unpaid days off, including weather days, don't. If your industry's full-time week isn't 38 h, set it on the job in Orary. These rules summarise Home Affairs guidance: check immi.homeaffairs.gov.au for your situation."
+      "ex4Days": "2.2 days",
+      "note": "Paid public holidays and paid sick leave count; unpaid days off, including weather days, don't. Set your role's full-time days and normal day on the job in Orary. These rules come from the Home Affairs specified work pages: check immi.homeaffairs.gov.au for your situation."
     },
     "demo": {
       "title": "Try the calculator",
@@ -2104,7 +2107,7 @@
       "milestone176": "179 days: third-year requirement",
       "progress88": "Progress to {{days}} days",
       "progress176": "Progress to 179 days",
-      "hoursPlaceholder": "e.g. 38",
+      "hoursPlaceholder": "e.g. 40",
       "visaDays": "visa day",
       "visaDaysPlural": "visa days",
       "daysLabel": "Days worked that week",

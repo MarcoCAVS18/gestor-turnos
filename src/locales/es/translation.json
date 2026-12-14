@@ -1402,9 +1402,8 @@
     "formLabel": "Working Holiday Visa (88 días)",
     "qualifiesDescription": "Califica para extensión de Working Holiday Visa",
     "regionalWork": "Trabajo en áreas regionales o críticas de Australia",
-    "fullTimeHoursLabel": "Semana completa (horas)",
-    "standardDayHoursLabel": "Jornada estándar (horas)",
-    "thresholdsHint": "Se usan para contar tus días de visa: una semana con 5 días o más y al menos las horas de jornada completa cuenta como 7 días. Si no, cada día trabajado cuenta como máximo una vez, en proporción a una jornada estándar. Déjalo vacío para usar {{fullTime}} h y {{day}} h.",
+    "standardDayHoursLabel": "Jornada normal (horas)",
+    "thresholdsHint": "Cuántos días por semana trabaja alguien a tiempo completo en este puesto y cuánto dura una jornada normal. Cada día trabajado cuenta hasta una jornada normal, y cada jornada vale 7 ÷ días de tiempo completo en días calendario (1,4 con 5 días), hasta 7 por semana. Usá 3 para turnos de 12 horas, como en enfermería. Casual, part-time y a destajo cuentan igual: esto es la referencia del puesto, no tu contrato. Dejalo vacío para usar {{fullTime}} días y {{day}} h.",
     "notSure": "¿No estás seguro si tu trabajo califica?",
     "checkHomeAffairs": "Verificar en Home Affairs",
     "evidenceTooltip": "Hay un recibo cargado para esta semana — tocá para verlo como evidencia",
@@ -1449,7 +1448,7 @@
         "hours": "Con {{hours}} h más esta semana, cuenta como semana completa: +{{gain}} días de visa.",
         "sofar": "Por ahora suma {{days}} días (trabajados y programados)."
       },
-      "footnote": "Estimación con la regla de Orary: 5 días con horas de tiempo completo cuentan como 7. Los turnos programados suman cuando se trabajan."
+      "footnote": "Estimación con el método de Home Affairs: cada jornada normal cuenta 1,4 días calendario con una semana de 5 días, hasta 7 por semana. Los turnos programados suman cuando se trabajan."
     },
     "share": {
       "open": "Compartir mi progreso",
@@ -1526,7 +1525,11 @@
       "legacyDesc": "Si terminás 88 días y presentás hasta esa fecha, rige la regla vieja.",
       "readGuide": "Qué cambió",
       "closedNote": "La segunda visa ahora pide {{days}} días de trabajo especificado."
-    }
+    },
+    "fullTimeDaysLabel": "Días de jornada completa por semana",
+    "fullTimeDaysDefault": "Predeterminado ({{count}} días)",
+    "fullTimeDaysOption_one": "{{count}} día",
+    "fullTimeDaysOption_other": "{{count}} días"
   },
   "about": {
     "hero": {
@@ -2052,21 +2055,21 @@
     },
     "formula": {
       "title": "Cómo se calculan los días de visa",
-      "subtitle": "Home Affairs no publica una tabla de horas a días. Su guía se resume en tres reglas, que son las que Orary aplica a cada semana de lunes a domingo:",
-      "rule1": "Semana completa: 5 días o más y al menos las horas de tiempo completo de la industria (normalmente 38 h) cuentan como los 7 días calendario, fin de semana incluido.",
-      "rule2": "Si no, solo cuentan los días realmente trabajados, y un día calendario nunca vale más de un día, por largo que haya sido o por muchos empleadores que hayas tenido.",
-      "rule3": "Los días cortos cuentan en proporción a una jornada estándar (38 h ÷ 5 = 7,6 h por defecto): un día de 3,8 h es medio día.",
+      "subtitle": "Home Affairs cuenta días calendario, no turnos: necesitás tantas jornadas normales como haría alguien a tiempo completo en tu puesto en ese período. Orary lo aplica a cada semana de lunes a domingo:",
+      "rule1": "Cada día trabajado cuenta como una jornada normal como máximo, por largo que haya sido o por muchos empleadores que hayas tenido. Un día más corto cuenta en proporción a una jornada normal (7,6 h por defecto).",
+      "rule2": "Las jornadas se pasan a días calendario, fin de semana incluido: con una semana completa de 5 días, cada una vale 7 ÷ 5 = 1,4. Una semana completa cuenta los 7.",
+      "rule3": "Una semana nunca cuenta más de 7. Si en tu puesto la jornada completa son menos días (tres turnos de 12 horas, por ejemplo), configuralo en el trabajo y cada día vale más.",
       "col1": "Tu semana",
       "col2": "Días de visa",
       "ex1Week": "5 días de 8 h (40 h)",
       "ex1Days": "7 días",
       "ex2Week": "4 días de 9 h (36 h)",
-      "ex2Days": "4 días",
+      "ex2Days": "5,6 días",
       "ex3Week": "1 día largo de 12 h",
-      "ex3Days": "1 día",
+      "ex3Days": "1,4 días",
       "ex4Week": "3 días de 4 h",
-      "ex4Days": "1,6 días",
-      "note": "Los feriados y las licencias por enfermedad pagas cuentan; los días libres sin goce, incluidos los perdidos por mal clima, no. Si la semana completa de tu industria no es de 38 h, configúrala en el trabajo dentro de Orary. Estas reglas resumen la guía de Home Affairs: confirma tu caso en immi.homeaffairs.gov.au."
+      "ex4Days": "2,2 días",
+      "note": "Los feriados y las licencias por enfermedad pagas cuentan; los días libres sin goce, incluidos los perdidos por mal clima, no. Configurá los días de tiempo completo y la jornada normal de tu puesto en el trabajo dentro de Orary. Estas reglas salen de las páginas de trabajo especificado de Home Affairs: confirmá tu caso en immi.homeaffairs.gov.au."
     },
     "demo": {
       "title": "Probá la calculadora",
@@ -2080,7 +2083,7 @@
       "milestone176": "179 días: requisito del tercer año",
       "progress88": "Progreso hacia {{days}} días",
       "progress176": "Progreso hacia 179 días",
-      "hoursPlaceholder": "ej. 38",
+      "hoursPlaceholder": "ej. 40",
       "visaDays": "día de visa",
       "visaDaysPlural": "días de visa",
       "daysLabel": "Días trabajados esa semana",

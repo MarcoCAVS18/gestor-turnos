@@ -310,7 +310,7 @@ const HOWTO_JSON_LD = JSON.stringify({
     {
       '@type': 'HowToStep',
       name: 'Count each week',
-      text: 'A full-time week (5 or more days at the industry full-time hours, commonly 38) counts as 7 visa days, weekend included. Otherwise each day worked counts once at most, in proportion to a standard day (7.6 hours by default). A long day never counts as two.',
+      text: 'Home Affairs counts calendar days, not shifts. Each day worked counts as one normal day at most (a long day never counts as two; a short day counts in proportion to a normal day, 7.6 hours by default). With a 5-day full-time week each normal day is worth 7 ÷ 5 = 1.4 calendar days, weekend included, up to 7 a week. Casual and part-time work count the same way, it just takes longer.',
       position: 3,
     },
     {

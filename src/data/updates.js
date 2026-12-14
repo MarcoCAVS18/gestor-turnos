@@ -30,6 +30,20 @@ export const RECENT_UPDATES = [
     },
   },
   {
+    id: 'visa-days-calendar',
+    date: '2026-12-14',
+    title: {
+      en: 'Visa days counted like Home Affairs',
+      es: 'Días de visa contados como Home Affairs',
+      fr: 'Jours de visa comptés comme Home Affairs',
+    },
+    description: {
+      en: 'Each normal day you work now counts 1.4 calendar days (weekend included), up to 7 a week, so part-time and casual work add up properly. Set full-time days and the normal day on each job.',
+      es: 'Cada jornada normal que trabajás ahora cuenta 1,4 días calendario (fin de semana incluido), hasta 7 por semana, así el part-time y el casual suman bien. Configurá los días de tiempo completo y la jornada normal en cada trabajo.',
+      fr: 'Chaque journée normale travaillée compte maintenant 1,4 jour calendaire (week-end inclus), jusqu’à 7 par semaine : le temps partiel et l’occasionnel comptent enfin correctement. Règle les jours à temps plein et la journée normale sur chaque emploi.',
+    },
+  },
+  {
     id: 'calendar-desktop',
     date: '2026-12-14',
     title: {
