@@ -2392,7 +2392,8 @@
       "confirm": "Envoi à {{count}} utilisateurs ({{optedOut}} désabonnés ignorés). Action irréversible.",
       "confirmSend": "Envoyer à {{count}}",
       "testSent": "{{count}} e-mail(s) de test envoyé(s) à {{email}}.",
-      "sent": "Envoyé à {{sent}} utilisateurs sur {{total}}. Échecs : {{failed}}. Désabonnés ignorés : {{optedOut}}."
+      "sent": "Envoyé à {{sent}} utilisateurs sur {{total}}. Échecs : {{failed}}. Désabonnés ignorés : {{optedOut}}.",
+      "byLanguage": "Par langue : EN {{en}} · ES {{es}} · FR {{fr}} · non défini {{unknown}} (reçoit l’anglais)"
     }
   },
   "notifications": {

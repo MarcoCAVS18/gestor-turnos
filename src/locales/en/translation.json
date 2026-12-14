@@ -2392,7 +2392,8 @@
       "confirm": "This goes to {{count}} users ({{optedOut}} unsubscribed are skipped). It can’t be undone.",
       "confirmSend": "Send to {{count}}",
       "testSent": "{{count}} test email(s) sent to {{email}}.",
-      "sent": "Sent to {{sent}} of {{total}} users. Failed: {{failed}}. Unsubscribed and skipped: {{optedOut}}."
+      "sent": "Sent to {{sent}} of {{total}} users. Failed: {{failed}}. Unsubscribed and skipped: {{optedOut}}.",
+      "byLanguage": "By language: EN {{en}} · ES {{es}} · FR {{fr}} · not set {{unknown}} (gets English)"
     }
   },
   "notifications": {

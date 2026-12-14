@@ -20,6 +20,17 @@ import { doc, setDoc, getDoc, updateDoc } from 'firebase/firestore';
 import { uploadProfilePhoto, deleteProfilePhoto, getDefaultProfilePhoto } from '../services/profilePhotoService';
 import { hasProfanity } from '../utils/profanityFilter';
 import logger from '../utils/logger';
+import i18n from '../i18n';
+import { toSupportedLanguage } from '../utils/language';
+
+// Settings for a new user doc. language = what i18next detected (browser or
+// the language picked on the landing), so emails go out in it from day one.
+const initialSettings = () => ({
+  defaultDiscount: 15,
+  currency: '$',
+  primaryColor: '#EC4899',
+  language: toSupportedLanguage(i18n.language),
+});
 
 // Create context
 const AuthContext = createContext();
@@ -53,11 +64,7 @@ export const AuthProvider = ({ children }) => {
         email,
         displayName,
         createdAt: new Date(),
-        settings: {
-          defaultDiscount: 15,
-          currency: '$',
-          primaryColor: '#EC4899'
-        }
+        settings: initialSettings()
       });
 
       // Branded verification email (Cloud Function + Resend). Not awaited: a
@@ -127,11 +134,7 @@ export const AuthProvider = ({ children }) => {
           displayName: result.user.displayName || 'User',
           createdAt: new Date(),
           signupMethod: 'google',
-          settings: {
-            defaultDiscount: 15,
-            currency: '$',
-            primaryColor: '#EC4899'
-          }
+          settings: initialSettings()
         });
       }
       return result.user;
@@ -148,11 +151,7 @@ export const AuthProvider = ({ children }) => {
           displayName: result.user.displayName || 'User',
           createdAt: new Date(),
           signupMethod: 'google',
-          settings: {
-            defaultDiscount: 15,
-            currency: '$',
-            primaryColor: '#EC4899'
-          }
+          settings: initialSettings()
         });
       }
 
@@ -442,11 +441,7 @@ export const AuthProvider = ({ children }) => {
             displayName: result.user.displayName || 'User',
             createdAt: new Date(),
             signupMethod: 'google',
-            settings: {
-              defaultDiscount: 15,
-              currency: '$',
-              primaryColor: '#EC4899'
-            }
+            settings: initialSettings()
           });
         }
       })

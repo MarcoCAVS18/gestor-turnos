@@ -867,7 +867,13 @@ async function getAnnouncementRecipients() {
     seen.add(email);
     recipients.push({ uid: d.id, email, displayName: u.displayName || '', language: u.settings?.language });
   });
-  return { recipients, optedOut };
+  // Which version each recipient will get (no stored language = English).
+  const byLanguage = { en: 0, es: 0, fr: 0, unknown: 0 };
+  recipients.forEach((r) => {
+    if (!r.language) byLanguage.unknown += 1;
+    else byLanguage[announcements.pickLang(r.language)] += 1;
+  });
+  return { recipients, optedOut, byLanguage };
 }
 
 exports.adminSendAnnouncement = functions
@@ -921,8 +927,8 @@ exports.adminSendAnnouncement = functions
       return { mode, sent: emails.length, to: email };
     }
 
-    const { recipients, optedOut } = await getAnnouncementRecipients();
-    if (mode === 'count') return { mode, recipients: recipients.length, optedOut };
+    const { recipients, optedOut, byLanguage } = await getAnnouncementRecipients();
+    if (mode === 'count') return { mode, recipients: recipients.length, optedOut, byLanguage };
 
     const logRef = db.collection('announcements').doc();
     const BATCH_SIZE = 100;

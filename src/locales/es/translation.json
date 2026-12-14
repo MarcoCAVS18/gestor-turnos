@@ -2392,7 +2392,8 @@
       "confirm": "Se envía a {{count}} usuarios (se saltean {{optedOut}} dados de baja). No se puede deshacer.",
       "confirmSend": "Enviar a {{count}}",
       "testSent": "{{count}} email(s) de prueba enviados a {{email}}.",
-      "sent": "Enviado a {{sent}} de {{total}} usuarios. Fallidos: {{failed}}. Dados de baja (salteados): {{optedOut}}."
+      "sent": "Enviado a {{sent}} de {{total}} usuarios. Fallidos: {{failed}}. Dados de baja (salteados): {{optedOut}}.",
+      "byLanguage": "Por idioma: EN {{en}} · ES {{es}} · FR {{fr}} · sin idioma {{unknown}} (recibe inglés)"
     }
   },
   "notifications": {

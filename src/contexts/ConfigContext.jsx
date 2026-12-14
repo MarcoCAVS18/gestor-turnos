@@ -8,6 +8,7 @@ import { generateColorVariations } from '../utils/colorUtils';
 import { DELIVERY_PLATFORMS_AUSTRALIA } from '../constants/delivery';
 import { isCountrySupported } from '../services/holidayService';
 import logger from '../utils/logger';
+import { toSupportedLanguage } from '../utils/language';
 import i18n from '../i18n';
 
 const ConfigContext = createContext();
@@ -74,10 +75,10 @@ export const ConfigProvider = ({ children }) => {
       if (currentUser) {
         try {
           setLoading(true);
-          const settings = await firebaseService.ensureUserDocument(currentUser);
+          const settings = await firebaseService.ensureUserDocument(currentUser, toSupportedLanguage(i18n.language));
           if (settings) {
             setPrimaryColor(settings.primaryColor);
-            const lang = settings.language || 'en';
+            const lang = toSupportedLanguage(settings.language);
             setLanguage(lang);
             i18n.changeLanguage(lang);
             setDefaultDiscount(settings.defaultDiscount);

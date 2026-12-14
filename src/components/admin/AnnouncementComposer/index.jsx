@@ -3,7 +3,8 @@
 // through the adminSendAnnouncement Cloud Function (Resend). Flow:
 //   1. write (or load a template)   2. send a test to yourself
 //   3. "Send to everyone" asks how many users will get it   4. confirm
-// English is required; empty es/fr fall back to English server-side.
+// Each user gets their own language (settings.language); English is required
+// and empty es/fr fall back to it server-side.
 
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -168,6 +169,11 @@ const AnnouncementComposer = () => {
           <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 flex flex-col sm:flex-row sm:items-center gap-3">
             <p className="flex-1 text-sm text-amber-800 dark:text-amber-200">
               {t('admin.announce.confirm', { count: pendingCount.recipients, optedOut: pendingCount.optedOut })}
+              {pendingCount.byLanguage && (
+                <span className="block mt-1 text-xs opacity-80">
+                  {t('admin.announce.byLanguage', pendingCount.byLanguage)}
+                </span>
+              )}
             </p>
             <div className="flex gap-2 shrink-0">
               <button

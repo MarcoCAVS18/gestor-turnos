@@ -91,7 +91,10 @@ const createIncrementalSubscription = (query, stateSetter, errorCallback, sortCo
 // USER & SETTINGS
 // ============================================================================
 
-export const ensureUserDocument = async (user) => {
+// detectedLanguage: the browser language i18next picked (en/es/fr). Saved as
+// settings.language when the user doc has none, so the app and announcement
+// emails use the user's real language instead of defaulting to English.
+export const ensureUserDocument = async (user, detectedLanguage = 'en') => {
   if (!user) return null;
 
   const userDocRef = getUserDocRef(user.uid);
@@ -99,7 +102,7 @@ export const ensureUserDocument = async (user) => {
 
   const defaultSettings = {
     primaryColor: '#EC4899',
-    language: 'en',
+    language: detectedLanguage,
     defaultDiscount: 15,
     taxesPerWork: {},
     weeklyHoursGoal: null,
@@ -128,6 +131,10 @@ export const ensureUserDocument = async (user) => {
 
   if (userDocSnapshot.exists()) {
     const userData = userDocSnapshot.data();
+    if (!userData.settings?.language) {
+      // Best effort: a failed backfill must not block loading the settings.
+      await updateDoc(userDocRef, { 'settings.language': detectedLanguage }).catch(() => {});
+    }
     return { ...defaultSettings, ...(userData.settings || {}) };
   } else {
     const defaultUserData = {
