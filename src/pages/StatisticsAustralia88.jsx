@@ -17,6 +17,7 @@ import Australia88FinishLine from '../components/australia88/Australia88FinishLi
 import Australia88WeeklyChart from '../components/australia88/Australia88WeeklyChart';
 import Australia88MonthlyChart from '../components/australia88/Australia88MonthlyChart';
 import Australia88LearnMore from '../components/australia88/Australia88LearnMore';
+import SpecifiedWorkWarning from '../components/australia88/SpecifiedWorkWarning';
 
 const StatisticsAustralia88 = () => {
   const { t } = useTranslation();
@@ -39,6 +40,7 @@ const StatisticsAustralia88 = () => {
           subtitle={t('australia88.stats.pageSubtitle')}
         />
 
+        <SpecifiedWorkWarning />
         <Australia88ProgressSummary />
 
         <Australia88FinishLine />

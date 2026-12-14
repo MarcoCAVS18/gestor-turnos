@@ -127,6 +127,7 @@ export const ensureUserDocument = async (user, detectedLanguage = 'en') => {
     australia88Year2StartDate: null,
     australia88SecondVisaRule: 'new',
     emailAnnouncements: true,
+    australia88Subclass: null,
   };
 
   if (userDocSnapshot.exists()) {
@@ -173,6 +174,7 @@ export const savePreferences = async (userUid, preferences) => {
     australia88Year2StartDate: 'settings.australia88Year2StartDate',
     australia88SecondVisaRule: 'settings.australia88SecondVisaRule',
     emailAnnouncements: 'settings.emailAnnouncements',
+    australia88Subclass: 'settings.australia88Subclass',
   };
 
   for (const key in preferences) {
@@ -305,8 +307,9 @@ export const addJob = async (userUid, newJob, isDelivery = false) => {
     if (newJob.australia88Eligible !== undefined) {
       jobData.australia88Eligible = newJob.australia88Eligible;
     }
-    // Optional per-job visa thresholds (industries differ); null = defaults
-    ['australia88FullTimeDays', 'australia88StandardDayHours'].forEach((key) => {
+    // Optional per-job visa settings: thresholds (null = defaults), and the
+    // postcode + industry used for the specified-work check (F-3)
+    ['australia88FullTimeDays', 'australia88StandardDayHours', 'australia88Postcode', 'australia88Industry'].forEach((key) => {
       if (newJob[key] !== undefined) jobData[key] = newJob[key];
     });
   }

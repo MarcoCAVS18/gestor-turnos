@@ -1529,7 +1529,48 @@
     "fullTimeDaysLabel": "Jours à temps plein par semaine",
     "fullTimeDaysDefault": "Par défaut ({{count}} jours)",
     "fullTimeDaysOption_one": "{{count}} jour",
-    "fullTimeDaysOption_other": "{{count}} jours"
+    "fullTimeDaysOption_other": "{{count}} jours",
+    "subclass": {
+      "label": "Votre visa",
+      "desc417": "Working Holiday",
+      "desc462": "Work and Holiday",
+      "hint": "Vérifiez votre notification d'octroi de visa. Elle détermine les codes postaux qui comptent pour chaque emploi."
+    },
+    "check": {
+      "postcodeLabel": "Code postal du travail",
+      "industryLabel": "Type de travail",
+      "industryPlaceholder": "Choisir…",
+      "industries": {
+        "plantAnimal": "Travail agricole (plantes et animaux)",
+        "construction": "Construction",
+        "tourism": "Tourisme et hôtellerie-restauration",
+        "fishing": "Pêche et perliculture",
+        "treeFarming": "Sylviculture et abattage",
+        "mining": "Mines",
+        "bushfireRecovery": "Reconstruction après incendies",
+        "disasterRecovery": "Reconstruction après inondation, cyclone ou tempête",
+        "covidHealth": "Travail de santé critique COVID-19"
+      },
+      "incomplete": "Ajoutez le code postal et le type de travail pour vérifier si cet emploi compte.",
+      "counts": "Compte pour le {{subclass}} : {{areas}}.",
+      "notCounts": "Ne compte pas pour le {{subclass}} à ce code postal. Ce travail compte seulement en : {{areas}}.",
+      "anywhere": "Compte pour le {{subclass}} partout en Australie.",
+      "industryNotFor": "Ce type de travail ne compte pas pour le {{subclass}}.",
+      "areas": {
+        "remote": "Australie isolée et très isolée",
+        "northern": "Australie du Nord",
+        "regional": "Australie régionale",
+        "bushfire": "zones déclarées après incendies",
+        "disaster": "zones déclarées après catastrophes naturelles"
+      },
+      "source": "Tables de codes postaux de Home Affairs, vérifiées le {{date}}. Confirmez sur immi.homeaffairs.gov.au.",
+      "warningTitle_one": "{{count}} emploi pourrait ne pas compter pour votre visa",
+      "warningTitle_other": "{{count}} emplois pourraient ne pas compter pour votre visa",
+      "warningText": "Selon le code postal et le type de travail, {{jobs}} ne correspond pas aux tables de Home Affairs. Ses jours restent dans votre total : vérifiez avant de compter dessus.",
+      "missingText_one": "Ajoutez le code postal et le type de travail à {{jobs}} pour que Orary vérifie qu’il compte.",
+      "missingText_other": "Ajoutez le code postal et le type de travail à {{jobs}} pour que Orary vérifie qu’ils comptent.",
+      "reviewJobs": "Revoir les emplois"
+    }
   },
   "about": {
     "hero": {

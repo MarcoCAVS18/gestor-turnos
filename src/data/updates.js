@@ -30,6 +30,20 @@ export const RECENT_UPDATES = [
     },
   },
   {
+    id: 'postcode-check',
+    date: '2026-12-14',
+    title: {
+      en: 'Does this job count for your visa?',
+      es: '¿Este trabajo cuenta para tu visa?',
+      fr: 'Cet emploi compte-t-il pour ton visa ?',
+    },
+    description: {
+      en: 'Add the postcode and type of work to a job and Orary checks it against the Home Affairs tables for your 417 or 462.',
+      es: 'Agregá el postcode y el tipo de trabajo a un trabajo y Orary lo compara con las tablas de Home Affairs para tu 417 o 462.',
+      fr: 'Ajoute le code postal et le type de travail à un emploi et Orary le vérifie avec les tables de Home Affairs pour ton 417 ou 462.',
+    },
+  },
+  {
     id: 'visa-days-calendar',
     date: '2026-12-14',
     title: {
@@ -186,19 +200,6 @@ export const RECENT_UPDATES = [
 ];
 
 export const UPCOMING_UPDATES = [
-  {
-    id: 'postcode-check',
-    title: {
-      en: 'Eligible postcode check',
-      es: 'Chequeo de código postal elegible',
-      fr: 'Vérification du code postal éligible',
-    },
-    description: {
-      en: 'Know if a job counts for your 417 or 462 before you start, from its postcode.',
-      es: 'Sabé si un trabajo cuenta para tu 417 o 462 antes de empezar, por su código postal.',
-      fr: 'Sache si un emploi compte pour ton 417 ou 462 avant de commencer, grâce à son code postal.',
-    },
-  },
   {
     id: 'visa-dossier',
     title: {

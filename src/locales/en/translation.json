@@ -1594,7 +1594,48 @@
     "fullTimeDaysLabel": "Full-time days per week",
     "fullTimeDaysDefault": "Default ({{count}} days)",
     "fullTimeDaysOption_one": "{{count}} day",
-    "fullTimeDaysOption_other": "{{count}} days"
+    "fullTimeDaysOption_other": "{{count}} days",
+    "subclass": {
+      "label": "Your visa",
+      "desc417": "Working Holiday",
+      "desc462": "Work and Holiday",
+      "hint": "Check your visa grant notice. It decides which postcodes count for each job."
+    },
+    "check": {
+      "postcodeLabel": "Work postcode",
+      "industryLabel": "Type of work",
+      "industryPlaceholder": "Choose…",
+      "industries": {
+        "plantAnimal": "Farm work (plants and animals)",
+        "construction": "Construction",
+        "tourism": "Tourism and hospitality",
+        "fishing": "Fishing and pearling",
+        "treeFarming": "Tree farming and felling",
+        "mining": "Mining",
+        "bushfireRecovery": "Bushfire recovery",
+        "disasterRecovery": "Flood, cyclone or storm recovery",
+        "covidHealth": "Critical COVID-19 health work"
+      },
+      "incomplete": "Add the postcode and type of work to check if this job counts.",
+      "counts": "Counts for the {{subclass}}: {{areas}}.",
+      "notCounts": "Doesn't count for the {{subclass}} at this postcode. This work only counts in: {{areas}}.",
+      "anywhere": "Counts for the {{subclass}} anywhere in Australia.",
+      "industryNotFor": "This type of work doesn't count for the {{subclass}}.",
+      "areas": {
+        "remote": "Remote and Very Remote Australia",
+        "northern": "Northern Australia",
+        "regional": "regional Australia",
+        "bushfire": "bushfire declared areas",
+        "disaster": "natural disaster declared areas"
+      },
+      "source": "Home Affairs postcode tables, checked {{date}}. Confirm on immi.homeaffairs.gov.au.",
+      "warningTitle_one": "{{count}} job may not count for your visa",
+      "warningTitle_other": "{{count}} jobs may not count for your visa",
+      "warningText": "By postcode and type of work, {{jobs}} doesn't match the Home Affairs tables. Its days still show in your total: check before relying on them.",
+      "missingText_one": "Add the postcode and type of work to {{jobs}} so Orary can check it counts.",
+      "missingText_other": "Add the postcode and type of work to {{jobs}} so Orary can check they count.",
+      "reviewJobs": "Review jobs"
+    }
   },
   "about": {
     "hero": {

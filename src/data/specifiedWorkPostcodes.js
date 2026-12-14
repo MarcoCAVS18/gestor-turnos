@@ -110,6 +110,14 @@ export const INDUSTRY_AREAS = {
   },
 };
 
+// Industries in the order shown in the job form (most common first).
+export const INDUSTRIES = [
+  'plantAnimal', 'construction', 'tourism', 'fishing', 'treeFarming', 'mining',
+  'bushfireRecovery', 'disasterRecovery', 'covidHealth',
+];
+
+export const SUBCLASSES = ['417', '462'];
+
 // ── Lookup ───────────────────────────────────────────────────────────────────
 
 const parseList = (list) =>
@@ -152,4 +160,25 @@ export const checkSpecifiedWork = ({ postcode, subclass, industry }) => {
   if (parsePostcode(postcode) === null) return { eligible: null, areas: [] };
   const areas = getPostcodeAreas(postcode).filter((a) => allowed.includes(a));
   return { eligible: areas.length > 0, areas };
+};
+
+/**
+ * Eligible jobs that fail the check or can't be checked yet (F-3).
+ * Without a subclass a job is flagged only when it fails for both 417 and 462.
+ * @returns {{ notCounting: object[], missingData: object[] }}
+ */
+export const getSpecifiedWorkIssues = (works = [], subclass = null) => {
+  const subclasses = subclass ? [subclass] : SUBCLASSES;
+  const notCounting = [];
+  const missingData = [];
+  works
+    .filter((w) => w.type === 'regular' && w.australia88Eligible === true && w.active !== false)
+    .forEach((work) => {
+      const results = subclasses.map((sc) => checkSpecifiedWork({
+        postcode: work.australia88Postcode, subclass: sc, industry: work.australia88Industry,
+      }));
+      if (results.some((r) => r.eligible === null)) missingData.push(work);
+      else if (results.every((r) => r.eligible === false)) notCounting.push(work);
+    });
+  return { notCounting, missingData };
 };

@@ -1529,7 +1529,48 @@
     "fullTimeDaysLabel": "Días de jornada completa por semana",
     "fullTimeDaysDefault": "Predeterminado ({{count}} días)",
     "fullTimeDaysOption_one": "{{count}} día",
-    "fullTimeDaysOption_other": "{{count}} días"
+    "fullTimeDaysOption_other": "{{count}} días",
+    "subclass": {
+      "label": "Tu visa",
+      "desc417": "Working Holiday",
+      "desc462": "Work and Holiday",
+      "hint": "Fijate en la notificación de tu visa. Define qué postcodes cuentan para cada trabajo."
+    },
+    "check": {
+      "postcodeLabel": "Postcode del trabajo",
+      "industryLabel": "Tipo de trabajo",
+      "industryPlaceholder": "Elegí…",
+      "industries": {
+        "plantAnimal": "Trabajo rural (plantas y animales)",
+        "construction": "Construcción",
+        "tourism": "Turismo y hostelería",
+        "fishing": "Pesca y perlas",
+        "treeFarming": "Forestación y tala",
+        "mining": "Minería",
+        "bushfireRecovery": "Recuperación de incendios",
+        "disasterRecovery": "Recuperación de inundaciones, ciclones o tormentas",
+        "covidHealth": "Trabajo sanitario crítico COVID-19"
+      },
+      "incomplete": "Agregá el postcode y el tipo de trabajo para ver si este trabajo cuenta.",
+      "counts": "Cuenta para la {{subclass}}: {{areas}}.",
+      "notCounts": "No cuenta para la {{subclass}} en este postcode. Este trabajo solo cuenta en: {{areas}}.",
+      "anywhere": "Cuenta para la {{subclass}} en cualquier lugar de Australia.",
+      "industryNotFor": "Este tipo de trabajo no cuenta para la {{subclass}}.",
+      "areas": {
+        "remote": "Australia remota y muy remota",
+        "northern": "el norte de Australia",
+        "regional": "la Australia regional",
+        "bushfire": "zonas declaradas por incendios",
+        "disaster": "zonas declaradas por desastres naturales"
+      },
+      "source": "Tablas de postcodes de Home Affairs, revisadas el {{date}}. Confirmá en immi.homeaffairs.gov.au.",
+      "warningTitle_one": "{{count}} trabajo puede no contar para tu visa",
+      "warningTitle_other": "{{count}} trabajos pueden no contar para tu visa",
+      "warningText": "Por postcode y tipo de trabajo, {{jobs}} no coincide con las tablas de Home Affairs. Sus días siguen en tu total: revisalo antes de contar con ellos.",
+      "missingText_one": "Agregá el postcode y el tipo de trabajo a {{jobs}} para que Orary verifique que cuenta.",
+      "missingText_other": "Agregá el postcode y el tipo de trabajo a {{jobs}} para que Orary verifique que cuentan.",
+      "reviewJobs": "Revisar trabajos"
+    }
   },
   "about": {
     "hero": {

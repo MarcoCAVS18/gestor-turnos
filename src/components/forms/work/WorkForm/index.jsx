@@ -18,6 +18,9 @@ import Switch from '../../../ui/Switch';
 import WorkAvatar from '../../../work/WorkAvatar';
 import { formatCurrencyExact } from '../../../../utils/currency';
 import { DEFAULT_FULL_TIME_DAYS, DEFAULT_STANDARD_DAY_HOURS, getWorkVisaThresholds } from '../../../../services/australia88Service';
+import { INDUSTRIES } from '../../../../data/specifiedWorkPostcodes';
+import SpecifiedWorkCheck from '../../../australia88/SpecifiedWorkCheck';
+import VisaSubclassField from '../../../australia88/VisaSubclassField';
 
 const WorkForm = ({
   id,
@@ -28,7 +31,7 @@ const WorkForm = ({
   const { t } = useTranslation();
   const colors = useThemeColors();
   const { holidayCountry } = useConfigContext();
-  const { works } = useApp();
+  const { works, australia88Subclass } = useApp();
   const isAustraliaMode = holidayCountry === 'AU';
   // Creating (not editing) a second-or-later traditional work — the exact
   // moment a "this job has different taxes" question becomes relevant.
@@ -42,6 +45,8 @@ const WorkForm = ({
     australia88Eligible: false,
     australia88FullTimeDays: '',
     australia88StandardDayHours: '',
+    australia88Postcode: '',
+    australia88Industry: '',
     rates: {
       day: '',
       afternoon: '',
@@ -77,6 +82,8 @@ const WorkForm = ({
         australia88FullTimeDays: work.australia88FullTimeDays?.toString()
           || (work.australia88FullTimeHours ? String(getWorkVisaThresholds(work).fullTimeDays) : ''),
         australia88StandardDayHours: work.australia88StandardDayHours?.toString() || '',
+        australia88Postcode: work.australia88Postcode || '',
+        australia88Industry: work.australia88Industry || '',
         rates: {
           day: work.rates?.day?.toString() || '',
           afternoon: work.rates?.afternoon?.toString() || '',
@@ -148,6 +155,8 @@ const WorkForm = ({
       ...formData,
       australia88FullTimeDays: formData.australia88FullTimeDays ? parseInt(formData.australia88FullTimeDays, 10) : null,
       australia88StandardDayHours: parseThreshold(formData.australia88StandardDayHours),
+      australia88Postcode: /^\d{4}$/.test(formData.australia88Postcode.trim()) ? formData.australia88Postcode.trim() : null,
+      australia88Industry: formData.australia88Industry || null,
       baseRate: parseDecimal(formData.baseRate),
       rates: {
         day: parseDecimal(formData.rates.day),
@@ -295,6 +304,45 @@ const WorkForm = ({
               onChange={(v) => handleInputChange('australia88Eligible', v)}
             />
           </div>
+
+          {formData.australia88Eligible && (
+            <div className="mt-3 space-y-3">
+              <FormGrid columns={2}>
+                <FormField>
+                  <label htmlFor="australia88Postcode" className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.check.postcodeLabel')}</label>
+                  <input
+                    id="australia88Postcode"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={4}
+                    autoComplete="postal-code"
+                    value={formData.australia88Postcode}
+                    onChange={(e) => handleInputChange('australia88Postcode', e.target.value.replace(/\D/g, ''))}
+                    placeholder="4870"
+                    className={getInputClasses(isMobile)}
+                    style={{ '--tw-ring-color': colors.primary }}
+                  />
+                </FormField>
+                <FormField>
+                  <label htmlFor="australia88Industry" className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.check.industryLabel')}</label>
+                  <select
+                    id="australia88Industry"
+                    value={formData.australia88Industry}
+                    onChange={(e) => handleInputChange('australia88Industry', e.target.value)}
+                    className={getInputClasses(isMobile)}
+                    style={{ '--tw-ring-color': colors.primary }}
+                  >
+                    <option value="">{t('australia88.check.industryPlaceholder')}</option>
+                    {INDUSTRIES.map((key) => (
+                      <option key={key} value={key}>{t(`australia88.check.industries.${key}`)}</option>
+                    ))}
+                  </select>
+                </FormField>
+              </FormGrid>
+              {!australia88Subclass && <VisaSubclassField />}
+              <SpecifiedWorkCheck postcode={formData.australia88Postcode} industry={formData.australia88Industry} />
+            </div>
+          )}
 
           {formData.australia88Eligible && (
             <Disclosure

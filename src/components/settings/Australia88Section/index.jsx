@@ -13,6 +13,7 @@ import logger from '../../../utils/logger';
 import { toLocalDateKey } from '../../../utils/time';
 import { getYear1TargetDays, YEAR2_TARGET_DAYS } from '../../../services/australia88Service';
 import SecondVisaRuleField from '../../australia88/SecondVisaRuleField';
+import VisaSubclassField from '../../australia88/VisaSubclassField';
 
 // Manual "days before Orary" can't exceed the goal of the year being tracked
 const selectedYearGoal = (year, year1Target) => (year === 2 ? YEAR2_TARGET_DAYS : year1Target);
@@ -191,6 +192,9 @@ const Australia88Section = ({ className }) => {
             );
           })}
         </div>
+
+        {/* 417 or 462: decides which postcodes count for each job (F-3) */}
+        <VisaSubclassField />
 
         {/* Which rule the 2nd-visa goal follows (88 → 120 days from 1 March 2027) */}
         {selectedYear === 1 && <SecondVisaRuleField />}

@@ -68,6 +68,8 @@ export const ConfigProvider = ({ children }) => {
   const [australia88SecondVisaRule, setAustralia88SecondVisaRule] = useState('new');
   // Product news emails (Admin announcements). Opt-out: false = unsubscribed
   const [emailAnnouncements, setEmailAnnouncements] = useState(true);
+  // Working Holiday visa subclass: '417' | '462' | null (not chosen yet)
+  const [australia88Subclass, setAustralia88Subclass] = useState(null);
 
   // Load initial user configuration from Firebase
   useEffect(() => {
@@ -104,6 +106,7 @@ export const ConfigProvider = ({ children }) => {
             setAustralia88Year2StartDate(settings.australia88Year2StartDate ?? null);
             setAustralia88SecondVisaRule(settings.australia88SecondVisaRule ?? 'new');
             setEmailAnnouncements(settings.emailAnnouncements !== false);
+            setAustralia88Subclass(settings.australia88Subclass ?? null);
           }
         } catch (err) {
           logger.error("Error loading user configuration:", err);
@@ -193,6 +196,7 @@ export const ConfigProvider = ({ children }) => {
       australia88Year2StartDate: setAustralia88Year2StartDate,
       australia88SecondVisaRule: setAustralia88SecondVisaRule,
       emailAnnouncements: setEmailAnnouncements,
+      australia88Subclass: setAustralia88Subclass,
     };
 
     const applied = new Map(); // key -> previous value, for rollback
@@ -289,6 +293,7 @@ export const ConfigProvider = ({ children }) => {
     australia88Year2StartDate,
     australia88SecondVisaRule,
     emailAnnouncements,
+    australia88Subclass,
   }), [
     primaryColor, language, defaultDiscount, taxesPerWork, weeklyHoursGoal,
     deliveryEnabled, smokoEnabled, smokoMinutes, dailyReminderEnabled, dailyReminderTime,
@@ -297,6 +302,7 @@ export const ConfigProvider = ({ children }) => {
     useAutoHolidays, australia88VisaYear, australia88ManualDays, australia88Year2StartDate,
     australia88SecondVisaRule,
     emailAnnouncements,
+    australia88Subclass,
   ]);
 
   const value = {
@@ -325,6 +331,7 @@ export const ConfigProvider = ({ children }) => {
     australia88Year2StartDate,
     australia88SecondVisaRule,
     emailAnnouncements,
+    australia88Subclass,
     thematicColors,
     savePreferences,
     requestAustraliaGeodetection,

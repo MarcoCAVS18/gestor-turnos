@@ -1,4 +1,4 @@
-import { getPostcodeAreas, checkSpecifiedWork, parsePostcode } from '../specifiedWorkPostcodes';
+import { getPostcodeAreas, checkSpecifiedWork, parsePostcode, getSpecifiedWorkIssues } from '../specifiedWorkPostcodes';
 
 describe('specified work postcodes (Home Affairs tables, 2026-12-14)', () => {
   test('parses 4-digit postcodes only', () => {
@@ -42,5 +42,28 @@ describe('specified work postcodes (Home Affairs tables, 2026-12-14)', () => {
     expect(checkSpecifiedWork({ postcode: '3000', subclass: 417, industry: 'bushfireRecovery' }).eligible).toBe(false);
     expect(checkSpecifiedWork({ postcode: '2000', subclass: 462, industry: 'covidHealth' }).eligible).toBe(true);
     expect(checkSpecifiedWork({ postcode: '', subclass: 417, industry: 'construction' }).eligible).toBeNull();
+  });
+});
+
+describe('getSpecifiedWorkIssues (visa stats warning)', () => {
+  const job = (id, postcode, industry, extra = {}) => ({ id, name: id, type: 'regular', australia88Eligible: true, australia88Postcode: postcode, australia88Industry: industry, ...extra });
+  const works = [
+    job('cairnsBar', '4870', 'tourism'),           // counts for both
+    job('hobartBoat', '7000', 'fishing'),          // 417 yes, 462 no
+    job('sydneyCafe', '2000', 'tourism'),          // counts for neither
+    job('farm', '', 'plantAnimal'),                // no postcode
+    job('old', '2000', 'tourism', { active: false }),
+    { id: 'cafe', type: 'regular', australia88Eligible: false },
+  ];
+
+  test('with a subclass, flags what fails for it', () => {
+    const r = getSpecifiedWorkIssues(works, '462');
+    expect(r.notCounting.map((w) => w.id)).toEqual(['hobartBoat', 'sydneyCafe']);
+    expect(r.missingData.map((w) => w.id)).toEqual(['farm']);
+  });
+
+  test('without a subclass, only flags what fails for both', () => {
+    const r = getSpecifiedWorkIssues(works, null);
+    expect(r.notCounting.map((w) => w.id)).toEqual(['sydneyCafe']);
   });
 });
