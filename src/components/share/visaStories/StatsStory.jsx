@@ -1,6 +1,6 @@
 // src/components/share/visaStories/StatsStory.jsx
-// "Stats": dark story led by the Orary logo inside layered bursts, then the
-// numbers of the year in a two-column grid.
+// "Stats": dark story led by the user's photo (the Orary logo if they have
+// none) inside layered bursts, then the numbers of the year in a two-column grid.
 
 import React from 'react';
 import { OraryMark } from '../../brand/OraryLogo';
@@ -18,7 +18,7 @@ const Stat = ({ x, y, label, value, color }) => (
   </g>
 );
 
-const StatsStory = ({ stats, t, locale, primary }) => {
+const StatsStory = ({ stats, t, locale, primary, photo }) => {
   const date = formatShortDate(stats.finishDate, locale);
   const cells = [
     { label: t('australia88.share.stats.days'), value: `${formatDays(stats.days, locale)}/${stats.goal}`, color: primary },
@@ -33,6 +33,9 @@ const StatsStory = ({ stats, t, locale, primary }) => {
     <StoryCanvas background={PALETTE.ink} title={t('australia88.share.stats.aria')}>
       <defs>
         <BrandGradient id="stats-badge" color={primary} x1={0} y1={0} x2={1} y2={1} />
+        <clipPath id="stats-photo">
+          <rect x={CX - 196} y={CY - 196} width={392} height={392} rx={76} />
+        </clipPath>
       </defs>
 
       {/* Logo in bursts */}
@@ -42,7 +45,20 @@ const StatsStory = ({ stats, t, locale, primary }) => {
       <path d={starPath(CX, CY, 440, 330, 16)} fill={PALETTE.orange} />
       <path d={starPath(CX, CY, 380, 290, 16, 11)} fill={PALETTE.yellow} />
       <rect x={CX - 220} y={CY - 220} width={440} height={440} rx={96} fill="url(#stats-badge)" />
-      <OraryMark x={CX - 190} y={CY - 205} size={380} color={PALETTE.paper} />
+      {photo ? (
+        // Gradient frame around the photo, cropped to fill the square
+        <image
+          href={photo}
+          x={CX - 196}
+          y={CY - 196}
+          width={392}
+          height={392}
+          preserveAspectRatio="xMidYMid slice"
+          clipPath="url(#stats-photo)"
+        />
+      ) : (
+        <OraryMark x={CX - 190} y={CY - 205} size={380} color={PALETTE.paper} />
+      )}
 
       <text x={CX} y={1040} fontSize={52} fontWeight={800} fill={PALETTE.paper} textAnchor="middle">
         {t('australia88.share.stats.heading', { year: stats.year })}

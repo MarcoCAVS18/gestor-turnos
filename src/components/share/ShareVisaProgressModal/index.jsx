@@ -12,6 +12,9 @@ import Modal from '../../ui/Modal';
 import Button from '../../ui/Button';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useVisaShareStats } from '../../../hooks/useVisaShareStats';
+import { useImageDataUri } from '../../../hooks/useImageDataUri';
+import { useAuth } from '../../../contexts/AuthContext';
+import { getDefaultProfilePhoto } from '../../../services/profilePhotoService';
 import { VISA_STORIES } from '../visaStories';
 import { renderStoryToPng } from '../../../services/share/storyImage';
 import { shareImage, downloadImage } from '../../../services/share/shareImage';
@@ -46,13 +49,16 @@ const ShareVisaProgressModal = ({ isOpen, onClose }) => {
   const { t, i18n } = useTranslation();
   const colors = useThemeColors();
   const stats = useVisaShareStats();
+  // The user's own photo goes in the stories (embedded); the default one is just the logo
+  const { profilePhotoURL } = useAuth();
+  const photo = useImageDataUri(profilePhotoURL && profilePhotoURL !== getDefaultProfilePhoto() ? profilePhotoURL : null);
   const [selectedId, setSelectedId] = useState(VISA_STORIES[0].id);
   const [busy, setBusy] = useState(null); // 'share' | 'download' | null
   const [error, setError] = useState(null);
 
   if (!stats) return null;
 
-  const storyProps = { stats, t, locale: i18n.language, primary: colors.primary };
+  const storyProps = { stats, t, locale: i18n.language, primary: colors.primary, photo };
   const selected = VISA_STORIES.find((s) => s.id === selectedId) || VISA_STORIES[0];
   const filename = `orary-visa-${stats.goal}-${selected.id}.png`;
 
