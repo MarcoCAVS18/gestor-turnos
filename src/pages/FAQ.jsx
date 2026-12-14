@@ -97,7 +97,7 @@ const GENERAL_FAQS = [
 const AUSTRALIA_FAQS = [
   {
     q: 'What is the 88-day rule in Australia?',
-    a: 'Working Holiday Visa holders (subclass 417 and 462) must complete 88 days of specified work in a regional area during their first visa year to apply for a second-year extension. A third year is a separate count: 6 months (179 days) of specified work done during your second visa. First-year days don\'t carry over.',
+    a: 'Working Holiday Visa holders (subclass 417 and 462) must complete specified work in an eligible area during their first visa to apply for a second one: 88 days if they lodge by 28 February 2027, 120 days from 1 March 2027. UK passport holders are exempt. A third year is a separate count: 6 months (179 days) of specified work done during your second visa. First-year days don\'t carry over.',
   },
   {
     q: 'Are the 88 days calendar days or working days?',
@@ -121,15 +121,15 @@ const AUSTRALIA_FAQS = [
   },
   {
     q: 'Subclass 417 vs subclass 462 — what is the difference?',
-    a: "Subclass 417 is for passport holders from the UK, Ireland, Canada, France, Germany, Italy, Netherlands, South Korea, Japan, and others. Subclass 462 is for the USA, China, India, Vietnam, Thailand, Argentina, Chile, and others. Both need 88 days of specified work for a second year and 6 months (179 days, done on the second visa) for a third, but eligible work categories and age limits vary by country.",
+    a: "Subclass 417 is for passport holders from the UK, Ireland, Canada, France, Germany, Italy, Netherlands, South Korea, Japan, and others. Subclass 462 is for the USA, China, India, Vietnam, Thailand, Argentina, Chile, and others. Both need specified work for a second year (88 days if you lodge by 28 February 2027, 120 from 1 March 2027; UK passports are exempt) and 6 months (179 days, done on the second visa) for a third, but eligible work categories and age limits vary by country.",
   },
   {
     q: 'How many days do I need for a third year in Australia?',
-    a: "6 months of specified work, which Home Affairs counts as 179 days, done while you're on your second visa. It's a fresh count: the 88 days from your first year don't add to it. The same counting rules apply.",
+    a: "6 months of specified work, which Home Affairs counts as 179 days, done while you're on your second visa. It's a fresh count: the days from your first year don't add to it. The same counting rules apply.",
   },
   {
     q: 'Are second and third year visas going to a ballot?',
-    a: "It's been announced, not passed. In September 2026 the government said second and third visas would move to a capped ballot (45,000 places for year two, 5,000 for year three). It needs legislation and there's no start date, so for now you apply as usual. You'll still need your 88 days or 6 months to enter the ballot.",
+    a: "Yes. Registration opened on 1 December 2026. From 1 March 2027 you must register, be randomly selected and receive an invitation before applying for a second or third visa, and you then have 12 months to apply. Until 28 February 2027 you can still apply directly if your specified work is done. UK passport holders are exempt. Details in our 2027 guide on the blog.",
   },
   {
     q: 'What is the minimum to earn any visa days at all?',
@@ -137,7 +137,7 @@ const AUSTRALIA_FAQS = [
   },
   {
     q: 'Does Orary automatically track my 88-day progress?',
-    a: "Yes. Orary groups your logged shifts into Monday–Sunday weeks, counts each one with the rules above using your paid hours (unpaid breaks deducted), and accumulates your total. Only shifts you have already worked count, not rostered ones. Your dashboard shows a real-time progress bar toward 88 days (second year) or, once you switch to year two, 179 days (third year). No manual counting needed.",
+    a: "Yes. Orary groups your logged shifts into Monday–Sunday weeks, counts each one with the rules above using your paid hours (unpaid breaks deducted), and accumulates your total. Only shifts you have already worked count, not rostered ones. Your dashboard shows a real-time progress bar toward 120 days (second year; 88 if you choose to lodge by 28 February 2027) or, once you switch to year two, 179 days (third year). No manual counting needed.",
   },
   {
     q: 'Can casual or part-time farm work count toward the 88 days?',
@@ -145,7 +145,7 @@ const AUSTRALIA_FAQS = [
   },
   {
     q: 'What if I do not complete the 88 days before my visa expires?',
-    a: "If your first Working Holiday Visa expires before you reach 88 visa-accredited days, you cannot apply for the standard second-year extension based on regional work. Other visa options may exist depending on your circumstances. Tracking progress from your very first shift helps ensure you meet the requirement before expiry.",
+    a: "If your first Working Holiday Visa expires before you reach the required days (88 if you lodge by 28 February 2027, 120 after that), you cannot apply for the standard second-year extension based on regional work. Other visa options may exist depending on your circumstances. Tracking progress from your very first shift helps ensure you meet the requirement before expiry.",
   },
 ];
 
