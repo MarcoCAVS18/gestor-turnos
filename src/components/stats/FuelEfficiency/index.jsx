@@ -7,11 +7,13 @@ import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Cell,
 } from 'recharts';
-import { formatCurrency } from '../../../utils/currency';
+import { formatCurrency, formatCurrencyPrecise } from '../../../utils/currency';
 import { getShiftFuelExpense } from '../../../utils/deliveryUtils';
 import { getShiftGrossEarnings } from '../../../utils/shiftUtils';
 import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
+import StatTile from '../../ui/StatTile';
+import { useThemeColors } from '../../../hooks/useThemeColors';
 
 // Color coding by fuel / earnings ratio
 const getDotColor = (expenses, earnings) => {
@@ -69,14 +71,19 @@ const CustomTooltip = ({ active, payload }) => {
 
 const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
   const { t } = useTranslation();
+  const colors = useThemeColors();
   const totalExpenses = deliveryStats?.totalExpenses || 0;
-  const totalKilometers = deliveryStats?.totalKilometers || 0;
   const totalEarnings = deliveryStats?.totalEarned || 0;
 
-  const efficiency = totalExpenses > 0 ? totalKilometers / totalExpenses : 0;
+  // Only km ridden on vehicles that burn fuel: bike km would dilute the rate
+  const fuelKm = Object.values(deliveryStats?.statsByVehicle || {})
+    .filter((v) => v.totalExpenses > 0)
+    .reduce((sum, v) => sum + (v.totalKilometers || 0), 0);
+  const costPerKm = fuelKm > 0 ? totalExpenses / fuelKm : null;
   const expensesPercentage = totalEarnings > 0 ? (totalExpenses / totalEarnings) * 100 : 0;
 
-  // Build scatter data from individual delivery shifts.
+  // One dot per shift that had a fuel cost (bike / on-foot shifts would only
+  // pile up on the zero line). Built from individual delivery shifts.
   // Firestore delivery shifts use `baseEarnings` and `fuelExpense` as field names.
   const scatterData = useMemo(() => {
     return (shifts || [])
@@ -88,17 +95,17 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
         date: s.date || '',
         platform: s.platform || '',
       }))
-      .filter(s => s.earnings > 0);
+      .filter(s => s.earnings > 0 && s.expenses > 0);
   }, [shifts]);
 
   const hasChart = scatterData.length >= 2;
 
   return (
-    <Card className={`flex flex-col ${className}`}>
+    <Card className={`flex flex-col gap-4 ${className}`}>
       {/* Header */}
-      <Flex variant="between" className="mb-4">
+      <Flex variant="between">
         <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-          <Fuel size={20} className="text-red-500" />
+          <Fuel size={20} style={{ color: colors.primary }} />
           {t('stats.fuelEfficiency.title')}
         </h3>
         {expensesPercentage > 25 && (
@@ -109,28 +116,21 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
         )}
       </Flex>
 
-      {/* Summary row */}
-      <div className="grid grid-cols-3 gap-2 mb-4">
-        <div className="bg-gray-50 dark:bg-slate-700 rounded-lg p-2 text-center">
-          <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-0.5">{t('stats.fuelEfficiency.totalFuel')}</p>
-          <p className="text-sm font-bold text-red-500">{formatCurrency(totalExpenses)}</p>
-        </div>
-        <div className="bg-gray-50 dark:bg-slate-700 rounded-lg p-2 text-center">
-          <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-0.5">{t('stats.fuelEfficiency.percentEarnings')}</p>
-          <p className="text-sm font-bold text-gray-800 dark:text-gray-100">
-            {expensesPercentage.toFixed(1)}%
-          </p>
-        </div>
-        <div className="bg-gray-50 dark:bg-slate-700 rounded-lg p-2 text-center">
-          <p className="text-[10px] text-gray-500 dark:text-gray-400 mb-0.5">{t('stats.fuelEfficiency.kmPerDollar')}</p>
-          <p className="text-sm font-bold text-gray-800 dark:text-gray-100">
-            {totalExpenses > 0 ? efficiency.toFixed(1) : '—'}
-          </p>
-        </div>
+      {/* KPIs beside the chart on wide screens, above it on mobile */}
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-6">
+      <div className="grid grid-cols-3 lg:grid-cols-1 gap-2 lg:w-56 lg:flex-shrink-0 lg:content-start">
+        <StatTile size="sm" label={t('stats.fuelEfficiency.totalFuel')}>{formatCurrency(totalExpenses)}</StatTile>
+        <StatTile size="sm" label={t('stats.fuelEfficiency.percentEarnings')} color={expensesPercentage > 25 ? '#D97706' : undefined}>
+          {expensesPercentage.toFixed(1)}%
+        </StatTile>
+        <StatTile size="sm" label={t('stats.fuelEfficiency.costPerKm')}>
+          {costPerKm !== null ? formatCurrencyPrecise(costPerKm) : '—'}
+        </StatTile>
       </div>
 
+      <div className="flex-1 min-w-0 flex flex-col gap-2">
       {/* Scatter chart — fixed height so ResponsiveContainer works on mobile/iOS/Android */}
-      <div className="flex-grow" style={{ height: 200 }}>
+      <div style={{ height: 200 }}>
         {!hasChart ? (
           <div className="flex items-center justify-center" style={{ height: 200 }}>
             <p className="text-xs text-gray-400 dark:text-gray-500 text-center leading-relaxed max-w-[180px]">
@@ -146,8 +146,10 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
               <XAxis
                 type="number"
                 dataKey="earnings"
+                domain={[(min) => Math.max(0, Math.floor(min * 0.85)), (max) => Math.ceil(max * 1.05)]}
                 name={t('stats.fuelEfficiency.earnings')}
-                tickFormatter={(v) => `$${v}`}
+                tickFormatter={(v) => `$${Math.round(v)}`}
+                allowDecimals={false}
                 tick={{ fontSize: 10, fill: '#9ca3af' }}
                 label={{
                   value: t('stats.fuelEfficiency.earningsDollar'),
@@ -160,8 +162,10 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
               <YAxis
                 type="number"
                 dataKey="expenses"
+                domain={[(min) => Math.max(0, Math.floor(min * 0.8)), (max) => Math.ceil(max * 1.15)]}
                 name={t('stats.fuelEfficiency.fuel')}
-                tickFormatter={(v) => `$${v}`}
+                tickFormatter={(v) => `$${Math.round(v)}`}
+                allowDecimals={false}
                 tick={{ fontSize: 10, fill: '#9ca3af' }}
                 label={{
                   value: t('stats.fuelEfficiency.fuelDollar'),
@@ -208,6 +212,8 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
           <span className="text-[10px] text-gray-400 dark:text-gray-500">{t('stats.fuelEfficiency.fuelEarnings')}</span>
         </div>
       )}
+      </div>
+      </div>
     </Card>
   );
 };

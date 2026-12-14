@@ -1150,7 +1150,9 @@
         "week": "Esta semana",
         "days90": "90 días",
         "year": "Este año"
-      }
+      },
+      "periodLabel": "Período",
+      "goToShifts": "Ir a turnos"
     },
     "shiftTypes": "Tipos de turno"
   },
@@ -1716,7 +1718,14 @@
       "totalTips": "Total de propinas",
       "netEarnings": "Ganancias netas",
       "mileageDeduction": "Deducción estimada por kilometraje",
-      "mileageDeductionDisclaimer": "Estimación según la tasa oficial por km de tu país. No es asesoría fiscal — confirmá con tu contador."
+      "mileageDeductionDisclaimer": "Estimación según la tasa oficial por km de tu país. No es asesoría fiscal — confirmá con tu contador.",
+      "gross": "Bruto",
+      "inTips": "propinas",
+      "fuel": "combustible",
+      "perHour": "Neto / hora",
+      "perOrder": "Neto / pedido",
+      "shiftsCount_one": "{{count}} turno",
+      "shiftsCount_other": "{{count}} turnos"
     },
     "platformComparison": {
       "title": "Comparación de plataformas",
@@ -1739,7 +1748,11 @@
       "tabEarnings": "Ganancias",
       "tabOrders": "Pedidos",
       "tabPerHour": "Por hora",
-      "tabTips": "Propinas"
+      "tabTips": "Propinas",
+      "sortBy": "Ordenar plataformas por",
+      "shiftsCount_one": "{{count}} turno",
+      "shiftsCount_other": "{{count}} turnos",
+      "top": "Mejor plataforma"
     },
     "vehicleEfficiency": {
       "title": "Eficiencia del vehículo",
@@ -1752,7 +1765,13 @@
         "motorbike": "Moto",
         "car": "Auto",
         "on_foot": "A pie"
-      }
+      },
+      "fuelSpent": "{{amount}} de combustible",
+      "noFuel": "Sin gasto de combustible",
+      "best": "Mejor",
+      "shiftsCount_one": "{{count}} turno",
+      "shiftsCount_other": "{{count}} turnos",
+      "netPerHour": "neto / hora"
     },
     "fuelEfficiency": {
       "title": "Control de combustible",
@@ -1766,7 +1785,8 @@
       "earningsDollar": "Ganancias ($)",
       "fuel": "Combustible",
       "fuelDollar": "Combustible ($)",
-      "fuelEarnings": "combustible/ganancias"
+      "fuelEarnings": "combustible/ganancias",
+      "costPerKm": "Costo / km"
     },
     "deliveryHourlyAnalysis": {
       "title": "Rentabilidad por hora",

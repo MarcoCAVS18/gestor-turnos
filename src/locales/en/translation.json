@@ -1216,7 +1216,9 @@
         "week": "This week",
         "days90": "90 days",
         "year": "This year"
-      }
+      },
+      "periodLabel": "Period",
+      "goToShifts": "Go to shifts"
     }
   },
   "forms": {
@@ -1815,7 +1817,14 @@
       "totalTips": "Total Tips",
       "netEarnings": "Net Earnings",
       "mileageDeduction": "Estimated mileage deduction",
-      "mileageDeductionDisclaimer": "Estimate based on your country's official per-km rate. Not tax advice — confirm with your accountant."
+      "mileageDeductionDisclaimer": "Estimate based on your country's official per-km rate. Not tax advice — confirm with your accountant.",
+      "gross": "Gross",
+      "inTips": "tips",
+      "fuel": "fuel",
+      "perHour": "Net / hour",
+      "perOrder": "Net / order",
+      "shiftsCount_one": "{{count}} shift",
+      "shiftsCount_other": "{{count}} shifts"
     },
     "platformComparison": {
       "title": "Platform Comparison",
@@ -1838,7 +1847,11 @@
       "tabEarnings": "Earnings",
       "tabOrders": "Orders",
       "tabPerHour": "Per hour",
-      "tabTips": "Tips"
+      "tabTips": "Tips",
+      "sortBy": "Sort platforms by",
+      "shiftsCount_one": "{{count}} shift",
+      "shiftsCount_other": "{{count}} shifts",
+      "top": "Top platform"
     },
     "vehicleEfficiency": {
       "title": "Vehicle Efficiency",
@@ -1851,7 +1864,13 @@
         "motorbike": "Motorbike",
         "car": "Car",
         "on_foot": "On foot"
-      }
+      },
+      "fuelSpent": "{{amount}} fuel",
+      "noFuel": "No fuel cost",
+      "best": "Best",
+      "shiftsCount_one": "{{count}} shift",
+      "shiftsCount_other": "{{count}} shifts",
+      "netPerHour": "net / hour"
     },
     "fuelEfficiency": {
       "title": "Fuel Control",
@@ -1865,7 +1884,8 @@
       "earningsDollar": "Earnings ($)",
       "fuel": "Fuel",
       "fuelDollar": "Fuel ($)",
-      "fuelEarnings": "fuel/earnings"
+      "fuelEarnings": "fuel/earnings",
+      "costPerKm": "Cost / km"
     },
     "deliveryHourlyAnalysis": {
       "title": "Hourly Profitability",

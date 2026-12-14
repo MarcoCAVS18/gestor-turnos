@@ -13,6 +13,7 @@ import { getLocaleFromI18n } from '../../../utils/locale';
 import Card from '../../ui/Card';
 import ProgressBar from '../../ui/ProgressBar';
 import AnimatedNumber from '../../ui/AnimatedNumber';
+import StatTile from '../../ui/StatTile';
 
 // Motivational phrases (tap to change), shown once the week is going well
 const MOTIVATIONAL_PHRASES = [
@@ -39,13 +40,6 @@ const weekRangeLabel = (locale, now = new Date()) => {
     ? `${fmt(start, { month: 'short', day: 'numeric' })} – ${end.getDate()}`
     : `${fmt(start, { month: 'short', day: 'numeric' })} – ${fmt(end, { month: 'short', day: 'numeric' })}`;
 };
-
-const Kpi = ({ label, children, color }) => (
-  <div className="flex-1 min-w-0 rounded-xl px-3 py-2.5 bg-gray-50 dark:bg-white/5">
-    <p className="text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</p>
-    <p className="mt-0.5 text-2xl font-bold tabular-nums" style={{ color }}>{children}</p>
-  </div>
-);
 
 const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
   const { t, i18n } = useTranslation();
@@ -82,12 +76,12 @@ const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
       </div>
 
       <div className="flex gap-2">
-        <Kpi label={t('dashboard.thisWeek.earned')} color={colors.primary}>
+        <StatTile className="flex-1" label={t('dashboard.thisWeek.earned')} color={colors.primary}>
           <AnimatedNumber value={earned} format="currency" highlight />
-        </Kpi>
-        <Kpi label={t('dashboard.thisWeek.hours')} color={colors.text}>
+        </StatTile>
+        <StatTile className="flex-1" label={t('dashboard.thisWeek.hours')} color={colors.text}>
           <AnimatedNumber value={hours} format="hours" suffix="h" />
-        </Kpi>
+        </StatTile>
       </div>
 
       <p className="-mt-1 text-sm text-gray-500 dark:text-gray-400">

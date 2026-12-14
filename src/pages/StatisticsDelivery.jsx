@@ -9,14 +9,17 @@
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { Navigate } from 'react-router-dom';
-import { Bike } from 'lucide-react';
+import { Link, Navigate } from 'react-router-dom';
+import { Bike, CalendarSearch, ArrowRight } from 'lucide-react';
 import PageHeader from '../components/layout/PageHeader';
 import { useApp } from '../contexts/AppContext';
 import { useDeliveryContext } from '../contexts/DeliveryContext';
 import { calculateDeliveryStats, getDeliveryPeriodRange } from '../services/calculationService';
 import { getMileageRate } from '../constants/mileageRates';
 import { useThemeColors } from '../hooks/useThemeColors';
+import { getLocaleFromI18n } from '../utils/locale';
+import Card from '../components/ui/Card';
+import SegmentedControl from '../components/ui/SegmentedControl';
 
 import DeliverySummary from '../components/stats/DeliverySummary';
 import PlatformComparison from '../components/stats/PlatformComparison';
@@ -31,9 +34,37 @@ const PERIODS = [
   { id: 'year', labelKey: 'statistics.delivery.periods.year' },
 ];
 
-const StatisticsDelivery = () => {
-  const { t } = useTranslation();
+// "2026-09-16".."2026-12-14" → "16 Sep – 14 Dec" (a single date for today)
+const formatRange = ({ start, end }, locale) => {
+  const toDate = (key) => new Date(`${key}T00:00:00`);
+  const fmt = (key) => toDate(key).toLocaleDateString(locale, { month: 'short', day: 'numeric' });
+  return start === end ? fmt(start) : `${fmt(start)} – ${fmt(end)}`;
+};
+
+const EmptyState = ({ icon: Icon, title, text }) => {
   const colors = useThemeColors();
+  const { t } = useTranslation();
+  return (
+    <Card className="py-10 px-6 text-center flex flex-col items-center gap-3">
+      <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${colors.primary}14`, color: colors.primary }}>
+        <Icon size={26} />
+      </div>
+      {title && <p className="font-semibold text-gray-800 dark:text-gray-100">{title}</p>}
+      <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm">{text}</p>
+      <Link
+        to="/shifts"
+        className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold"
+        style={{ color: colors.primary }}
+      >
+        {t('statistics.delivery.goToShifts')}
+        <ArrowRight size={16} />
+      </Link>
+    </Card>
+  );
+};
+
+const StatisticsDelivery = () => {
+  const { t, i18n } = useTranslation();
   const { deliveryEnabled, holidayCountry } = useApp();
   const { deliveryWork, deliveryShifts } = useDeliveryContext();
 
@@ -66,6 +97,7 @@ const StatisticsDelivery = () => {
 
   const hasAnyShift = (deliveryShifts || []).length > 0;
   const hasPeriodData = periodShifts.length > 0;
+  const rangeLabel = formatRange(range, getLocaleFromI18n(i18n.language));
 
   return (
     <>
@@ -82,47 +114,32 @@ const StatisticsDelivery = () => {
         />
 
         {/* Period selector — single source of the period for the whole page */}
-        <div className="flex flex-wrap gap-2 p-1 bg-gray-100 dark:bg-slate-800 rounded-xl w-fit">
-          {PERIODS.map(({ id, labelKey }) => (
-            <button
-              key={id}
-              onClick={() => setPeriod(id)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                period === id
-                  ? 'bg-white dark:bg-slate-700 shadow text-gray-900 dark:text-white'
-                  : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200'
-              }`}
-              style={period === id ? { color: colors.primary } : undefined}
-            >
-              {t(labelKey)}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          fit
+          ariaLabel={t('statistics.delivery.periodLabel')}
+          value={period}
+          onChange={setPeriod}
+          options={PERIODS.map(({ id, labelKey }) => ({ value: id, label: t(labelKey) }))}
+        />
 
         {!hasAnyShift ? (
-          <div className="bg-white dark:bg-slate-800 rounded-2xl border border-gray-200 dark:border-slate-700 p-10 text-center">
-            <Bike size={32} className="mx-auto mb-3 text-gray-300 dark:text-slate-600" />
-            <p className="text-sm text-gray-500 dark:text-slate-400">{t('statistics.delivery.empty')}</p>
-          </div>
+          <EmptyState icon={Bike} text={t('statistics.delivery.empty')} />
         ) : !hasPeriodData ? (
-          <div className="bg-white dark:bg-slate-800 rounded-2xl border border-gray-200 dark:border-slate-700 p-10 text-center">
-            <p className="text-sm text-gray-500 dark:text-slate-400">{t('statistics.delivery.emptyPeriod')}</p>
-          </div>
+          <EmptyState icon={CalendarSearch} title={rangeLabel} text={t('statistics.delivery.emptyPeriod')} />
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:items-stretch">
-            <div className="flex flex-col gap-6 h-full">
-              <DeliverySummary deliveryStats={deliveryStats} />
-              <div className="flex-grow flex flex-col">
-                <DeliveryHourlyAnalysis shifts={periodShifts} className="h-full" />
-              </div>
-            </div>
-            <div className="flex flex-col gap-6 h-full">
+          <div className="space-y-6">
+            <DeliverySummary deliveryStats={deliveryStats} rangeLabel={rangeLabel} />
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <PlatformComparison deliveryStats={deliveryStats} />
               <VehicleEfficiency vehicleStats={deliveryStats.statsByVehicle} />
-              <div className="flex-grow flex flex-col">
-                <FuelEfficiency deliveryStats={deliveryStats} shifts={periodShifts} className="h-full" />
-              </div>
             </div>
+
+            {deliveryStats.totalExpenses > 0 && (
+              <FuelEfficiency deliveryStats={deliveryStats} shifts={periodShifts} />
+            )}
+
+            <DeliveryHourlyAnalysis shifts={periodShifts} />
           </div>
         )}
       </div>

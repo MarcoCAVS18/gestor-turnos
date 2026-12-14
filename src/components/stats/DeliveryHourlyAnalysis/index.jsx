@@ -146,60 +146,51 @@ const DeliveryHourlyAnalysis = ({ shifts = [], className = "" }) => {
 
   if (!isPremium) {
     return (
-      <Card className={`flex flex-col ${className} relative overflow-hidden`}>
-        {/* Blur overlay — sits above blurred content, below CTA */}
-        <div className="absolute inset-0 backdrop-blur-[3px] bg-white/70 dark:bg-slate-800/70 z-10 rounded-xl pointer-events-none" />
+      <Card className={`flex flex-col gap-4 ${className}`}>
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 flex items-center">
+          <Clock size={20} style={{ color: colors.primary }} className="mr-2" />
+          {t('stats.deliveryHourlyAnalysis.title')}
+        </h3>
 
-        {/* Blurred background preview (non-interactive) */}
-        <div className="opacity-40 pointer-events-none select-none" aria-hidden="true">
-          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 flex items-center mb-4">
-            <Clock size={20} style={{ color: colors.primary }} className="mr-2" />
-            {t('stats.deliveryHourlyAnalysis.title')}
-          </h3>
-          <div className="space-y-4">
-            <div className="bg-gradient-to-r from-gray-50 to-white dark:from-slate-700 dark:to-slate-800 p-4 rounded-lg border border-gray-100 dark:border-gray-700 h-16" />
-            <div className="grid gap-x-[2px] gap-y-1" style={{ gridTemplateColumns: '40px repeat(12, 1fr)' }}>
-              {Array.from({ length: 7 }).map((_, row) => (
-                <React.Fragment key={row}>
-                  <div className="h-6 bg-gray-200 dark:bg-slate-600 rounded-sm" />
-                  {Array.from({ length: 12 }).map((_, col) => (
-                    <div key={col} className="h-6 rounded-sm" style={{ backgroundColor: emptyCell }} />
-                  ))}
-                </React.Fragment>
-              ))}
+        {/* Teaser: a faded heatmap with the unlock pitch on top */}
+        <div className="relative overflow-hidden rounded-xl">
+          <div className="p-3 opacity-60 blur-[2px] pointer-events-none select-none" aria-hidden="true">
+            <div className="grid gap-[3px]" style={{ gridTemplateColumns: 'repeat(24, 1fr)' }}>
+              {Array.from({ length: 7 * 24 }).map((_, i) => {
+                const hour = i % 24;
+                const hot = (hour >= 11 && hour <= 13) || (hour >= 18 && hour <= 21);
+                const level = hot ? 0.25 + ((i * 37) % 60) / 100 : ((i * 13) % 7 === 0 ? 0.15 : 0);
+                return (
+                  <div
+                    key={i}
+                    className="h-5 sm:h-4 rounded-[3px]"
+                    style={{ backgroundColor: level ? `${colors.primary}${Math.round(level * 255).toString(16).padStart(2, '0')}` : emptyCell }}
+                  />
+                );
+              })}
             </div>
           </div>
-        </div>
 
-        {/* Premium CTA — centred on top of blur */}
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 px-6 text-center">
-          <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
-            style={{ background: `linear-gradient(135deg, ${PREMIUM_COLORS.gold}33, ${PREMIUM_COLORS.gold}66)` }}
-          >
-            <Crown size={32} style={{ color: PREMIUM_COLORS.gold }} />
-          </div>
-
-          <div>
-            <p className="text-base font-bold text-gray-800 dark:text-gray-100 mb-1">
-              {t('stats.deliveryHourlyAnalysis.title')}
-            </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+          <div className="absolute inset-0 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 px-4 text-center sm:text-left bg-white/60 dark:bg-slate-800/60">
+            <div
+              className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
+              style={{ backgroundColor: PREMIUM_COLORS.lighter }}
+            >
+              <Crown size={24} style={{ color: PREMIUM_COLORS.gold }} />
+            </div>
+            <p className="text-sm text-gray-700 dark:text-gray-200 max-w-xs leading-relaxed">
               {t('stats.deliveryHourlyAnalysis.premiumDesc')}
             </p>
+            <button
+              type="button"
+              onClick={() => navigate('/premium')}
+              className="flex items-center gap-2 px-4 min-h-[40px] rounded-full text-sm font-semibold shadow-sm transition-transform active:scale-95 flex-shrink-0"
+              style={{ background: `linear-gradient(135deg, ${PREMIUM_COLORS.gold}, #f59e0b)`, color: '#1a1100' }}
+            >
+              <Crown size={15} />
+              {t('stats.deliveryHourlyAnalysis.unlockPremium')}
+            </button>
           </div>
-
-          <button
-            onClick={() => navigate('/premium')}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold shadow-md transition-transform hover:scale-105 active:scale-95"
-            style={{
-              background: `linear-gradient(135deg, ${PREMIUM_COLORS.gold}, #f59e0b)`,
-              color: '#1a1100',
-            }}
-          >
-            <Crown size={15} />
-            {t('stats.deliveryHourlyAnalysis.unlockPremium')}
-          </button>
         </div>
       </Card>
     );

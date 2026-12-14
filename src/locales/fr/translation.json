@@ -1150,7 +1150,9 @@
         "week": "Cette semaine",
         "days90": "90 jours",
         "year": "Cette année"
-      }
+      },
+      "periodLabel": "Période",
+      "goToShifts": "Voir les quarts"
     },
     "shiftTypes": "Types de quart"
   },
@@ -1716,7 +1718,14 @@
       "totalTips": "Total des pourboires",
       "netEarnings": "Gains nets",
       "mileageDeduction": "Déduction kilométrique estimée",
-      "mileageDeductionDisclaimer": "Estimation basée sur le taux officiel par km de votre pays. Ceci n'est pas un conseil fiscal — vérifiez avec votre comptable."
+      "mileageDeductionDisclaimer": "Estimation basée sur le taux officiel par km de votre pays. Ceci n'est pas un conseil fiscal — vérifiez avec votre comptable.",
+      "gross": "Brut",
+      "inTips": "pourboires",
+      "fuel": "carburant",
+      "perHour": "Net / heure",
+      "perOrder": "Net / commande",
+      "shiftsCount_one": "{{count}} quart",
+      "shiftsCount_other": "{{count}} quarts"
     },
     "platformComparison": {
       "title": "Comparaison des plateformes",
@@ -1739,7 +1748,11 @@
       "tabEarnings": "Gains",
       "tabOrders": "Commandes",
       "tabPerHour": "Par heure",
-      "tabTips": "Pourboires"
+      "tabTips": "Pourboires",
+      "sortBy": "Trier les plateformes par",
+      "shiftsCount_one": "{{count}} quart",
+      "shiftsCount_other": "{{count}} quarts",
+      "top": "Meilleure plateforme"
     },
     "vehicleEfficiency": {
       "title": "Efficacité du véhicule",
@@ -1752,7 +1765,13 @@
         "motorbike": "Moto",
         "car": "Voiture",
         "on_foot": "À pied"
-      }
+      },
+      "fuelSpent": "{{amount}} de carburant",
+      "noFuel": "Aucun frais de carburant",
+      "best": "Meilleur",
+      "shiftsCount_one": "{{count}} quart",
+      "shiftsCount_other": "{{count}} quarts",
+      "netPerHour": "net / heure"
     },
     "fuelEfficiency": {
       "title": "Contrôle carburant",
@@ -1766,7 +1785,8 @@
       "earningsDollar": "Gains ($)",
       "fuel": "Carburant",
       "fuelDollar": "Carburant ($)",
-      "fuelEarnings": "carburant/gains"
+      "fuelEarnings": "carburant/gains",
+      "costPerKm": "Coût / km"
     },
     "deliveryHourlyAnalysis": {
       "title": "Rentabilité horaire",
