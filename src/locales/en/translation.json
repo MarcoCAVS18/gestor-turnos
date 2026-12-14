@@ -678,7 +678,8 @@
         "step3Title": "Tap \"Install\" to confirm",
         "step3Desc": "Orary will appear on your home screen and in your app drawer."
       }
-    }
+    },
+    "groups": {}
   },
   "auth": {
     "login": {
@@ -1346,7 +1347,12 @@
       "moreOptions": "More options",
       "moreOptionsHint": "Notes, repeat on several days",
       "paid": "{{time}} paid",
-      "breakDeducted": "−{{n}} min break"
+      "breakDeducted": "−{{n}} min break",
+      "worked": "{{time}} worked",
+      "deliveryDetails": "Orders, km and fuel",
+      "deliveryDetailsHint": "For your stats per order and per km",
+      "orders": "Orders",
+      "fuel": "Fuel"
     }
   },
   "modals": {

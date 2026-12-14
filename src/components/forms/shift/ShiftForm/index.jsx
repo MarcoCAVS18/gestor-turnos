@@ -2,25 +2,20 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Calendar, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { hapticMedium, hapticError } from '../../../../services/native/haptics';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import { useApp } from '../../../../contexts/AppContext';
-import { calculateShiftHours, toLocalDateKey, addDaysToDateKey, createSafeDate } from '../../../../utils/time';
-import { getLocaleFromI18n } from '../../../../utils/locale';
+import { calculateShiftHours, toLocalDateKey, addDaysToDateKey } from '../../../../utils/time';
 import { getSuggestedShiftTimes } from '../../../../utils/shiftUtils';
 import BaseForm, { FormSection, FormLabel, FormError, getInputClasses } from '../../base/BaseForm';
 import ChipGroup from '../../fields/ChipGroup';
+import JobPicker from '../../fields/JobPicker';
+import DateChipsField from '../../fields/DateChipsField';
+import SectionLabel from '../../fields/SectionLabel';
 import TimeRangeField from '../../fields/TimeRangeField';
 import Disclosure from '../../../ui/Disclosure';
 import BulkShiftOptions from '../BulkShiftOptions';
-
-const OTHER_DATE = '__other';
-const MAX_JOB_CHIPS = 8; // beyond this a <select> scans better than chips
-
-const SectionLabel = ({ children }) => (
-  <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{children}</p>
-);
 
 const ShiftForm = ({
   id,
@@ -36,11 +31,9 @@ const ShiftForm = ({
   initialDate,
   onSummaryChange,
 }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const colors = useThemeColors();
   const { smokoEnabled, smokoMinutes, shifts = [], calculatePayment } = useApp();
-  const [showDateInput, setShowDateInput] = useState(false);
-  const dateInputRef = useRef(null);
 
   const [initialFormData, setInitialFormData] = useState(null);
   const [formData, setFormData] = useState({
@@ -270,35 +263,6 @@ const ShiftForm = ({
 
   // Archived jobs are hidden from the picker, except the one this shift already uses
   const selectableWorks = works.filter(w => w.active !== false || w.id === formData.workId || w.id === shift?.workId);
-  const traditionalWorks = selectableWorks.filter(w => w.type !== 'delivery');
-  const deliveryWork = selectableWorks.filter(w => w.type === 'delivery');
-
-  // ── Quick picks ─────────────────────────────────────────────────────────
-  const todayKey = toLocalDateKey();
-  const quickDates = [
-    { value: addDaysToDateKey(todayKey, -1), label: t('forms.fields.yesterday') },
-    { value: todayKey, label: t('forms.fields.today') },
-    { value: addDaysToDateKey(todayKey, 1), label: t('forms.fields.tomorrow') },
-  ];
-  const isQuickDate = quickDates.some((d) => d.value === formData.startDate);
-  const otherDateLabel = formData.startDate && !isQuickDate
-    ? createSafeDate(formData.startDate).toLocaleDateString(getLocaleFromI18n(i18n.language), { weekday: 'short', day: 'numeric', month: 'short' })
-    : t('forms.fields.pickDate');
-  const dateOptions = [...quickDates, { value: OTHER_DATE, label: otherDateLabel, icon: Calendar }];
-
-  const pickDate = (value) => {
-    if (value === OTHER_DATE) {
-      setShowDateInput(true);
-      requestAnimationFrame(() => {
-        const el = dateInputRef.current;
-        el?.focus();
-        try { el?.showPicker?.(); } catch { /* not supported */ }
-      });
-      return;
-    }
-    setShowDateInput(false);
-    handleInputChange('startDate', value);
-  };
 
   const breakValues = [0, 15, 30, 45, 60];
   const currentBreak = formData.hadBreak ? Number(formData.breakMinutes) || 0 : 0;
@@ -311,8 +275,6 @@ const ShiftForm = ({
     setFormData((prev) => ({ ...prev, hadBreak: m > 0, breakMinutes: m > 0 ? m : prev.breakMinutes }));
   };
 
-  const jobOptions = selectableWorks.map((w) => ({ value: w.id, label: w.name, color: w.color || w.avatarColor || colors.primary }));
-
   return (
     <BaseForm
       id={id}
@@ -322,57 +284,27 @@ const ShiftForm = ({
       {/* Job */}
       <FormSection>
         <SectionLabel>{t('forms.fields.job')}</SectionLabel>
-        {jobOptions.length <= MAX_JOB_CHIPS ? (
-          <ChipGroup
-            options={jobOptions}
-            value={formData.workId}
-            onChange={(v) => handleInputChange('workId', v)}
-            ariaLabel={t('forms.fields.job')}
-          />
-        ) : (
-          <select
-            value={formData.workId}
-            onChange={(e) => handleInputChange('workId', e.target.value)}
-            className={getInputClasses(isMobile, errors.workId)}
-            style={{ '--tw-ring-color': colors.primary }}
-            aria-label={t('forms.fields.job')}
-            required
-          >
-            <option value="">{t('forms.shift.selectWork')}</option>
-            {traditionalWorks.length > 0 && (
-              <optgroup label={t('forms.shift.traditionalWorks')}>
-                {traditionalWorks.map(work => <option key={work.id} value={work.id}>{work.name}</option>)}
-              </optgroup>
-            )}
-            {deliveryWork.length > 0 && (
-              <optgroup label={t('forms.shift.deliveryWorks')}>
-                {deliveryWork.map(work => <option key={work.id} value={work.id}>{work.name}</option>)}
-              </optgroup>
-            )}
-          </select>
-        )}
+        <JobPicker
+          works={selectableWorks}
+          value={formData.workId}
+          onChange={(v) => handleInputChange('workId', v)}
+          error={errors.workId}
+          isMobile={isMobile}
+          ariaLabel={t('forms.fields.job')}
+        />
         <FormError error={errors.workId} />
       </FormSection>
 
       {/* Date */}
       <FormSection>
         <SectionLabel>{t('forms.fields.date')}</SectionLabel>
-        <ChipGroup
-          options={dateOptions}
-          value={isQuickDate && !showDateInput ? formData.startDate : OTHER_DATE}
-          onChange={pickDate}
-          ariaLabel={t('forms.fields.date')}
-        />
-        <input
-          ref={dateInputRef}
-          type="date"
+        <DateChipsField
           value={formData.startDate}
-          onChange={(e) => handleInputChange('startDate', e.target.value)}
-          className={`${getInputClasses(isMobile, errors.startDate)} mt-2 ${showDateInput ? '' : 'sr-only'}`}
-          style={{ '--tw-ring-color': colors.primary }}
-          aria-label={t('forms.shift.startDate')}
-          tabIndex={showDateInput ? 0 : -1}
-          required
+          onChange={(v) => handleInputChange('startDate', v)}
+          error={errors.startDate}
+          isMobile={isMobile}
+          ariaLabel={t('forms.fields.date')}
+          inputLabel={t('forms.shift.startDate')}
         />
         <FormError error={errors.startDate} />
       </FormSection>

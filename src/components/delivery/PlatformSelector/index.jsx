@@ -1,37 +1,45 @@
 // src/components/delivery/PlatformSelector/index.jsx
+// Delivery platform as chips with each platform's colour (a <select> if the
+// user has many). The stored value is the platform name.
 
 import { useTranslation } from 'react-i18next';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useApp } from '../../../contexts/AppContext';
+import ChipGroup from '../../forms/fields/ChipGroup';
+import SectionLabel from '../../forms/fields/SectionLabel';
+import { getInputClasses } from '../../forms/base/BaseForm';
 
-const PlatformSelector = ({ selectedPlatform, onPlatformSelect }) => {
+const MAX_CHIPS = 8;
+
+const PlatformSelector = ({ selectedPlatform, onPlatformSelect, error, isMobile }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
-  const { deliveryPlatforms, defaultDeliveryPlatform } = useApp();
-
-  // Get the default platform name for placeholder
-  const defaultPlatform = deliveryPlatforms.find(p => p.id === defaultDeliveryPlatform);
+  const { deliveryPlatforms } = useApp();
+  const label = t('forms.work.delivery.platform');
 
   return (
-    <div className="space-y-3">
-      <h3 className="text-sm font-medium text-gray-700">{t('forms.work.delivery.platform')}</h3>
-      <select
-        value={selectedPlatform || ''}
-        onChange={(e) => onPlatformSelect(e.target.value)}
-        className="w-full p-3 border border-gray-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:border-transparent bg-white"
-        style={{
-          '--tw-ring-color': colors.primary
-        }}
-      >
-        <option value="">
-          {defaultPlatform ? t('forms.work.delivery.selectPlatformWithDefault', { defaultPlatform: defaultPlatform.name }) : t('forms.work.delivery.selectPlatform')}
-        </option>
-        {deliveryPlatforms.map(platform => (
-          <option key={platform.id} value={platform.name}>
-            {platform.name}
-          </option>
-        ))}
-      </select>
+    <div>
+      <SectionLabel>{label}</SectionLabel>
+      {deliveryPlatforms.length <= MAX_CHIPS ? (
+        <ChipGroup
+          options={deliveryPlatforms.map((p) => ({ value: p.name, label: p.name, color: p.color }))}
+          value={selectedPlatform}
+          onChange={onPlatformSelect}
+          ariaLabel={label}
+        />
+      ) : (
+        <select
+          value={selectedPlatform || ''}
+          onChange={(e) => onPlatformSelect(e.target.value)}
+          className={getInputClasses(isMobile, error)}
+          style={{ '--tw-ring-color': colors.primary }}
+          aria-label={label}
+        >
+          <option value="">{t('forms.work.delivery.selectPlatform')}</option>
+          {deliveryPlatforms.map((p) => <option key={p.id} value={p.name}>{p.name}</option>)}
+        </select>
+      )}
+      {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
     </div>
   );
 };

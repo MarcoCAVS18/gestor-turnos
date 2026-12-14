@@ -570,7 +570,8 @@
       "minutesBefore_30": "30 minutes avant",
       "remindMe": "Me rappeler",
       "title": "Rappels de quarts"
-    }
+    },
+    "groups": {}
   },
   "deliveryVehicle": {
     "helpText": "Sélectionnez votre véhicule principal pour calculer les frais de carburant"
@@ -1281,7 +1282,12 @@
       "moreOptions": "Plus d'options",
       "moreOptionsHint": "Notes, répéter sur plusieurs jours",
       "paid": "{{time}} payées",
-      "breakDeducted": "−{{n}} min de pause"
+      "breakDeducted": "−{{n}} min de pause",
+      "worked": "{{time}} travaillées",
+      "deliveryDetails": "Commandes, km et carburant",
+      "deliveryDetailsHint": "Pour vos statistiques par commande et par km",
+      "orders": "Commandes",
+      "fuel": "Carburant"
     }
   },
   "modals": {

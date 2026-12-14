@@ -1,11 +1,12 @@
 // src/components/forms/fields/MoneyInput.jsx
 // Amount field with the currency in front and the unit after ("$ 30.13 /h"),
 // decimal keypad on phones. size="lg" for the main figure of a form.
+// prefix={null} and inputMode="numeric" make it a plain count field (orders, km).
 
 import React from 'react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 
-const MoneyInput = ({ id, label, value, onChange, suffix, error, size = 'md', placeholder = '0.00', required = false }) => {
+const MoneyInput = ({ id, label, value, onChange, prefix = '$', suffix, error, size = 'md', placeholder = '0.00', required = false, inputMode = 'decimal' }) => {
   const colors = useThemeColors();
   const lg = size === 'lg';
 
@@ -20,11 +21,11 @@ const MoneyInput = ({ id, label, value, onChange, suffix, error, size = 'md', pl
         } ${error ? 'border-red-400' : 'border-gray-200 dark:border-slate-700'}`}
         style={{ '--tw-ring-color': colors.primary }}
       >
-        <span className={`text-gray-400 ${lg ? 'text-xl' : 'text-sm'}`}>$</span>
+        {prefix && <span className={`text-gray-400 ${lg ? 'text-xl' : 'text-sm'}`}>{prefix}</span>}
         <input
           id={id}
           type="text"
-          inputMode="decimal"
+          inputMode={inputMode}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}

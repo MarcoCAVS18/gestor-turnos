@@ -223,7 +223,7 @@ const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
       saveText={getSaveText()}
       isSaveDisabled={shift ? !isFormDirty : false}
       variant="sheet"
-      footerSummary={formType === 'traditional' ? <ShiftSummary summary={summary} /> : null}
+      footerSummary={<ShiftSummary summary={summary} />}
     >
       {formType === 'delivery' ? (
         <DeliveryShiftForm
@@ -236,6 +236,7 @@ const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
           onDirtyChange={setIsFormDirty}
           isMobile={isMobile}
           initialDate={initialDate}
+          onSummaryChange={setSummary}
         />
       ) : (
         <ShiftForm

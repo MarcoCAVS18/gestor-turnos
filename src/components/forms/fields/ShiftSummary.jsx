@@ -1,6 +1,8 @@
 // src/components/forms/fields/ShiftSummary.jsx
 // What the shift adds up to, next to the save button: paid time and an
 // estimate of the pay (the same calculation the app uses everywhere).
+// summary: { paidMinutes, breakMinutes, earnings, exact? } — exact (delivery: the
+// amounts were typed in) drops the "≈" and says "worked" instead of "paid".
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,11 +23,11 @@ const ShiftSummary = ({ summary }) => {
   return (
     <div className="flex items-baseline gap-2 flex-wrap" aria-live="polite">
       <span className="text-base font-bold text-gray-900 dark:text-gray-100 tabular-nums">
-        {t('forms.fields.paid', { time: formatMinutes(summary.paidMinutes) })}
+        {t(summary.exact ? 'forms.fields.worked' : 'forms.fields.paid', { time: formatMinutes(summary.paidMinutes) })}
       </span>
       {summary.earnings > 0 && (
         <span className="text-base font-bold tabular-nums" style={{ color: colors.primary }}>
-          ≈ {formatCurrencyExact(summary.earnings)}
+          {summary.exact ? '' : '≈ '}{formatCurrencyExact(summary.earnings)}
         </span>
       )}
       {summary.breakMinutes > 0 && (

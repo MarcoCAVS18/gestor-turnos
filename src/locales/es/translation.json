@@ -570,7 +570,8 @@
       "minutesBefore_30": "30 minutos antes",
       "remindMe": "Recordarme",
       "title": "Recordatorios de turnos"
-    }
+    },
+    "groups": {}
   },
   "deliveryVehicle": {
     "helpText": "Selecciona tu vehículo principal para calcular los gastos de combustible"
@@ -1281,7 +1282,12 @@
       "moreOptions": "Más opciones",
       "moreOptionsHint": "Notas, repetir en varios días",
       "paid": "{{time}} pagadas",
-      "breakDeducted": "−{{n}} min de descanso"
+      "breakDeducted": "−{{n}} min de descanso",
+      "worked": "{{time}} trabajadas",
+      "deliveryDetails": "Pedidos, km y combustible",
+      "deliveryDetailsHint": "Para tus estadísticas por pedido y por km",
+      "orders": "Pedidos",
+      "fuel": "Combustible"
     }
   },
   "modals": {

@@ -2,11 +2,20 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Truck, Calendar, Clock, DollarSign, Package, Navigation, Fuel, Heart } from 'lucide-react';
+
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import { vehicleNeedsFuel } from '../../../../utils/deliveryUtils';
-import { toLocalDateKey } from '../../../../utils/time';
-import BaseForm, { FormSection, FormGrid, FormField, FormLabel, FormError, getInputClasses } from '../../base/BaseForm';
+import { toLocalDateKey, calculateShiftHours } from '../../../../utils/time';
+import BaseForm, { FormSection, FormError, getInputClasses } from '../../base/BaseForm';
+import JobPicker from '../../fields/JobPicker';
+import DateChipsField from '../../fields/DateChipsField';
+import SectionLabel from '../../fields/SectionLabel';
+import TimeRangeField from '../../fields/TimeRangeField';
+import MoneyInput from '../../fields/MoneyInput';
+import Disclosure from '../../../ui/Disclosure';
+
+// Text inputs (decimal keypad) may come with a comma: "12,50"
+const toNumber = (v) => parseFloat(String(v ?? '').replace(',', '.')) || 0;
 
 const DeliveryShiftForm = ({
   id,
@@ -17,7 +26,8 @@ const DeliveryShiftForm = ({
   onWorkChange,
   onDirtyChange,
   isMobile = false,
-  initialDate
+  initialDate,
+  onSummaryChange,
 }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -80,7 +90,7 @@ const DeliveryShiftForm = ({
     } else {
       const dateStr = initialDate instanceof Date
         ? toLocalDateKey(initialDate)
-        : initialDate;
+        : (initialDate || toLocalDateKey());
       initialData = {
         workId: workId || '',
         startDate: dateStr,
@@ -121,7 +131,7 @@ const DeliveryShiftForm = ({
     } else if (formData.startTime && formData.startTime === formData.endTime) {
       newErrors.endTime = t('forms.shift.validation.sameAsStart');
     }
-    if (!formData.baseEarnings || parseFloat(formData.baseEarnings) <= 0) {
+    if (!formData.baseEarnings || toNumber(formData.baseEarnings) <= 0) {
       newErrors.baseEarnings = t('shifts.errors.earningsRequired');
     }
 
@@ -134,11 +144,11 @@ const DeliveryShiftForm = ({
     if (validateForm()) {
       const dataToSubmit = {
         ...formData,
-        baseEarnings: parseFloat(formData.baseEarnings) || 0,
-        tips: parseFloat(formData.tips) || 0,
-        orderCount: parseInt(formData.orderCount) || 0,
-        kilometers: parseFloat(formData.kilometers) || 0,
-        fuelExpense: showFuel ? (parseFloat(formData.fuelExpense) || 0) : 0
+        baseEarnings: toNumber(formData.baseEarnings),
+        tips: toNumber(formData.tips),
+        orderCount: parseInt(formData.orderCount, 10) || 0,
+        kilometers: toNumber(formData.kilometers),
+        fuelExpense: showFuel ? toNumber(formData.fuelExpense) : 0
       };
       onSubmit(dataToSubmit);
     }
@@ -155,10 +165,23 @@ const DeliveryShiftForm = ({
     }
   }, [errors, onWorkChange]);
 
+  // Footer summary: time worked and what the shift made (base + tips − fuel)
+  useEffect(() => {
+    if (!onSummaryChange) return;
+    const { startTime, endTime } = formData;
+    if (!formData.workId || !startTime || !endTime || startTime === endTime) { onSummaryChange(null); return; }
+    const num = (v) => parseFloat(String(v).replace(',', '.')) || 0;
+    onSummaryChange({
+      paidMinutes: Math.round(calculateShiftHours(startTime, endTime) * 60),
+      breakMinutes: 0,
+      earnings: num(formData.baseEarnings) + num(formData.tips) - (showFuel ? num(formData.fuelExpense) : 0),
+      exact: true,
+    });
+  }, [formData, showFuel, onSummaryChange]);
+
   // Archived jobs are hidden from the picker, except the one this shift already uses
   const selectableWorks = works.filter(w => w.active !== false || w.id === formData.workId || w.id === shift?.workId);
-  const traditionalWorks = selectableWorks.filter(w => w.type !== 'delivery');
-  const deliveryWork = selectableWorks.filter(w => w.type === 'delivery');
+  const hasDetails = Boolean(shift && (shift.orderCount || shift.kilometers || shift.fuelExpense));
 
   return (
     <BaseForm
@@ -166,167 +189,119 @@ const DeliveryShiftForm = ({
       onSubmit={handleSubmit}
       isMobile={isMobile}
     >
+      {/* Job */}
       <FormSection>
-        <FormLabel icon={Truck}>{t('shifts.work')}</FormLabel>
-        <select
+        <SectionLabel>{t('forms.fields.job')}</SectionLabel>
+        <JobPicker
+          works={selectableWorks}
           value={formData.workId}
-          onChange={(e) => handleInputChange('workId', e.target.value)}
-          className={getInputClasses(isMobile, errors.workId)}
-          style={{ '--tw-ring-color': colors.primary }}
-          required
-        >
-          <option value="">{t('shifts.selectWork')}</option>
-
-          {deliveryWork.length > 0 && (
-            <optgroup label={t('shifts.deliveryWorksGroup')}>
-              {deliveryWork.map(work => (
-                <option key={work.id} value={work.id}>
-                  {work.name} {work.vehicle ? `(${work.vehicle})` : ''}
-                </option>
-              ))}
-            </optgroup>
-          )}
-
-          {traditionalWorks.length > 0 && (
-            <optgroup label={t('shifts.traditionalWorksGroup')}>
-              {traditionalWorks.map(work => (
-                <option key={work.id} value={work.id}>
-                  {work.name}
-                </option>
-              ))}
-            </optgroup>
-          )}
-        </select>
+          onChange={(v) => handleInputChange('workId', v)}
+          error={errors.workId}
+          isMobile={isMobile}
+          ariaLabel={t('forms.fields.job')}
+        />
         <FormError error={errors.workId} />
       </FormSection>
 
+      {/* Date */}
       <FormSection>
-        <FormLabel icon={Calendar}>{t('shifts.date')}</FormLabel>
-        <input
-          type="date"
+        <SectionLabel>{t('forms.fields.date')}</SectionLabel>
+        <DateChipsField
           value={formData.startDate}
-          onChange={(e) => handleInputChange('startDate', e.target.value)}
-          className={getInputClasses(isMobile, errors.startDate)}
-          style={{ '--tw-ring-color': colors.primary }}
-          required
+          onChange={(v) => handleInputChange('startDate', v)}
+          error={errors.startDate}
+          isMobile={isMobile}
+          ariaLabel={t('forms.fields.date')}
+          inputLabel={t('shifts.date')}
         />
         <FormError error={errors.startDate} />
       </FormSection>
 
-      <FormGrid columns={2}>
-        <FormField>
-          <FormLabel icon={Clock}>{t('shifts.startTime')}</FormLabel>
-          <input
-            type="time"
-            value={formData.startTime}
-            onChange={(e) => handleInputChange('startTime', e.target.value)}
-            className={getInputClasses(isMobile, errors.startTime)}
-            style={{ '--tw-ring-color': colors.primary }}
-            required
-          />
-          <FormError error={errors.startTime} />
-        </FormField>
-
-        <FormField>
-          <FormLabel icon={Clock}>{t('shifts.endTime')}</FormLabel>
-          <input
-            type="time"
-            value={formData.endTime}
-            onChange={(e) => handleInputChange('endTime', e.target.value)}
-            className={getInputClasses(isMobile, errors.endTime)}
-            style={{ '--tw-ring-color': colors.primary }}
-            required
-          />
-          <FormError error={errors.endTime} />
-        </FormField>
-      </FormGrid>
-
-      <FormGrid columns={2}>
-        <FormField>
-          <FormLabel icon={DollarSign}>{t('shifts.earningsWithoutTips')}</FormLabel>
-          <input
-            type="number"
-            step="0.01"
-            value={formData.baseEarnings}
-            onChange={(e) => handleInputChange('baseEarnings', e.target.value)}
-            className={getInputClasses(isMobile, errors.baseEarnings)}
-            style={{ '--tw-ring-color': colors.primary }}
-            placeholder="0.00"
-            required
-          />
-          <FormError error={errors.baseEarnings} />
-        </FormField>
-
-        <FormField>
-          <FormLabel icon={Heart}>{t('shifts.tips')}</FormLabel>
-          <input
-            type="number"
-            step="0.01"
-            value={formData.tips}
-            onChange={(e) => handleInputChange('tips', e.target.value)}
-            className={getInputClasses(isMobile)}
-            style={{ '--tw-ring-color': colors.primary }}
-            placeholder="0.00"
-          />
-        </FormField>
-      </FormGrid>
-
-      <FormGrid columns={2}>
-        <FormField>
-          <FormLabel icon={Package}>{t('shifts.orderCount')}</FormLabel>
-          <input
-            type="number"
-            value={formData.orderCount}
-            onChange={(e) => handleInputChange('orderCount', e.target.value)}
-            className={getInputClasses(isMobile)}
-            style={{ '--tw-ring-color': colors.primary }}
-            placeholder="0"
-            min="0"
-          />
-        </FormField>
-
-        <FormField>
-          <FormLabel icon={Navigation}>{t('shifts.kilometers')}</FormLabel>
-          <input
-            type="number"
-            step="0.1"
-            value={formData.kilometers}
-            onChange={(e) => handleInputChange('kilometers', e.target.value)}
-            className={getInputClasses(isMobile)}
-            style={{ '--tw-ring-color': colors.primary }}
-            placeholder="0.0"
-            min="0"
-          />
-        </FormField>
-      </FormGrid>
-
-      {showFuel && (
-        <FormSection>
-          <FormLabel icon={Fuel}>{t('shifts.fuelExpenses')}</FormLabel>
-          <input
-            type="number"
-            step="0.01"
-            value={formData.fuelExpense}
-            onChange={(e) => handleInputChange('fuelExpense', e.target.value)}
-            className={getInputClasses(isMobile)}
-            style={{ '--tw-ring-color': colors.primary }}
-            placeholder="0.00"
-            min="0"
-          />
-        </FormSection>
-      )}
-
+      {/* Times */}
       <FormSection>
-        <FormLabel>{t('shifts.notesOptional')}</FormLabel>
+        <TimeRangeField
+          idPrefix={id || 'delivery-shift'}
+          start={formData.startTime}
+          end={formData.endTime}
+          onStartChange={(v) => handleInputChange('startTime', v)}
+          onEndChange={(v) => handleInputChange('endTime', v)}
+          startError={errors.startTime}
+          endError={errors.endTime}
+        />
+      </FormSection>
+
+      {/* What it made: the main figures */}
+      <div className="grid grid-cols-2 gap-3">
+        <MoneyInput
+          id={`${id}-base`}
+          label={t('shifts.earningsWithoutTips')}
+          value={formData.baseEarnings}
+          onChange={(v) => handleInputChange('baseEarnings', v)}
+          error={errors.baseEarnings}
+          size="lg"
+          required
+        />
+        <MoneyInput
+          id={`${id}-tips`}
+          label={t('shifts.tips')}
+          value={formData.tips}
+          onChange={(v) => handleInputChange('tips', v)}
+          size="lg"
+        />
+      </div>
+
+      {/* Orders, km and fuel: for the stats, optional */}
+      <Disclosure
+        label={t('forms.fields.deliveryDetails')}
+        hint={t('forms.fields.deliveryDetailsHint')}
+        defaultOpen={hasDetails}
+        className="border-t border-gray-100 dark:border-slate-800 pt-1"
+      >
+        <div className={`grid gap-3 ${showFuel ? 'grid-cols-3' : 'grid-cols-2'}`}>
+          <MoneyInput
+            id={`${id}-orders`}
+            label={t('forms.fields.orders')}
+            value={formData.orderCount}
+            onChange={(v) => handleInputChange('orderCount', v.replace(/[^0-9]/g, ''))}
+            prefix={null}
+            inputMode="numeric"
+            placeholder="0"
+          />
+          <MoneyInput
+            id={`${id}-km`}
+            label="Km"
+            value={formData.kilometers}
+            onChange={(v) => handleInputChange('kilometers', v)}
+            prefix={null}
+            placeholder="0.0"
+          />
+          {showFuel && (
+            <MoneyInput
+              id={`${id}-fuel`}
+              label={t('forms.fields.fuel')}
+              value={formData.fuelExpense}
+              onChange={(v) => handleInputChange('fuelExpense', v)}
+            />
+          )}
+        </div>
+      </Disclosure>
+
+      {/* Notes */}
+      <Disclosure
+        label={t('shifts.notesOptional')}
+        defaultOpen={Boolean(shift?.notes)}
+        className="border-t border-gray-100 dark:border-slate-800 pt-1"
+      >
         <textarea
           value={formData.notes}
           onChange={(e) => handleInputChange('notes', e.target.value)}
           className={`${getInputClasses(isMobile)} resize-none border-gray-300`}
           style={{ '--tw-ring-color': colors.primary }}
-          rows={isMobile ? "3" : "2"}
+          rows={2}
           placeholder={t('shifts.notesPlaceholder')}
+          aria-label={t('shifts.notesOptional')}
         />
-      </FormSection>
+      </Disclosure>
     </BaseForm>
   );
 };
