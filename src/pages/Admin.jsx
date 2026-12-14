@@ -1,5 +1,6 @@
 // src/pages/Admin.jsx
-// Admin-only panel: usage/cost dashboard + comment moderation + user list.
+// Admin-only panel: usage/cost dashboard + announcement emails + comment
+// moderation + user list.
 // Gated by the `admin` custom claim (useAuth().isAdmin); firestore.rules enforce
 // the data access server-side. Non-admins are redirected away.
 
@@ -18,6 +19,7 @@ import logger from '../utils/logger';
 import { useAuth } from '../contexts/AuthContext';
 import PageHeader from '../components/layout/PageHeader';
 import ConfirmActionModal from '../components/modals/ConfirmActionModal';
+import AnnouncementComposer from '../components/admin/AnnouncementComposer';
 import {
   getUsageStats,
   getSubscriptionMetrics,
@@ -256,6 +258,9 @@ const Admin = () => {
           <StatCard label={t('admin.metrics.churn')} value={pct(churn)} accent="#F43F5E" />
         </div>
       </section>
+
+      {/* ── Announcement email to all users ─────────────────────────────── */}
+      <AnnouncementComposer />
 
       {/* ── Comment moderation ─────────────────────────────────────────── */}
       <section className="space-y-3">

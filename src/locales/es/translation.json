@@ -817,7 +817,9 @@
       "title": "Notificaciones",
       "dailyReminder": "Recordatorio diario de turnos",
       "dailyReminderDesc": "Un aviso diario para registrar tus turnos y mantener tus ganancias al día.",
-      "time": "Hora del recordatorio"
+      "time": "Hora del recordatorio",
+      "emailNews": "Novedades por email",
+      "emailNewsDesc": "Cambios importantes, como las reglas de la visa, y funciones nuevas. Pocos emails al año."
     },
     "smoko": {
       "title": "Smoko (Descansos)",
@@ -2369,6 +2371,28 @@
       "confirmGrant": "¿Dar acceso Premium a {{name}}? Esto no afecta Stripe ni genera ningún cobro.",
       "confirmRevoke": "¿Quitar el acceso Premium a {{name}}? Esto no afecta Stripe.",
       "actionError": "Algo salió mal. Intentá de nuevo."
+    },
+    "announce": {
+      "title": "Email a todos los usuarios",
+      "note": "Se envía con Resend desde noreply@orary.app. Cada email tiene un botón para darse de baja y los usuarios pueden desactivarlo en Ajustes → Notificaciones.",
+      "loadTemplate": "Cargar una plantilla…",
+      "fallback": "Si dejás este idioma vacío, estos usuarios reciben la versión en inglés.",
+      "fields": {
+        "subject": "Asunto",
+        "title": "Título",
+        "body": "Mensaje",
+        "ctaLabel": "Texto del botón",
+        "ctaUrl": "Link del botón (solo orary.app)"
+      },
+      "formatHint": "Línea en blanco = párrafo nuevo. **texto** = negrita.",
+      "sendTest": "Enviarme una prueba",
+      "sendAll": "Enviar a todos…",
+      "sending": "Enviando…",
+      "cancel": "Cancelar",
+      "confirm": "Se envía a {{count}} usuarios (se saltean {{optedOut}} dados de baja). No se puede deshacer.",
+      "confirmSend": "Enviar a {{count}}",
+      "testSent": "{{count}} email(s) de prueba enviados a {{email}}.",
+      "sent": "Enviado a {{sent}} de {{total}} usuarios. Fallidos: {{failed}}. Dados de baja (salteados): {{optedOut}}."
     }
   },
   "notifications": {

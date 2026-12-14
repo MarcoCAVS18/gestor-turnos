@@ -9,6 +9,7 @@ const { getAuth } = require('firebase-admin/auth');
 const { getFirestore, Timestamp, FieldValue, FieldPath } = require('firebase-admin/firestore');
 const { getStorage } = require('firebase-admin/storage');
 const emailService = require('./emailService');
+const announcements = require('./announcements');
 const {
   idOf,
   getExpiryMillis,
@@ -757,15 +758,13 @@ exports.createBillingPortalSession = functions.https.onRequest((req, res) => {
  */
 const RECENT_LOGIN_WINDOW_SECONDS = 30 * 60; // 30 minutes
 
-exports.adminSetPremiumStatus = functions.https.onCall(async (data, context) => {
+// Admin claim + a sign-in from the last 30 minutes. Defense in depth: even if
+// the client-side re-auth gate were bypassed, auth_time is set by Firebase Auth
+// at login/reauthentication and cannot be forged by the client.
+function assertRecentAdmin(context) {
   if (!context.auth || context.auth.token.admin !== true) {
     throw new functions.https.HttpsError('permission-denied', 'Admin access required.');
   }
-
-  // Defense in depth: even if the client-side re-auth gate were bypassed,
-  // the ID token itself must be backed by a sign-in from the last 30 minutes
-  // (auth_time is set by Firebase Auth at login/reauthentication and cannot
-  // be forged by the client) before this sensitive action is allowed.
   const authAgeSeconds = Date.now() / 1000 - context.auth.token.auth_time;
   if (authAgeSeconds > RECENT_LOGIN_WINDOW_SECONDS) {
     throw new functions.https.HttpsError(
@@ -773,6 +772,10 @@ exports.adminSetPremiumStatus = functions.https.onCall(async (data, context) => 
       'Recent authentication required. Please sign in again before performing this action.'
     );
   }
+}
+
+exports.adminSetPremiumStatus = functions.https.onCall(async (data, context) => {
+  assertRecentAdmin(context);
 
   const adminUid = context.auth.uid;
   const { targetUserId, grant } = data || {};
@@ -829,6 +832,172 @@ exports.adminSetPremiumStatus = functions.https.onCall(async (data, context) => 
 
   console.log(`adminSetPremiumStatus: admin ${adminUid} (${context.auth.token.email || 'unknown'}) set grant=${grant} for user ${targetUserId}`);
   return { success: true, targetUserId, grant };
+});
+
+/**
+ * adminSendAnnouncement
+ * Product news email to every user from /admin, through Resend batches.
+ * data: { mode: 'test' | 'count' | 'send', content: { en, es?, fr? } }
+ *   test  → one email per language to the admin's own address
+ *   count → how many users would get it (no email sent)
+ *   send  → everyone with an email who hasn't opted out
+ *           (settings.emailAnnouncements === false), logged in `announcements`
+ * Each user gets their language (settings.language), falling back to English.
+ * Needs UNSUBSCRIBE_SECRET in functions/.env (signs the unsubscribe links).
+ */
+const listUnsubscribeHeaders = (url) => ({
+  'List-Unsubscribe': `<${url}>`,
+  'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+});
+
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function getAnnouncementRecipients() {
+  const snapshot = await db.collection('users')
+    .select('email', 'displayName', 'settings.language', 'settings.emailAnnouncements')
+    .get();
+  const seen = new Set();
+  const recipients = [];
+  let optedOut = 0;
+  snapshot.forEach((d) => {
+    const u = d.data();
+    const email = String(u.email || '').trim().toLowerCase();
+    if (!email || !email.includes('@') || seen.has(email)) return;
+    if (u.settings?.emailAnnouncements === false) { optedOut += 1; return; }
+    seen.add(email);
+    recipients.push({ uid: d.id, email, displayName: u.displayName || '', language: u.settings?.language });
+  });
+  return { recipients, optedOut };
+}
+
+exports.adminSendAnnouncement = functions
+  .runWith({ timeoutSeconds: 540, memory: '512MB' })
+  .https.onCall(async (data, context) => {
+    assertRecentAdmin(context);
+    const adminUid = context.auth.uid;
+    const mode = data?.mode;
+    if (!['test', 'count', 'send'].includes(mode)) {
+      throw new functions.https.HttpsError('invalid-argument', 'mode must be test, count or send.');
+    }
+
+    const secret = process.env.UNSUBSCRIBE_SECRET;
+    if (!secret) {
+      throw new functions.https.HttpsError('failed-precondition', 'UNSUBSCRIBE_SECRET is not configured.');
+    }
+
+    const checked = announcements.validateContent(data?.content);
+    if (!checked.ok) throw new functions.https.HttpsError('invalid-argument', checked.error);
+    const { content } = checked;
+
+    const [max, windowMs] = mode === 'send' ? [2, 60 * 60 * 1000] : [20, 10 * 60 * 1000];
+    if (!(await checkRateLimit(adminUid, `adminSendAnnouncement_${mode}`, max, windowMs))) {
+      throw new functions.https.HttpsError('resource-exhausted', 'Too many requests. Please slow down.');
+    }
+
+    const template = emailService.loadTemplate('announcement.html');
+    const build = (r, lang) => {
+      const unsubscribe = announcements.unsubscribeUrl(r.uid, secret, lang);
+      const built = announcements.buildAnnouncement({
+        template, fill: emailService.fillTemplate, content,
+        language: lang, displayName: r.displayName, unsubscribe,
+      });
+      return { to: r.email, subject: built.subject, html: built.html, headers: listUnsubscribeHeaders(unsubscribe) };
+    };
+
+    if (mode === 'test') {
+      const email = context.auth.token.email;
+      if (!email) throw new functions.https.HttpsError('failed-precondition', 'Your account has no email.');
+      const me = { uid: adminUid, email, displayName: context.auth.token.name || '' };
+      const emails = Object.keys(content).map((lang) => {
+        const e = build(me, lang);
+        return { ...e, subject: `[Test ${lang.toUpperCase()}] ${e.subject}` };
+      });
+      try {
+        await emailService.sendBatch(emails);
+      } catch (err) {
+        console.error('adminSendAnnouncement test error:', err);
+        throw new functions.https.HttpsError('internal', 'Resend rejected the test email.');
+      }
+      return { mode, sent: emails.length, to: email };
+    }
+
+    const { recipients, optedOut } = await getAnnouncementRecipients();
+    if (mode === 'count') return { mode, recipients: recipients.length, optedOut };
+
+    const logRef = db.collection('announcements').doc();
+    const BATCH_SIZE = 100;
+    let sent = 0;
+    let failed = 0;
+    const errors = [];
+    for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
+      const chunk = recipients.slice(i, i + BATCH_SIZE);
+      try {
+        // Same key on a retry = Resend won't send this chunk twice.
+        await emailService.sendBatch(chunk.map((r) => build(r, r.language)), `${logRef.id}-${i / BATCH_SIZE}`);
+        sent += chunk.length;
+      } catch (err) {
+        failed += chunk.length;
+        errors.push(String(err.message || err).slice(0, 300));
+        console.error(`adminSendAnnouncement batch ${i / BATCH_SIZE} failed:`, err);
+      }
+      if (i + BATCH_SIZE < recipients.length) await pause(600); // Resend: 2 requests/second
+    }
+
+    await logRef.set({
+      createdAt: Timestamp.now(),
+      createdBy: adminUid,
+      subject: content.en.subject,
+      languages: Object.keys(content),
+      ctaUrl: content.en.ctaUrl || null,
+      recipients: recipients.length,
+      sent,
+      failed,
+      optedOut,
+      errors: errors.slice(0, 5),
+    });
+
+    console.log(`adminSendAnnouncement: admin ${adminUid} sent "${content.en.subject}" to ${sent}/${recipients.length} (${failed} failed)`);
+    return { mode, recipients: recipients.length, sent, failed, optedOut };
+  });
+
+/**
+ * unsubscribeAnnouncements — served at https://orary.app/unsubscribe (hosting
+ * rewrite). Link: ?u=<uid>&s=<HMAC>&l=<lang>.
+ *   GET  → asks to confirm (mail scanners open links; they must not unsubscribe)
+ *   POST → sets users/{uid}.settings.emailAnnouncements = false. Also handles
+ *          the one-click List-Unsubscribe POST from Gmail/Apple Mail.
+ */
+exports.unsubscribeAnnouncements = functions.https.onRequest(async (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
+  res.set('X-Robots-Tag', 'noindex');
+  const { u: uid, s: sig, l: lang } = req.query || {};
+  const secret = process.env.UNSUBSCRIBE_SECRET;
+  const valid = typeof uid === 'string' && typeof sig === 'string' && announcements.verifyUid(uid, sig, secret);
+
+  if (!valid) {
+    res.status(400).type('html').send(announcements.unsubscribePage(lang, 'error'));
+    return;
+  }
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    res.status(200).type('html').send(announcements.unsubscribePage(lang, 'confirm'));
+    return;
+  }
+  if (req.method !== 'POST') {
+    res.status(405).send('Method not allowed');
+    return;
+  }
+
+  try {
+    await db.collection('users').doc(uid).update({ 'settings.emailAnnouncements': false });
+  } catch (err) {
+    // NOT_FOUND = account deleted since the email went out: nothing to opt out of.
+    if (err.code !== 5) {
+      console.error('unsubscribeAnnouncements error:', err);
+      res.status(500).type('html').send(announcements.unsubscribePage(lang, 'error'));
+      return;
+    }
+  }
+  res.status(200).type('html').send(announcements.unsubscribePage(lang, 'done'));
 });
 
 /**

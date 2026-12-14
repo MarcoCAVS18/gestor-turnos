@@ -63,6 +63,36 @@ const sendEmail = async ({ to, subject, html, replyTo }) => {
   return response.json();
 };
 
+/**
+ * Send up to 100 emails in one Resend batch call.
+ * @param {Array<{ to: string, subject: string, html: string, headers?: object }>} emails
+ * @param {string} [idempotencyKey] same key = Resend won't send the batch twice (24 h)
+ */
+const sendBatch = async (emails, idempotencyKey) => {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error('RESEND_API_KEY is not configured.');
+  if (!emails.length) return { data: [] };
+  if (emails.length > 100) throw new Error('Resend batches are limited to 100 emails.');
+
+  const headers = { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
+  if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
+
+  const response = await fetch('https://api.resend.com/emails/batch', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(emails.map(({ to, subject, html, headers: h }) => ({
+      from: FROM, to: [to], subject, html, ...(h ? { headers: h } : {}),
+    }))),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => String(response.status));
+    throw new Error(`Resend batch error ${response.status}: ${errorText}`);
+  }
+
+  return response.json();
+};
+
 // ── Email helpers ─────────────────────────────────────────────────────────────
 
 /**
@@ -151,7 +181,10 @@ const sendSubscriptionConfirmationEmail = async ({ email, displayName, amount, n
 };
 
 module.exports = {
+  loadTemplate,
+  fillTemplate,
   sendEmail,
+  sendBatch,
   sendVerificationEmail,
   sendPasswordResetEmail,
   sendEmailChangeNotification,

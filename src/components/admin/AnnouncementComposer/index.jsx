@@ -1,0 +1,219 @@
+// src/components/admin/AnnouncementComposer/index.jsx
+// /admin: write a product announcement in en/es/fr and email it to every user
+// through the adminSendAnnouncement Cloud Function (Resend). Flow:
+//   1. write (or load a template)   2. send a test to yourself
+//   3. "Send to everyone" asks how many users will get it   4. confirm
+// English is required; empty es/fr fall back to English server-side.
+
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Mail, Send, FlaskConical, FileText } from 'lucide-react';
+import logger from '../../../utils/logger';
+import { sendAdminAnnouncement } from '../../../services/firebaseService';
+import { ANNOUNCEMENT_TEMPLATES, EMPTY_ANNOUNCEMENT } from '../../../data/announcementTemplates';
+
+const LANGS = ['en', 'es', 'fr'];
+const FIELDS = [
+  { key: 'subject', max: 120 },
+  { key: 'title', max: 120 },
+  { key: 'body', max: 4000, multiline: true },
+  { key: 'ctaLabel', max: 40 },
+  { key: 'ctaUrl', max: 300, placeholder: 'https://orary.app/blog/…' },
+];
+
+const inputClass =
+  'w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-pink-500/40';
+
+const btn = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors disabled:opacity-40';
+
+const AnnouncementComposer = () => {
+  const { t } = useTranslation();
+  const [content, setContent] = useState(EMPTY_ANNOUNCEMENT);
+  const [lang, setLang] = useState('en');
+  const [busy, setBusy] = useState(null); // 'test' | 'count' | 'send'
+  const [pendingCount, setPendingCount] = useState(null); // set = waiting for confirmation
+  const [result, setResult] = useState(null); // { ok, text }
+
+  const setField = (key, value) => {
+    setContent((prev) => ({ ...prev, [lang]: { ...prev[lang], [key]: value } }));
+    setPendingCount(null);
+  };
+
+  const loadTemplate = (id) => {
+    const tpl = ANNOUNCEMENT_TEMPLATES.find((x) => x.id === id);
+    if (tpl) setContent({ ...EMPTY_ANNOUNCEMENT, ...tpl.content });
+    setPendingCount(null);
+    setResult(null);
+  };
+
+  const run = async (mode) => {
+    setBusy(mode);
+    setResult(null);
+    try {
+      const data = await sendAdminAnnouncement(mode, content);
+      if (mode === 'test') {
+        setResult({ ok: true, text: t('admin.announce.testSent', { count: data.sent, email: data.to }) });
+      } else if (mode === 'count') {
+        setPendingCount(data);
+      } else {
+        setPendingCount(null);
+        setResult({
+          ok: !data.failed,
+          text: t('admin.announce.sent', { sent: data.sent, total: data.recipients, failed: data.failed, optedOut: data.optedOut }),
+        });
+      }
+    } catch (err) {
+      logger.error('[admin] announcement failed', err);
+      setPendingCount(null);
+      setResult({ ok: false, text: err?.message || t('admin.error') });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const current = content[lang];
+  const enReady = content.en.subject && content.en.title && content.en.body;
+
+  return (
+    <section className="space-y-3">
+      <div>
+        <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+          <Mail size={18} className="text-pink-500" />
+          {t('admin.announce.title')}
+        </h2>
+        <p className="text-xs text-gray-400 dark:text-gray-500">{t('admin.announce.note')}</p>
+      </div>
+
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+            {LANGS.map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                className={`px-3 py-1 rounded-md text-xs font-semibold uppercase transition-colors ${
+                  lang === code
+                    ? 'bg-white dark:bg-slate-700 text-pink-600 dark:text-pink-400 shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                {code}
+                {code !== 'en' && !content[code].subject ? <span className="ml-1 opacity-50">↺</span> : null}
+              </button>
+            ))}
+          </div>
+          <label className="inline-flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+            <FileText size={14} />
+            <select
+              value=""
+              onChange={(e) => loadTemplate(e.target.value)}
+              className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-gray-700 dark:text-gray-200"
+            >
+              <option value="">{t('admin.announce.loadTemplate')}</option>
+              {ANNOUNCEMENT_TEMPLATES.map((tpl) => (
+                <option key={tpl.id} value={tpl.id}>{tpl.label}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {lang !== 'en' && (
+          <p className="text-xs text-gray-400 dark:text-gray-500">{t('admin.announce.fallback')}</p>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {FIELDS.map(({ key, max, multiline, placeholder }) => (
+            <label key={key} className={`block ${multiline || key === 'subject' || key === 'title' ? 'sm:col-span-2' : ''}`}>
+              <span className="flex justify-between text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+                {t(`admin.announce.fields.${key}`)}
+                <span className="tabular-nums opacity-60">{current[key].length}/{max}</span>
+              </span>
+              {multiline ? (
+                <textarea
+                  rows={8}
+                  maxLength={max}
+                  value={current[key]}
+                  onChange={(e) => setField(key, e.target.value)}
+                  className={`${inputClass} resize-y`}
+                />
+              ) : (
+                <input
+                  type={key === 'ctaUrl' ? 'url' : 'text'}
+                  maxLength={max}
+                  value={current[key]}
+                  placeholder={placeholder}
+                  onChange={(e) => setField(key, e.target.value)}
+                  className={inputClass}
+                />
+              )}
+            </label>
+          ))}
+        </div>
+        <p className="text-[11px] text-gray-400 dark:text-gray-500">{t('admin.announce.formatHint')}</p>
+
+        {result && (
+          <div
+            className={`p-3 rounded-xl text-sm ${
+              result.ok
+                ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300'
+                : 'bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300'
+            }`}
+          >
+            {result.text}
+          </div>
+        )}
+
+        {pendingCount ? (
+          <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 flex flex-col sm:flex-row sm:items-center gap-3">
+            <p className="flex-1 text-sm text-amber-800 dark:text-amber-200">
+              {t('admin.announce.confirm', { count: pendingCount.recipients, optedOut: pendingCount.optedOut })}
+            </p>
+            <div className="flex gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setPendingCount(null)}
+                disabled={!!busy}
+                className={`${btn} bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300`}
+              >
+                {t('admin.announce.cancel')}
+              </button>
+              <button
+                type="button"
+                onClick={() => run('send')}
+                disabled={!!busy || !pendingCount.recipients}
+                className={`${btn} bg-pink-600 text-white hover:bg-pink-700`}
+              >
+                <Send size={13} />
+                {busy === 'send' ? t('admin.announce.sending') : t('admin.announce.confirmSend', { count: pendingCount.recipients })}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-wrap justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => run('test')}
+              disabled={!enReady || !!busy}
+              className={`${btn} bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-600`}
+            >
+              <FlaskConical size={13} />
+              {busy === 'test' ? t('admin.announce.sending') : t('admin.announce.sendTest')}
+            </button>
+            <button
+              type="button"
+              onClick={() => run('count')}
+              disabled={!enReady || !!busy}
+              className={`${btn} bg-pink-600 text-white hover:bg-pink-700`}
+            >
+              <Send size={13} />
+              {t('admin.announce.sendAll')}
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default AnnouncementComposer;

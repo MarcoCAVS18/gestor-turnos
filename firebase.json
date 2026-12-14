@@ -38,6 +38,10 @@
         "function": "userCalendar"
       },
       {
+        "source": "/unsubscribe",
+        "function": "unsubscribeAnnouncements"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

@@ -1,6 +1,7 @@
 // src/components/settings/NotificationsSection/index.jsx
 //
-// Opt-in daily "log your shift" reminder. The schedule is native-only
+// Opt-in daily "log your shift" reminder, plus the opt-out for product news
+// emails (settings.emailAnnouncements, also set by the email's unsubscribe link). The schedule is native-only
 // (iOS/Android via Capacitor); on web the preference is saved but no
 // notification fires (the web has no persistent scheduling API).
 
@@ -22,6 +23,7 @@ const NotificationsSection = ({ onError, className }) => {
   const {
     dailyReminderEnabled = false,
     dailyReminderTime = '19:00',
+    emailAnnouncements = true,
     savePreferences,
   } = useApp();
 
@@ -50,6 +52,14 @@ const NotificationsSection = ({ onError, className }) => {
       await cancelDailyReminder();
     }
     persist(newEnabled, time);
+  };
+
+  const handleEmailToggle = async (next) => {
+    try {
+      await savePreferences({ emailAnnouncements: next });
+    } catch (error) {
+      onError?.('Error saving notification settings: ' + error.message);
+    }
   };
 
   const handleTimeChange = async (newTime) => {
@@ -83,6 +93,14 @@ const NotificationsSection = ({ onError, className }) => {
               />
             </div>
           )}
+
+          <Flex variant="between" className="pt-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex-1 pr-4">
+              <p className="font-medium text-gray-900 dark:text-white">{t('settings.notifications.emailNews')}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{t('settings.notifications.emailNewsDesc')}</p>
+            </div>
+            <Switch checked={emailAnnouncements} onChange={handleEmailToggle} />
+          </Flex>
         </div>
       </SettingsSection>
     </div>

@@ -123,6 +123,7 @@ export const ensureUserDocument = async (user) => {
     australia88ManualDays: 0,
     australia88Year2StartDate: null,
     australia88SecondVisaRule: 'new',
+    emailAnnouncements: true,
   };
 
   if (userDocSnapshot.exists()) {
@@ -164,6 +165,7 @@ export const savePreferences = async (userUid, preferences) => {
     australia88ManualDays: 'settings.australia88ManualDays',
     australia88Year2StartDate: 'settings.australia88Year2StartDate',
     australia88SecondVisaRule: 'settings.australia88SecondVisaRule',
+    emailAnnouncements: 'settings.emailAnnouncements',
   };
 
   for (const key in preferences) {
@@ -825,6 +827,14 @@ export const updateFeedbackStatus = async (feedbackId, status) => {
 export const setUserPremiumStatus = async (targetUserId, grant) => {
   const fn = httpsCallable(functions, 'adminSetPremiumStatus');
   const result = await fn({ targetUserId, grant });
+  return result.data;
+};
+
+// Product announcement email (adminSendAnnouncement Cloud Function, Resend).
+// mode: 'test' (to the admin only) | 'count' (recipients, nothing sent) | 'send'.
+export const sendAdminAnnouncement = async (mode, content) => {
+  const fn = httpsCallable(functions, 'adminSendAnnouncement');
+  const result = await fn({ mode, content });
   return result.data;
 };
 

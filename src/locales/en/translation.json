@@ -858,7 +858,9 @@
       "title": "Notifications",
       "dailyReminder": "Daily shift reminder",
       "dailyReminderDesc": "A daily nudge to log your shifts so your earnings stay up to date.",
-      "time": "Reminder time"
+      "time": "Reminder time",
+      "emailNews": "Product news by email",
+      "emailNewsDesc": "Important changes, like visa rules, and new features. A few emails a year."
     },
     "smoko": {
       "title": "Smoko (Breaks)",
@@ -2369,6 +2371,28 @@
       "confirmGrant": "Grant Premium access to {{name}}? This does not touch Stripe or create any charge.",
       "confirmRevoke": "Revoke Premium access from {{name}}? This does not touch Stripe.",
       "actionError": "Something went wrong. Please try again."
+    },
+    "announce": {
+      "title": "Email all users",
+      "note": "Sent with Resend from noreply@orary.app. Every email has an unsubscribe button and users can turn it off in Settings → Notifications.",
+      "loadTemplate": "Load a template…",
+      "fallback": "Leave this language empty to send the English version to these users.",
+      "fields": {
+        "subject": "Subject",
+        "title": "Title",
+        "body": "Message",
+        "ctaLabel": "Button text",
+        "ctaUrl": "Button link (orary.app only)"
+      },
+      "formatHint": "Blank line = new paragraph. **text** = bold.",
+      "sendTest": "Send me a test",
+      "sendAll": "Send to everyone…",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "confirm": "This goes to {{count}} users ({{optedOut}} unsubscribed are skipped). It can’t be undone.",
+      "confirmSend": "Send to {{count}}",
+      "testSent": "{{count}} test email(s) sent to {{email}}.",
+      "sent": "Sent to {{sent}} of {{total}} users. Failed: {{failed}}. Unsubscribed and skipped: {{optedOut}}."
     }
   },
   "notifications": {

@@ -172,6 +172,12 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Announcement email log - written by adminSendAnnouncement, admins can read
+    match /announcements/{announcementId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
     // Rate limiting documents - server-managed (Cloud Functions only)
     match /rate_limits/{limitId} {
       allow read, write: if false;

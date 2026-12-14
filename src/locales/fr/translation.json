@@ -817,7 +817,9 @@
       "title": "Notifications",
       "dailyReminder": "Rappel quotidien des quarts",
       "dailyReminderDesc": "Un rappel quotidien pour enregistrer tes quarts et garder tes gains à jour.",
-      "time": "Heure du rappel"
+      "time": "Heure du rappel",
+      "emailNews": "Actualités par e-mail",
+      "emailNewsDesc": "Les changements importants, comme les règles du visa, et les nouveautés. Quelques e-mails par an."
     },
     "smoko": {
       "title": "Smoko (Pauses)",
@@ -2369,6 +2371,28 @@
       "confirmGrant": "Accorder l'accès Premium à {{name}} ? Ceci n'affecte pas Stripe et ne génère aucun paiement.",
       "confirmRevoke": "Retirer l'accès Premium à {{name}} ? Ceci n'affecte pas Stripe.",
       "actionError": "Une erreur est survenue. Veuillez réessayer."
+    },
+    "announce": {
+      "title": "E-mail à tous les utilisateurs",
+      "note": "Envoyé avec Resend depuis noreply@orary.app. Chaque e-mail contient un bouton de désabonnement, et les utilisateurs peuvent le désactiver dans Paramètres → Notifications.",
+      "loadTemplate": "Charger un modèle…",
+      "fallback": "Laissez cette langue vide pour envoyer la version anglaise à ces utilisateurs.",
+      "fields": {
+        "subject": "Objet",
+        "title": "Titre",
+        "body": "Message",
+        "ctaLabel": "Texte du bouton",
+        "ctaUrl": "Lien du bouton (orary.app uniquement)"
+      },
+      "formatHint": "Ligne vide = nouveau paragraphe. **texte** = gras.",
+      "sendTest": "M'envoyer un test",
+      "sendAll": "Envoyer à tous…",
+      "sending": "Envoi…",
+      "cancel": "Annuler",
+      "confirm": "Envoi à {{count}} utilisateurs ({{optedOut}} désabonnés ignorés). Action irréversible.",
+      "confirmSend": "Envoyer à {{count}}",
+      "testSent": "{{count}} e-mail(s) de test envoyé(s) à {{email}}.",
+      "sent": "Envoyé à {{sent}} utilisateurs sur {{total}}. Échecs : {{failed}}. Désabonnés ignorés : {{optedOut}}."
     }
   },
   "notifications": {
