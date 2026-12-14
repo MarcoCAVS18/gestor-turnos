@@ -571,7 +571,12 @@
       "remindMe": "Recordarme",
       "title": "Recordatorios de turnos"
     },
-    "groups": {}
+    "groups": {
+      "notifications": "Notificaciones",
+      "security": "Seguridad",
+      "calendar": "Calendario",
+      "app": "App"
+    }
   },
   "deliveryVehicle": {
     "helpText": "Selecciona tu vehículo principal para calcular los gastos de combustible"

@@ -571,7 +571,12 @@
       "remindMe": "Me rappeler",
       "title": "Rappels de quarts"
     },
-    "groups": {}
+    "groups": {
+      "notifications": "Notifications",
+      "security": "Sécurité",
+      "calendar": "Calendrier",
+      "app": "Application"
+    }
   },
   "deliveryVehicle": {
     "helpText": "Sélectionnez votre véhicule principal pour calculer les frais de carburant"

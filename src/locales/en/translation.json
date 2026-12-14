@@ -679,7 +679,12 @@
         "step3Desc": "Orary will appear on your home screen and in your app drawer."
       }
     },
-    "groups": {}
+    "groups": {
+      "notifications": "Notifications",
+      "security": "Security",
+      "calendar": "Calendar",
+      "app": "App"
+    }
   },
   "auth": {
     "login": {
