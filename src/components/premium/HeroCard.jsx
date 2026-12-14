@@ -1,72 +1,78 @@
 // src/components/premium/HeroCard.jsx
+// Price and trial up front, on Orary's flowing brand gradient (like the
+// dashboard's cards) with gold as the Premium accent. On phones it also
+// carries the call to action, which jumps to the checkout further down.
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Crown } from 'lucide-react';
+import { Crown, ArrowDown } from 'lucide-react';
 import { PREMIUM_COLORS, usePremium } from '../../contexts/PremiumContext';
 import { AUD_PRICE } from '../../services/currencyService';
+import { useThemeColors } from '../../hooks/useThemeColors';
+import { flowingGradient } from '../../utils/colorUtils';
 
-const HeroCard = ({ localPrice }) => {
+const HeroCard = ({ localPrice, checkoutId }) => {
   const { t } = useTranslation();
   const { hasUsedTrial } = usePremium();
-  
+  const colors = useThemeColors();
+
+  const goToCheckout = () => {
+    document.getElementById(checkoutId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div
-      className="relative overflow-hidden rounded-2xl p-6 h-full"
-      style={{
-        background: `linear-gradient(135deg, ${PREMIUM_COLORS.lighter} 0%, ${PREMIUM_COLORS.light} 50%, ${PREMIUM_COLORS.primary} 100%)`,
-      }}
+      className="relative overflow-hidden rounded-2xl p-6 shadow-lg gradient-flow text-white"
+      style={{ backgroundImage: flowingGradient(colors.primary) }}
     >
-      <img
-        src="/assets/SVG/logo.svg"
-        alt=""
-        className="absolute -right-16 -bottom-16 opacity-[0.08] pointer-events-none"
-        style={{ width: '200px', height: '200px', transform: 'rotate(-15deg)', filter: 'grayscale(100%)' }}
-      />
+      <Crown className="absolute -right-6 -bottom-8 text-white/10" size={160} strokeWidth={1} style={{ transform: 'rotate(-15deg)' }} aria-hidden="true" />
+
       <div className="relative z-10">
-        <div
-          className="w-14 h-14 rounded-xl flex items-center justify-center shadow-lg mb-4"
-          style={{ backgroundColor: 'rgba(255, 255, 255, 0.9)' }}
-        >
-          <Crown size={28} style={{ color: PREMIUM_COLORS.gold }} />
+        <div className="flex items-center gap-2 mb-4">
+          <span className="w-11 h-11 rounded-xl flex items-center justify-center bg-white shadow-md">
+            <Crown size={22} style={{ color: PREMIUM_COLORS.primary }} />
+          </span>
+          {!hasUsedTrial && (
+            <span className="px-2.5 py-1 rounded-full text-xs font-semibold" style={{ backgroundColor: PREMIUM_COLORS.lighter, color: PREMIUM_COLORS.text }}>
+              {t('premium.hero.freeTrial')}
+            </span>
+          )}
         </div>
-        {!hasUsedTrial && (
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full mb-2 text-xs font-semibold" style={{ backgroundColor: 'rgba(255,255,255,0.25)', color: PREMIUM_COLORS.text }}>
-            {t('premium.hero.freeTrial')}
-          </div>
-        )}
-        <h1 className="text-2xl font-bold mb-1" style={{ color: PREMIUM_COLORS.text }}>
-          {t('premium.hero.unlockPremium')}
-        </h1>
-        <div className="mb-2">
+
+        <h1 className="text-2xl font-bold">{t('premium.hero.unlockPremium')}</h1>
+
+        <div className="mt-2 flex items-baseline gap-1.5 flex-wrap">
           {localPrice ? (
             <>
-              <span className="text-3xl font-bold" style={{ color: PREMIUM_COLORS.text }}>
-                ~{localPrice.symbol}{localPrice.amount}
-              </span>
-              <span className="text-base ml-1" style={{ color: `${PREMIUM_COLORS.text}99` }}>
-                {localPrice.currency}/{t('premium.hero.month')}
-              </span>
-              <div className="text-xs mt-1" style={{ color: `${PREMIUM_COLORS.text}88` }}>
-                A${AUD_PRICE} AUD/{t('premium.hero.month')}
-              </div>
+              <span className="text-4xl font-extrabold tabular-nums">~{localPrice.symbol}{localPrice.amount}</span>
+              <span className="text-base text-white/80">{localPrice.currency}/{t('premium.hero.month')}</span>
+              <span className="w-full text-xs text-white/70">A${AUD_PRICE} AUD/{t('premium.hero.month')}</span>
             </>
           ) : (
             <>
-              <span className="text-3xl font-bold" style={{ color: PREMIUM_COLORS.text }}>
-                ${AUD_PRICE}
-              </span>
-              <span className="text-base ml-1" style={{ color: `${PREMIUM_COLORS.text}99` }}>
-                AUD/{t('premium.hero.month')}
-              </span>
+              <span className="text-4xl font-extrabold tabular-nums">${AUD_PRICE}</span>
+              <span className="text-base text-white/80">AUD/{t('premium.hero.month')}</span>
             </>
           )}
         </div>
-        <p className="text-sm" style={{ color: `${PREMIUM_COLORS.text}cc` }}>
+
+        <p className="mt-2 text-sm text-white/85">
           {hasUsedTrial
             ? t('premium.hero.noTrialDescription', { price: AUD_PRICE })
             : t('premium.hero.trialDescription', { price: AUD_PRICE })}
         </p>
+
+        {checkoutId && (
+          <button
+            type="button"
+            onClick={goToCheckout}
+            className="lg:hidden mt-5 w-full inline-flex items-center justify-center gap-2 min-h-[48px] rounded-xl font-semibold shadow-md active:scale-[0.98] transition-transform"
+            style={{ backgroundColor: PREMIUM_COLORS.light, color: PREMIUM_COLORS.text }}
+          >
+            {hasUsedTrial ? t('premium.payment.subscribe') : t('premium.payment.startTrial')}
+            <ArrowDown size={18} />
+          </button>
+        )}
       </div>
     </div>
   );

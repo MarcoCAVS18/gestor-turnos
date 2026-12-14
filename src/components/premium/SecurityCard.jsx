@@ -1,43 +1,31 @@
 // src/components/premium/SecurityCard.jsx
+// The guarantee: cancel anytime, keep access to the end of the period, Stripe, invoices.
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Shield, Check, Receipt } from 'lucide-react';
+import { Check, Receipt } from 'lucide-react';
 import { PREMIUM_COLORS } from '../../contexts/PremiumContext';
-import Card from '../ui/Card';
 
 const SecurityCard = () => {
   const { t } = useTranslation();
+  const items = ['cancelAnytime', 'keepAccess', 'securePayment'];
 
   return (
-    <Card variant="transparent" className="p-5 h-full flex flex-col justify-between">
-      <div>
-        <div className="flex items-center gap-2 mb-4">
-          <Shield size={20} style={{ color: PREMIUM_COLORS.primary }} />
-          <h2 className="text-lg font-semibold text-gray-900">{t('premium.security.title')}</h2>
-        </div>
-        <div className="space-y-3">
-          <div className="flex items-start gap-2">
-            <Check size={14} style={{ color: PREMIUM_COLORS.gold }} className="mt-1 flex-shrink-0" />
-            <p className="text-sm text-gray-600">{t('premium.security.cancelAnytime')}</p>
-          </div>
-          <div className="flex items-start gap-2">
-            <Check size={14} style={{ color: PREMIUM_COLORS.gold }} className="mt-1 flex-shrink-0" />
-            <p className="text-sm text-gray-600">{t('premium.security.keepAccess')}</p>
-          </div>
-          <div className="flex items-start gap-2">
-            <Check size={14} style={{ color: PREMIUM_COLORS.gold }} className="mt-1 flex-shrink-0" />
-            <p className="text-sm text-gray-600">{t('premium.security.securePayment')}</p>
-          </div>
-        </div>
-      </div>
-      <div className="premium-bg-light mt-4 p-3 rounded-xl" style={{ backgroundColor: `${PREMIUM_COLORS.lighter}50` }}>
-        <div className="flex items-center gap-2">
-          <Receipt size={14} style={{ color: PREMIUM_COLORS.primary }} />
-          <p className="text-xs text-gray-500">{t('premium.security.invoiceNote')}</p>
-        </div>
-      </div>
-    </Card>
+    <div>
+      <h2 className="px-1 mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('premium.security.title')}</h2>
+      <ul className="space-y-2">
+        {items.map((k) => (
+          <li key={k} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
+            <Check size={16} className="mt-0.5 flex-shrink-0" style={{ color: PREMIUM_COLORS.primary }} />
+            {t(`premium.security.${k}`)}
+          </li>
+        ))}
+        <li className="flex items-start gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <Receipt size={16} className="mt-0.5 flex-shrink-0" style={{ color: PREMIUM_COLORS.primary }} />
+          {t('premium.security.invoiceNote')}
+        </li>
+      </ul>
+    </div>
   );
 };
 

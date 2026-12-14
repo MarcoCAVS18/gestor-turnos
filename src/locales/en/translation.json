@@ -268,7 +268,8 @@
       "startTrial": "Start 15-Day Free Trial",
       "processing": "Processing...",
       "subscribe": "Subscribe Now",
-      "securePayment": "Secure payment powered by Stripe"
+      "securePayment": "Secure payment powered by Stripe",
+      "addAddress": "Add full address (optional)"
     },
     "invoices": {
       "title": "Recent Invoices",

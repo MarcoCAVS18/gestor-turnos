@@ -268,7 +268,8 @@
       "testModeDateCvc": "Fecha: 12/34 | CVC: 123",
       "testModeDesc": "Usa datos de prueba para probar el pago",
       "trialNotice": "No se realizará ningún cargo durante 15 días. Después del período de prueba, se cobrará {{price}}/mes a <strong>{{email}}</strong>. Cancela en cualquier momento.",
-      "unexpectedError": "Error inesperado"
+      "unexpectedError": "Error inesperado",
+      "addAddress": "Agregar dirección completa (opcional)"
     },
     "invoices": {
       "title": "Facturas Recientes",

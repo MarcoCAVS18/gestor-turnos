@@ -2,17 +2,23 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MapPin, Shield, Receipt } from 'lucide-react';
+import { Shield, Receipt } from 'lucide-react';
 import { CardNumberElement, CardExpiryElement, CardCvcElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { useAuth } from '../../contexts/AuthContext';
 import { PREMIUM_COLORS, usePremium } from '../../contexts/PremiumContext';
 import { createSubscription, isStripeTestMode } from '../../services/stripeService';
 import { AUD_PRICE } from '../../services/currencyService';
 import Button from '../ui/Button';
+import Disclosure from '../ui/Disclosure';
 import { CARD_NUMBER_OPTIONS, CARD_EXPIRY_OPTIONS, CARD_CVC_OPTIONS, COUNTRIES } from './constants';
 import { useConfigContext } from '../../contexts/ConfigContext';
 import logger from '../../utils/logger';
 import { trackPremiumUpgradeClick } from '../../utils/analytics';
+
+// Same look as the app's other fields; Stripe's card inputs sit inside matching boxes
+const FIELD = 'w-full px-3 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-base text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2';
+const STRIPE_BOX = 'px-3 py-3.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white transition-shadow focus-within:ring-2';
+const RING = { '--tw-ring-color': PREMIUM_COLORS.primary };
 
 const PaymentForm = ({ onSuccess, onProcessingStart, onPaymentError, localPrice }) => {
   const { t } = useTranslation();
@@ -133,43 +139,57 @@ const PaymentForm = ({ onSuccess, onProcessingStart, onPaymentError, localPrice 
         </div>
       )}
 
-      {/* Billing Details Section */}
-      <div className="mb-5">
-        <div className="flex items-center gap-2 mb-3">
-          <MapPin size={16} className="text-gray-400" />
-          <span className="text-sm font-medium text-gray-700">{t('premium.payment.billingDetails')}</span>
+      {/* Card first: it's what people expect to fill in */}
+      <div className="space-y-3 mb-5">
+        <div>
+          <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">{t('premium.payment.cardNumber')}</label>
+          <div className={STRIPE_BOX} style={RING}>
+            <CardNumberElement options={CARD_NUMBER_OPTIONS} />
+          </div>
         </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5 truncate">{t('premium.payment.expiryDate')}</label>
+            <div className={STRIPE_BOX} style={RING}>
+              <CardExpiryElement options={CARD_EXPIRY_OPTIONS} />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5 truncate">{t('premium.payment.cvc')}</label>
+            <div className={STRIPE_BOX} style={RING}>
+              <CardCvcElement options={CARD_CVC_OPTIONS} />
+            </div>
+          </div>
+        </div>
+      </div>
 
-        {/* Cardholder Name */}
-        <div className="mb-3">
-          <label className="block text-xs font-medium text-gray-500 mb-1.5">
-            {t('premium.payment.cardholderName')}
-          </label>
+      {/* Billing: name, country and postcode; full address only if wanted */}
+      <div className="space-y-3 mb-5">
+        <div>
+          <label htmlFor="billing-name" className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">{t('premium.payment.cardholderName')}</label>
           <input
+            id="billing-name"
             type="text"
             value={billingDetails.name}
             onChange={handleBillingChange('name')}
             placeholder={t('premium.payment.fullNameOnCard')}
             required
             autoComplete="cc-name"
-            className="w-full p-3 border rounded-xl text-sm transition-colors focus:outline-none focus:border-gray-400"
-            style={{ borderColor: '#e5e7eb' }}
+            className={FIELD}
+            style={RING}
           />
         </div>
-
-        {/* Country + Postal Code Row */}
-        <div className="grid grid-cols-2 gap-3 mb-3">
+        <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1.5">
-              {t('premium.payment.country')}
-            </label>
+            <label htmlFor="billing-country" className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">{t('premium.payment.country')}</label>
             <select
+              id="billing-country"
               value={billingDetails.country}
               onChange={handleBillingChange('country')}
               required
               autoComplete="billing country"
-              className="w-full p-3 border rounded-xl text-sm transition-colors focus:outline-none focus:border-gray-400 bg-white"
-              style={{ borderColor: '#e5e7eb' }}
+              className={FIELD}
+              style={RING}
             >
               {COUNTRIES.map(c => (
                 <option key={c.code} value={c.code}>{c.name}</option>
@@ -177,95 +197,44 @@ const PaymentForm = ({ onSuccess, onProcessingStart, onPaymentError, localPrice 
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1.5">
-              {t('premium.payment.postalCode')}
-            </label>
+            <label htmlFor="billing-postcode" className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5">{t('premium.payment.postalCode')}</label>
             <input
+              id="billing-postcode"
               type="text"
               value={billingDetails.postalCode}
               onChange={handleBillingChange('postalCode')}
               placeholder={t('premium.payment.postalCodePlaceholder')}
               required
               autoComplete="billing postal-code"
-              className="w-full p-3 border rounded-xl text-sm transition-colors focus:outline-none focus:border-gray-400"
-              style={{ borderColor: '#e5e7eb' }}
+              className={FIELD}
+              style={RING}
             />
           </div>
         </div>
-
-        {/* City + Address Row (optional) */}
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1.5">
-              {t('premium.payment.city')} <span className="text-gray-300">({t('common.optional').toLowerCase()})</span>
-            </label>
+        <Disclosure label={t('premium.payment.addAddress')} defaultOpen={Boolean(billingDetails.city || billingDetails.address)}>
+          <div className="grid grid-cols-2 gap-3">
             <input
               type="text"
               value={billingDetails.city}
               onChange={handleBillingChange('city')}
               placeholder={t('premium.payment.cityPlaceholder')}
+              aria-label={t('premium.payment.city')}
               autoComplete="billing address-level2"
-              className="w-full p-3 border rounded-xl text-sm transition-colors focus:outline-none focus:border-gray-400"
-              style={{ borderColor: '#e5e7eb' }}
+              className={FIELD}
+              style={RING}
             />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1.5">
-              {t('premium.payment.address')} <span className="text-gray-300">({t('common.optional').toLowerCase()})</span>
-            </label>
             <input
               type="text"
               value={billingDetails.address}
               onChange={handleBillingChange('address')}
               placeholder={t('premium.payment.addressPlaceholder')}
+              aria-label={t('premium.payment.address')}
               autoComplete="billing street-address"
-              className="w-full p-3 border rounded-xl text-sm transition-colors focus:outline-none focus:border-gray-400"
-              style={{ borderColor: '#e5e7eb' }}
+              className={FIELD}
+              style={RING}
             />
           </div>
-        </div>
-      </div>
-
-      {/* Divider */}
-      <div className="border-t border-gray-100 mb-5" />
-
-      {/* Card Number */}
-      <div className="mb-4">
-        <label className="block text-xs font-medium text-gray-500 mb-1.5">
-          {t('premium.payment.cardNumber')}
-        </label>
-        <div
-          className="p-4 border rounded-xl transition-colors focus-within:border-gray-400"
-          style={{ borderColor: '#e5e7eb' }}
-        >
-          <CardNumberElement options={CARD_NUMBER_OPTIONS} />
-        </div>
-      </div>
-
-      {/* Expiry and CVC Row */}
-      <div className="grid grid-cols-2 gap-4 mb-4">
-        <div>
-          <label className="block text-xs font-medium text-gray-500 mb-1.5 truncate">
-            {t('premium.payment.expiryDate')}
-          </label>
-          <div
-            className="p-4 border rounded-xl transition-colors focus-within:border-gray-400"
-            style={{ borderColor: '#e5e7eb' }}
-          >
-            <CardExpiryElement options={CARD_EXPIRY_OPTIONS} />
-          </div>
-        </div>
-        <div>
-          <label className="block text-xs font-medium text-gray-500 mb-1.5 truncate">
-            {t('premium.payment.cvc')}
-          </label>
-          <div
-            className="p-4 border rounded-xl transition-colors focus-within:border-gray-400"
-            style={{ borderColor: '#e5e7eb' }}
-          >
-            <CardCvcElement options={CARD_CVC_OPTIONS} />
-          </div>
-        </div>
+        </Disclosure>
       </div>
 
       {/* Error Message */}
@@ -278,7 +247,7 @@ const PaymentForm = ({ onSuccess, onProcessingStart, onPaymentError, localPrice 
       {/* Trial Notice — only shown if user hasn't used trial */}
       {!hasUsedTrial && (
         <div
-          className="flex items-start gap-3 p-3 rounded-lg mb-4"
+          className="flex items-start gap-3 p-3 rounded-xl mb-4"
           style={{ backgroundColor: `${PREMIUM_COLORS.lighter}50` }}
         >
           <Receipt size={18} style={{ color: PREMIUM_COLORS.primary }} className="flex-shrink-0 mt-0.5" />
