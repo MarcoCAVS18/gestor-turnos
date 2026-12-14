@@ -27,7 +27,7 @@ import { localDateToISO } from '../../../utils/calendarUtils';
 import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
 import VisaDots from '../VisaDots';
-import { YEAR1_TARGET_DAYS, YEAR2_TARGET_DAYS } from '../../../services/australia88Service';
+import { YEAR2_TARGET_DAYS } from '../../../services/australia88Service';
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
@@ -79,6 +79,7 @@ const Australia88StatsCard = ({ className = '' }) => {
     year2Active,
     year2Complete,
     year2Days,
+    year1Target,
   } = useAustralia88();
   // Payslips as evidence: this card only renders in Australia mode (gated
   // upstream by MostProductiveDay), so cross-referencing payslip periods
@@ -90,9 +91,9 @@ const Australia88StatsCard = ({ className = '' }) => {
   React.useEffect(() => { setViewYear(year2Active ? 2 : 1); }, [year2Active]);
 
   const showYearToggle = year2Active;
-  const y1Days = Math.min(totalVisaDays, 88);
+  const y1Days = Math.min(totalVisaDays, year1Target);
   const displayDays    = viewYear === 2 ? year2Days : y1Days;
-  const yearGoal       = viewYear === 2 ? YEAR2_TARGET_DAYS : YEAR1_TARGET_DAYS; // Year 2's goal is 6 months, not 88
+  const yearGoal       = viewYear === 2 ? YEAR2_TARGET_DAYS : year1Target; // Year 2's goal is 6 months
   const daysRemaining  = roundVisaDays(yearGoal - displayDays);
   const isComplete     = viewYear === 2 ? year2Complete : year1Complete;
 

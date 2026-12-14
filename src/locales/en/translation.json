@@ -427,7 +427,9 @@
       "upcomingTitle": "Coming soon",
       "badge": "New",
       "seeUpcoming": "See what's coming",
-      "back": "Back to updates"
+      "back": "Back to updates",
+      "important": "Important",
+      "readMore": "Read the guide"
     },
     "nextShift": {
       "title": "Next shift"
@@ -779,13 +781,13 @@
   "landing": {
     "brandName": "Orary",
     "tagline": "Know exactly what you earned",
-    "description": "Built for casual, gig and working-holiday workers. Log a shift, see your real pay — and count your 88 days.",
+    "description": "Built for casual, gig and working-holiday workers. Log a shift, see your real pay — and count your days for a second visa.",
     "features": {
       "trackShifts": "Shift tracking",
       "analytics": "Earnings calculator",
       "liveMode": "Live shift timer",
       "delivery": "Delivery & gig",
-      "australia88": "88-day visa tracker"
+      "australia88": "88/120-day visa tracker"
     },
     "getStartedFree": "Get Started Free",
     "signIn": "Sign in",
@@ -1186,7 +1188,7 @@
     "restore": "Restore",
     "archivedSection": "Archived ({{count}})",
     "archivedHint": "Archived jobs no longer appear when you add a shift. Their shifts still count in your stats and visa tracker.",
-    "days88Badge": "88 days"
+    "days88Badge": "WHV days"
   },
   "statistics": {
     "tabs": {
@@ -1481,7 +1483,7 @@
       "allComplete": "179 days done. That's your 6 months for a third year. Check the current rules on Home Affairs before you apply.",
       "daysToGoal": "{{days}} days to go",
       "learnTitle": "Learn more",
-      "learnTrackTitle": "How your 88 days are counted",
+      "learnTrackTitle": "How your visa days are counted",
       "learnTrackDesc": "Understand the official method behind this tracker.",
       "learnApplyTitle": "Ready to apply for your next visa?",
       "learnApplyDesc": "A step-by-step guide for your Second or Third Working Holiday Visa.",
@@ -1578,6 +1580,15 @@
         "fullWeeks": "Full-time weeks",
         "bestWeek": "Best week"
       }
+    },
+    "rule": {
+      "label": "Second visa",
+      "newTitle": "New rule",
+      "newDesc": "For applications from 1 March 2027.",
+      "legacyTitle": "Applying by 28 Feb 2027",
+      "legacyDesc": "If you finish 88 days and lodge by then, the old rule applies.",
+      "readGuide": "What changed",
+      "closedNote": "A second visa now needs {{days}} days of specified work."
     }
   },
   "about": {
@@ -2051,14 +2062,14 @@
   "australia88Page": {
     "hero": {
       "badge": "Working Holiday Visa — Australia",
-      "title": "Track your 88 days. Secure your second year.",
-      "subtitle": "The 88-day regional work requirement for Australian Working Holiday Visas (subclass 417 & 462) is complex to track manually. Orary calculates it automatically from your real hours.",
+      "title": "Track your 88 — now 120 — days. Secure your second year.",
+      "subtitle": "The regional work requirement for a second Australian Working Holiday Visa (subclass 417 & 462) — 88 days, 120 from 1 March 2027 — is complex to track manually. Orary calculates it automatically from your real hours.",
       "cta": "Track for free",
       "ctaSecondary": "How it works"
     },
     "what": {
-      "title": "What are the 88 days?",
-      "body1": "For a second-year Working Holiday visa you need 88 days of specified work done on your first visa. For a third year you need 6 months (179 days) done on your second visa. They're two separate counts: days from year one don't carry over.",
+      "title": "What are the 88 (now 120) days?",
+      "body1": "For a second-year Working Holiday visa you need specified work done on your first visa: 88 days until 28 February 2027, and 120 days from 1 March 2027 (88 still work if you finish them and lodge by 28 February 2027). For a third year you need 6 months (179 days) done on your second visa. They're two separate counts: days from year one don't carry over.",
       "body2": "The detail most people miss: you need as many normal work days as a full-time worker in your industry would do in that period. A full-time week counts all 7 days, weekend included. Part-time or casual work only counts the days you actually worked."
     },
     "formula": {
@@ -2087,21 +2098,22 @@
       "addWeek": "Add another week",
       "removeWeek": "Remove",
       "totalDays": "Total visa days",
-      "milestone88": "88-day milestone — Year 2 eligibility",
+      "milestone88": "{{days}}-day goal reached — Year 2 eligibility",
       "milestone176": "179 days: third-year requirement",
-      "progress88": "Progress to 88 days",
+      "progress88": "Progress to {{days}} days",
       "progress176": "Progress to 179 days",
       "hoursPlaceholder": "e.g. 38",
       "visaDays": "visa day",
       "visaDaysPlural": "visa days",
       "daysLabel": "Days worked that week",
-      "daysPlaceholder": "e.g. 5"
+      "daysPlaceholder": "e.g. 5",
+      "legacyNote": "You have {{days}}+ days: you can still apply under the old rule if you lodge by 28 February 2027."
     },
     "milestones": {
       "title": "The two milestones",
       "year2Title": "Year 2 extension",
-      "year2Days": "88 days",
-      "year2Desc": "Complete 88 visa-accredited days of regional work during your first WHV year to apply for a second 12-month visa.",
+      "year2Days": "120 days",
+      "year2Desc": "Complete 120 visa-accredited days of regional work during your first WHV year to apply for a second 12-month visa (88 if you lodge by 28 February 2027).",
       "year3Title": "Year 3 extension",
       "year3Days": "179 days",
       "year3Desc": "6 months of specified work done on your second visa. It's a new count, your first-year days don't add to it.",
@@ -2116,17 +2128,25 @@
       "step3Title": "Cumulative visa days",
       "step3Desc": "Your total visa-accredited days update in real time. You always know exactly where you stand.",
       "step4Title": "Milestone tracking",
-      "step4Desc": "Your dashboard shows how close you are to 88 days (second year) or 179 days (third year). No counting by hand."
+      "step4Desc": "Your dashboard shows how close you are to 120 days (88 if you lodge by 28 February 2027) for a second year, or 179 days for a third. No counting by hand."
     },
     "cta": {
       "title": "Stop counting manually.",
-      "subtitle": "Orary calculates your 88-day progress automatically. Free, no credit card required.",
+      "subtitle": "Orary calculates your visa-day progress automatically. Free, no credit card required.",
       "button": "Get started free"
     },
     "footer": {
       "disclaimer": "This page is for informational purposes only. Visa conditions change — always verify requirements with the Australian Department of Home Affairs.",
       "terms": "Terms",
       "privacy": "Privacy"
+    },
+    "rules2027": {
+      "title": "What changes in 2027",
+      "item1": "From 1 March 2027 a second visa needs 120 days of specified work instead of 88. It applies to both 417 and 462.",
+      "item2": "Finish your 88 days and lodge by 28 February 2027 and the old rule still applies.",
+      "item3": "Second and third visas now need registration and an invitation. Registration opened on 1 December 2026 and invitations go out in monthly rounds.",
+      "item4": "Days worked before 1 March 2027 count toward the 120. The third visa stays at 6 months (179 days). UK passport holders are exempt.",
+      "link": "Read the full guide"
     }
   },
   "payslip": {
@@ -2239,7 +2259,7 @@
     "generating": "Creating shifts…",
     "generateSuccess": "{{count}} shifts created successfully.",
     "generateError": "Could not create shifts. Please try again.",
-    "australia88Question": "Does this job count toward the Working Holiday Visa extension (88 days)?",
+    "australia88Question": "Does this job count toward the Working Holiday Visa extension (specified work)?",
     "australia88Yes": "Yes",
     "australia88No": "No",
     "missingTimeFields": "Please choose start and end time.",

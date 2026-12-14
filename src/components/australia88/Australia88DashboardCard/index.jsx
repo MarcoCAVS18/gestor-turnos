@@ -30,7 +30,7 @@ import Button from '../../ui/Button';
 import Flex from '../../ui/Flex';
 import ProgressBar from '../../ui/ProgressBar';
 import Australia88ActivateYear2 from '../Australia88ActivateYear2';
-import { YEAR1_TARGET_DAYS, YEAR2_TARGET_DAYS, roundVisaDays } from '../../../services/australia88Service';
+import { YEAR2_TARGET_DAYS, roundVisaDays } from '../../../services/australia88Service';
 import AnimatedNumber from '../../ui/AnimatedNumber';
 
 const Australia88DashboardCard = () => {
@@ -45,6 +45,7 @@ const Australia88DashboardCard = () => {
     year2Active,
     year2Complete,
     year2Days,
+    year1Target,
   } = useAustralia88();
 
   // Local toggle: only relevant when year2Active (user has earned beyond 88 days)
@@ -62,17 +63,17 @@ const Australia88DashboardCard = () => {
   React.useEffect(() => {
     if (year2Active) {
       if (year2Days < YEAR2_TARGET_DAYS) checkVisaMilestone(year2Days, YEAR2_TARGET_DAYS);
-    } else if (totalVisaDays < 88) {
-      checkVisaMilestone(totalVisaDays, 88);
+    } else if (totalVisaDays < year1Target) {
+      checkVisaMilestone(totalVisaDays, year1Target);
     }
-  }, [totalVisaDays, year2Active, year2Days]);
+  }, [totalVisaDays, year2Active, year2Days, year1Target]);
 
   const showYearToggle = year2Active;
 
   // Derived display values based on which year is being viewed
-  const y1Days = Math.min(totalVisaDays, 88);
+  const y1Days = Math.min(totalVisaDays, year1Target);
   const displayDays = viewYear === 2 ? year2Days : y1Days;
-  const yearGoal = viewYear === 2 ? YEAR2_TARGET_DAYS : YEAR1_TARGET_DAYS; // Year 2's goal is 6 months, not 88; see header note
+  const yearGoal = viewYear === 2 ? YEAR2_TARGET_DAYS : year1Target; // Year 2's goal is 6 months; see header note
   const daysRemaining = roundVisaDays(yearGoal - displayDays);
   const progressPercent = Math.min(100, Math.round((displayDays / yearGoal) * 100));
   const isCompleteForView = viewYear === 2 ? year2Complete : year1Complete;

@@ -63,6 +63,8 @@ export const ConfigProvider = ({ children }) => {
   // shifts can be split into "before"/"after" for separate Year 1/Year 2 totals.
   // null while still in Year 1 (or if the user has never declared Year 2).
   const [australia88Year2StartDate, setAustralia88Year2StartDate] = useState(null);
+  // 'new' (120 days, default) or 'transitional' (88 days, lodging by 28 Feb 2027)
+  const [australia88SecondVisaRule, setAustralia88SecondVisaRule] = useState('new');
 
   // Load initial user configuration from Firebase
   useEffect(() => {
@@ -97,6 +99,7 @@ export const ConfigProvider = ({ children }) => {
             setAustralia88VisaYear(settings.australia88VisaYear ?? 1);
             setAustralia88ManualDays(settings.australia88ManualDays ?? 0);
             setAustralia88Year2StartDate(settings.australia88Year2StartDate ?? null);
+            setAustralia88SecondVisaRule(settings.australia88SecondVisaRule ?? 'new');
           }
         } catch (err) {
           logger.error("Error loading user configuration:", err);
@@ -184,6 +187,7 @@ export const ConfigProvider = ({ children }) => {
       australia88VisaYear: setAustralia88VisaYear,
       australia88ManualDays: setAustralia88ManualDays,
       australia88Year2StartDate: setAustralia88Year2StartDate,
+      australia88SecondVisaRule: setAustralia88SecondVisaRule,
     };
 
     const applied = new Map(); // key -> previous value, for rollback
@@ -278,12 +282,14 @@ export const ConfigProvider = ({ children }) => {
     australia88VisaYear,
     australia88ManualDays,
     australia88Year2StartDate,
+    australia88SecondVisaRule,
   }), [
     primaryColor, language, defaultDiscount, taxesPerWork, weeklyHoursGoal,
     deliveryEnabled, smokoEnabled, smokoMinutes, dailyReminderEnabled, dailyReminderTime,
     themeMode, deliveryPlatforms,
     defaultDeliveryPlatform, shiftRanges, holidayCountry, holidayRegion,
     useAutoHolidays, australia88VisaYear, australia88ManualDays, australia88Year2StartDate,
+    australia88SecondVisaRule,
   ]);
 
   const value = {
@@ -310,6 +316,7 @@ export const ConfigProvider = ({ children }) => {
     australia88VisaYear,
     australia88ManualDays,
     australia88Year2StartDate,
+    australia88SecondVisaRule,
     thematicColors,
     savePreferences,
     requestAustraliaGeodetection,

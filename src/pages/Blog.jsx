@@ -8,13 +8,13 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Clock } from 'lucide-react';
 import { postsForLang, getLocalizedPost } from '../data/blogPosts';
+import { blogPath } from '../utils/blog';
 
 const GRADIENT = 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)';
 const PINK = '#EC4899';
 const BASE = 'https://orary.app';
 const LANGS = ['en', 'es', 'fr'];
 
-const blogPath = (lang, slug = '') => `${lang === 'en' ? '' : `/${lang}`}/blog${slug ? `/${slug}` : ''}`;
 
 const UI = {
   en: {

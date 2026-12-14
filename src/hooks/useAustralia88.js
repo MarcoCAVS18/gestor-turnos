@@ -11,7 +11,8 @@ import {
   getMonthlyBreakdown,
   getMondayOfWeek,
   roundVisaDays,
-  YEAR1_TARGET_DAYS,
+  getYear1TargetDays,
+  isSecondVisaTransitionOpen,
   YEAR2_TARGET_DAYS,
 } from '../services/australia88Service';
 import { toLocalDateKey } from '../utils/time';
@@ -24,8 +25,10 @@ import { toLocalDateKey } from '../utils/time';
  *   hasEligibleWorks: boolean,       // At least one work with australia88Eligible === true
  *   totalVisaDays: number,           // Total visa days accumulated across all time
  *   currentWeekVisaDays: number,     // Visa days earned in the current Mon–Sun week
- *   milestone: 88 | 179 | 'complete',
- *   progressPercent: number,         // 0–100, relative to the current milestone
+ *   year1Target: 88 | 120,           // days needed for a 2nd visa (see getYear1TargetDays)
+ *   secondVisaRule: 'new' | 'transitional',
+ *   transitionOpen: boolean,         // the 88-day transition (until 28 Feb 2027) is still open
+ *   progressPercent: number,         // 0–100, relative to the active year's goal
  *   weeklyBreakdown: Array,          // [{ weekKey, weekStart, weekEnd, hours, visaDays }] — full history
  *   monthlyBreakdown: Array,         // [{ monthKey, monthStart, hours, visaDays }] — full history
  *   year1WeeklyBreakdown: Array,     // weeklyBreakdown filtered to before the Year 2 cutover
@@ -35,7 +38,10 @@ import { toLocalDateKey } from '../utils/time';
  * }}
  */
 export const useAustralia88 = () => {
-  const { holidayCountry, australia88VisaYear, australia88ManualDays, australia88Year2StartDate } = useConfigContext();
+  const {
+    holidayCountry, australia88VisaYear, australia88ManualDays, australia88Year2StartDate,
+    australia88SecondVisaRule,
+  } = useConfigContext();
   const { works, shifts } = useDataContext();
   // Paid hours per shift (see useVisaShiftHours)
   const getShiftHours = useVisaShiftHours();
@@ -54,7 +60,7 @@ export const useAustralia88 = () => {
   // Full calculation — memoized, only reruns when shifts or works change
   const visaData = useMemo(() => {
     if (!hasEligibleWorks) {
-      return { totalDays: 0, weeklyBreakdown: [], currentMilestone: 88 };
+      return { totalDays: 0, weeklyBreakdown: [] };
     }
     return calculateTotalVisaDays(shifts, works, new Date(), getShiftHours);
   }, [hasEligibleWorks, shifts, works, getShiftHours]);
@@ -134,21 +140,28 @@ export const useAustralia88 = () => {
   // existing callers (e.g. y1Days = Math.min(totalVisaDays, 88)).
   const totalVisaDays = roundVisaDays(year1AppDays + year1ManualDays);
 
+  // Goal for a 2nd visa: 120 days, or 88 while the user lodges under the
+  // transition (until 28 Feb 2027). Re-evaluated on every render, so the goal
+  // moves to 120 by itself once the transition closes.
+  const todayKey = toLocalDateKey(new Date());
+  const year1Target = getYear1TargetDays(australia88SecondVisaRule, todayKey);
+  const transitionOpen = isSecondVisaTransitionOpen(todayKey);
+
   // Year-based computed values. Per the official rules (see the app's own
   // "second/third-year application guide" blog post): a Year 2 extension
-  // needs 88 days of specified work done during Year 1; a Year 3 extension
+  // needs 88 (120 from 1 March 2027) days of specified work done during Year 1; a Year 3 extension
   // needs 6 months (179 calendar days per Home Affairs) done during
   // Year 2. So Year 1 and Year 2 have DIFFERENT goals, and Year 2 is a fresh,
   // independent count — it does not continue Year 1's total (Year 1 stays
-  // locked at 88/88, it is not added on top).
+  // locked at its goal, it is not added on top).
   //
-  // Year 1: first 88 days (0–88), capped — extra days beyond 88 stay shown as
+  // Year 1: up to year1Target, capped — extra days beyond it stay shown as
   // Year 1 and do NOT auto-promote to a Year 2 view. Year 2 only activates
   // once the user explicitly declares it in Settings (australia88VisaYear
   // === 2, e.g. after their Year 2 visa is approved) — never automatically
-  // just because totalVisaDays crossed 88. Once active, its counter resets
+  // just because totalVisaDays crossed the goal. Once active, its counter resets
   // to 0 and counts up to YEAR2_TARGET_DAYS.
-  const year1Complete = totalVisaDays >= YEAR1_TARGET_DAYS;
+  const year1Complete = totalVisaDays >= year1Target;
   const year2Active   = australia88VisaYear === 2;
   const year2Days     = year2Active ? roundVisaDays(Math.max(0, Math.min(YEAR2_TARGET_DAYS, year2AppDays + year2ManualDays))) : 0;
   const year2Complete = year2Active && year2Days >= YEAR2_TARGET_DAYS;
@@ -156,20 +169,17 @@ export const useAustralia88 = () => {
   // Progress percent relative to the active year's goal
   const progressPercent = useMemo(() => {
     if (year2Active) return Math.min(100, Math.round((year2Days / YEAR2_TARGET_DAYS) * 100));
-    return Math.min(100, Math.round((totalVisaDays / YEAR1_TARGET_DAYS) * 100));
-  }, [totalVisaDays, year2Active, year2Days]);
-
-  // Milestone based on adjusted total
-  const milestone = totalVisaDays < YEAR1_TARGET_DAYS
-    ? YEAR1_TARGET_DAYS
-    : totalVisaDays < YEAR2_TARGET_DAYS ? YEAR2_TARGET_DAYS : 'complete';
+    return Math.min(100, Math.round((totalVisaDays / year1Target) * 100));
+  }, [totalVisaDays, year2Active, year2Days, year1Target]);
 
   return {
     isAustraliaMode,
     hasEligibleWorks,
     totalVisaDays,
     currentWeekVisaDays,
-    milestone,
+    year1Target,
+    secondVisaRule: australia88SecondVisaRule,
+    transitionOpen,
     progressPercent,
     weeklyBreakdown: visaData.weeklyBreakdown,
     monthlyBreakdown,

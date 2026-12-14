@@ -7,8 +7,84 @@
 //
 // To add an update: prepend an entry to RECENT_UPDATES (newest first). Move items
 // from UPCOMING_UPDATES to RECENT_UPDATES with a `date` once they ship.
+// Optional: `important: true` pins it as a highlighted notice; `blogSlug` adds a
+// "read more" link to that Blogary article in the user's language.
+
+import { WHM_RULES_POST_SLUG } from '../utils/blog';
 
 export const RECENT_UPDATES = [
+  {
+    id: 'whv-120-days',
+    date: '2026-12-14',
+    important: true,
+    blogSlug: WHM_RULES_POST_SLUG,
+    title: {
+      en: 'Second visa: 120 days from 1 March 2027',
+      es: 'Segunda visa: 120 días desde el 1/3/2027',
+      fr: 'Deuxième visa : 120 jours dès le 1/3/2027',
+    },
+    description: {
+      en: 'The tracker now counts toward 120 days. Lodging by 28 February 2027 with 88 days? Choose the old rule in Settings. You also need to register first.',
+      es: 'El tracker ahora cuenta hacia 120 días. ¿Presentás hasta el 28/2/2027 con 88 días? Elegí la regla vieja en Ajustes. Además hay que registrarse antes.',
+      fr: 'Le suivi compte désormais vers 120 jours. Tu déposes avant le 28/2/2027 avec 88 jours ? Choisis l’ancienne règle dans les Paramètres. Il faut aussi s’inscrire avant.',
+    },
+  },
+  {
+    id: 'calendar-desktop',
+    date: '2026-12-14',
+    title: {
+      en: 'Calendar and delivery stats, redesigned',
+      es: 'Calendario y estadísticas de delivery, renovados',
+      fr: 'Calendrier et stats de livraison repensés',
+    },
+    description: {
+      en: 'On desktop the month sits beside the day you pick. Delivery stats lead with what you kept: net per hour, per order and fuel per km.',
+      es: 'En escritorio el mes queda al lado del día que elegís. Las estadísticas de delivery arrancan por lo que te quedó: neto por hora, por pedido y combustible por km.',
+      fr: 'Sur ordinateur, le mois est à côté du jour choisi. Les stats de livraison montrent d’abord ce que tu gardes : net par heure, par commande et carburant par km.',
+    },
+  },
+  {
+    id: 'faster-shift-forms',
+    date: '2026-12-13',
+    title: {
+      en: 'Faster shift and job forms',
+      es: 'Formularios de turno y trabajo más rápidos',
+      fr: 'Formulaires de quart et d’emploi plus rapides',
+    },
+    description: {
+      en: 'Pick the job, date and times with one tap, see your pay update as you type, and start from your last shift’s hours.',
+      es: 'Elegí trabajo, fecha y horario con un toque, mirá tu pago actualizarse mientras escribís y arrancá con el horario de tu último turno.',
+      fr: 'Choisis l’emploi, la date et les heures en un geste, vois ta paie se mettre à jour en direct et pars des horaires de ton dernier quart.',
+    },
+  },
+  {
+    id: 'share-visa-stories',
+    date: '2026-12-11',
+    title: {
+      en: 'Share your visa progress',
+      es: 'Compartí tu progreso de visa',
+      fr: 'Partage ta progression de visa',
+    },
+    description: {
+      en: 'Four story designs with your days, your goal and your profile photo, ready for Instagram.',
+      es: 'Cuatro diseños de historia con tus días, tu meta y tu foto de perfil, listos para Instagram.',
+      fr: 'Quatre designs de story avec tes jours, ton objectif et ta photo de profil, prêts pour Instagram.',
+    },
+  },
+  {
+    id: 'visa-finish-line',
+    date: '2026-12-10',
+    title: {
+      en: 'Your visa finish line',
+      es: 'Tu línea de meta de la visa',
+      fr: 'Ta ligne d’arrivée du visa',
+    },
+    description: {
+      en: 'See the exact day you’ll reach your goal from your roster, and what this week still needs to count as a full week.',
+      es: 'Mirá el día exacto en que llegás a tu meta según tus turnos cargados, y qué le falta a esta semana para contar como semana completa.',
+      fr: 'Vois le jour exact où tu atteindras ton objectif selon tes quarts prévus, et ce qu’il manque à cette semaine pour compter comme complète.',
+    },
+  },
   {
     id: 'per-job-taxes',
     date: '2026-09-02',
@@ -97,29 +173,42 @@ export const RECENT_UPDATES = [
 
 export const UPCOMING_UPDATES = [
   {
-    id: 'live-mode-plus',
+    id: 'postcode-check',
     title: {
-      en: 'Improved Live Mode',
-      es: 'Modo Live mejorado',
-      fr: 'Mode Live amélioré',
+      en: 'Eligible postcode check',
+      es: 'Chequeo de código postal elegible',
+      fr: 'Vérification du code postal éligible',
     },
     description: {
-      en: 'A smoother, more accurate way to track shifts in real time.',
-      es: 'Una forma más fluida y precisa de seguir tus turnos en tiempo real.',
-      fr: 'Un suivi des quarts en temps réel plus fluide et précis.',
+      en: 'Know if a job counts for your 417 or 462 before you start, from its postcode.',
+      es: 'Sabé si un trabajo cuenta para tu 417 o 462 antes de empezar, por su código postal.',
+      fr: 'Sache si un emploi compte pour ton 417 ou 462 avant de commencer, grâce à son code postal.',
     },
   },
   {
-    id: 'more-stats',
+    id: 'visa-dossier',
     title: {
-      en: 'More statistics',
-      es: 'Más estadísticas',
-      fr: 'Plus de statistiques',
+      en: 'Visa evidence PDF',
+      es: 'PDF de evidencia para la visa',
+      fr: 'PDF de preuves pour le visa',
     },
     description: {
-      en: 'New charts and insights to understand your earnings.',
-      es: 'Nuevos gráficos y análisis para entender tus ganancias.',
-      fr: 'De nouveaux graphiques et analyses pour comprendre tes revenus.',
+      en: 'One document with every employer, ABN, postcode, dates, days counted and payslips.',
+      es: 'Un documento con cada empleador, ABN, código postal, fechas, días contados y recibos.',
+      fr: 'Un document avec chaque employeur, ABN, code postal, dates, jours comptés et fiches de paie.',
+    },
+  },
+  {
+    id: 'super-dasp',
+    title: {
+      en: 'Super and DASP',
+      es: 'Super y DASP',
+      fr: 'Super et DASP',
+    },
+    description: {
+      en: 'How much super you’ve built up and what you could get back when you leave Australia.',
+      es: 'Cuánto super acumulaste y cuánto podrías recuperar al irte de Australia.',
+      fr: 'Combien de super tu as accumulé et ce que tu pourrais récupérer en quittant l’Australie.',
     },
   },
 ];

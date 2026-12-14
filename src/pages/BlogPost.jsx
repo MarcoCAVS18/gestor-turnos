@@ -11,6 +11,7 @@ import { getPost, getLocalizedPost, postLangs } from '../data/blogPosts';
 import NZWorkingHolidayFinder from '../components/blog/NZWorkingHolidayFinder';
 import AURegionExplorer from '../components/blog/AURegionExplorer';
 import Accordion from '../components/ui/Accordion';
+import { blogPath, WHM_RULES_POST_SLUG } from '../utils/blog';
 
 // Interactive components that posts can embed via { type: 'embed', component: '<key>' }.
 const EMBEDS = {
@@ -29,7 +30,32 @@ const UI = {
   fr: { updated: 'Mis à jour', minRead: 'min de lecture', keepReading: 'À lire ensuite', allArticles: '← Tous les articles', tracker: 'Suivi visa 88 jours' },
 };
 
-const blogPath = (lang, slug = '') => `${lang === 'en' ? '' : `/${lang}`}/blog${slug ? `/${slug}` : ''}`;
+// Notices for posts written before a rule change (post.rulesNotice). One place to
+// word the change, instead of patching every older article that mentions it.
+const RULES_NOTICES = {
+  whm2027: {
+    slug: WHM_RULES_POST_SLUG,
+    en: { title: 'Rules changed for second and third visas', text: 'From 1 March 2027 a second Working Holiday visa needs **120 days** of specified work (88 if you finish them and lodge by 28 February 2027), and you must register and be invited before applying. Where this article says 88 days, read 120.', link: 'What changed and what to do' },
+    es: { title: 'Cambiaron las reglas de la segunda y tercera visa', text: 'Desde el 1 de marzo de 2027 la segunda Working Holiday Visa pide **120 días** de trabajo especificado (88 si los terminás y presentás hasta el 28 de febrero de 2027), y hay que registrarse y ser invitado antes de aplicar. Donde este artículo dice 88 días, leé 120.', link: 'Qué cambió y qué hacer' },
+    fr: { title: 'Les règles des deuxième et troisième visas ont changé', text: "À partir du 1er mars 2027, un deuxième visa Working Holiday demande **120 jours** de travail spécifié (88 si tu les termines et déposes avant le 28 février 2027), et il faut s'inscrire et être invité avant de déposer. Là où cet article dit 88 jours, lis 120.", link: 'Ce qui change et quoi faire' },
+  },
+};
+
+const RulesNotice = ({ notice, lang }) => {
+  const n = RULES_NOTICES[notice];
+  if (!n) return null;
+  const c = n[lang] || n.en;
+  return (
+    <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-sm text-amber-900">
+      <p className="font-semibold">{c.title}</p>
+      <p className="mt-1 leading-relaxed">{renderText(c.text, lang)}</p>
+      <Link to={blogPath(lang, n.slug)} className="mt-2 inline-flex items-center gap-1 font-semibold text-amber-800 hover:text-amber-950">
+        {c.link} <ArrowRight size={14} />
+      </Link>
+    </div>
+  );
+};
+
 
 const LINK_CLS = 'font-semibold text-pink-600 hover:text-pink-700 underline underline-offset-2';
 
@@ -407,6 +433,7 @@ const BlogPost = ({ lang = 'en' }) => {
           transition={{ duration: 0.35, delay: 0.05 }}
           className="-mt-20 relative bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-9"
         >
+          {post.rulesNotice && <RulesNotice notice={post.rulesNotice} lang={lang} />}
           {L.content.map((block, i) => <Block key={i} block={block} accent={post.accent} lang={lang} />)}
         </motion.article>
 

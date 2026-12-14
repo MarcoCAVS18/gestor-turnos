@@ -1,22 +1,50 @@
 // src/services/australia88Service.js
-// Pure calculation logic for Australian Working Holiday Visa 88-day tracker.
+// Pure calculation logic for the Australian Working Holiday Visa tracker
+// (specified work for a 2nd and 3rd visa; still called "88 days" in the code).
 // No React dependencies — safe to import anywhere.
 
 import { calculateShiftHours } from '../utils/time';
 import { createSafeDate, toLocalDateKey, addDaysToDateKey } from '../utils/time';
 import { isShiftCompleted } from '../utils/shiftUtils';
 
-// Official Home Affairs definitions: "three months" of specified work = 88
-// calendar days (needed for a 2nd WHM visa, done during the 1st), and "six
-// months" = 179 calendar days (needed for a 3rd visa, done during the 2nd).
-// Single source of truth — never hardcode these numbers elsewhere.
-export const YEAR1_TARGET_DAYS = 88;
+// Official Home Affairs definitions of specified work, in calendar days:
+//   • 2nd WHM visa (work done during the 1st): "three months" = 88 days until
+//     28 Feb 2027; "four months" = 120 days from 1 March 2027 (Migration
+//     Amendment (Ballots for Second and Third Working Holiday Maker
+//     Applications and Other Measures) Regulations 2026, F2026L01609).
+//     Transition: whoever completes 88 days AND lodges by 28 Feb 2027 is
+//     assessed under the old rule. Work done before 1 March 2027 still counts
+//     toward the 120.
+//   • 3rd visa (work done during the 2nd): "six months" = 179 days, unchanged.
+// The counting method itself (full-time weeks = 7 days, etc.) is unchanged.
+// Single source of truth — never hardcode these numbers elsewhere; read the
+// active Year 1 goal through getYear1TargetDays (the app: useAustralia88).
+export const SECOND_VISA_DAYS_LEGACY = 88;
+export const SECOND_VISA_DAYS = 120;
+export const SECOND_VISA_TRANSITION_DEADLINE = '2027-02-28';
 export const YEAR2_TARGET_DAYS = 179;
+
+// User choice in Settings: apply under the old 88-day rule (only possible
+// while the transition is open) or work toward the new 120 days (default).
+export const SECOND_VISA_RULES = { NEW: 'new', TRANSITIONAL: 'transitional' };
+
+/** Is the 88-day transition still open on this date ("YYYY-MM-DD")? */
+export const isSecondVisaTransitionOpen = (todayKey = toLocalDateKey(new Date())) =>
+  todayKey <= SECOND_VISA_TRANSITION_DEADLINE;
+
+/**
+ * Days needed for a 2nd visa (the Year 1 goal). 88 only when the user said
+ * they'll lodge under the transition and it is still open; 120 otherwise.
+ */
+export const getYear1TargetDays = (rule, todayKey = toLocalDateKey(new Date())) =>
+  rule === SECOND_VISA_RULES.TRANSITIONAL && isSecondVisaTransitionOpen(todayKey)
+    ? SECOND_VISA_DAYS_LEGACY
+    : SECOND_VISA_DAYS;
 
 // ── How visa days are counted ────────────────────────────────────────────────
 // Home Affairs asks for "the same number of normal work days or shifts as a
 // full-time employee in that role and industry would normally work" in the
-// 88 (or 179) calendar-day period. In practice:
+// 88/120 (or 179) calendar-day period. In practice:
 //   • A full-time week (5+ days and the industry's full-time hours) counts all
 //     7 calendar days, weekend included.
 //   • Otherwise only days actually worked count, and one calendar day never
@@ -132,7 +160,6 @@ const getWeekKey = (date) => {
  * @returns {{
  *   totalDays: number,
  *   weeklyBreakdown: Array<{ weekKey, weekStart, weekEnd, hours, visaDays, daysWorked, isFullTime }>,
- *   currentMilestone: 88 | 179 | 'complete'
  * }}
  */
 const rawShiftHours = (s) => calculateShiftHours(s.startTime, s.endTime);
@@ -156,7 +183,7 @@ export const calculateTotalVisaDays = (shifts, works, now = new Date(), getShift
   const eligibleWorkIds = new Set(eligibleWorks.keys());
 
   if (eligibleWorkIds.size === 0) {
-    return { totalDays: 0, weeklyBreakdown: [], currentMilestone: 88 };
+    return { totalDays: 0, weeklyBreakdown: [] };
   }
 
   const eligibleShifts = shifts.filter(
@@ -201,12 +228,7 @@ export const calculateTotalVisaDays = (shifts, works, now = new Date(), getShift
 
   const totalDays = roundVisaDays(weeklyBreakdown.reduce((sum, w) => sum + w.visaDays, 0));
 
-  let currentMilestone;
-  if (totalDays < YEAR1_TARGET_DAYS)      currentMilestone = YEAR1_TARGET_DAYS;
-  else if (totalDays < YEAR2_TARGET_DAYS) currentMilestone = YEAR2_TARGET_DAYS;
-  else                                    currentMilestone = 'complete';
-
-  return { totalDays, weeklyBreakdown, currentMilestone };
+  return { totalDays, weeklyBreakdown };
 };
 
 /**
@@ -308,7 +330,7 @@ export const getFullWeekGap = (entries = []) => {
  * @param {Array} params.shifts
  * @param {Array} params.works
  * @param {number} params.currentDays - days already counted (manual days included)
- * @param {number} params.target - 88 or 179
+ * @param {number} params.target - the year's goal (getYear1TargetDays or YEAR2_TARGET_DAYS)
  * @param {Date} [params.now]
  * @param {Function} [params.getShiftHours]
  * @param {string|null} [params.sinceDate] - "YYYY-MM-DD"; only shifts from this date (Year 2 cutover)
@@ -324,7 +346,7 @@ export const projectVisaProgress = ({
   shifts = [],
   works = [],
   currentDays = 0,
-  target = YEAR1_TARGET_DAYS,
+  target = SECOND_VISA_DAYS,
   now = new Date(),
   getShiftHours = rawShiftHours,
   sinceDate = null,
@@ -442,7 +464,7 @@ export const VISA_PROFILES = ['finisher', 'fullTimer', 'starter', 'steady', 'hun
  *
  * @param {object} p
  * @param {number} p.days - days counted for the active year
- * @param {number} p.goal - 88 or 179
+ * @param {number} p.goal - the year's goal (88/120 or 179)
  * @param {1|2} p.year
  * @param {Array} p.weeklyBreakdown - worked weeks of the active year ({ weekStart, hours, visaDays, isFullTime })
  * @param {object|null} [p.projection] - projectVisaProgress result

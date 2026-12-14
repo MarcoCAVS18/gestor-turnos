@@ -1,16 +1,20 @@
 // src/components/dashboard/NovedadesCard/index.jsx
 //
-// "Novedades" (What's new) card for the Dashboard. Solid-white card, visually
-// distinct from the rest. Clicking it flips between the latest updates and the
-// "Próximamente" (coming soon) list, using the same change animation as WelcomeCard.
+// "Novedades" (What's new) card for the Dashboard. Clicking it flips between the
+// latest updates and the "Próximamente" (coming soon) list. An update marked
+// `important` is pinned on top as a highlighted notice with a link to Blogary.
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Rocket, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Sparkles, Rocket, ChevronRight, ChevronLeft, AlertCircle, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import Card from '../../ui/Card';
 import { RECENT_UPDATES, UPCOMING_UPDATES, localizeUpdate } from '../../../data/updates';
+import { blogPath, toBlogLang } from '../../../utils/blog';
+
+const SHOWN = 3;
 
 const variants = {
   initial: { opacity: 0, scale: 0.97, filter: 'blur(4px)' },
@@ -24,6 +28,8 @@ const NovedadesCard = ({ className }) => {
   const [showUpcoming, setShowUpcoming] = useState(false);
 
   const lang = (i18n.language || 'en').split('-')[0];
+  const pinned = RECENT_UPDATES.find((u) => u.important);
+  const recent = RECENT_UPDATES.filter((u) => u !== pinned).slice(0, pinned ? SHOWN - 1 : SHOWN);
 
   const formatDate = (iso) => {
     try {
@@ -67,8 +73,33 @@ const NovedadesCard = ({ className }) => {
               </span>
             </div>
 
+            {pinned && (
+              <div
+                className="mb-3 rounded-xl p-3 border"
+                style={{ borderColor: `${colors.primary}40`, backgroundColor: `${colors.primary}0D` }}
+              >
+                <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: colors.primary }}>
+                  <AlertCircle size={12} />
+                  {t('dashboard.updates.important')} · {formatDate(pinned.date)}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-gray-800 dark:text-gray-100">{localizeUpdate(pinned.title, lang)}</p>
+                <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-300 leading-snug">{localizeUpdate(pinned.description, lang)}</p>
+                {pinned.blogSlug && (
+                  <Link
+                    to={blogPath(toBlogLang(lang), pinned.blogSlug)}
+                    onClick={(e) => e.stopPropagation()}
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold"
+                    style={{ color: colors.primary }}
+                  >
+                    {t('dashboard.updates.readMore')}
+                    <ArrowRight size={12} />
+                  </Link>
+                )}
+              </div>
+            )}
+
             <div className="space-y-3 flex-grow">
-              {RECENT_UPDATES.slice(0, 3).map((u) => (
+              {recent.map((u) => (
                 <div key={u.id} className="flex gap-2.5">
                   <div
                     className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"

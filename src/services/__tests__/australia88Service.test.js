@@ -1,7 +1,7 @@
 // Timezone-sensitive: run with `npm run test:tz`. Before 2026-11 the week key
 // came from toISOString(), so ahead of UTC every week was keyed (and labelled)
 // from Sunday instead of Monday.
-import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap, buildVisaShareStats } from '../australia88Service';
+import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap, buildVisaShareStats, getYear1TargetDays, isSecondVisaTransitionOpen, SECOND_VISA_RULES } from '../australia88Service';
 import { toLocalDateKey } from '../../utils/time';
 
 const works = [
@@ -236,5 +236,27 @@ describe('buildVisaShareStats (F-11)', () => {
   test('days are capped at the goal and the roster date is not an estimate', () => {
     const s = buildVisaShareStats({ days: 95, goal: 88, year: 1, projection: { rosterFinishDate: '2026-12-01' } });
     expect(s).toMatchObject({ days: 88, remaining: 0, percent: 100, finishIsEstimate: false });
+  });
+});
+
+describe('getYear1TargetDays (2nd visa: 88 → 120 days from 1 March 2027)', () => {
+  test('the new rule is 120 days at any date', () => {
+    expect(getYear1TargetDays(SECOND_VISA_RULES.NEW, '2026-12-14')).toBe(120);
+    expect(getYear1TargetDays(SECOND_VISA_RULES.NEW, '2027-06-01')).toBe(120);
+  });
+
+  test('unset rule defaults to 120', () => {
+    expect(getYear1TargetDays(undefined, '2026-12-14')).toBe(120);
+  });
+
+  test('the transition keeps 88 until 28 Feb 2027 inclusive', () => {
+    expect(getYear1TargetDays(SECOND_VISA_RULES.TRANSITIONAL, '2026-12-14')).toBe(88);
+    expect(getYear1TargetDays(SECOND_VISA_RULES.TRANSITIONAL, '2027-02-28')).toBe(88);
+  });
+
+  test('the transition closes on 1 March 2027', () => {
+    expect(isSecondVisaTransitionOpen('2027-02-28')).toBe(true);
+    expect(isSecondVisaTransitionOpen('2027-03-01')).toBe(false);
+    expect(getYear1TargetDays(SECOND_VISA_RULES.TRANSITIONAL, '2027-03-01')).toBe(120);
   });
 });

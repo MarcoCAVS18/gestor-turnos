@@ -5,10 +5,10 @@
 import { useMemo } from 'react';
 import { useAustralia88 } from './useAustralia88';
 import { useAustralia88Projection } from './useAustralia88Projection';
-import { buildVisaShareStats, YEAR1_TARGET_DAYS, YEAR2_TARGET_DAYS } from '../services/australia88Service';
+import { buildVisaShareStats, YEAR2_TARGET_DAYS } from '../services/australia88Service';
 
 export const useVisaShareStats = () => {
-  const { hasEligibleWorks, totalVisaDays, year2Active, year2Days, year1WeeklyBreakdown, year2WeeklyBreakdown } = useAustralia88();
+  const { hasEligibleWorks, totalVisaDays, year2Active, year2Days, year1WeeklyBreakdown, year2WeeklyBreakdown, year1Target } = useAustralia88();
   const projection = useAustralia88Projection();
 
   return useMemo(() => {
@@ -16,12 +16,12 @@ export const useVisaShareStats = () => {
     const year = year2Active ? 2 : 1;
     return buildVisaShareStats({
       year,
-      goal: year === 2 ? YEAR2_TARGET_DAYS : YEAR1_TARGET_DAYS,
+      goal: year === 2 ? YEAR2_TARGET_DAYS : year1Target,
       days: year === 2 ? year2Days : totalVisaDays,
       weeklyBreakdown: year === 2 ? year2WeeklyBreakdown : year1WeeklyBreakdown,
       projection,
     });
-  }, [hasEligibleWorks, totalVisaDays, year2Active, year2Days, year1WeeklyBreakdown, year2WeeklyBreakdown, projection]);
+  }, [hasEligibleWorks, totalVisaDays, year2Active, year2Days, year1WeeklyBreakdown, year2WeeklyBreakdown, projection, year1Target]);
 };
 
 export default useVisaShareStats;

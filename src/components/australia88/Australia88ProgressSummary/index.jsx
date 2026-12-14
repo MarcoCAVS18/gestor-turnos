@@ -13,7 +13,8 @@ import { useAustralia88 } from '../../../hooks/useAustralia88';
 import Card from '../../ui/Card';
 import ProgressBar from '../../ui/ProgressBar';
 import Australia88ActivateYear2 from '../Australia88ActivateYear2';
-import { YEAR1_TARGET_DAYS, YEAR2_TARGET_DAYS, roundVisaDays } from '../../../services/australia88Service';
+import SecondVisaRuleField from '../SecondVisaRuleField';
+import { YEAR2_TARGET_DAYS, roundVisaDays } from '../../../services/australia88Service';
 import AnimatedNumber from '../../ui/AnimatedNumber';
 import Button from '../../ui/Button';
 
@@ -50,21 +51,22 @@ const Australia88ProgressSummary = () => {
     year2Active,
     year2Complete,
     year2Days,
+    year1Target,
   } = useAustralia88();
   const [shareOpen, setShareOpen] = useState(false);
 
   // The year currently being tracked — Year 2 only once explicitly declared.
-  // Year 2's goal is 179 (6 months), not 88 (see Australia88DashboardCard header note).
+  // Year 2's goal is 179 (6 months); Year 1's is year1Target (88 or 120).
   const activeYear = year2Active ? 2 : 1;
-  const activeGoal = year2Active ? YEAR2_TARGET_DAYS : YEAR1_TARGET_DAYS;
-  const y1Days = Math.min(totalVisaDays, 88);
+  const activeGoal = year2Active ? YEAR2_TARGET_DAYS : year1Target;
+  const y1Days = Math.min(totalVisaDays, year1Target);
   const displayDays = year2Active ? year2Days : y1Days;
   const isCompleteForView = year2Active ? year2Complete : year1Complete;
   const daysRemaining = roundVisaDays(Math.max(0, activeGoal - displayDays));
   const progressPercent = Math.min(100, Math.round((displayDays / activeGoal) * 100));
 
   return (
-    <Card className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
+    <Card className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-6 lg:gap-8">
       {/* Big number + progress */}
       <div className="flex flex-col items-center lg:items-start lg:flex-1 text-center lg:text-left gap-3">
         <div className="flex items-center gap-2">
@@ -110,7 +112,7 @@ const Australia88ProgressSummary = () => {
         <StatBox
           icon={year1Complete ? CheckCircle2 : Target}
           label={t('australia88.stats.year1Label')}
-          value={`${y1Days}/88`}
+          value={`${y1Days}/${year1Target}`}
           highlight={false}
           colors={colors}
         />
@@ -129,6 +131,8 @@ const Australia88ProgressSummary = () => {
           colors={colors}
         />
       </div>
+      {/* 2nd-visa rule (88 → 120 days from 1 March 2027), right where progress is read */}
+      {!year2Active && <SecondVisaRuleField className="lg:basis-full pt-4 border-t border-gray-100 dark:border-slate-800" />}
       {shareOpen && (
         <Suspense fallback={null}>
           <ShareVisaProgressModal isOpen={shareOpen} onClose={() => setShareOpen(false)} />

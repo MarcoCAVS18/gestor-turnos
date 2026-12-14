@@ -418,13 +418,13 @@
   "landing": {
     "brandName": "Orary",
     "tagline": "Sabé exactamente cuánto ganaste",
-    "description": "Hecho para laburantes casuales, de delivery y Working Holiday. Cargá un turno y mirá tu sueldo real — y contá tus 88 días.",
+    "description": "Hecho para laburantes casuales, de delivery y Working Holiday. Cargá un turno y mirá tu sueldo real — y contá tus días para la segunda visa.",
     "features": {
       "trackShifts": "Registro de turnos",
       "analytics": "Calculadora de ganancias",
       "liveMode": "Temporizador en vivo",
       "delivery": "Delivery y gig",
-      "australia88": "Tracker visa 88 días"
+      "australia88": "Tracker visa 88/120 días"
     },
     "getStartedFree": "Comenzar Gratis",
     "signIn": "Iniciar sesión",
@@ -663,7 +663,9 @@
       "upcomingTitle": "Próximamente",
       "badge": "Nuevo",
       "seeUpcoming": "Mirá lo que se viene",
-      "back": "Volver a novedades"
+      "back": "Volver a novedades",
+      "important": "Importante",
+      "readMore": "Leer la guía"
     },
     "export": {
       "title": "Exportar reporte",
@@ -1121,7 +1123,7 @@
     "restore": "Restaurar",
     "archivedSection": "Archivados ({{count}})",
     "archivedHint": "Los trabajos archivados ya no aparecen al cargar un turno. Sus turnos siguen contando en tus estadísticas y en el tracker de visa.",
-    "days88Badge": "88 días"
+    "days88Badge": "Días WHV"
   },
   "statistics": {
     "tabs": {
@@ -1416,7 +1418,7 @@
       "allComplete": "179 días completos. Ya tenés tus 6 meses para el tercer año. Revisá las reglas vigentes en Home Affairs antes de aplicar.",
       "daysToGoal": "Te faltan {{days}} días",
       "learnTitle": "Más información",
-      "learnTrackTitle": "Cómo se cuentan tus 88 días",
+      "learnTrackTitle": "Cómo se cuentan tus días de visa",
       "learnTrackDesc": "Entendé el método oficial detrás de este contador.",
       "learnApplyTitle": "¿Listo para aplicar a tu próxima visa?",
       "learnApplyDesc": "Guía paso a paso para tu Segunda o Tercera Working Holiday Visa.",
@@ -1513,6 +1515,15 @@
         "fullWeeks": "Semanas completas",
         "bestWeek": "Mejor semana"
       }
+    },
+    "rule": {
+      "label": "Segunda visa",
+      "newTitle": "Regla nueva",
+      "newDesc": "Para solicitudes desde el 1 de marzo de 2027.",
+      "legacyTitle": "Presento hasta el 28/2/2027",
+      "legacyDesc": "Si terminás 88 días y presentás hasta esa fecha, rige la regla vieja.",
+      "readGuide": "Qué cambió",
+      "closedNote": "La segunda visa ahora pide {{days}} días de trabajo especificado."
     }
   },
   "about": {
@@ -2027,14 +2038,14 @@
   "australia88Page": {
     "hero": {
       "badge": "Visa Working Holiday — Australia",
-      "title": "Seguí tus 88 días. Asegurá tu segundo año.",
-      "subtitle": "El requisito de 88 días de trabajo regional para la Visa Working Holiday de Australia (subclase 417 y 462) es complejo de calcular manualmente. Orary lo hace automáticamente desde tus horas reales.",
+      "title": "Seguí tus 88 —ahora 120— días. Asegurá tu segundo año.",
+      "subtitle": "El requisito de trabajo regional para la segunda Visa Working Holiday de Australia (subclase 417 y 462) —88 días, 120 desde el 1 de marzo de 2027— es complejo de calcular a mano. Orary lo hace automáticamente desde tus horas reales.",
       "cta": "Empezar gratis",
       "ctaSecondary": "Cómo funciona"
     },
     "what": {
-      "title": "¿Qué son los 88 días?",
-      "body1": "Para la visa Working Holiday de segundo año necesitás 88 días de trabajo específico hechos con tu primera visa. Para el tercer año, 6 meses (179 días) hechos con la segunda. Son dos cuentas separadas: los días del primer año no se arrastran.",
+      "title": "¿Qué son los 88 (ahora 120) días?",
+      "body1": "Para la visa Working Holiday de segundo año necesitás trabajo específico hecho con tu primera visa: 88 días hasta el 28 de febrero de 2027 y 120 días desde el 1 de marzo de 2027 (los 88 te siguen sirviendo si los terminás y presentás hasta el 28 de febrero de 2027). Para el tercer año, 6 meses (179 días) hechos con la segunda. Son dos cuentas separadas: los días del primer año no se arrastran.",
       "body2": "El detalle que casi todos pasan por alto: necesitas tantas jornadas normales como haría un trabajador a tiempo completo de tu industria en ese período. Una semana a tiempo completo cuenta los 7 días, fin de semana incluido. El trabajo part-time o casual solo cuenta los días realmente trabajados."
     },
     "formula": {
@@ -2063,21 +2074,22 @@
       "addWeek": "Agregar semana",
       "removeWeek": "Eliminar",
       "totalDays": "Total días de visa",
-      "milestone88": "Hito de 88 días — elegibilidad Año 2",
+      "milestone88": "Meta de {{days}} días — elegibilidad Año 2",
       "milestone176": "179 días: requisito del tercer año",
-      "progress88": "Progreso hacia 88 días",
+      "progress88": "Progreso hacia {{days}} días",
       "progress176": "Progreso hacia 179 días",
       "hoursPlaceholder": "ej. 38",
       "visaDays": "día de visa",
       "visaDaysPlural": "días de visa",
       "daysLabel": "Días trabajados esa semana",
-      "daysPlaceholder": "ej. 5"
+      "daysPlaceholder": "ej. 5",
+      "legacyNote": "Tenés {{days}} días o más: todavía podés aplicar con la regla vieja si presentás hasta el 28 de febrero de 2027."
     },
     "milestones": {
       "title": "Los dos hitos",
       "year2Title": "Extensión año 2",
-      "year2Days": "88 días",
-      "year2Desc": "Completá 88 días de trabajo regional acreditados durante tu primer año WHV para solicitar una segunda visa de 12 meses.",
+      "year2Days": "120 días",
+      "year2Desc": "Completá 120 días de trabajo regional acreditados durante tu primer año WHV para solicitar una segunda visa de 12 meses (88 si presentás hasta el 28 de febrero de 2027).",
       "year3Title": "Extensión año 3",
       "year3Days": "179 días",
       "year3Desc": "6 meses de trabajo específico hechos con tu segunda visa. Es una cuenta nueva, los días del primer año no suman.",
@@ -2092,17 +2104,25 @@
       "step3Title": "Días de visa acumulados",
       "step3Desc": "Tu total de días acreditados se actualiza en tiempo real. Siempre sabés exactamente dónde estás.",
       "step4Title": "Seguimiento de hitos",
-      "step4Desc": "Tu panel te muestra cuánto te falta para los 88 días (segundo año) o los 179 días (tercer año). Sin contar a mano."
+      "step4Desc": "Tu panel te muestra cuánto te falta para los 120 días (88 si presentás hasta el 28 de febrero de 2027) del segundo año, o los 179 del tercero. Sin contar a mano."
     },
     "cta": {
       "title": "Dejá de contar a mano.",
-      "subtitle": "Orary calcula tu progreso de 88 días automáticamente. Gratis, sin tarjeta de crédito.",
+      "subtitle": "Orary calcula tu progreso de días de visa automáticamente. Gratis, sin tarjeta de crédito.",
       "button": "Empezar gratis"
     },
     "footer": {
       "disclaimer": "Esta página es solo informativa. Las condiciones de visa cambian — verificá siempre los requisitos con el Departamento de Asuntos Internos de Australia.",
       "terms": "Términos",
       "privacy": "Privacidad"
+    },
+    "rules2027": {
+      "title": "Qué cambia en 2027",
+      "item1": "Desde el 1 de marzo de 2027 la segunda visa pide 120 días de trabajo especificado en vez de 88. Aplica a la 417 y a la 462.",
+      "item2": "Si terminás tus 88 días y presentás hasta el 28 de febrero de 2027, se mantiene la regla anterior.",
+      "item3": "La segunda y la tercera visa ahora requieren registro e invitación. El registro abrió el 1 de diciembre de 2026 y las invitaciones salen en rondas mensuales.",
+      "item4": "Los días trabajados antes del 1 de marzo de 2027 cuentan para los 120. La tercera visa sigue en 6 meses (179 días). Los pasaportes del Reino Unido están exentos.",
+      "link": "Leé la guía completa"
     }
   },
   "filters": {
@@ -2239,7 +2259,7 @@
     "generating": "Creando turnos…",
     "generateSuccess": "Se crearon {{count}} turnos correctamente.",
     "generateError": "No se pudieron crear los turnos. Intentá de nuevo.",
-    "australia88Question": "¿Este trabajo aplica para la extensión de Working Holiday Visa (88 días)?",
+    "australia88Question": "¿Este trabajo aplica para la extensión de Working Holiday Visa (trabajo especificado)?",
     "australia88Yes": "Sí",
     "australia88No": "No",
     "missingTimeFields": "Elegí hora de entrada y de salida.",

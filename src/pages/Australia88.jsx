@@ -1,5 +1,6 @@
 // src/pages/Australia88.jsx
-// Public SEO page: 88-day Working Holiday Visa tracker for Australia.
+// Public SEO page: Working Holiday Visa day tracker for Australia (88 days,
+// 120 from 1 March 2027). "88 days" stays in titles: it's what people search.
 // No auth required. Language switcher in top-right corner (EN/ES/FR).
 // Pre-rendered by scripts/prerender.js for Google/Bing indexing.
 
@@ -9,9 +10,13 @@ import GetStartedLink from '../components/ui/GetStartedLink';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Trash2, CheckCircle, Clock, Calendar, BarChart3, Bell } from 'lucide-react';
-import { YEAR1_TARGET_DAYS, YEAR2_TARGET_DAYS, estimateVisaDaysFromWeekTotals, roundVisaDays } from '../services/australia88Service';
+import { Plus, Trash2, CheckCircle, Clock, Calendar, BarChart3, Bell, AlertCircle, ArrowRight } from 'lucide-react';
+import {
+  SECOND_VISA_DAYS, SECOND_VISA_DAYS_LEGACY, YEAR2_TARGET_DAYS, isSecondVisaTransitionOpen,
+  estimateVisaDaysFromWeekTotals, roundVisaDays,
+} from '../services/australia88Service';
 import AnimatedNumber from '../components/ui/AnimatedNumber';
+import { blogPath, toBlogLang, WHM_RULES_POST_SLUG } from '../utils/blog';
 
 const PINK = '#EC4899';
 
@@ -106,10 +111,13 @@ function DemoCalculator() {
 
   const totalDays = roundVisaDays(weeks.reduce((sum, w) => sum + (weekVisaDays(w) || 0), 0));
 
-  const reachedYear2 = totalDays >= YEAR1_TARGET_DAYS;
+  // 2nd visa: 120 days (from 1 March 2027). Until 28 Feb 2027, 88 days still
+  // work if the application is lodged by then — shown as a note, not a goal.
+  const reachedYear2 = totalDays >= SECOND_VISA_DAYS;
+  const legacyReached = !reachedYear2 && totalDays >= SECOND_VISA_DAYS_LEGACY && isSecondVisaTransitionOpen();
   // Third-year days are a separate count done on the 2nd visa, so the demo
-  // only credits days beyond the first 88 toward it (never cumulative).
-  const year3Days = roundVisaDays(Math.max(0, totalDays - YEAR1_TARGET_DAYS));
+  // only credits days beyond the second-visa goal toward it (never cumulative).
+  const year3Days = roundVisaDays(Math.max(0, totalDays - SECOND_VISA_DAYS));
   const reachedYear3 = year3Days >= YEAR2_TARGET_DAYS;
 
   return (
@@ -217,13 +225,13 @@ function DemoCalculator() {
             <span className="text-2xl font-bold" style={{ color: PINK }}><AnimatedNumber value={totalDays} format="days" highlight /></span>
           </div>
 
-          {/* Progress to 88 */}
+          {/* Progress to the 2nd-visa goal */}
           <div>
             <div className="flex justify-between text-xs text-slate-500 mb-1.5">
-              <span>{t('australia88Page.demo.progress88')}</span>
-              <span>{Math.min(totalDays, 88)} / 88</span>
+              <span>{t('australia88Page.demo.progress88', { days: SECOND_VISA_DAYS })}</span>
+              <span>{Math.min(totalDays, SECOND_VISA_DAYS)} / {SECOND_VISA_DAYS}</span>
             </div>
-            <ProgressBar value={totalDays} max={88} color={reachedYear2 ? '#10B981' : PINK} />
+            <ProgressBar value={totalDays} max={SECOND_VISA_DAYS} color={reachedYear2 ? '#10B981' : PINK} />
             {reachedYear2 && (
               <motion.p
                 initial={{ opacity: 0 }}
@@ -232,13 +240,18 @@ function DemoCalculator() {
                 style={{ color: '#10B981' }}
               >
                 <CheckCircle size={12} />
-                {t('australia88Page.demo.milestone88')}
+                {t('australia88Page.demo.milestone88', { days: SECOND_VISA_DAYS })}
               </motion.p>
+            )}
+            {legacyReached && (
+              <p className="text-xs mt-1.5 text-amber-600">
+                {t('australia88Page.demo.legacyNote', { days: SECOND_VISA_DAYS_LEGACY })}
+              </p>
             )}
           </div>
 
-          {/* Progress to the third-year goal, revealed only after the 88-day milestone */}
-          {totalDays >= 88 && (
+          {/* Progress to the third-year goal, revealed only after the 2nd-visa goal */}
+          {reachedYear2 && (
             <div>
               <div className="flex justify-between text-xs text-slate-500 mb-1.5">
                 <span>{t('australia88Page.demo.progress176')}</span>
@@ -276,7 +289,7 @@ const HOW_STEPS = [
 const HOWTO_JSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to count 88 days for the Australian Working Holiday Visa extension',
+  name: 'How to count your 88 (or 120) days for the Australian Working Holiday Visa extension',
   description:
     'Step-by-step guide to calculating visa-accredited days for the Australian Working Holiday Visa (subclass 417 & 462) second and third year extension, following Home Affairs guidance on full-time and part-time work.',
   totalTime: 'PT5M',
@@ -308,8 +321,8 @@ const HOWTO_JSON_LD = JSON.stringify({
     },
     {
       '@type': 'HowToStep',
-      name: 'Reach 88 days to apply for a second year',
-      text: 'Once your total reaches 88 visa-accredited days, you are eligible to apply for a second-year Working Holiday Visa. For a third year you need a separate 6 months (179 days) of specified work done on your second visa.',
+      name: 'Reach 120 days to apply for a second year (88 if you lodge by 28 February 2027)',
+      text: 'From 1 March 2027 a second-year Working Holiday Visa needs 120 visa-accredited days. If you complete 88 days and lodge your application by 28 February 2027, the old 88-day rule still applies. Work done before 1 March 2027 counts toward the 120. For a third year you need a separate 6 months (179 days) of specified work done on your second visa.',
       position: 5,
     },
   ],
@@ -317,15 +330,15 @@ const HOWTO_JSON_LD = JSON.stringify({
 
 // ── Main component ──────────────────────────────────────────────────────────
 const Australia88 = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="min-h-screen bg-white font-poppins">
       <Helmet>
-        <title>88 Day Tracker Australia — Working Holiday Visa | Orary</title>
+        <title>88 & 120 Day Tracker Australia — Working Holiday Visa | Orary</title>
         <meta
           name="description"
-          content="Track your 88 days for the Australian Working Holiday Visa (subclass 417 & 462). Understand how days are counted, use our free calculator, and let Orary count automatically from your real shift hours."
+          content="Track your 88 days (120 from March 2027) for the Australian Working Holiday Visa (subclass 417 & 462). Understand how days are counted, use our free calculator, and let Orary count automatically from your real shift hours."
         />
         <link rel="canonical" href="https://orary.app/australia-88" />
 
@@ -335,8 +348,8 @@ const Australia88 = () => {
         <link rel="alternate" hrefLang="fr"        href="https://orary.app/australia-88" />
         <link rel="alternate" hrefLang="x-default" href="https://orary.app/australia-88" />
 
-        <meta property="og:title"       content="88 Day Tracker Australia — Working Holiday Visa | Orary" />
-        <meta property="og:description" content="Track your 88 days for the Australian Working Holiday Visa automatically. Free calculator included." />
+        <meta property="og:title"       content="88 & 120 Day Tracker Australia — Working Holiday Visa | Orary" />
+        <meta property="og:description" content="Track your 88 days (120 from March 2027) for the Australian Working Holiday Visa automatically. Free calculator included." />
         <meta property="og:url"         content="https://orary.app/australia-88" />
         <meta property="og:type"        content="website" />
         <meta property="og:image"       content="https://orary.app/assets/images/logo2.png" />
@@ -569,6 +582,26 @@ const Australia88 = () => {
             <p className="text-xs text-slate-400 mt-5 leading-relaxed">
               {t('australia88Page.milestones.note')}
             </p>
+
+            {/* 2027 rules: 120 days, registration and invitation */}
+            <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-6">
+              <div className="flex items-center gap-2 text-amber-800 mb-3">
+                <AlertCircle size={18} className="shrink-0" />
+                <h3 className="text-base font-bold">{t('australia88Page.rules2027.title')}</h3>
+              </div>
+              <ul className="space-y-2 text-sm text-amber-900 leading-relaxed list-disc pl-5">
+                {['item1', 'item2', 'item3', 'item4'].map((key) => (
+                  <li key={key}>{t(`australia88Page.rules2027.${key}`)}</li>
+                ))}
+              </ul>
+              <Link
+                to={blogPath(toBlogLang(i18n.language), WHM_RULES_POST_SLUG)}
+                className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-amber-800 hover:text-amber-900 underline underline-offset-2"
+              >
+                {t('australia88Page.rules2027.link')}
+                <ArrowRight size={14} />
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>

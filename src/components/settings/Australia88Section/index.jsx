@@ -1,5 +1,5 @@
 // src/components/settings/Australia88Section/index.jsx
-// Settings section for Australian Working Holiday Visa 88-day tracker.
+// Settings section for the Australian Working Holiday Visa tracker.
 // Shown inside DeliveryPlatformsSection when holidayCountry === 'AU'.
 
 import { useState, useEffect } from 'react';
@@ -11,17 +11,24 @@ import { useThemeColors } from '../../../hooks/useThemeColors';
 import SettingsSection from '../SettingsSection';
 import logger from '../../../utils/logger';
 import { toLocalDateKey } from '../../../utils/time';
-import { YEAR1_TARGET_DAYS, YEAR2_TARGET_DAYS } from '../../../services/australia88Service';
+import { getYear1TargetDays, YEAR2_TARGET_DAYS } from '../../../services/australia88Service';
+import SecondVisaRuleField from '../../australia88/SecondVisaRuleField';
+
+// Manual "days before Orary" can't exceed the goal of the year being tracked
+const selectedYearGoal = (year, year1Target) => (year === 2 ? YEAR2_TARGET_DAYS : year1Target);
 
 const Australia88Section = ({ className }) => {
   const { t } = useTranslation();
-  const { australia88VisaYear, australia88ManualDays, savePreferences } = useApp();
+  const { australia88VisaYear, australia88ManualDays, australia88SecondVisaRule, savePreferences } = useApp();
+  // Year 1 goal: 120 days, or 88 while lodging under the 28 Feb 2027 transition
+  const year1Target = getYear1TargetDays(australia88SecondVisaRule);
   const colors = useThemeColors();
 
   const [selectedYear, setSelectedYear] = useState(australia88VisaYear ?? 1);
   const [manualDays, setManualDays] = useState(australia88ManualDays ?? 0);
   const [showManualEntry, setShowManualEntry] = useState((australia88ManualDays ?? 0) > 0);
   const [saving, setSaving] = useState(false);
+  const maxManualDays = selectedYearGoal(selectedYear, year1Target);
 
   // Sync local state when context changes (e.g. on load from Firebase)
   useEffect(() => {
@@ -69,7 +76,7 @@ const Australia88Section = ({ className }) => {
     setShowManualEntry(false);
   };
 
-  const increment = () => setManualDays(d => Math.min(88, d + 1));
+  const increment = () => setManualDays(d => Math.min(maxManualDays, d + 1));
   const decrement = () => {
     setManualDays(d => {
       const next = Math.max(0, d - 1);
@@ -98,11 +105,11 @@ const Australia88Section = ({ className }) => {
             const isY1DoneByY2 = year === 1 && selectedYear === 2;
 
             // Goal display key — drives AnimatePresence swap
-            // Year 1 goal = 88 days, Year 2 goal = 179 days (6 months)
+            // Year 1 goal = 120 days (88 under the transition), Year 2 = 179 (6 months)
             const goalKey = year === 2 ? 'y2' : isY1DoneByY2 ? 'done' : 'y1';
             const goalText = year === 2
               ? `${YEAR2_TARGET_DAYS} d`
-              : isY1DoneByY2 ? `${YEAR1_TARGET_DAYS} / ${YEAR1_TARGET_DAYS}` : `${YEAR1_TARGET_DAYS} d`;
+              : isY1DoneByY2 ? `${year1Target} / ${year1Target}` : `${year1Target} d`;
 
             return (
               <button
@@ -184,6 +191,9 @@ const Australia88Section = ({ className }) => {
             );
           })}
         </div>
+
+        {/* Which rule the 2nd-visa goal follows (88 → 120 days from 1 March 2027) */}
+        {selectedYear === 1 && <SecondVisaRuleField />}
 
         {/* Pre-Orary days section */}
         <div
@@ -279,7 +289,7 @@ const Australia88Section = ({ className }) => {
 
                   <button
                     onClick={increment}
-                    disabled={manualDays >= 88}
+                    disabled={manualDays >= maxManualDays}
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all active:scale-95 disabled:opacity-40"
                     style={{ backgroundColor: colors.primary }}
                   >
