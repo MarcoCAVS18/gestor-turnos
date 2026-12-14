@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PlusCircle, Plus, Calendar, Clock, DollarSign, SearchX, Briefcase } from 'lucide-react';
+import { Plus, Calendar, Clock, DollarSign, SearchX, Briefcase } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../../contexts/AppContext';
 import { formatCurrencyExact } from '../../../utils/currency';
@@ -12,7 +12,6 @@ import ShiftCard from '../../cards/shift/ShiftCard';
 import DeliveryShiftCard from '../../cards/shift/DeliveryShiftCard';
 import DeletedShiftCard from '../../cards/shift/DeletedShiftCard';
 import Card from '../../ui/Card';
-import Button from '../../ui/Button';
 import Flex from '../../ui/Flex';
 import { getShiftGrossEarnings } from '../../../utils/shiftUtils';
 import logger from '../../../utils/logger';
@@ -22,7 +21,6 @@ const CalendarDaySummary = ({
   selectedDate,
   shifts,
   formatDate,
-  onNewShift,
   onEdit,
   onDelete
 }) => {
@@ -92,12 +90,14 @@ const CalendarDaySummary = ({
   const dayTotal = calculateDayTotal(safeShiftsOfDay);
 
   return (
-    <div className="mt-6">
+    // On desktop the parent caps this at the calendar's height: the card
+    // shrinks to its content, and a long day scrolls inside the list.
+    <div className="lg:h-full flex flex-col">
       {safeShiftsOfDay.length > 0 ? (
-        <Card className="overflow-hidden" padding="none">
+        <Card className="overflow-hidden flex flex-col lg:max-h-full" padding="none">
           {/* Day header */}
           <div 
-            className="px-4 py-3 border-b rounded-t-xl"
+            className="px-4 py-3 border-b rounded-t-xl flex-shrink-0"
             style={{ backgroundColor: thematicColors?.transparent10 || 'rgba(236, 72, 153, 0.1)' }}
           >
             <Flex variant="between" className="flex items-center">
@@ -116,8 +116,8 @@ const CalendarDaySummary = ({
             </Flex>
           </div>
           
-          {/* Shifts grid - 3 columns */}
-          <div className="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Shifts: 2 columns on tablet, a single scrollable list beside the calendar */}
+          <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2 gap-3 content-start min-h-0 lg:overflow-y-auto">
             {safeShiftsOfDay.map(shift => {
               const work = getWork(shift.workId);
               
@@ -147,11 +147,11 @@ const CalendarDaySummary = ({
           </div>
         </Card>
       ) : (
-        <Card variant={hasWorks ? 'default' : 'transparent'} className="text-center py-6">
+        <Card variant="transparent" className="text-center py-6 lg:max-w-[440px] lg:h-full lg:flex lg:flex-col lg:items-center lg:justify-center">
           {hasWorks ? (
             <>
-              <SearchX size={48} className="mx-auto mb-4 text-gray-300" />
-              <p className="text-gray-500 mb-4">
+              <SearchX className="mx-auto mb-3 lg:mb-4 w-10 h-10 lg:w-16 lg:h-16 text-gray-300 dark:text-slate-600" />
+              <p className="text-gray-500 dark:text-gray-400 lg:text-lg">
                 {t('calendarDaySummary.noShifts')} {
                   formatDate ? (
                     (() => {
@@ -164,14 +164,6 @@ const CalendarDaySummary = ({
                   ) : t('calendarDaySummary.thisDate')
                 }
               </p>
-              <Button
-                onClick={() => onNewShift?.(new Date(selectedDate + 'T12:00:00'))}
-                className="flex items-center gap-2 mx-auto"
-                icon={PlusCircle}
-                themeColor={thematicColors?.base}
-              >
-                {t('shifts.addShift')}
-              </Button>
             </>
           ) : (
             /* No works available - show dotted card to add work */

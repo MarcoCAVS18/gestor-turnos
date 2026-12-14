@@ -172,6 +172,10 @@ const CalendarView = () => {
         </motion.div>
       )}
       
+      {/* Master–detail on desktop: a compact month on the left, the selected
+          day on the right, capped at the calendar's height.
+          Stacked on mobile. */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] gap-6 lg:items-start">
       <motion.div
         variants={calendarVariants}
         initial="hidden"
@@ -184,16 +188,21 @@ const CalendarView = () => {
         variants={detailsVariants}
         initial="hidden"
         animate="visible"
+        className="lg:relative lg:self-stretch"
       >
+        {/* Absolutely filled on desktop so the row is as tall as the calendar,
+            never taller: expanded shifts scroll inside instead. */}
+        <div className="lg:absolute lg:inset-0">
         <CalendarDaySummary
           selectedDate={selectedDate}
           shifts={selectedShifts}
           formatDate={formatDate}
-          onNewShift={onNewShift}
           onEdit={openEditModal}
           onDelete={startDeletion}
         />
+        </div>
       </motion.div>
+      </div>
       
       <ShiftModal 
         isOpen={isModalOpen} 
