@@ -89,7 +89,8 @@
       "Sat": "Sáb",
       "Sun": "Dom"
     },
-    "actions": "Acciones"
+    "actions": "Acciones",
+    "openApp": "Abrir Orary"
   },
   "nav": {
     "home": "Inicio",

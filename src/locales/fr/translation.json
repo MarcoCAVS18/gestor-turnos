@@ -89,7 +89,8 @@
       "Sat": "Sam",
       "Sun": "Dim"
     },
-    "actions": "Actions"
+    "actions": "Actions",
+    "openApp": "Ouvrir Orary"
   },
   "nav": {
     "home": "Accueil",

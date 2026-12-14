@@ -89,7 +89,8 @@
       "Sat": "Sat",
       "Sun": "Sun"
     },
-    "actions": "Actions"
+    "actions": "Actions",
+    "openApp": "Open Orary"
   },
   "nav": {
     "home": "Home",

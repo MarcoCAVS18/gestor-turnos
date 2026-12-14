@@ -5,10 +5,11 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import GetStartedLink from '../components/ui/GetStartedLink';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Trash2, CheckCircle, ArrowRight, Clock, Calendar, BarChart3, Bell } from 'lucide-react';
+import { Plus, Trash2, CheckCircle, Clock, Calendar, BarChart3, Bell } from 'lucide-react';
 import { YEAR1_TARGET_DAYS, YEAR2_TARGET_DAYS, estimateVisaDaysFromWeekTotals, roundVisaDays } from '../services/australia88Service';
 import AnimatedNumber from '../components/ui/AnimatedNumber';
 
@@ -365,14 +366,13 @@ const Australia88 = () => {
           </Link>
           <div className="flex items-center gap-3">
             <LangSwitcher />
-            <Link
-              to="/register"
+            <GetStartedLink
               className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-80"
               style={{ backgroundColor: PINK }}
+              iconSize={14}
             >
               {t('australia88Page.hero.cta')}
-              <ArrowRight size={14} />
-            </Link>
+            </GetStartedLink>
           </div>
         </div>
 
@@ -396,14 +396,13 @@ const Australia88 = () => {
               {t('australia88Page.hero.subtitle')}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                to="/register"
+              <GetStartedLink
                 className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-white transition-all hover:scale-105 active:scale-100"
                 style={{ backgroundColor: PINK, boxShadow: `0 4px 20px ${PINK}50` }}
+                iconSize={16}
               >
                 {t('australia88Page.hero.cta')}
-                <ArrowRight size={16} />
-              </Link>
+              </GetStartedLink>
               <button
                 onClick={() => scrollTo('how-it-works')}
                 className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-white border border-white/20 hover:bg-white/10 transition-all"
@@ -643,14 +642,13 @@ const Australia88 = () => {
           <p className="text-slate-400 mb-8 max-w-md mx-auto">
             {t('australia88Page.cta.subtitle')}
           </p>
-          <Link
-            to="/register"
+          <GetStartedLink
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-semibold text-white transition-all hover:scale-105 active:scale-100"
             style={{ backgroundColor: PINK, boxShadow: `0 4px 20px ${PINK}50` }}
+            iconSize={16}
           >
             {t('australia88Page.cta.button')}
-            <ArrowRight size={16} />
-          </Link>
+          </GetStartedLink>
         </motion.div>
       </section>
 

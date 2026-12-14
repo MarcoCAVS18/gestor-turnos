@@ -7,9 +7,10 @@
 
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import GetStartedLink from '../components/ui/GetStartedLink';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Accordion from '../components/ui/Accordion';
 
@@ -215,13 +216,13 @@ const FAQ = () => {
               <ArrowLeft size={13} /> {tApp('more.backToApp')}
             </Link>
           ) : (
-            <Link
-              to="/register"
+            <GetStartedLink
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-80"
               style={{ backgroundColor: PINK }}
+              iconSize={13}
             >
-              Get started free <ArrowRight size={13} />
-            </Link>
+              Get started free
+            </GetStartedLink>
           )}
         </div>
       </div>
@@ -341,13 +342,13 @@ const FAQ = () => {
             Free for all workers. No credit card required. Start logging shifts and tracking your 88-day progress in minutes.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              to="/register"
+            <GetStartedLink
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold text-white transition-all hover:scale-105"
               style={{ backgroundColor: PINK, boxShadow: `0 4px 20px ${PINK}50` }}
+              iconSize={15}
             >
-              Get started free <ArrowRight size={15} />
-            </Link>
+              Get started free
+            </GetStartedLink>
             <Link
               to="/australia-88"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold text-white border border-white/20 hover:bg-white/10 transition-all"

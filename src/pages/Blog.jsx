@@ -3,9 +3,10 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import GetStartedLink from '../components/ui/GetStartedLink';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { ArrowRight, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { postsForLang, getLocalizedPost } from '../data/blogPosts';
 
 const GRADIENT = 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)';
@@ -105,13 +106,13 @@ const Blog = ({ lang = 'en' }) => {
                 </Link>
               ))}
             </div>
-            <Link
-              to="/register"
+            <GetStartedLink
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-80"
               style={{ backgroundColor: PINK }}
+              iconSize={13}
             >
-              {ui.getStarted} <ArrowRight size={13} />
-            </Link>
+              {ui.getStarted}
+            </GetStartedLink>
           </div>
         </div>
       </div>
