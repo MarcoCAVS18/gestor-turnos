@@ -11,6 +11,7 @@
 // the same field the in-app switch in Settings → Notifications writes.
 
 const crypto = require('crypto');
+const { footerHtml } = require('./brand');
 
 const LANGS = ['en', 'es', 'fr'];
 const APP_URL = 'https://orary.app';
@@ -213,7 +214,7 @@ ${parts.title ? `<h1 style="margin:0 0 12px;font-size:20px;color:#1e293b;">${esc
 <p style="margin:0 0 24px;font-size:15px;color:#475569;line-height:1.6;">${escapeHtml(parts.text)}</p>
 ${parts.action}
 </div></div>
-<p style="text-align:center;font-size:12px;color:#94a3b8;margin-top:16px;">© 2026 Orary Inc. · Nelson, New Zealand</p>
+<p style="text-align:center;font-size:12px;color:#94a3b8;margin-top:16px;">${footerHtml()}</p>
 </div></body></html>`;
 };
 

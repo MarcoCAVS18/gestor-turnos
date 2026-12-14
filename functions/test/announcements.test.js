@@ -53,3 +53,16 @@ test('unsubscribePage confirm state posts a form', () => {
   assert.match(a.unsubscribePage('fr', 'done'), /désabonné/);
   assert.doesNotMatch(a.unsubscribePage('en', 'error'), /<form/);
 });
+
+test('every email template and the unsubscribe page carry the brand footer', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const dir = path.join(__dirname, '..', 'email-templates');
+  fs.readdirSync(dir).filter((f) => f.endsWith('.html')).forEach((f) => {
+    const html = fillTemplate(loadTemplate(f), {});
+    assert.match(html, /Strömstad, Sweden/, f);
+    assert.match(html, /mailto:support@orary\.app/, f);
+    assert.doesNotMatch(html, /Orary Inc|Nelson|%FOOTER%/, f);
+  });
+  assert.match(a.unsubscribePage('en', 'done'), /Strömstad, Sweden/);
+});

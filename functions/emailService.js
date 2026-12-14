@@ -6,6 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { footerHtml } = require('./brand');
 
 const FROM = 'Orary <noreply@orary.app>';
 const TEMPLATES_DIR = path.join(__dirname, 'email-templates');
@@ -28,7 +29,8 @@ const loadTemplate = (filename) => {
  * @param {Record<string, string>} vars
  */
 const fillTemplate = (html, vars) => {
-  return Object.entries(vars).reduce((result, [key, value]) => {
+  // FOOTER (sender identity) is shared by every template: see brand.js.
+  return Object.entries({ FOOTER: footerHtml(), ...vars }).reduce((result, [key, value]) => {
     return result.split(`%${key}%`).join(value ?? '');
   }, html);
 };
