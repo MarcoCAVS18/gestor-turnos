@@ -1,6 +1,5 @@
 // src/pages/Settings.jsx
 
-import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Settings as SettingsIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -20,39 +19,14 @@ import { useScrollToAnchor } from '../hooks/useScrollToAnchor';
 import NotificationsSection from '../components/settings/NotificationsSection';
 import HolidaySettingsSection from '../components/settings/HolidaySettingsSection';
 import IntegrationsBanner from '../components/settings/IntegrationsBanner';
-import SettingsOnboardingModal from '../components/modals/SettingsOnboardingModal';
 
 import { useApp } from '../contexts/AppContext';
-import { detectUserLocation } from '../services/holidayService';
-import { requestNotificationPermission } from '../services/native/nativeNotifications';
 
 const Settings = () => {
   const { t } = useTranslation();
   useScrollToAnchor();
   const { deliveryEnabled, holidayCountry } = useApp();
   const isAustraliaMode = holidayCountry === 'AU';
-  const [permissionsUpdated, setPermissionsUpdated] = useState(0);
-
-  // Handle native permission requests after onboarding modal closes
-  const handleOnboardingComplete = async () => {
-    // Request location permission
-    try {
-      await detectUserLocation();
-    } catch {
-      // User denied or error - silent fail, they can configure manually
-    }
-    
-    // Request notification permission
-    try {
-      await requestNotificationPermission();
-    } catch {
-      // User denied or error - silent fail
-    }
-    
-    // Trigger re-render of components to reflect new permissions
-    setPermissionsUpdated(prev => prev + 1);
-  };
-
   return (
     <div className="px-4 py-6 space-y-6">
       <Helmet>
@@ -84,10 +58,7 @@ const Settings = () => {
                 <ProfileSection
                   className="flex-grow"
                 />
-                <HolidaySettingsSection
-                  key={`holiday-${permissionsUpdated}`}
-                  className="flex-grow"
-                />
+                <HolidaySettingsSection className="flex-grow" />
                 <GoalsSection className="flex-grow" />
                 <PreferencesSection className="flex-grow" />
               </div>
@@ -126,7 +97,7 @@ const Settings = () => {
             <ProfileSection
             />
 
-            <HolidaySettingsSection key={`holiday-${permissionsUpdated}`} />
+            <HolidaySettingsSection />
 
             <CustomizationSection />
 
@@ -153,9 +124,6 @@ const Settings = () => {
       </div>
 
       <FooterSection />
-
-      {/* Settings onboarding modal - shown once after demos */}
-      <SettingsOnboardingModal onComplete={handleOnboardingComplete} />
     </div>
   );
 };

@@ -641,15 +641,8 @@
     },
     "projection": {
       "title": "Proyección",
-      "setupTitle": "Empezá acá",
       "quietMonth": "Todavía no registraste turnos este mes.",
       "quietMonthLink": "Registrar uno ahora",
-      "worksAdded": "Trabajos agregados",
-      "stepCompleted": "Paso completado",
-      "addWorks": "Agregar trabajos",
-      "unlocksShifts": "Desbloquea la creación de turnos",
-      "trackShifts": "Registrar turnos",
-      "addOrLive": "Agrega manualmente o usa Live",
       "firstMonth": "Tu primer mes registrado",
       "moreThanLast": "{{amount}} más que el mes pasado (+{{percent}}%)",
       "lessThanLast": "{{amount}} menos que el mes pasado (-{{percent}}%)",
@@ -755,6 +748,17 @@
     "more": {
       "title": "Más de tu trabajo",
       "summary": "Totales, proyección, mejor trabajo, exportar y novedades"
+    },
+    "gettingStarted": {
+      "title": "Empezá acá",
+      "subtitle": "Dos pasos y Orary empieza a trabajar para vos.",
+      "work": "Agregá tu primer trabajo",
+      "workDesc": "Nombre y tarifa por hora",
+      "shift": "Registrá tu primer turno",
+      "shiftDesc": "A mano o con el modo Live",
+      "visa": "Sumá postcode e industria",
+      "visaDesc": "Para chequear que tu trabajo cuente para la visa",
+      "done": "Hecho"
     }
   },
   "settings": {
@@ -1037,42 +1041,6 @@
       }
     },
     "limitReached": "Solo se cargan tus últimos {{count}} turnos. Los anteriores se conservan, pero no se incluyen en los totales en este dispositivo."
-  },
-  "settingsOnboarding": {
-    "title": "Bienvenido a Ajustes",
-    "continue": "Continuar",
-    "welcomeMessage": "Configuremos algunas cosas para personalizar tu experiencia y ayudarte a aprovechar al máximo Orary.",
-    "welcomeTitle": "Bienvenido a Orary",
-    "whyLocation": "Para ofrecerte la mejor experiencia, necesitamos tu ubicación para:",
-    "location": {
-      "title": "Acceso a ubicación",
-      "feature1": "Detectar días festivos en tu país",
-      "feature2": "Mostrar la moneda local correcta",
-      "feature3": "Funciones de Working Holiday Visa",
-      "benefit1": "Días festivos",
-      "benefit2": "Tu moneda local",
-      "benefit3": "Working Holiday"
-    },
-    "notifications": {
-      "title": "Notificaciones",
-      "description": "Mantente informado sobre tus turnos y objetivos.",
-      "feature1": "Recordatorios y alertas de turnos",
-      "feature2": "Actualizaciones de progreso semanal"
-    },
-    "privacyNote": "Tus datos están seguros. Solo usamos tu ubicación para estas funciones.",
-    "privacyNotice": "Tus datos están seguros con nosotros. Solo usamos tu ubicación para las funciones mencionadas y nunca la compartimos con terceros.",
-    "recommendations": {
-      "title": "Te recomendamos:",
-      "customization": "Tema y colores",
-      "shiftSettings": "Horarios de turnos",
-      "personalization": "Personalización",
-      "shiftRanges": "Rangos de turnos",
-      "notifications": "Notificaciones",
-      "goals": "Establecer metas",
-      "deductions": "Deducciones (TAX)",
-      "breaks": "Descansos"
-    },
-    "nativePromptsNote": "Los permisos del sistema aparecerán después de cerrar esta ventana."
   },
   "works": {
     "title": "Trabajos",
@@ -2657,6 +2625,45 @@
       "visa88": "Contador de 88 días",
       "terms": "Términos del servicio",
       "privacy": "Política de privacidad"
+    }
+  },
+  "welcome": {
+    "back": "Atrás",
+    "next": "Siguiente",
+    "start": "Empezar",
+    "later": "Lo hago después",
+    "purpose": {
+      "title": "¿Para qué vas a usar Orary?",
+      "subtitle": "Elegí todo lo que aplique",
+      "shifts": {
+        "title": "Mis turnos y mi plata",
+        "desc": "Registrá tus horas y mirá cuánto ganás cada semana"
+      },
+      "visa": {
+        "title": "Días para la visa en Australia",
+        "desc": "Contá los 88 o 179 días para tu próxima Working Holiday"
+      },
+      "delivery": {
+        "title": "Apps de delivery",
+        "desc": "Pedidos, kilómetros y ganancias por app"
+      }
+    },
+    "country": {
+      "title": "¿Dónde trabajás?",
+      "subtitle": "Para los feriados y sus tarifas",
+      "countryLabel": "País",
+      "countryPlaceholder": "Elegí un país",
+      "regionLabel": "Estado o región",
+      "regionPlaceholder": "No sé / todo el país",
+      "hint": "Lo sacamos de la zona horaria de tu dispositivo, sin pedirte la ubicación. Podés cambiarlo cuando quieras en Ajustes."
+    },
+    "work": {
+      "title": "Tu primer trabajo",
+      "subtitle": "Solo el nombre y lo que cobrás por hora",
+      "namePlaceholder": "ej. Café Luna",
+      "rateHint": "Las tarifas de fin de semana, noche y feriado arrancan iguales. Las cambiás después si hace falta.",
+      "visaTitle": "Cuenta para mi visa",
+      "visaDesc": "Specified work para los 88/179 días"
     }
   }
 }

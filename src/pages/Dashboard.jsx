@@ -4,14 +4,13 @@ import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LayoutDashboard, LayoutGrid } from 'lucide-react';
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import PageHeader from '../components/layout/PageHeader';
 import { useDashboardStats } from '../hooks/useDashboardStats';
 import { useApp } from '../contexts/AppContext';
 import { useAuth } from '../contexts/AuthContext';
-import { useConfigContext } from '../contexts/ConfigContext';
 import { exportReport, preloadExportResources } from '../services/export';
 import Loader from '../components/other/Loader';
 import TotalEarnedCard from '../components/dashboard/TotalEarnedCard';
@@ -21,6 +20,7 @@ import RecentActivityCard from '../components/dashboard/RecentActivityCard';
 import TopWorkCard from '../components/dashboard/TopWorkCard';
 import FavoriteWorksCard from '../components/dashboard/FavoriteWorksCard';
 import ProjectionCard from '../components/dashboard/ProjectionCard';
+import GettingStartedCard from '../components/dashboard/GettingStartedCard';
 import TodayCard from '../components/dashboard/TodayCard';
 import CollapsibleSection from '../components/ui/CollapsibleSection';
 import ExportReportCard from '../components/dashboard/ExportReportCard';
@@ -29,7 +29,7 @@ import FooterSection from '../components/settings/FooterSection';
 
 import LiveModeCard from '../components/dashboard/LiveModeCard';
 import SuggestedActionCard from '../components/dashboard/SuggestedActionCard';
-import DemoModal from '../components/demos/DemoModal';
+import WelcomeFlow from '../components/onboarding/WelcomeFlow';
 
 import Flex from '../components/ui/Flex';
 import { useLiveModeLauncher } from '../hooks/useLiveModeLauncher';
@@ -43,9 +43,7 @@ const REVIEW_CARD_MIN_SHIFTS = 10;
 const Dashboard = () => {
   const { t } = useTranslation();
   const { loading, calculatePayment, shiftRanges, settings, isPremium, premium } = useApp();
-  const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const { requestAustraliaGeodetection } = useConfigContext() || {};
   const stats = useDashboardStats();
   const { openLiveMode: handleOpenLiveMode, showActiveLiveMode: handleShowActiveLiveMode, liveModeModals } = useLiveModeLauncher();
 
@@ -128,13 +126,23 @@ const Dashboard = () => {
       />
 
       {/*
-        Order (UX-3): what's next → this week → visa → recent activity. Totals,
+        Order (UX-3): first steps (new users only) → what's next → this week →
+        visa → recent activity. Totals,
         projection, export and news live in a folded section below.
           lg: ┌──────────── Today (3) ────────────┬──── This week (2) ────┐
               ├──────────── Visa / works (3) ─────┼──── Recent (2) ───────┤
               └──────────── More (folded, full width) ────────────────────┘
       */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 lg:gap-6">
+        {/* First steps, only until the first job and shift exist */}
+        <GettingStartedCard
+          className="lg:col-span-5"
+          hasWorks={(stats.allWorks || []).length > 0}
+          hasShifts={(stats.allShifts || []).length > 0}
+          onNewWork={openNewWorkModal}
+          onNewShift={openNewShiftModal}
+        />
+
         <motion.div className="lg:col-span-3" variants={headerVariants} initial="hidden" animate="visible">
           {isLiveActive ? (
             <LiveModeCard onClick={handleOpenLiveMode} onShowActive={handleShowActiveLiveMode} className="h-full" />
@@ -184,7 +192,6 @@ const Dashboard = () => {
             <ProjectionCard
               monthlyProjection={stats.monthlyProjection}
               projectedHours={stats.monthlyHoursProjection}
-              hasLoggedShifts={(stats.totalShifts || 0) > 0}
             />
             <TopWorkCard mostProfitableWork={stats.mostProfitableWork} />
             <ExportReportCard onExport={handleExport} />
@@ -210,10 +217,8 @@ const Dashboard = () => {
         <FooterSection />
       </Flex>
 
-      {/* Welcome Demo — shown once after first login. Triggers the (silent,
-          permission-gated) holiday-country geodetection right after onboarding,
-          before the user lands on Settings to review/confirm it. */}
-      <DemoModal onComplete={() => { requestAustraliaGeodetection?.(); navigate('/settings'); }} />
+      {/* First-run welcome flow: purpose, country and first job. Shown once. */}
+      <WelcomeFlow />
 
       {/* Live Mode Modals */}
       {liveModeModals}

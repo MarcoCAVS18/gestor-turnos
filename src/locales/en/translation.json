@@ -405,15 +405,8 @@
     },
     "projection": {
       "title": "Monthly projection",
-      "setupTitle": "Get started",
       "quietMonth": "No shifts logged this month yet.",
       "quietMonthLink": "Log one now",
-      "worksAdded": "Works added",
-      "stepCompleted": "Step completed",
-      "addWorks": "Add your works",
-      "unlocksShifts": "This unlocks Shifts page",
-      "trackShifts": "Track your shifts",
-      "addOrLive": "Add manually or use Live Mode",
       "firstMonth": "Your first recorded month",
       "moreThanLast": "{{amount}} more than last month (+{{percent}}%)",
       "lessThanLast": "{{amount}} less than last month (-{{percent}}%)",
@@ -513,6 +506,17 @@
     "more": {
       "title": "More from your work",
       "summary": "Totals, projection, top job, export and what's new"
+    },
+    "gettingStarted": {
+      "title": "Get started",
+      "subtitle": "Two steps and Orary starts working for you.",
+      "work": "Add your first job",
+      "workDesc": "Name and hourly rate",
+      "shift": "Log your first shift",
+      "shiftDesc": "By hand or with Live mode",
+      "visa": "Add postcode and industry",
+      "visaDesc": "To check your job counts for the visa",
+      "done": "Done"
     }
   },
   "deliveryVehicle": {
@@ -1102,42 +1106,6 @@
     "allDays": "All",
     "typeLabel": "Type",
     "unknownWork": "Unknown work"
-  },
-  "settingsOnboarding": {
-    "title": "Welcome to Settings",
-    "continue": "Continue",
-    "welcomeMessage": "Let's set up a few things to personalize your experience and help you get the most out of Orary.",
-    "welcomeTitle": "Welcome to Orary",
-    "whyLocation": "To offer you the best experience, we need your location for:",
-    "location": {
-      "title": "Location access",
-      "feature1": "Detect public holidays in your country",
-      "feature2": "Show the correct local currency",
-      "feature3": "Working Holiday Visa features",
-      "benefit1": "Public holidays",
-      "benefit2": "Local currency",
-      "benefit3": "Working Holiday"
-    },
-    "notifications": {
-      "title": "Notifications",
-      "description": "Stay informed about your shifts and goals.",
-      "feature1": "Shift reminders and alerts",
-      "feature2": "Weekly goal progress updates"
-    },
-    "privacyNote": "Your data is safe. We only use your location for these features.",
-    "privacyNotice": "Your data is safe with us. We only use your location for the features mentioned above and never share it with third parties.",
-    "recommendations": {
-      "title": "We recommend you customize:",
-      "customization": "Theme and colors",
-      "shiftSettings": "Shift schedules",
-      "personalization": "Personalization",
-      "shiftRanges": "Shift ranges",
-      "notifications": "Notifications",
-      "goals": "Set goals",
-      "deductions": "Deductions (TAX)",
-      "breaks": "Breaks"
-    },
-    "nativePromptsNote": "System permission prompts will appear after closing this window."
   },
   "works": {
     "title": "Works",
@@ -2657,6 +2625,45 @@
       "visa88": "88-day visa tracker",
       "terms": "Terms of Service",
       "privacy": "Privacy Policy"
+    }
+  },
+  "welcome": {
+    "back": "Back",
+    "next": "Next",
+    "start": "Start",
+    "later": "I'll do it later",
+    "purpose": {
+      "title": "What brings you to Orary?",
+      "subtitle": "Pick all that apply",
+      "shifts": {
+        "title": "My shifts and pay",
+        "desc": "Log your hours and see what you earn each week"
+      },
+      "visa": {
+        "title": "Visa days in Australia",
+        "desc": "Count the 88 or 179 days for your next Working Holiday visa"
+      },
+      "delivery": {
+        "title": "Delivery apps",
+        "desc": "Orders, kilometres and earnings per app"
+      }
+    },
+    "country": {
+      "title": "Where do you work?",
+      "subtitle": "For public holidays and their rates",
+      "countryLabel": "Country",
+      "countryPlaceholder": "Choose a country",
+      "regionLabel": "State or region",
+      "regionPlaceholder": "Not sure / whole country",
+      "hint": "We guessed it from your device time zone, without asking for your location. You can change it any time in Settings."
+    },
+    "work": {
+      "title": "Your first job",
+      "subtitle": "Just a name and your hourly rate",
+      "namePlaceholder": "e.g. Café Luna",
+      "rateHint": "Weekend, night and holiday rates start the same. You can change them later.",
+      "visaTitle": "Counts for my visa",
+      "visaDesc": "Specified work for the 88/179 days"
     }
   }
 }

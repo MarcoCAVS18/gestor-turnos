@@ -64,3 +64,5 @@ export const formatCurrencyWithSymbol = (amount, symbol = '$') => {
   }
   return `${symbol}${Number(amount).toFixed(2)}`;
 };
+/** Parses a typed amount, accepting a comma as decimal separator ("30,5"). NaN if empty. */
+export const parseDecimal = (value) => parseFloat(value?.toString().replace(',', '.'));

@@ -16,11 +16,10 @@ import ColorSwatches from '../../fields/ColorSwatches';
 import Disclosure from '../../../ui/Disclosure';
 import Switch from '../../../ui/Switch';
 import WorkAvatar from '../../../work/WorkAvatar';
-import { formatCurrencyExact } from '../../../../utils/currency';
+import { formatCurrencyExact, parseDecimal } from '../../../../utils/currency';
 import { DEFAULT_FULL_TIME_DAYS, DEFAULT_STANDARD_DAY_HOURS, getWorkVisaThresholds } from '../../../../services/australia88Service';
-import { INDUSTRIES } from '../../../../data/specifiedWorkPostcodes';
-import SpecifiedWorkCheck from '../../../australia88/SpecifiedWorkCheck';
-import VisaSubclassField from '../../../australia88/VisaSubclassField';
+import SpecifiedWorkFields from '../../../australia88/SpecifiedWorkFields';
+import { normalizePostcode } from '../../../../data/specifiedWorkPostcodes';
 
 const WorkForm = ({
   id,
@@ -31,7 +30,7 @@ const WorkForm = ({
   const { t } = useTranslation();
   const colors = useThemeColors();
   const { holidayCountry } = useConfigContext();
-  const { works, australia88Subclass } = useApp();
+  const { works } = useApp();
   const isAustraliaMode = holidayCountry === 'AU';
   // Creating (not editing) a second-or-later traditional work — the exact
   // moment a "this job has different taxes" question becomes relevant.
@@ -102,9 +101,6 @@ const WorkForm = ({
     }
   }, [work, colors.primary]);
 
-  // Normalize comma decimal separator to dot for parseFloat compatibility
-  const parseDecimal = (value) => parseFloat(value?.toString().replace(',', '.'));
-
   const handleInputChange = (field, value) => {
     setFormData(prev => {
       const updated = { ...prev, [field]: value };
@@ -155,7 +151,7 @@ const WorkForm = ({
       ...formData,
       australia88FullTimeDays: formData.australia88FullTimeDays ? parseInt(formData.australia88FullTimeDays, 10) : null,
       australia88StandardDayHours: parseThreshold(formData.australia88StandardDayHours),
-      australia88Postcode: /^\d{4}$/.test(formData.australia88Postcode.trim()) ? formData.australia88Postcode.trim() : null,
+      australia88Postcode: normalizePostcode(formData.australia88Postcode),
       australia88Industry: formData.australia88Industry || null,
       baseRate: parseDecimal(formData.baseRate),
       rates: {
@@ -306,41 +302,12 @@ const WorkForm = ({
           </div>
 
           {formData.australia88Eligible && (
-            <div className="mt-3 space-y-3">
-              <FormGrid columns={2}>
-                <FormField>
-                  <label htmlFor="australia88Postcode" className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.check.postcodeLabel')}</label>
-                  <input
-                    id="australia88Postcode"
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={4}
-                    autoComplete="postal-code"
-                    value={formData.australia88Postcode}
-                    onChange={(e) => handleInputChange('australia88Postcode', e.target.value.replace(/\D/g, ''))}
-                    placeholder="4870"
-                    className={getInputClasses(isMobile)}
-                    style={{ '--tw-ring-color': colors.primary }}
-                  />
-                </FormField>
-                <FormField>
-                  <label htmlFor="australia88Industry" className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{t('australia88.check.industryLabel')}</label>
-                  <select
-                    id="australia88Industry"
-                    value={formData.australia88Industry}
-                    onChange={(e) => handleInputChange('australia88Industry', e.target.value)}
-                    className={getInputClasses(isMobile)}
-                    style={{ '--tw-ring-color': colors.primary }}
-                  >
-                    <option value="">{t('australia88.check.industryPlaceholder')}</option>
-                    {INDUSTRIES.map((key) => (
-                      <option key={key} value={key}>{t(`australia88.check.industries.${key}`)}</option>
-                    ))}
-                  </select>
-                </FormField>
-              </FormGrid>
-              {!australia88Subclass && <VisaSubclassField />}
-              <SpecifiedWorkCheck postcode={formData.australia88Postcode} industry={formData.australia88Industry} />
+            <div className="mt-3">
+              <SpecifiedWorkFields
+                postcode={formData.australia88Postcode}
+                industry={formData.australia88Industry}
+                onChange={handleInputChange}
+              />
             </div>
           )}
 

@@ -6,7 +6,6 @@ import { usePremium } from './PremiumContext';
 import * as firebaseService from '../services/firebaseService';
 import { generateColorVariations } from '../utils/colorUtils';
 import { DELIVERY_PLATFORMS_AUSTRALIA } from '../constants/delivery';
-import { isCountrySupported } from '../services/holidayService';
 import logger from '../utils/logger';
 import { toSupportedLanguage } from '../utils/language';
 import i18n from '../i18n';
@@ -57,7 +56,6 @@ export const ConfigProvider = ({ children }) => {
   const [holidayCountry, setHolidayCountry] = useState(null);
   const [holidayRegion, setHolidayRegion] = useState(null);
   const [useAutoHolidays, setUseAutoHolidays] = useState(false);
-  const [geoDetectionDone, setGeoDetectionDone] = useState(false);
   const [australia88VisaYear, setAustralia88VisaYear] = useState(1);
   const [australia88ManualDays, setAustralia88ManualDays] = useState(0);
   // ISO date string (YYYY-MM-DD) — set the moment the user declares Year 2, so
@@ -232,40 +230,6 @@ export const ConfigProvider = ({ children }) => {
     }
   }, [currentUser, isPremium]);
 
-  // Detects if user is in Australia via geolocation and sets holidayCountry = 'AU'.
-  // Called once after the welcome demo is dismissed. Silently skipped if already set
-  // or if the user denies geolocation permission.
-  const requestAustraliaGeodetection = useCallback(async () => {
-    if (holidayCountry || geoDetectionDone) return;
-    setGeoDetectionDone(true);
-    try {
-      const position = await new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 8000 });
-      });
-      const { latitude, longitude } = position.coords;
-      const res = await fetch(
-        `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
-      );
-      const data = await res.json();
-      const detectedCountry = data.countryCode || null;
-      if (detectedCountry && isCountrySupported(detectedCountry)) {
-        let detectedRegion = null;
-        if (data.principalSubdivisionCode) {
-          const prefix = `${detectedCountry}-`;
-          detectedRegion = data.principalSubdivisionCode.startsWith(prefix)
-            ? data.principalSubdivisionCode.slice(prefix.length)
-            : data.principalSubdivisionCode;
-        }
-        await savePreferences({
-          holidayCountry: detectedCountry,
-          holidayRegion: detectedRegion || null,
-        });
-      }
-    } catch {
-      // User denied geolocation or network error — silently ignore
-    }
-  }, [holidayCountry, geoDetectionDone, savePreferences]);
-
   // Bundled view of the persisted user preferences. Mirrors the `settings.*`
   // shape stored in Firestore (see firebaseService prefMap), so consumers like
   // the export system can read a single `settings` object instead of pulling
@@ -334,7 +298,6 @@ export const ConfigProvider = ({ children }) => {
     australia88Subclass,
     thematicColors,
     savePreferences,
-    requestAustraliaGeodetection,
     // Note: updateWeeklyHoursGoal can be merged into savePreferences
     updateWeeklyHoursGoal: (goal) => savePreferences({ weeklyHoursGoal: goal }),
   };

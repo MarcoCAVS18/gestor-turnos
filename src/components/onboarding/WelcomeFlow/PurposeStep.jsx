@@ -1,0 +1,59 @@
+// src/components/onboarding/WelcomeFlow/PurposeStep.jsx
+// "What do you want Orary for?" — multi-select. Decides which questions come
+// next (the visa ones only for people chasing the 88/179 days).
+
+import { useTranslation } from 'react-i18next';
+import { Wallet, Plane, Bike, Check } from 'lucide-react';
+import { useThemeColors } from '../../../hooks/useThemeColors';
+import { PURPOSES } from '../../../hooks/useWelcomeFlow';
+
+const ICONS = { shifts: Wallet, visa: Plane, delivery: Bike };
+
+const PurposeStep = ({ value, onChange }) => {
+  const { t } = useTranslation();
+  const colors = useThemeColors();
+
+  const toggle = (key) => {
+    onChange(value.includes(key) ? value.filter((k) => k !== key) : [...value, key]);
+  };
+
+  return (
+    <div className="space-y-3" role="group" aria-label={t('welcome.purpose.title')}>
+      {PURPOSES.map((key) => {
+        const Icon = ICONS[key];
+        const selected = value.includes(key);
+        return (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => toggle(key)}
+            className={`w-full flex items-center gap-3 text-left p-4 rounded-2xl border-2 transition-colors ${
+              selected ? '' : 'border-gray-200 dark:border-slate-700 hover:border-gray-300 dark:hover:border-slate-600'
+            }`}
+            style={selected ? { borderColor: colors.primary, backgroundColor: colors.transparent10 } : undefined}
+          >
+            <span
+              className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+            >
+              <Icon size={20} />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block font-semibold text-gray-900 dark:text-gray-100">{t(`welcome.purpose.${key}.title`)}</span>
+              <span className="block text-sm text-gray-500 dark:text-gray-400">{t(`welcome.purpose.${key}.desc`)}</span>
+            </span>
+            <span
+              className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${selected ? 'text-white' : 'border-gray-300 dark:border-slate-600'}`}
+              style={selected ? { backgroundColor: colors.primary, borderColor: colors.primary } : undefined}
+            >
+              {selected && <Check size={14} />}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+};
+
+export default PurposeStep;

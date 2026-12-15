@@ -55,3 +55,17 @@ export const trackTrialStart = () => {
     event_category: 'conversion',
   });
 };
+
+/**
+ * Activation funnel: welcome flow → first job → first shift.
+ * GA4 event names: onboarding_step, onboarding_complete, first_work_created,
+ * first_shift_logged. Params are plain strings/numbers, never personal data.
+ * @param {'onboarding_step'|'onboarding_complete'|'first_work_created'|'first_shift_logged'} name
+ * @param {object} [params]
+ */
+export const trackActivation = (name, params = {}) => {
+  gtag('event', name, {
+    event_category: 'activation',
+    ...params,
+  });
+};

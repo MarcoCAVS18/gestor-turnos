@@ -1,9 +1,10 @@
 // src/contexts/DataContext.jsx
 // RESTRUCTURED FOR OPTIMIZED KPI ANALYTICS
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from './AuthContext';
 import * as firebaseService from '../services/firebaseService';
+import { trackActivation } from '../utils/analytics';
 
 const DataContext = createContext();
 
@@ -19,6 +20,10 @@ export const DataProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [shiftsLimitReached, setShiftsLimitReached] = useState(false);
+
+  // Latest counts for the activation funnel, read inside stable callbacks
+  const countsRef = useRef({ works: 0, shifts: 0 });
+  countsRef.current = { works: works.length, shifts: shifts.length };
 
   useEffect(() => {
     if (currentUser) {
@@ -61,7 +66,10 @@ export const DataProvider = ({ children }) => {
   const addJob = useCallback(async (newJob) => {
     if (!currentUser) throw new Error("User not authenticated");
     try {
-      return await firebaseService.addJob(currentUser.uid, newJob);
+      const isFirst = countsRef.current.works === 0;
+      const result = await firebaseService.addJob(currentUser.uid, newJob);
+      if (isFirst) trackActivation('first_work_created', { visa_eligible: Boolean(newJob.australia88Eligible) });
+      return result;
     } catch (err) {
       setError('Error adding job: ' + err.message);
       throw err;
@@ -102,7 +110,10 @@ export const DataProvider = ({ children }) => {
   const addShift = useCallback(async (newShift) => {
     if (!currentUser) throw new Error("User not authenticated");
     try {
-      return await firebaseService.addShift(currentUser.uid, newShift);
+      const isFirst = countsRef.current.shifts === 0;
+      const result = await firebaseService.addShift(currentUser.uid, newShift);
+      if (isFirst) trackActivation('first_shift_logged');
+      return result;
     } catch (err) {
       setError('Error adding shift: ' + err.message);
       throw err;

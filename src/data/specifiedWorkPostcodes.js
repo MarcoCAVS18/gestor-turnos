@@ -139,6 +139,12 @@ export const parsePostcode = (input) => {
   return /^\d{4}$/.test(s) ? parseInt(s, 10) : null;
 };
 
+/** Value to store for a typed postcode: the 4 digits as a string, or null. */
+export const normalizePostcode = (input) => {
+  const s = String(input ?? '').trim();
+  return /^\d{4}$/.test(s) ? s : null;
+};
+
 /** Areas (remote, northern, regional, bushfire, disaster) a postcode is in. */
 export const getPostcodeAreas = (postcode) => {
   const n = parsePostcode(postcode);
