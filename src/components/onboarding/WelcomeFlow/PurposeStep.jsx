@@ -1,15 +1,17 @@
 // src/components/onboarding/WelcomeFlow/PurposeStep.jsx
 // "What do you want Orary for?" — multi-select. Decides which questions come
-// next (the visa ones only for people chasing the 88/179 days).
+// next (the visa ones only for people chasing the 88/179 days). Picking the
+// visa also asks which one: the 2nd or the 3rd Working Holiday visa.
 
 import { useTranslation } from 'react-i18next';
 import { Wallet, Plane, Bike, Check } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { PURPOSES } from '../../../hooks/useWelcomeFlow';
+import SegmentedControl from '../../ui/SegmentedControl';
 
 const ICONS = { shifts: Wallet, visa: Plane, delivery: Bike };
 
-const PurposeStep = ({ value, onChange }) => {
+const PurposeStep = ({ value, onChange, visaYear, onVisaYearChange }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
 
@@ -52,6 +54,21 @@ const PurposeStep = ({ value, onChange }) => {
           </button>
         );
       })}
+
+      {value.includes('visa') && (
+        <div className="pt-1">
+          <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">{t('welcome.visaYear.label')}</p>
+          <SegmentedControl
+            ariaLabel={t('welcome.visaYear.label')}
+            value={visaYear}
+            onChange={onVisaYearChange}
+            options={[
+              { value: 1, label: t('welcome.visaYear.second') },
+              { value: 2, label: t('welcome.visaYear.third') },
+            ]}
+          />
+        </div>
+      )}
     </div>
   );
 };

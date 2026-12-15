@@ -10,6 +10,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useApp } from '../contexts/AppContext';
 import { trackActivation } from '../utils/analytics';
 import logger from '../utils/logger';
+import { toLocalDateKey } from '../utils/time';
 
 // Same key the old demo used, so people who already saw it never get this.
 const SEEN_KEY = 'orary_demo_seen';
@@ -22,7 +23,7 @@ const markSeenLocally = () => {
 
 export const useWelcomeFlow = () => {
   const { currentUser } = useAuth();
-  const { savePreferences, addJob } = useApp();
+  const { savePreferences, addJob, addDeliveryJob } = useApp();
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -52,10 +53,11 @@ export const useWelcomeFlow = () => {
    * @param {string[]} result.purposes
    * @param {string|null} result.country
    * @param {string|null} result.region
-   * @param {object|null} result.work - job to create, already normalized
+   * @param {1|2|null} result.visaYear - visa purpose: 1 = going for the 2nd visa, 2 = for the 3rd
+   * @param {{kind: 'regular'|'delivery', data: object}|null} result.work - job to create, normalized
    * @param {string} result.endedAt - step id where the user finished or skipped
    */
-  const finish = useCallback(async ({ purposes = [], country = null, region = null, work = null, endedAt }) => {
+  const finish = useCallback(async ({ purposes = [], visaYear = null, country = null, region = null, work = null, endedAt }) => {
     setIsOpen(false);
     markSeenLocally();
     if (!currentUser) return;
@@ -65,16 +67,22 @@ export const useWelcomeFlow = () => {
       preferences.holidayCountry = country;
       preferences.holidayRegion = region || null;
     }
-    if (purposes.includes('delivery')) preferences.deliveryEnabled = true;
+    if (purposes.includes('delivery') || work?.kind === 'delivery') preferences.deliveryEnabled = true;
+    // Same as "Activate Year 2": already on the 2nd visa, counting for the 3rd from today
+    if (visaYear === 2) {
+      preferences.australia88VisaYear = 2;
+      preferences.australia88ManualDays = 0;
+      preferences.australia88Year2StartDate = toLocalDateKey();
+    }
 
     const tasks = [
       setDoc(doc(db, 'users', currentUser.uid), {
         demoDone: true,
-        onboarding: { version: 2, purposes, endedAt, createdWork: Boolean(work), completedAt: serverTimestamp() },
+        onboarding: { version: 2, purposes, visaYear, endedAt, createdWork: work?.kind || null, completedAt: serverTimestamp() },
       }, { merge: true }),
     ];
     if (Object.keys(preferences).length) tasks.push(savePreferences(preferences));
-    if (work) tasks.push(addJob(work));
+    if (work) tasks.push(work.kind === 'delivery' ? addDeliveryJob(work.data) : addJob(work.data));
 
     const results = await Promise.allSettled(tasks);
     results
@@ -84,9 +92,9 @@ export const useWelcomeFlow = () => {
     trackActivation('onboarding_complete', {
       ended_at: endedAt,
       purposes: purposes.join(',') || 'none',
-      created_work: Boolean(work),
+      created_work: work?.kind || 'none',
     });
-  }, [currentUser, savePreferences, addJob]);
+  }, [currentUser, savePreferences, addJob, addDeliveryJob]);
 
   return { isOpen, finish };
 };

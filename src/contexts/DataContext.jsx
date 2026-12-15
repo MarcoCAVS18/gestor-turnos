@@ -68,7 +68,7 @@ export const DataProvider = ({ children }) => {
     try {
       const isFirst = countsRef.current.works === 0;
       const result = await firebaseService.addJob(currentUser.uid, newJob);
-      if (isFirst) trackActivation('first_work_created', { visa_eligible: Boolean(newJob.australia88Eligible) });
+      if (isFirst) trackActivation('first_work_created', { kind: 'regular', visa_eligible: Boolean(newJob.australia88Eligible) });
       return result;
     } catch (err) {
       setError('Error adding job: ' + err.message);
@@ -112,7 +112,7 @@ export const DataProvider = ({ children }) => {
     try {
       const isFirst = countsRef.current.shifts === 0;
       const result = await firebaseService.addShift(currentUser.uid, newShift);
-      if (isFirst) trackActivation('first_shift_logged');
+      if (isFirst) trackActivation('first_shift_logged', { kind: 'regular' });
       return result;
     } catch (err) {
       setError('Error adding shift: ' + err.message);

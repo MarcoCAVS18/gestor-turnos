@@ -2671,6 +2671,21 @@
       "rateHint": "Les taux week-end, nuit et jours fériés partent du même montant. Vous pourrez les modifier plus tard.",
       "visaTitle": "Compte pour mon visa",
       "visaDesc": "Specified work pour les 88/179 jours"
+    },
+    "delivery": {
+      "title": "Votre appli de livraison",
+      "subtitle": "Quelle appli et quel véhicule",
+      "hint": "L'emploi prend le nom de l'appli et inclut les pourboires. Vous pourrez tout modifier plus tard."
+    },
+    "kind": {
+      "label": "Type du premier emploi",
+      "regular": "À l'heure",
+      "delivery": "Livraison"
+    },
+    "visaYear": {
+      "label": "Pour quel visa comptez-vous vos jours ?",
+      "second": "Mon 2e visa",
+      "third": "Mon 3e visa"
     }
   }
 }

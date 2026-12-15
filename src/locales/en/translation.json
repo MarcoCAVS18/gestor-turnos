@@ -2671,6 +2671,21 @@
       "rateHint": "Weekend, night and holiday rates start the same. You can change them later.",
       "visaTitle": "Counts for my visa",
       "visaDesc": "Specified work for the 88/179 days"
+    },
+    "delivery": {
+      "title": "Your delivery app",
+      "subtitle": "Which app and how you ride",
+      "hint": "We name the job after the app and include tips. You can change it all later."
+    },
+    "kind": {
+      "label": "First job type",
+      "regular": "Paid by the hour",
+      "delivery": "Delivery"
+    },
+    "visaYear": {
+      "label": "Which visa are you counting days for?",
+      "second": "My 2nd visa",
+      "third": "My 3rd visa"
     }
   }
 }

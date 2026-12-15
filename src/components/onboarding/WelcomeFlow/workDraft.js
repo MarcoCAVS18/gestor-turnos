@@ -5,6 +5,7 @@
 
 import { parseDecimal } from '../../../utils/currency';
 import { normalizePostcode } from '../../../data/specifiedWorkPostcodes';
+import { getDefaultDeliveryConfig } from '../../../utils/deliveryUtils';
 
 export const EMPTY_WORK_DRAFT = {
   name: '',
@@ -38,3 +39,18 @@ export const toWorkData = (draft, { color, withVisa }) => {
     australia88Industry: eligible ? (draft.australia88Industry || null) : null,
   };
 };
+
+// ── Delivery: platform + vehicle; the job is named after the platform ─────────
+
+export const EMPTY_DELIVERY_DRAFT = { platform: '', vehicle: '' };
+
+export const isDeliveryDraftValid = (draft) => Boolean(draft.platform && draft.vehicle);
+
+/** @returns {object} data for addDeliveryJob */
+export const toDeliveryWorkData = (draft) => ({
+  name: draft.platform,
+  platform: draft.platform,
+  vehicle: draft.vehicle,
+  avatarColor: '#10B981',
+  configuration: getDefaultDeliveryConfig(draft.vehicle),
+});

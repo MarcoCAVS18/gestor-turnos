@@ -2671,6 +2671,21 @@
       "rateHint": "Las tarifas de fin de semana, noche y feriado arrancan iguales. Las cambiás después si hace falta.",
       "visaTitle": "Cuenta para mi visa",
       "visaDesc": "Specified work para los 88/179 días"
+    },
+    "delivery": {
+      "title": "Tu app de delivery",
+      "subtitle": "Qué app y en qué te movés",
+      "hint": "Le ponemos al trabajo el nombre de la app e incluimos propinas. Podés cambiar todo después."
+    },
+    "kind": {
+      "label": "Tipo de primer trabajo",
+      "regular": "Por hora",
+      "delivery": "Delivery"
+    },
+    "visaYear": {
+      "label": "¿Para qué visa estás juntando días?",
+      "second": "Mi 2da visa",
+      "third": "Mi 3ra visa"
     }
   }
 }

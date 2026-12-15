@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Sparkles } from 'lucide-react';
 import BaseModal from '../../modals/base/BaseModal';
 import Button from '../../ui/Button';
+import SegmentedControl from '../../ui/SegmentedControl';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useWelcomeFlow } from '../../../hooks/useWelcomeFlow';
 import { isCountrySupported } from '../../../services/holidayService';
@@ -16,7 +17,11 @@ import { trackActivation } from '../../../utils/analytics';
 import PurposeStep from './PurposeStep';
 import CountryStep from './CountryStep';
 import FirstWorkStep from './FirstWorkStep';
-import { EMPTY_WORK_DRAFT, isWorkDraftValid, toWorkData } from './workDraft';
+import FirstDeliveryStep from './FirstDeliveryStep';
+import {
+  EMPTY_WORK_DRAFT, isWorkDraftValid, toWorkData,
+  EMPTY_DELIVERY_DRAFT, isDeliveryDraftValid, toDeliveryWorkData,
+} from './workDraft';
 
 const STEPS = ['purpose', 'country', 'work'];
 
@@ -27,13 +32,22 @@ const WelcomeFlow = () => {
 
   const [stepIndex, setStepIndex] = useState(0);
   const [purposes, setPurposes] = useState(['shifts']);
+  const [visaYear, setVisaYear] = useState(1);
   const [location, setLocation] = useState({ country: null, region: null });
   const [locationTouched, setLocationTouched] = useState(false);
   const [draft, setDraft] = useState(EMPTY_WORK_DRAFT);
+  const [deliveryDraft, setDeliveryDraft] = useState(EMPTY_DELIVERY_DRAFT);
+  const [kindChoice, setKindChoice] = useState(null);
 
   const step = STEPS[stepIndex];
   const withVisa = purposes.includes('visa') && location.country === 'AU';
-  const canCreateWork = isWorkDraftValid(draft);
+
+  // First job kind: delivery only when delivery was picked without hourly
+  // shifts; with both, the user switches between the two forms.
+  const canPickKind = purposes.includes('delivery') && purposes.includes('shifts');
+  const defaultKind = purposes.includes('delivery') && !purposes.includes('shifts') ? 'delivery' : 'regular';
+  const kind = canPickKind ? (kindChoice || defaultKind) : defaultKind;
+  const canCreateWork = kind === 'delivery' ? isDeliveryDraftValid(deliveryDraft) : isWorkDraftValid(draft);
 
   // Device guess, computed once when the flow opens
   const guessedCountry = useMemo(() => (isOpen ? guessDeviceCountry(isCountrySupported) : null), [isOpen]);
@@ -45,6 +59,13 @@ const WelcomeFlow = () => {
     if (isOpen) trackActivation('onboarding_step', { step });
   }, [isOpen, step]);
 
+  const buildWork = () => {
+    if (!canCreateWork) return null;
+    return kind === 'delivery'
+      ? { kind, data: toDeliveryWorkData(deliveryDraft) }
+      : { kind, data: toWorkData(draft, { color: colors.primary, withVisa }) };
+  };
+
   // Closed before the country step: visa people work in Australia, anyone
   // else gets the country of their time zone (never the language guess).
   // Without a country there are no holidays and no visa tools.
@@ -54,9 +75,10 @@ const WelcomeFlow = () => {
     : guessDeviceCountry(isCountrySupported, { timeZoneOnly: true }));
   const end = (withWork) => finish({
     purposes,
+    visaYear: purposes.includes('visa') ? visaYear : null,
     country: sawCountry ? location.country : unconfirmedCountry(),
     region: sawCountry ? location.region : null,
-    work: withWork && canCreateWork ? toWorkData(draft, { color: colors.primary, withVisa }) : null,
+    work: withWork ? buildWork() : null,
     endedAt: step,
   });
 
@@ -74,23 +96,43 @@ const WelcomeFlow = () => {
   };
 
   const isLast = stepIndex === STEPS.length - 1;
+  const workTitleKey = step === 'work' && kind === 'delivery' ? 'delivery' : step;
 
   return (
     <BaseModal
       isOpen={isOpen}
       onClose={() => end(false)}
-      title={t(`welcome.${step}.title`)}
-      subtitle={`${stepIndex + 1}/${STEPS.length} · ${t(`welcome.${step}.subtitle`)}`}
+      title={t(`welcome.${workTitleKey}.title`)}
+      subtitle={`${stepIndex + 1}/${STEPS.length} · ${t(`welcome.${workTitleKey}.subtitle`)}`}
       icon={Sparkles}
       maxWidth="md"
       variant="sheet"
     >
       <div className="pt-3">
-        {step === 'purpose' && <PurposeStep value={purposes} onChange={setPurposes} />}
+        {step === 'purpose' && (
+          <PurposeStep value={purposes} onChange={setPurposes} visaYear={visaYear} onVisaYearChange={setVisaYear} />
+        )}
         {step === 'country' && (
           <CountryStep country={location.country} region={location.region} onChange={changeLocation} />
         )}
-        {step === 'work' && <FirstWorkStep draft={draft} onChange={setDraft} withVisa={withVisa} country={location.country} />}
+        {step === 'work' && (
+          <div className="space-y-5">
+            {canPickKind && (
+              <SegmentedControl
+                ariaLabel={t('welcome.kind.label')}
+                value={kind}
+                onChange={setKindChoice}
+                options={[
+                  { value: 'regular', label: t('welcome.kind.regular') },
+                  { value: 'delivery', label: t('welcome.kind.delivery') },
+                ]}
+              />
+            )}
+            {kind === 'delivery'
+              ? <FirstDeliveryStep draft={deliveryDraft} onChange={setDeliveryDraft} />
+              : <FirstWorkStep draft={draft} onChange={setDraft} withVisa={withVisa} country={location.country} />}
+          </div>
+        )}
       </div>
 
       <div className="flex items-center gap-3 mt-6">

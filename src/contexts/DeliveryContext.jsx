@@ -1,9 +1,10 @@
 // src/contexts/DeliveryContext.jsx
 // RESTRUCTURED FOR OPTIMIZED KPI ANALYTICS
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from './AuthContext';
 import * as firebaseService from '../services/firebaseService';
+import { trackActivation } from '../utils/analytics';
 
 const DeliveryContext = createContext();
 
@@ -18,6 +19,10 @@ export const DeliveryProvider = ({ children }) => {
   const [deliveryShifts, setDeliveryShifts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // Latest counts for the activation funnel, read inside stable callbacks
+  const countsRef = useRef({ works: 0, shifts: 0 });
+  countsRef.current = { works: deliveryWork.length, shifts: deliveryShifts.length };
 
   useEffect(() => {
     if (currentUser) {
@@ -57,7 +62,10 @@ export const DeliveryProvider = ({ children }) => {
   const addDeliveryJob = useCallback(async (newJob) => {
     if (!currentUser) throw new Error("Unauthenticated user");
     try {
-      return await firebaseService.addJob(currentUser.uid, newJob, true);
+      const isFirst = countsRef.current.works === 0;
+      const result = await firebaseService.addJob(currentUser.uid, newJob, true);
+      if (isFirst) trackActivation('first_work_created', { kind: 'delivery' });
+      return result;
     } catch (err) {
       setError('Error adding delivery work: ' + err.message);
       throw err;
@@ -87,7 +95,10 @@ export const DeliveryProvider = ({ children }) => {
   const addDeliveryShift = useCallback(async (newShift) => {
     if (!currentUser) throw new Error("Unauthenticated user");
     try {
-      return await firebaseService.addShift(currentUser.uid, newShift, true);
+      const isFirst = countsRef.current.shifts === 0;
+      const result = await firebaseService.addShift(currentUser.uid, newShift, true);
+      if (isFirst) trackActivation('first_shift_logged', { kind: 'delivery' });
+      return result;
     } catch (err) {
       setError('Error adding delivery shift: ' + err.message);
       throw err;
