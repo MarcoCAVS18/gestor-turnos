@@ -7,7 +7,7 @@ import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Cell,
 } from 'recharts';
-import { formatCurrency, formatCurrencyPrecise } from '../../../utils/currency';
+import { formatCurrency, formatCurrencyPrecise, getCurrencySymbol } from '../../../utils/currency';
 import { getShiftFuelExpense } from '../../../utils/deliveryUtils';
 import { getShiftGrossEarnings } from '../../../utils/shiftUtils';
 import Card from '../../ui/Card';
@@ -148,11 +148,11 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
                 dataKey="earnings"
                 domain={[(min) => Math.max(0, Math.floor(min * 0.85)), (max) => Math.ceil(max * 1.05)]}
                 name={t('stats.fuelEfficiency.earnings')}
-                tickFormatter={(v) => `$${Math.round(v)}`}
+                tickFormatter={(v) => formatCurrency(v)}
                 allowDecimals={false}
                 tick={{ fontSize: 10, fill: '#9ca3af' }}
                 label={{
-                  value: t('stats.fuelEfficiency.earningsDollar'),
+                  value: t('stats.fuelEfficiency.earningsDollar', { currency: getCurrencySymbol() }),
                   position: 'insideBottom',
                   offset: -14,
                   fontSize: 10,
@@ -164,11 +164,11 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
                 dataKey="expenses"
                 domain={[(min) => Math.max(0, Math.floor(min * 0.8)), (max) => Math.ceil(max * 1.15)]}
                 name={t('stats.fuelEfficiency.fuel')}
-                tickFormatter={(v) => `$${Math.round(v)}`}
+                tickFormatter={(v) => formatCurrency(v)}
                 allowDecimals={false}
                 tick={{ fontSize: 10, fill: '#9ca3af' }}
                 label={{
-                  value: t('stats.fuelEfficiency.fuelDollar'),
+                  value: t('stats.fuelEfficiency.fuelDollar', { currency: getCurrencySymbol() }),
                   angle: -90,
                   position: 'insideLeft',
                   offset: 12,

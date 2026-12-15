@@ -30,6 +30,7 @@ import { generateColorVariations } from '../../../../utils/colorUtils';
 import LiveModeFinishConfirmModal from '../LiveModeFinishConfirmModal';
 import logger from '../../../../utils/logger';
 import AnimatedNumber, { AnimatedClock } from '../../../ui/AnimatedNumber';
+import { formatCurrencyExact } from '../../../../utils/currency';
 
 const RATE_TYPE_CONFIG = {
   day: { icon: Sun, key: 'day', color: '#10B981' },
@@ -242,7 +243,7 @@ const LiveModeActiveModal = ({ isOpen, onClose }) => {
                     <span>{t(`common.${rateConfig.key}`)}</span>
                   </div>
                   <span className="text-white/50">·</span>
-                  <span className="font-medium text-white">${currentRate}/hr</span>
+                  <span className="font-medium text-white">{formatCurrencyExact(currentRate)}/h</span>
                 </div>
               </div>
             </div>

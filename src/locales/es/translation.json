@@ -931,6 +931,11 @@
       "manualDaysDescY1": "Días trabajados en el Año 1 antes de registrar con Orary",
       "manualDaysY2Title": "Días del Año 2 antes de Orary",
       "manualDaysDescY2": "Días trabajados en el Año 2 antes de registrar con Orary"
+    },
+    "currency": {
+      "label": "Moneda",
+      "automatic": "Automática según tu país · {{currency}}",
+      "hint": "Solo cambia cómo se muestran los montos. No se convierte nada."
     }
   },
   "shifts": {
@@ -1810,9 +1815,9 @@
       "emptyText": "Registra gastos de combustible en tus turnos para ver el gráfico",
       "emptyMin": "Agrega al menos 2 turnos con datos de combustible para mostrar el gráfico",
       "earnings": "Ganancias",
-      "earningsDollar": "Ganancias ($)",
+      "earningsDollar": "Ganancias ({{currency}})",
       "fuel": "Combustible",
-      "fuelDollar": "Combustible ($)",
+      "fuelDollar": "Combustible ({{currency}})",
       "fuelEarnings": "combustible/ganancias",
       "costPerKm": "Costo / km"
     },
@@ -1829,8 +1834,8 @@
       "totalEarned": "Total ganado:",
       "hours": "Horas:",
       "noDataRecorded": "Sin datos registrados",
-      "lessEarnings": "Menos $",
-      "moreEarnings": "Más $",
+      "lessEarnings": "Menos {{currency}}",
+      "moreEarnings": "Más {{currency}}",
       "insights": {
         "title": "Análisis de tu patrón de trabajo",
         "recommendation": "Según tus turnos registrados, {{bestDay}} durante la {{bestPeriod}} es tu franja horaria más rentable — promedias {{bestRate}}/h en tu pico. Con {{activeDays}} día(s) activo(s) de datos, el patrón es claro: concentrar más horas en esta franja tendrá el mayor impacto en tus ganancias totales. Sigue registrando turnos para refinar este análisis.",

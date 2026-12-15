@@ -27,7 +27,6 @@ import { toSupportedLanguage } from '../utils/language';
 // the language picked on the landing), so emails go out in it from day one.
 const initialSettings = () => ({
   defaultDiscount: 15,
-  currency: '$',
   primaryColor: '#EC4899',
   language: toSupportedLanguage(i18n.language),
 });

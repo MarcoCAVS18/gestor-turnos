@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../../contexts/AppContext';
 import QuickStatCard from '../QuickStatCard';
-import { formatCurrencyExact } from '../../../utils/currency';
+import { formatCurrencyExact, formatCurrency } from '../../../utils/currency';
 
 const QuickStatsGrid = memo(({ stats, className }) => {
   const { t } = useTranslation();
@@ -44,7 +44,7 @@ const QuickStatsGrid = memo(({ stats, className }) => {
       ],
       average: [
         { label: t('dashboard.quickStats.perHour'), value: formatCurrencyExact(stats.averagePerHour), icon: Clock, iconColor: '#6366f1' },
-        { label: t('dashboard.quickStats.weekEarnings'), value: `$${(currentWeek?.totalEarned || 0).toLocaleString()}`, icon: TrendingUp, iconColor: '#ec4899' }
+        { label: t('dashboard.quickStats.weekEarnings'), value: formatCurrency(currentWeek?.totalEarned || 0), icon: TrendingUp, iconColor: '#ec4899' }
       ]
     };
   }, [stats, works, deliveryWork, t]);

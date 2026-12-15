@@ -1,20 +1,4 @@
-// Country code to currency code mapping
-const COUNTRY_TO_CURRENCY = {
-  AU: 'AUD', US: 'USD', AR: 'ARS', GB: 'GBP', CA: 'CAD',
-  ES: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR', PT: 'EUR',
-  NL: 'EUR', BE: 'EUR', AT: 'EUR', IE: 'EUR', FI: 'EUR',
-  GR: 'EUR', LU: 'EUR', SK: 'EUR', SI: 'EUR', EE: 'EUR',
-  LT: 'EUR', LV: 'EUR', MT: 'EUR', CY: 'EUR', HR: 'EUR',
-  MX: 'MXN', BR: 'BRL', CL: 'CLP', CO: 'COP', PE: 'PEN',
-  UY: 'UYU', PY: 'PYG', BO: 'BOB', VE: 'VES', EC: 'USD',
-  NZ: 'NZD', JP: 'JPY', KR: 'KRW', CN: 'CNY', IN: 'INR',
-  ZA: 'ZAR', SE: 'SEK', NO: 'NOK', DK: 'DKK', CH: 'CHF',
-  PL: 'PLN', CZ: 'CZK', HU: 'HUF', RO: 'RON', BG: 'BGN',
-  TR: 'TRY', IL: 'ILS', AE: 'AED', SA: 'SAR', SG: 'SGD',
-  HK: 'HKD', TW: 'TWD', TH: 'THB', MY: 'MYR', PH: 'PHP',
-  ID: 'IDR', VN: 'VND', RU: 'RUB', UA: 'UAH', EG: 'EGP',
-  NG: 'NGN', KE: 'KES', GH: 'GHS', PK: 'PKR', BD: 'BDT',
-};
+import { getCurrencyForCountry } from '../constants/currencies';
 
 // Currency display symbols
 const CURRENCY_SYMBOLS = {
@@ -67,7 +51,7 @@ async function fetchRates() {
 export async function getLocalPrice(countryCode) {
   if (!countryCode) return null;
 
-  const currency = COUNTRY_TO_CURRENCY[countryCode.toUpperCase()];
+  const currency = getCurrencyForCountry(countryCode);
   if (!currency || currency === 'AUD') return null;
 
   const rates = await fetchRates();

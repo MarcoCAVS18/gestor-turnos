@@ -931,6 +931,11 @@
       "manualDaysDescY1": "Jours travaillés en Année 1 avant de suivre avec Orary",
       "manualDaysY2Title": "Jours de l'Année 2 avant Orary",
       "manualDaysDescY2": "Jours travaillés en Année 2 avant de suivre avec Orary"
+    },
+    "currency": {
+      "label": "Devise",
+      "automatic": "Automatique selon votre pays · {{currency}}",
+      "hint": "Change seulement l'affichage des montants. Rien n'est converti."
     }
   },
   "shifts": {
@@ -1810,9 +1815,9 @@
       "emptyText": "Enregistrez vos dépenses de carburant dans vos quarts pour voir le graphique",
       "emptyMin": "Ajoutez au moins 2 quarts avec des données de carburant pour afficher le graphique",
       "earnings": "Gains",
-      "earningsDollar": "Gains ($)",
+      "earningsDollar": "Gains ({{currency}})",
       "fuel": "Carburant",
-      "fuelDollar": "Carburant ($)",
+      "fuelDollar": "Carburant ({{currency}})",
       "fuelEarnings": "carburant/gains",
       "costPerKm": "Coût / km"
     },
@@ -1829,8 +1834,8 @@
       "totalEarned": "Total gagné :",
       "hours": "Heures :",
       "noDataRecorded": "Aucune donnée enregistrée",
-      "lessEarnings": "Moins $",
-      "moreEarnings": "Plus $",
+      "lessEarnings": "Moins {{currency}}",
+      "moreEarnings": "Plus {{currency}}",
       "insights": {
         "title": "Analyse de votre modèle de travail",
         "recommendation": "Selon vos quarts enregistrés, {{bestDay}} pendant le {{bestPeriod}} est votre fenêtre la plus rentable — vous moyennez {{bestRate}}/h à votre pic. Avec {{activeDays}} jour(s) actif(s) de données, le modèle est clair : concentrer plus d'heures pendant cette fenêtre aura le plus grand impact sur vos gains globaux. Continuez à suivre les quarts pour affiner cette analyse.",

@@ -3,6 +3,7 @@
 import React from 'react';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Cell } from 'recharts';
 import i18n from '../../../i18n';
+import { formatCurrency, formatCurrencyPrecise } from '../../../utils/currency';
 
 /**
  * PNG Dashboard Component - Professional card-style dashboard for PNG export
@@ -43,7 +44,7 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
   const r2 = (v) => Math.round((v || 0) * 100) / 100;
   const r1 = (v) => Math.round((v || 0) * 10) / 10;
 
-  const formatCurrency = (value) => `$${r2(value).toFixed(2)}`;
+  const formatMoney = (value) => formatCurrencyPrecise(r2(value));
   const formatHours = (value) => `${r1(value).toFixed(1)}h`;
 
   const cardStyle = {
@@ -191,10 +192,10 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
 
       {/* ─── KPI Cards ─── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '24px' }}>
-        <KPICard label={i18n.t('reports.kpi.totalEarned')} value={formatCurrency(kpis.totalEarned)} accentColor={colors.brandAccent} />
+        <KPICard label={i18n.t('reports.kpi.totalEarned')} value={formatMoney(kpis.totalEarned)} accentColor={colors.brandAccent} />
         <KPICard label={i18n.t('reports.kpi.totalHours')} value={formatHours(kpis.totalHours)} accentColor={colors.secondary} />
         <KPICard label={i18n.t('reports.kpi.totalShifts')} value={String(kpis.totalShifts)} accentColor={colors.success} />
-        <KPICard label={i18n.t('reports.kpi.avgPerHour')} value={formatCurrency(kpis.averagePerHour)} accentColor={colors.warning} />
+        <KPICard label={i18n.t('reports.kpi.avgPerHour')} value={formatMoney(kpis.averagePerHour)} accentColor={colors.warning} />
       </div>
 
       {/* ─── Week Comparison ─── */}
@@ -205,7 +206,7 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
               {i18n.t('reports.week.thisWeek')}
             </p>
             <p style={{ margin: '8px 0 0 0', fontSize: '30px', fontWeight: '700', color: colors.dark }}>
-              {formatCurrency(weekComparison.current)}
+              {formatMoney(weekComparison.current)}
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -226,7 +227,7 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
             <div>
               <p style={{ margin: 0, fontSize: '11px', color: colors.gray }}>{i18n.t('reports.kpi.vsLastWeek')}</p>
               <p style={{ margin: '3px 0 0 0', fontSize: '14px', fontWeight: '500', color: colors.dark }}>
-                {formatCurrency(weekComparison.previous)}
+                {formatMoney(weekComparison.previous)}
               </p>
             </div>
           </div>
@@ -245,10 +246,10 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
             <LineChart width={chartWidth} height={200} data={weeklyData}>
               <CartesianGrid strokeDasharray="3 3" stroke={colors.borderGray} />
               <XAxis dataKey="week" stroke={colors.gray} tick={{ fontSize: 10 }} />
-              <YAxis stroke={colors.gray} tick={{ fontSize: 10 }} tickFormatter={(v) => `$${Math.round(v)}`} />
+              <YAxis stroke={colors.gray} tick={{ fontSize: 10 }} tickFormatter={(v) => formatCurrency(v)} />
               <Tooltip
                 contentStyle={{ backgroundColor: colors.white, border: `1px solid ${colors.borderGray}`, borderRadius: '8px', fontSize: '12px' }}
-                formatter={(v) => [`$${r2(v).toFixed(2)}`, i18n.t('reports.table.earnings')]}
+                formatter={(v) => [formatCurrencyPrecise(r2(v)), i18n.t('reports.table.earnings')]}
               />
               <Line type="linear" dataKey="earnings" stroke={colors.brandAccent} strokeWidth={2.5} dot={{ fill: colors.brandAccent, r: 4, strokeWidth: 0 }} />
             </LineChart>
@@ -334,7 +335,7 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
                     </div>
                   </div>
                   <p style={{ margin: 0, fontSize: '15px', fontWeight: '700', color: colors.dark }}>
-                    {formatCurrency(work.earned)}
+                    {formatMoney(work.earned)}
                   </p>
                 </div>
               ))}
@@ -357,9 +358,9 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
               <p style={{ margin: '0 0 10px 0', fontSize: '10px', fontWeight: '700', color: colors.gray, textTransform: 'uppercase', letterSpacing: '1px' }}>
                 {i18n.t('reports.delivery')}
               </p>
-              <SummaryRow label={i18n.t('reports.kpi.earned')} value={formatCurrency(delivery.totalEarned)} highlight />
+              <SummaryRow label={i18n.t('reports.kpi.earned')} value={formatMoney(delivery.totalEarned)} highlight />
               <SummaryRow label={i18n.t('reports.table.orders')} value={String(delivery.totalOrders)} />
-              <SummaryRow label={i18n.t('reports.kpi.avgPerOrder')} value={formatCurrency(delivery.averagePerOrder)} />
+              <SummaryRow label={i18n.t('reports.kpi.avgPerOrder')} value={formatMoney(delivery.averagePerOrder)} />
               {delivery.totalKilometers > 0 && (
                 <SummaryRow label={i18n.t('reports.kpi.distance')} value={`${Math.round(delivery.totalKilometers)} km`} />
               )}
@@ -371,9 +372,9 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
             <p style={{ margin: '0 0 10px 0', fontSize: '10px', fontWeight: '700', color: colors.gray, textTransform: 'uppercase', letterSpacing: '1px' }}>
               {i18n.t('reports.png.projections')}
             </p>
-            <SummaryRow label={i18n.t('reports.kpi.monthly')} value={formatCurrency(projections.monthlyProjection)} highlight bold />
-            <SummaryRow label={i18n.t('reports.kpi.weeklyAvg')} value={formatCurrency(projections.weeklyAverage)} />
-            <SummaryRow label={i18n.t('reports.kpi.hourlyRate')} value={formatCurrency(projections.hourlyProjection)} />
+            <SummaryRow label={i18n.t('reports.kpi.monthly')} value={formatMoney(projections.monthlyProjection)} highlight bold />
+            <SummaryRow label={i18n.t('reports.kpi.weeklyAvg')} value={formatMoney(projections.weeklyAverage)} />
+            <SummaryRow label={i18n.t('reports.kpi.hourlyRate')} value={formatMoney(projections.hourlyProjection)} />
           </div>
 
           {/* Averages */}
@@ -381,8 +382,8 @@ export const PNGDashboard = ({ data, logo, width = 1200 }) => {
             <p style={{ margin: '0 0 10px 0', fontSize: '10px', fontWeight: '700', color: colors.gray, textTransform: 'uppercase', letterSpacing: '1px' }}>
               {i18n.t('reports.png.averages')}
             </p>
-            <SummaryRow label={i18n.t('reports.kpi.perShift')} value={formatCurrency(kpis.averagePerShift)} />
-            <SummaryRow label={i18n.t('reports.kpi.perHour')} value={formatCurrency(kpis.averagePerHour)} />
+            <SummaryRow label={i18n.t('reports.kpi.perShift')} value={formatMoney(kpis.averagePerShift)} />
+            <SummaryRow label={i18n.t('reports.kpi.perHour')} value={formatMoney(kpis.averagePerHour)} />
           </div>
         </div>
       </div>

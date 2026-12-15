@@ -1,5 +1,7 @@
 // src/services/export/excel/ExcelStyles.js
 
+import { getExcelCurrencyFormat } from '../../../utils/currency';
+
 /**
  * Professional Excel styles for export
  * Uses xlsx-js-style format for styling
@@ -275,13 +277,13 @@ export const styles = {
     border: borders.thin
   },
 
-  // Currency cells ($#,##0.00 — 2 decimal places)
+  // Currency cells (user currency, 2 decimal places)
   currencyEven: {
     font: fonts.value,
     fill: { fgColor: { rgb: COLORS.white } },
     alignment: { horizontal: 'right', vertical: 'center' },
     border: borders.thin,
-    numFmt: '$#,##0.00'
+    get numFmt() { return getExcelCurrencyFormat(); },
   },
 
   currencyOdd: {
@@ -289,14 +291,14 @@ export const styles = {
     fill: { fgColor: { rgb: COLORS.backgroundGray } },
     alignment: { horizontal: 'right', vertical: 'center' },
     border: borders.thin,
-    numFmt: '$#,##0.00'
+    get numFmt() { return getExcelCurrencyFormat(); },
   },
 
   currencyBold: {
     font: fonts.valueBold,
     alignment: { horizontal: 'right', vertical: 'center' },
     border: borders.thin,
-    numFmt: '$#,##0.00'
+    get numFmt() { return getExcelCurrencyFormat(); },
   },
 
   // Hours cells (#,##0.0 — 1 decimal place)

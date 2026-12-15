@@ -1,6 +1,7 @@
 // src/services/export/pdf/PDFStyles.js
 
 import i18n from '../../../i18n';
+import { formatCurrencyForPdf } from '../../../utils/currency';
 
 /**
  * Professional PDF styles and layout configuration
@@ -228,7 +229,7 @@ export const drawComparisonWidget = (doc, x, y, data, color = COLORS.primary) =>
   const isPositive = change >= 0;
 
   const formatValue = (v) => format === 'currency'
-    ? `$${(Math.round(v * 100) / 100).toFixed(2)}`
+    ? formatCurrencyForPdf(Math.round(v * 100) / 100)
     : `${(Math.round(v * 10) / 10).toFixed(1)}h`;
 
   // Background

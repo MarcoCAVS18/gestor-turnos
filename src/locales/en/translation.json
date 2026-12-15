@@ -972,6 +972,11 @@
       "manualDaysDescY1": "Days you worked in Year 1 before tracking with Orary",
       "manualDaysY2Title": "Year 2 days before Orary",
       "manualDaysDescY2": "Days you worked in Year 2 before tracking with Orary"
+    },
+    "currency": {
+      "label": "Currency",
+      "automatic": "Automatic from your country · {{currency}}",
+      "hint": "Only changes how amounts are shown. Nothing is converted."
     }
   },
   "shifts": {
@@ -1909,9 +1914,9 @@
       "emptyText": "Log fuel expenses in your shifts to see the chart",
       "emptyMin": "Add at least 2 shifts with fuel data to display the chart",
       "earnings": "Earnings",
-      "earningsDollar": "Earnings ($)",
+      "earningsDollar": "Earnings ({{currency}})",
       "fuel": "Fuel",
-      "fuelDollar": "Fuel ($)",
+      "fuelDollar": "Fuel ({{currency}})",
       "fuelEarnings": "fuel/earnings",
       "costPerKm": "Cost / km"
     },
@@ -1928,8 +1933,8 @@
       "totalEarned": "Total Earned:",
       "hours": "Hours:",
       "noDataRecorded": "No data recorded",
-      "lessEarnings": "Less $",
-      "moreEarnings": "More $",
+      "lessEarnings": "Less {{currency}}",
+      "moreEarnings": "More {{currency}}",
       "insights": {
         "title": "Your Work Pattern Analysis",
         "recommendation": "Based on your recorded shifts, {{bestDay}} during the {{bestPeriod}} is your most profitable window — you average {{bestRate}}/h at your peak. With {{activeDays}} active day(s) of data, the pattern is clear: concentrating more hours during this window will have the greatest impact on your overall earnings. Keep tracking shifts to refine this analysis further.",

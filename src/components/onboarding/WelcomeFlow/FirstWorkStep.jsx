@@ -1,6 +1,7 @@
 // src/components/onboarding/WelcomeFlow/FirstWorkStep.jsx
 // First job in two fields. Visa people also say whether it counts for the
 // 88/179 days and where it is, with the live specified-work check.
+// The rate shows the currency of the country picked in the previous step.
 
 import { useTranslation } from 'react-i18next';
 import { useThemeColors } from '../../../hooks/useThemeColors';
@@ -8,10 +9,12 @@ import ThemeInput from '../../ui/ThemeInput';
 import Switch from '../../ui/Switch';
 import MoneyInput from '../../forms/fields/MoneyInput';
 import SpecifiedWorkFields from '../../australia88/SpecifiedWorkFields';
+import { getCurrencySymbol } from '../../../utils/currency';
+import { resolveCurrency } from '../../../constants/currencies';
 
 const labelClass = 'block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2';
 
-const FirstWorkStep = ({ draft, onChange, withVisa }) => {
+const FirstWorkStep = ({ draft, onChange, withVisa, country }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const set = (field, value) => onChange({ ...draft, [field]: value });
@@ -37,6 +40,7 @@ const FirstWorkStep = ({ draft, onChange, withVisa }) => {
           id="welcome-work-rate"
           value={draft.baseRate}
           onChange={(v) => set('baseRate', v)}
+          prefix={getCurrencySymbol(resolveCurrency(null, country))}
           suffix={t('cards.work.perHour')}
           size="lg"
         />

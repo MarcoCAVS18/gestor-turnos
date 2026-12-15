@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import SettingsSection from '../SettingsSection';
+import CurrencyField from '../CurrencyField';
 import Button from '../../ui/Button';
 import {
   getAvailableCountries,
@@ -210,6 +211,8 @@ const HolidaySettingsSection = ({ onError, onSuccess, className }) => {
             ))}
           </select>
         </div>
+
+        <CurrencyField />
       </div>
     </SettingsSection>
   );

@@ -9,6 +9,9 @@ import { DELIVERY_PLATFORMS_AUSTRALIA } from '../constants/delivery';
 import logger from '../utils/logger';
 import { toSupportedLanguage } from '../utils/language';
 import i18n from '../i18n';
+import { resolveCurrency } from '../constants/currencies';
+import { setCurrencyFormat } from '../utils/currency';
+import { getLocaleFromI18n } from '../utils/locale';
 
 const ConfigContext = createContext();
 
@@ -68,6 +71,8 @@ export const ConfigProvider = ({ children }) => {
   const [emailAnnouncements, setEmailAnnouncements] = useState(true);
   // Working Holiday visa subclass: '417' | '462' | null (not chosen yet)
   const [australia88Subclass, setAustralia88Subclass] = useState(null);
+  // ISO 4217 code chosen in Settings; null = the currency of holidayCountry
+  const [currencyCode, setCurrencyCode] = useState(null);
 
   // Load initial user configuration from Firebase
   useEffect(() => {
@@ -105,6 +110,7 @@ export const ConfigProvider = ({ children }) => {
             setAustralia88SecondVisaRule(settings.australia88SecondVisaRule ?? 'new');
             setEmailAnnouncements(settings.emailAnnouncements !== false);
             setAustralia88Subclass(settings.australia88Subclass ?? null);
+            setCurrencyCode(settings.currencyCode ?? null);
           }
         } catch (err) {
           logger.error("Error loading user configuration:", err);
@@ -195,6 +201,7 @@ export const ConfigProvider = ({ children }) => {
       australia88SecondVisaRule: setAustralia88SecondVisaRule,
       emailAnnouncements: setEmailAnnouncements,
       australia88Subclass: setAustralia88Subclass,
+      currencyCode: setCurrencyCode,
     };
 
     const applied = new Map(); // key -> previous value, for rollback
@@ -258,6 +265,7 @@ export const ConfigProvider = ({ children }) => {
     australia88SecondVisaRule,
     emailAnnouncements,
     australia88Subclass,
+    currencyCode,
   }), [
     primaryColor, language, defaultDiscount, taxesPerWork, weeklyHoursGoal,
     deliveryEnabled, smokoEnabled, smokoMinutes, dailyReminderEnabled, dailyReminderTime,
@@ -267,7 +275,13 @@ export const ConfigProvider = ({ children }) => {
     australia88SecondVisaRule,
     emailAnnouncements,
     australia88Subclass,
+    currencyCode,
   ]);
+
+  // Currency used by every formatter (utils/currency). Set during render, not
+  // in an effect, so the children rendered with this value already use it.
+  const activeCurrency = resolveCurrency(currencyCode, holidayCountry);
+  setCurrencyFormat({ code: activeCurrency, locale: getLocaleFromI18n(language) });
 
   const value = {
     loading,
@@ -296,6 +310,8 @@ export const ConfigProvider = ({ children }) => {
     australia88SecondVisaRule,
     emailAnnouncements,
     australia88Subclass,
+    currencyCode,
+    activeCurrency,
     thematicColors,
     savePreferences,
     // Note: updateWeeklyHoursGoal can be merged into savePreferences

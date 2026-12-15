@@ -2,6 +2,7 @@
 
 import { styles, setColumnWidths, mergeCells, getRowStyle } from './ExcelStyles';
 import i18n from '../../../i18n';
+import { getExcelCurrencyFormat } from '../../../utils/currency';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -50,11 +51,11 @@ export const createOverviewSheet = (reportData) => {
 
   // KPI Row 1
   ws['A' + row] = createCell(i18n.t('reports.kpi.totalEarned'), styles.kpiLabel);
-  ws['B' + row] = { v: r2(executive.totalEarned), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['B' + row] = { v: r2(executive.totalEarned), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   ws['C' + row] = createCell(i18n.t('reports.kpi.netEarnings'), styles.kpiLabel);
-  ws['D' + row] = { v: r2(executive.netEarnings), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['D' + row] = { v: r2(executive.netEarnings), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   ws['E' + row] = createCell(i18n.t('reports.kpi.totalExpenses'), styles.kpiLabel);
-  ws['F' + row] = { v: r2(executive.totalExpenses), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['F' + row] = { v: r2(executive.totalExpenses), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   row++;
 
   // KPI Row 2
@@ -63,7 +64,7 @@ export const createOverviewSheet = (reportData) => {
   ws['C' + row] = createCell(i18n.t('reports.kpi.totalShifts'), styles.kpiLabel);
   ws['D' + row] = { v: executive.totalShifts, t: 'n', s: styles.kpiValue, z: '#,##0' };
   ws['E' + row] = createCell(i18n.t('reports.kpi.avgPerHourLong'), styles.kpiLabel);
-  ws['F' + row] = { v: r2(executive.averagePerHour), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['F' + row] = { v: r2(executive.averagePerHour), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   row += 2;
 
   // ─── This Week ───
@@ -75,7 +76,7 @@ export const createOverviewSheet = (reportData) => {
   const comparison = weeklyStats.comparison;
 
   ws['A' + row] = createCell(i18n.t('reports.table.earnings'), styles.label);
-  ws['B' + row] = { v: r2(current.earnings), t: 'n', s: styles.currencyBold, z: '$#,##0.00' };
+  ws['B' + row] = { v: r2(current.earnings), t: 'n', s: styles.currencyBold, z: getExcelCurrencyFormat() };
   ws['C' + row] = createCell(i18n.t('reports.kpi.vsLastWeek'), styles.label);
   const earningsChangeStyle = comparison.earningsChange >= 0 ? styles.changePositive : styles.changeNegative;
   ws['D' + row] = createCell(
@@ -95,7 +96,7 @@ export const createOverviewSheet = (reportData) => {
   ws['A' + row] = createCell(i18n.t('reports.kpi.mostProductiveDay'), styles.label);
   ws['B' + row] = createCell(current.mostProductiveDay?.day || i18n.t('reports.naValue'), styles.value);
   ws['C' + row] = createCell(i18n.t('reports.table.earnings'), styles.label);
-  ws['D' + row] = { v: r2(current.mostProductiveDay?.earnings || 0), t: 'n', s: styles.currencyBold, z: '$#,##0.00' };
+  ws['D' + row] = { v: r2(current.mostProductiveDay?.earnings || 0), t: 'n', s: styles.currencyBold, z: getExcelCurrencyFormat() };
   row += 2;
 
   // ─── Monthly Projection ───
@@ -108,9 +109,9 @@ export const createOverviewSheet = (reportData) => {
   row++;
 
   ws['A' + row] = createCell(i18n.t('reports.kpi.projectedEarnings'), styles.label);
-  ws['B' + row] = { v: r2(projections.monthlyProjection), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['B' + row] = { v: r2(projections.monthlyProjection), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   ws['C' + row] = createCell(i18n.t('reports.kpi.weeklyAverage'), styles.label);
-  ws['D' + row] = { v: r2(projections.weeklyAverage), t: 'n', s: styles.currencyBold, z: '$#,##0.00' };
+  ws['D' + row] = { v: r2(projections.weeklyAverage), t: 'n', s: styles.currencyBold, z: getExcelCurrencyFormat() };
   row += 2;
 
   // ─── Top Works ───
@@ -134,10 +135,10 @@ export const createOverviewSheet = (reportData) => {
 
     ws['A' + row] = createCell(index + 1, intStyle, 'n');
     ws['B' + row] = createCell(work.name, rowStyle);
-    ws['C' + row] = { v: r2(work.earnings), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['C' + row] = { v: r2(work.earnings), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     ws['D' + row] = { v: r1(work.hours), t: 'n', s: hoursStyle, z: '#,##0.0' };
     ws['E' + row] = createCell(work.shifts, intStyle, 'n');
-    ws['F' + row] = { v: r2(work.averagePerHour), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['F' + row] = { v: r2(work.averagePerHour), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     row++;
   });
   row++;
@@ -165,8 +166,8 @@ export const createOverviewSheet = (reportData) => {
     ws['A' + row] = createCell(type.name, rowStyle);
     ws['B' + row] = createCell(type.shifts, intStyle, 'n');
     ws['C' + row] = { v: r1(type.hours), t: 'n', s: hoursStyle, z: '#,##0.0' };
-    ws['D' + row] = { v: r2(type.earnings), t: 'n', s: currStyle, z: '$#,##0.00' };
-    ws['E' + row] = { v: r2(type.averagePerHour), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['D' + row] = { v: r2(type.earnings), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+    ws['E' + row] = { v: r2(type.averagePerHour), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     ws['F' + row] = { v: (type.percentage || 0) / 100, t: 'n', s: pctStyle, z: '0.0%' };
     row++;
   });
@@ -208,11 +209,11 @@ export const createDeliverySheet = (reportData) => {
 
   // KPI Row 1
   ws['A' + row] = createCell(i18n.t('reports.kpi.totalEarned'), styles.kpiLabel);
-  ws['B' + row] = { v: r2(delivery.totalEarned), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['B' + row] = { v: r2(delivery.totalEarned), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   ws['C' + row] = createCell(i18n.t('reports.kpi.netEarnings'), styles.kpiLabel);
-  ws['D' + row] = { v: r2(delivery.netEarnings), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['D' + row] = { v: r2(delivery.netEarnings), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   ws['E' + row] = createCell(i18n.t('reports.kpi.totalTips'), styles.kpiLabel);
-  ws['F' + row] = { v: r2(delivery.totalTips), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['F' + row] = { v: r2(delivery.totalTips), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   ws['G' + row] = createCell(i18n.t('reports.kpi.totalOrders'), styles.kpiLabel);
   ws['H' + row] = createCell(delivery.totalOrders, styles.kpiValue, 'n');
   row++;
@@ -221,17 +222,17 @@ export const createDeliverySheet = (reportData) => {
   ws['A' + row] = createCell(i18n.t('reports.kpi.totalKm'), styles.kpiLabel);
   ws['B' + row] = { v: r1(delivery.totalKilometers), t: 'n', s: styles.kpiValue, z: '#,##0.0' };
   ws['C' + row] = createCell(i18n.t('reports.kpi.fuelExpense'), styles.kpiLabel);
-  ws['D' + row] = { v: r2(delivery.totalExpenses), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['D' + row] = { v: r2(delivery.totalExpenses), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   ws['E' + row] = createCell(i18n.t('reports.kpi.avgPerOrder'), styles.kpiLabel);
-  ws['F' + row] = { v: r2(delivery.averagePerOrder), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['F' + row] = { v: r2(delivery.averagePerOrder), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   ws['G' + row] = createCell(i18n.t('reports.kpi.avgPerHour'), styles.kpiLabel);
-  ws['H' + row] = { v: r2(delivery.averagePerHour), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+  ws['H' + row] = { v: r2(delivery.averagePerHour), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
   row++;
 
   // Estimated tax deduction (only when a country mileage rate applied)
   if (delivery.mileageDeduction > 0) {
     ws['A' + row] = createCell(i18n.t('stats.deliverySummary.mileageDeduction'), styles.kpiLabel);
-    ws['B' + row] = { v: r2(delivery.mileageDeduction), t: 'n', s: styles.kpiValue, z: '$#,##0.00' };
+    ws['B' + row] = { v: r2(delivery.mileageDeduction), t: 'n', s: styles.kpiValue, z: getExcelCurrencyFormat() };
     row++;
   }
   row++;
@@ -258,13 +259,13 @@ export const createDeliverySheet = (reportData) => {
     const intStyle = index % 2 === 0 ? styles.integerEven : styles.integerOdd;
 
     ws['A' + row] = createCell(platform.name, rowStyle);
-    ws['B' + row] = { v: r2(platform.earnings), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['B' + row] = { v: r2(platform.earnings), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     ws['C' + row] = createCell(platform.orders, intStyle, 'n');
-    ws['D' + row] = { v: r2(platform.tips), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['D' + row] = { v: r2(platform.tips), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     ws['E' + row] = { v: r1(platform.hours), t: 'n', s: hoursStyle, z: '#,##0.0' };
     ws['F' + row] = { v: r1(platform.kilometers), t: 'n', s: hoursStyle, z: '#,##0.0' };
-    ws['G' + row] = { v: r2(platform.expenses), t: 'n', s: currStyle, z: '$#,##0.00' };
-    ws['H' + row] = { v: r2(platform.averagePerHour), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['G' + row] = { v: r2(platform.expenses), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+    ws['H' + row] = { v: r2(platform.averagePerHour), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     row++;
   });
   row++;
@@ -291,12 +292,12 @@ export const createDeliverySheet = (reportData) => {
     const intStyle = index % 2 === 0 ? styles.integerEven : styles.integerOdd;
 
     ws['A' + row] = createCell(vehicle.name, rowStyle);
-    ws['B' + row] = { v: r2(vehicle.earnings), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['B' + row] = { v: r2(vehicle.earnings), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     ws['C' + row] = createCell(vehicle.orders, intStyle, 'n');
     ws['D' + row] = { v: r1(vehicle.kilometers), t: 'n', s: hoursStyle, z: '#,##0.0' };
-    ws['E' + row] = { v: r2(vehicle.expenses), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['E' + row] = { v: r2(vehicle.expenses), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     ws['F' + row] = { v: r1(vehicle.efficiency), t: 'n', s: hoursStyle, z: '#,##0.0' };
-    ws['G' + row] = { v: r2(vehicle.costPerKm), t: 'n', s: currStyle, z: '$#,##0.00' };
+    ws['G' + row] = { v: r2(vehicle.costPerKm), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
     ws['H' + row] = createCell(vehicle.shifts, intStyle, 'n');
     row++;
   });
@@ -339,13 +340,13 @@ export const createMonthlySheet = (monthData) => {
 
   // Summary Row 2
   ws['A' + row] = createCell(i18n.t('reports.kpi.totalEarned'), styles.label);
-  ws['B' + row] = { v: r2(summary.totalEarned), t: 'n', s: styles.currencyBold, z: '$#,##0.00' };
+  ws['B' + row] = { v: r2(summary.totalEarned), t: 'n', s: styles.currencyBold, z: getExcelCurrencyFormat() };
   ws['C' + row] = createCell(i18n.t('reports.kpi.netEarnings'), styles.label);
-  ws['D' + row] = { v: r2(summary.netEarnings), t: 'n', s: styles.currencyBold, z: '$#,##0.00' };
+  ws['D' + row] = { v: r2(summary.netEarnings), t: 'n', s: styles.currencyBold, z: getExcelCurrencyFormat() };
   ws['E' + row] = createCell(i18n.t('reports.kpi.avgPerShift'), styles.label);
-  ws['F' + row] = { v: r2(summary.averagePerShift), t: 'n', s: styles.currencyBold, z: '$#,##0.00' };
+  ws['F' + row] = { v: r2(summary.averagePerShift), t: 'n', s: styles.currencyBold, z: getExcelCurrencyFormat() };
   ws['G' + row] = createCell(i18n.t('reports.kpi.avgPerHour'), styles.label);
-  ws['H' + row] = { v: r2(summary.averagePerHour), t: 'n', s: styles.currencyBold, z: '$#,##0.00' };
+  ws['H' + row] = { v: r2(summary.averagePerHour), t: 'n', s: styles.currencyBold, z: getExcelCurrencyFormat() };
   row += 2;
 
   // Traditional Shifts Section
@@ -377,13 +378,13 @@ export const createMonthlySheet = (monthData) => {
       ws['F' + row] = createCell(shift.endTime, centerStyle);
       ws['G' + row] = { v: r1(shift.hoursWorked), t: 'n', s: hoursStyle, z: '#,##0.0' };
       ws['H' + row] = createCell(shift.crossesMidnight ? i18n.t('common.yes') : i18n.t('common.no'), centerStyle);
-      ws['I' + row] = { v: r2(shift.rate), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['J' + row] = { v: r2(shift.earningsWithDiscount), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['K' + row] = { v: r2(shift.breakdown.day), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['L' + row] = { v: r2(shift.breakdown.afternoon), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['M' + row] = { v: r2(shift.breakdown.night), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['N' + row] = { v: r2(shift.breakdown.saturday), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['O' + row] = { v: r2(shift.breakdown.sunday), t: 'n', s: currStyle, z: '$#,##0.00' };
+      ws['I' + row] = { v: r2(shift.rate), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['J' + row] = { v: r2(shift.earningsWithDiscount), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['K' + row] = { v: r2(shift.breakdown.day), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['L' + row] = { v: r2(shift.breakdown.afternoon), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['M' + row] = { v: r2(shift.breakdown.night), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['N' + row] = { v: r2(shift.breakdown.saturday), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['O' + row] = { v: r2(shift.breakdown.sunday), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
       ws['P' + row] = createCell(shift.notes || '', notesStyle);
       row++;
     });
@@ -421,12 +422,12 @@ export const createMonthlySheet = (monthData) => {
       ws['H' + row] = createCell(shift.endTime, centerStyle);
       ws['I' + row] = { v: r1(shift.hoursWorked), t: 'n', s: hoursStyle, z: '#,##0.0' };
       ws['J' + row] = createCell(shift.orderCount, intStyle, 'n');
-      ws['K' + row] = { v: r2(shift.baseEarnings), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['L' + row] = { v: r2(shift.tips), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['M' + row] = { v: r2(shift.totalEarnings), t: 'n', s: currStyle, z: '$#,##0.00' };
+      ws['K' + row] = { v: r2(shift.baseEarnings), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['L' + row] = { v: r2(shift.tips), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['M' + row] = { v: r2(shift.totalEarnings), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
       ws['N' + row] = { v: r1(shift.kilometers), t: 'n', s: hoursStyle, z: '#,##0.0' };
-      ws['O' + row] = { v: r2(shift.fuelExpense), t: 'n', s: currStyle, z: '$#,##0.00' };
-      ws['P' + row] = { v: r2(shift.netEarnings), t: 'n', s: currStyle, z: '$#,##0.00' };
+      ws['O' + row] = { v: r2(shift.fuelExpense), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
+      ws['P' + row] = { v: r2(shift.netEarnings), t: 'n', s: currStyle, z: getExcelCurrencyFormat() };
       row++;
     });
   }

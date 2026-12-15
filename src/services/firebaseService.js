@@ -128,6 +128,7 @@ export const ensureUserDocument = async (user, detectedLanguage = 'en') => {
     australia88SecondVisaRule: 'new',
     emailAnnouncements: true,
     australia88Subclass: null,
+    currencyCode: null,
   };
 
   if (userDocSnapshot.exists()) {
@@ -175,6 +176,7 @@ export const savePreferences = async (userUid, preferences) => {
     australia88SecondVisaRule: 'settings.australia88SecondVisaRule',
     emailAnnouncements: 'settings.emailAnnouncements',
     australia88Subclass: 'settings.australia88Subclass',
+    currencyCode: 'settings.currencyCode',
   };
 
   for (const key in preferences) {

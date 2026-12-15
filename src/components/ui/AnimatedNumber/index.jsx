@@ -3,7 +3,8 @@
 //
 // - Only the digits that change roll, on spring-like timing; digits that
 //   appear or disappear (9.99 -> 10.00) grow/shrink in width, so nothing jumps.
-// - Formats match the rest of the app (utils/currency.js uses en-AU / AUD).
+// - Formats match the rest of the app: currency formats use the user's
+//   currency and locale from utils/currency.js.
 // - `highlight`: a short colour flash when the value goes up (and optionally
 //   down), for changes the user caused: a shift logged, a week navigated.
 // - `continuous`: odometer mode for values that tick constantly (Live Mode).
@@ -13,13 +14,15 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import NumberFlow, { NumberFlowGroup, continuous as continuousPlugin } from '@number-flow/react';
+import { getCurrencyFormat, getCurrencyOptions } from '../../../utils/currency';
 
-// Same locale as formatCurrency / formatCurrencyExact
-const LOCALE = 'en-AU';
+// Currency formats are read at render time: they follow the user's currency
+const CURRENCY_FORMATS = {
+  currency: () => getCurrencyOptions(0),
+  currencyExact: () => getCurrencyOptions(2),
+};
 
 export const NUMBER_FORMATS = {
-  currency: { style: 'currency', currency: 'AUD', minimumFractionDigits: 0, maximumFractionDigits: 0 },
-  currencyExact: { style: 'currency', currency: 'AUD', minimumFractionDigits: 2, maximumFractionDigits: 2 },
   decimal2: { minimumFractionDigits: 2, maximumFractionDigits: 2 },
   hours: { minimumFractionDigits: 1, maximumFractionDigits: 1 },
   days: { minimumFractionDigits: 0, maximumFractionDigits: 1 },
@@ -68,8 +71,8 @@ const AnimatedNumber = ({
   return (
     <NumberFlow
       value={value}
-      locales={LOCALE}
-      format={typeof format === 'string' ? NUMBER_FORMATS[format] : format}
+      locales={getCurrencyFormat().locale}
+      format={typeof format === 'string' ? (CURRENCY_FORMATS[format]?.() || NUMBER_FORMATS[format]) : format}
       prefix={prefix}
       suffix={suffix}
       plugins={continuous ? [continuousPlugin] : undefined}

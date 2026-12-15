@@ -9,6 +9,7 @@ import {
   AreaChart, Area,
   ResponsiveContainer
 } from 'recharts';
+import { formatCurrency, formatCurrencyPrecise } from '../../../utils/currency';
 
 // Default colors for charts
 const CHART_COLORS = {
@@ -30,7 +31,7 @@ const DEFAULT_COLORS = [
 ];
 
 // Format currency for tooltips
-const formatCurrency = (value) => `$${value.toFixed(2)}`;
+const formatMoney = (value) => formatCurrencyPrecise(value);
 const formatHours = (value) => `${value.toFixed(1)}h`;
 
 /**
@@ -52,11 +53,11 @@ export const WeeklyEvolutionChart = ({ data, primaryColor = CHART_COLORS.primary
         />
         <YAxis
           tick={{ fill: '#6b7280', fontSize: 11 }}
-          tickFormatter={(v) => `$${v}`}
+          tickFormatter={(v) => formatCurrency(v)}
           axisLine={{ stroke: '#d1d5db' }}
         />
         <Tooltip
-          formatter={(value, name) => [formatCurrency(value), name === 'earnings' ? i18n.t('reports.table.earnings') : i18n.t('reports.table.hours')]}
+          formatter={(value, name) => [formatMoney(value), name === 'earnings' ? i18n.t('reports.table.earnings') : i18n.t('reports.table.hours')]}
           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '6px' }}
         />
         <Line
@@ -100,7 +101,7 @@ export const WorkDistributionChart = ({ data, width = 400, height = 300 }) => (
           ))}
         </Pie>
         <Tooltip
-          formatter={(value) => [formatCurrency(value), i18n.t('reports.table.earnings')]}
+          formatter={(value) => [formatMoney(value), i18n.t('reports.table.earnings')]}
           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '6px' }}
         />
       </PieChart>
@@ -133,12 +134,12 @@ export const DailyEarningsChart = ({ data, primaryColor = CHART_COLORS.primary, 
         />
         <YAxis
           tick={{ fill: '#6b7280', fontSize: 11 }}
-          tickFormatter={(v) => `$${v}`}
+          tickFormatter={(v) => formatCurrency(v)}
           axisLine={{ stroke: '#d1d5db' }}
         />
         <Tooltip
           formatter={(value, name) => [
-            name === 'earnings' ? formatCurrency(value) : formatHours(value),
+            name === 'earnings' ? formatMoney(value) : formatHours(value),
             name === 'earnings' ? i18n.t('reports.table.earnings') : i18n.t('reports.table.hours')
           ]}
           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '6px' }}
@@ -171,7 +172,7 @@ export const ShiftTypeChart = ({ data, width = 400, height = 300 }) => (
         <XAxis
           type="number"
           tick={{ fill: '#6b7280', fontSize: 11 }}
-          tickFormatter={(v) => `$${v}`}
+          tickFormatter={(v) => formatCurrency(v)}
           axisLine={{ stroke: '#d1d5db' }}
         />
         <YAxis
@@ -182,7 +183,7 @@ export const ShiftTypeChart = ({ data, width = 400, height = 300 }) => (
           width={50}
         />
         <Tooltip
-          formatter={(value) => [formatCurrency(value), i18n.t('reports.table.earnings')]}
+          formatter={(value) => [formatMoney(value), i18n.t('reports.table.earnings')]}
           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '6px' }}
         />
         <Bar dataKey="value" radius={[0, 4, 4, 0]}>
@@ -214,12 +215,12 @@ export const PlatformComparisonChart = ({ data, width = 600, height = 250 }) => 
         />
         <YAxis
           tick={{ fill: '#6b7280', fontSize: 11 }}
-          tickFormatter={(v) => `$${v}`}
+          tickFormatter={(v) => formatCurrency(v)}
           axisLine={{ stroke: '#d1d5db' }}
         />
         <Tooltip
           formatter={(value, name) => [
-            name === 'earnings' ? formatCurrency(value) : value,
+            name === 'earnings' ? formatMoney(value) : value,
             name === 'earnings' ? i18n.t('reports.table.earnings') : i18n.t('reports.table.orders')
           ]}
           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '6px' }}
@@ -255,7 +256,7 @@ export const MonthlyTrendChart = ({ data, primaryColor = CHART_COLORS.primary, s
         <YAxis
           yAxisId="left"
           tick={{ fill: '#6b7280', fontSize: 11 }}
-          tickFormatter={(v) => `$${v}`}
+          tickFormatter={(v) => formatCurrency(v)}
           axisLine={{ stroke: '#d1d5db' }}
         />
         <YAxis
@@ -267,7 +268,7 @@ export const MonthlyTrendChart = ({ data, primaryColor = CHART_COLORS.primary, s
         />
         <Tooltip
           formatter={(value, name) => [
-            name === 'earnings' ? formatCurrency(value) : formatHours(value),
+            name === 'earnings' ? formatMoney(value) : formatHours(value),
             name === 'earnings' ? i18n.t('reports.table.earnings') : i18n.t('reports.table.hours')
           ]}
           contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '6px' }}
@@ -357,7 +358,7 @@ export const KPIRow = ({ kpis, width = 600, height = 100 }) => (
 export const ComparisonWidget = ({ current, previous, label, format = 'currency', color = CHART_COLORS.primary, width = 200, height = 100 }) => {
   const change = previous > 0 ? ((current - previous) / previous) * 100 : 0;
   const isPositive = change >= 0;
-  const formatValue = (v) => format === 'currency' ? `$${v.toFixed(2)}` : `${v.toFixed(1)}h`;
+  const formatValue = (v) => format === 'currency' ? formatCurrencyPrecise(v) : `${v.toFixed(1)}h`;
 
   return (
     <div style={{

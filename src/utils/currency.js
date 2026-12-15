@@ -1,27 +1,65 @@
 // src/utils/currency.js
 
+import { DEFAULT_CURRENCY } from '../constants/currencies';
+
+// The active currency and number locale. ConfigContext sets them from the
+// user's settings (see setCurrencyFormat), so every formatter below follows
+// the user's currency without props being passed through the whole app.
+// Amounts are never converted: this only decides how they are labelled.
+let active = { code: DEFAULT_CURRENCY, locale: 'en-AU' };
+const formatters = new Map();
+
+/** Called by ConfigContext whenever the currency or the language changes. */
+export const setCurrencyFormat = ({ code, locale }) => {
+  active = { code: code || DEFAULT_CURRENCY, locale: locale || 'en-AU' };
+};
+
+/** @returns {{code: string, locale: string}} the active currency and locale */
+export const getCurrencyFormat = () => active;
+
 /**
- * Formats a number as Australian currency
+ * Intl options for the active currency. narrowSymbol shows "$" for AUD and
+ * "kr" for SEK instead of "A$" / "SEK" in other locales.
+ */
+export const getCurrencyOptions = (fractionDigits = 0, code = active.code) => ({
+  style: 'currency',
+  currency: code,
+  currencyDisplay: 'narrowSymbol',
+  minimumFractionDigits: fractionDigits,
+  maximumFractionDigits: fractionDigits,
+});
+
+const getFormatter = (options) => {
+  const key = `${active.locale}|${JSON.stringify(options)}`;
+  if (!formatters.has(key)) {
+    try {
+      formatters.set(key, new Intl.NumberFormat(active.locale, options));
+    } catch {
+      // Old engines without narrowSymbol
+      formatters.set(key, new Intl.NumberFormat(active.locale, { ...options, currencyDisplay: 'symbol' }));
+    }
+  }
+  return formatters.get(key);
+};
+
+/**
+ * Symbol alone ("$", "kr", "€"), e.g. for input prefixes.
+ * @param {string} [code] - ISO 4217; defaults to the active currency
+ */
+export const getCurrencySymbol = (code = active.code) => {
+  const part = getFormatter(getCurrencyOptions(0, code)).formatToParts(0).find((p) => p.type === 'currency');
+  return part?.value || code;
+};
+
+/**
+ * Formats a number in the user's currency, rounded to whole units by default.
  * @param {number} amount
- * @param {object} options - Additional formatting options
+ * @param {Intl.NumberFormatOptions} [options] - overrides (e.g. fraction digits)
  * @returns {string}
  */
 export const formatCurrency = (amount, options = {}) => {
-  if (amount === null || amount === undefined || isNaN(amount)) {
-    return '$0';
-  }
-
-  const defaultOptions = {
-    style: 'currency',
-    currency: 'AUD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  };
-  
-  return new Intl.NumberFormat('en-AU', {
-    ...defaultOptions,
-    ...options
-  }).format(amount);
+  const value = amount === null || amount === undefined || isNaN(amount) ? 0 : amount;
+  return getFormatter({ ...getCurrencyOptions(0), ...options }).format(value);
 };
 
 /**
@@ -52,17 +90,25 @@ export const formatCurrencyExact = (amount) => {
   return hasCents ? formatCurrencyPrecise(amount) : formatCurrency(amount);
 };
 
+// Characters the standard PDF fonts (WinAnsi) can draw
+const PDF_SAFE = /^[\x20-\x7E\xA0-\xFF€]*$/;
+
 /**
- * Formats an amount with a custom symbol (backward compatibility)
+ * formatCurrency for PDF exports: the special spaces Intl uses (fr, sv) become
+ * normal spaces, and symbols the PDF fonts can't draw become the ISO code
+ * ("INR 1,234.00").
  * @param {number} amount
- * @param {string} symbol - Currency symbol (default: '$')
- * @returns {string}
+ * @param {number} [fractionDigits=2]
  */
-export const formatCurrencyWithSymbol = (amount, symbol = '$') => {
-  if (amount === null || amount === undefined || isNaN(amount)) {
-    return `${symbol}0.00`;
-  }
-  return `${symbol}${Number(amount).toFixed(2)}`;
+export const formatCurrencyForPdf = (amount, fractionDigits = 2) => {
+  const digits = { minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits };
+  const clean = (text) => text.replace(/[\u00A0\u202F]/g, ' ');
+  const withSymbol = clean(formatCurrency(amount, digits));
+  return PDF_SAFE.test(withSymbol) ? withSymbol : clean(formatCurrency(amount, { ...digits, currencyDisplay: 'code' }));
 };
+
+/** Excel number format with the active currency symbol, e.g. "kr"#,##0.00 */
+export const getExcelCurrencyFormat = () => `"${getCurrencySymbol().replace(/"/g, '')}"#,##0.00`;
+
 /** Parses a typed amount, accepting a comma as decimal separator ("30,5"). NaN if empty. */
 export const parseDecimal = (value) => parseFloat(value?.toString().replace(',', '.'));

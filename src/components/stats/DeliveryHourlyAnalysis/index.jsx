@@ -10,7 +10,7 @@ import Flex from '../../ui/Flex';
 import Popover from '../../ui/Popover';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { usePremium, PREMIUM_COLORS } from '../../../contexts/PremiumContext';
-import { formatCurrency } from '../../../utils/currency';
+import { formatCurrency, getCurrencySymbol } from '../../../utils/currency';
 import { calculateWeeklyHourlyDeliveryStats } from '../../../services/calculationService';
 
 // Reactive dark mode detector — watches the `dark` class on <html>
@@ -325,7 +325,7 @@ const DeliveryHourlyAnalysis = ({ shifts = [], className = "" }) => {
             </div>
 
             <div className="flex items-center justify-end gap-2 text-xs text-gray-400 dark:text-gray-500 mt-4 border-t border-gray-100 dark:border-gray-700 pt-3">
-              <span>{t('stats.deliveryHourlyAnalysis.lessEarnings')}</span>
+              <span>{t('stats.deliveryHourlyAnalysis.lessEarnings', { currency: getCurrencySymbol() })}</span>
               <div className="flex gap-0.5">
                 <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: emptyCell }} />
                 <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: getHeatmapColor(maxTotalProfit * 0.2) }} />
@@ -334,7 +334,7 @@ const DeliveryHourlyAnalysis = ({ shifts = [], className = "" }) => {
                 <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: getHeatmapColor(maxTotalProfit * 0.8) }} />
                 <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: getHeatmapColor(maxTotalProfit) }} />
               </div>
-              <span>{t('stats.deliveryHourlyAnalysis.moreEarnings')}</span>
+              <span>{t('stats.deliveryHourlyAnalysis.moreEarnings', { currency: getCurrencySymbol() })}</span>
             </div>
           </div>
         </div>

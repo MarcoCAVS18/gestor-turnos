@@ -12,6 +12,7 @@ import {
   addPageIfNeeded
 } from './PDFStyles';
 import i18n from '../../../i18n';
+import { formatCurrencyForPdf } from '../../../utils/currency';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -22,7 +23,7 @@ const r2 = (v) => Math.round((v || 0) * 100) / 100;
 const r1 = (v) => Math.round((v || 0) * 10) / 10;
 
 /** Format currency with 2 decimals */
-const fCurrency = (v) => `$${r2(v).toFixed(2)}`;
+const fCurrency = (v) => formatCurrencyForPdf(r2(v));
 
 /** Format hours with 1 decimal */
 const fHours = (v) => `${r1(v).toFixed(1)}h`;

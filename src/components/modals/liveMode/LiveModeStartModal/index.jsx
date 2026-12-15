@@ -15,6 +15,7 @@ import { useDataContext } from '../../../../contexts/DataContext';
 import { useLiveMode } from '../../../../hooks/useLiveMode';
 import { generateColorVariations } from '../../../../utils/colorUtils';
 import { PREMIUM_COLORS } from '../../../../contexts/PremiumContext';
+import { formatCurrencyExact } from '../../../../utils/currency';
 
 const LiveModeStartModal = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
@@ -253,19 +254,19 @@ const LiveModeStartModal = ({ isOpen, onClose }) => {
                   {selectedWork.rates?.day && (
                     <div className="text-center p-2 bg-white/10 rounded-lg">
                       <p className="text-xs text-white/60">{t('common.day')}</p>
-                      <p className="font-semibold text-white">${selectedWork.rates.day}</p>
+                      <p className="font-semibold text-white">{formatCurrencyExact(selectedWork.rates.day)}</p>
                     </div>
                   )}
                   {selectedWork.rates?.afternoon && (
                     <div className="text-center p-2 bg-white/10 rounded-lg">
                       <p className="text-xs text-white/60">{t('common.afternoon')}</p>
-                      <p className="font-semibold text-white">${selectedWork.rates.afternoon}</p>
+                      <p className="font-semibold text-white">{formatCurrencyExact(selectedWork.rates.afternoon)}</p>
                     </div>
                   )}
                   {selectedWork.rates?.night && (
                     <div className="text-center p-2 bg-white/10 rounded-lg">
                       <p className="text-xs text-white/60">{t('common.night')}</p>
-                      <p className="font-semibold text-white">${selectedWork.rates.night}</p>
+                      <p className="font-semibold text-white">{formatCurrencyExact(selectedWork.rates.night)}</p>
                     </div>
                   )}
                 </div>

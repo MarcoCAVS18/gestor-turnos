@@ -90,7 +90,7 @@ const WelcomeFlow = () => {
         {step === 'country' && (
           <CountryStep country={location.country} region={location.region} onChange={changeLocation} />
         )}
-        {step === 'work' && <FirstWorkStep draft={draft} onChange={setDraft} withVisa={withVisa} />}
+        {step === 'work' && <FirstWorkStep draft={draft} onChange={setDraft} withVisa={withVisa} country={location.country} />}
       </div>
 
       <div className="flex items-center gap-3 mt-6">
