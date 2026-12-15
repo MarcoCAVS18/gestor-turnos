@@ -137,7 +137,7 @@ const BaseModal = ({
 
         {/* Header */}
         <Flex variant="between"
-          className={`sticky top-0 bg-white dark:bg-slate-900 z-10 px-4 ${isSheet ? 'pb-3 pt-1' : 'border-b py-3 min-h-[60px]'}`}
+          className={`sticky top-0 bg-white dark:bg-slate-900 z-10 px-4 md:px-6 ${isSheet ? 'pb-3 pt-1' : 'border-b py-3 min-h-[60px]'}`}
           style={{ borderBottomColor: colors.transparent20 }}
         >
           <div className="flex-1 pr-4 min-w-0">
@@ -174,15 +174,16 @@ const BaseModal = ({
           </button>
         </Flex>
 
-        {/* Content with optimized scroll */}
-        <div className="flex-1 overflow-y-auto px-4 pb-4 pt-1">
+        {/* Content with optimized scroll; room from the edges so selected
+            options and focus rings are never cut */}
+        <div className="flex-1 overflow-y-auto px-4 md:px-6 pb-5 pt-3">
           {children}
         </div>
 
         {/* Actions Footer */}
         {showActions && (
           <div
-            className="border-t bg-white dark:bg-slate-900 px-4 pt-3"
+            className="border-t bg-white dark:bg-slate-900 px-4 md:px-6 pt-3"
             style={{
               borderTopColor: colors.transparent20,
               paddingBottom: isSheet ? 'calc(0.75rem + env(safe-area-inset-bottom))' : '0.75rem',

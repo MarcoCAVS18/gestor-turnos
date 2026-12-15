@@ -11,7 +11,7 @@ const ColorSwatches = ({ value, onChange, ariaLabel }) => {
   const isCustom = value && !PREDEFINED_COLORS.some((c) => c.value.toLowerCase() === value.toLowerCase());
 
   return (
-    <div role="radiogroup" aria-label={ariaLabel} className="flex gap-2 overflow-x-auto no-scrollbar py-1 -mx-1 px-1">
+    <div role="radiogroup" aria-label={ariaLabel} className="flex gap-2 overflow-x-auto no-scrollbar -m-1.5 p-1.5">
       {PREDEFINED_COLORS.map((c) => {
         const selected = c.value.toLowerCase() === value?.toLowerCase();
         return (

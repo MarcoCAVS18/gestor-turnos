@@ -26,9 +26,11 @@ const BaseForm = ({
 }) => {
   return (
     <div
-      className={`w-full ${isMobile ? 'mobile-form' : ''} ${className}`}
+      // overflow-x hidden also clips vertically; the 6px padding (offset by
+      // the negative margin, so the layout doesn't move) keeps focus rings
+      // and selected swatches/chips inside the visible area
+      className={`-m-1.5 p-1.5 ${isMobile ? 'mobile-form' : ''} ${className}`}
       style={{
-        maxWidth: '100%',
         overflowX: 'hidden'
       }}
     >
