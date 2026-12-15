@@ -3,32 +3,43 @@
 // a "+1 day" mark for overnight shifts. Native time inputs underneath: the
 // OS picker on phones, typing on desktop, and screen-reader friendly.
 
-import React from 'react';
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { calculateShiftHours } from '../../../utils/time';
 
+// The box is a div, not a <label> around the input: a wrapping label sends
+// every click back to the input, and Chrome then jumps from the minutes
+// segment back to the hours (Safari opens and closes the picker). Clicks on
+// the padding still focus the input.
 const TimeBox = ({ id, label, value, onChange, error }) => {
   const colors = useThemeColors();
+  const inputRef = useRef(null);
+  const focusInput = (e) => {
+    if (e.target !== inputRef.current) inputRef.current?.focus();
+  };
+
   return (
-    <label
-      htmlFor={id}
-      className={`flex-1 min-w-0 rounded-2xl border px-3 py-2 bg-white dark:bg-slate-800 transition-shadow focus-within:ring-2 ${
+    <div
+      onClick={focusInput}
+      className={`flex-1 min-w-0 rounded-2xl border px-3 py-2 bg-white dark:bg-slate-800 transition-shadow focus-within:ring-2 cursor-text ${
         error ? 'border-red-400' : 'border-gray-200 dark:border-slate-700'
       }`}
       style={{ '--tw-ring-color': colors.primary }}
     >
-      <span className="block text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</span>
+      <label htmlFor={id} className="block text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</label>
       <input
+        ref={inputRef}
         id={id}
         type="time"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="field-bare w-full bg-transparent border-0 p-0 shadow-none focus:ring-0 text-2xl font-semibold tabular-nums text-gray-900 dark:text-gray-100 outline-none"
+        aria-invalid={Boolean(error)}
         required
       />
-    </label>
+    </div>
   );
 };
 
