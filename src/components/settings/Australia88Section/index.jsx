@@ -1,10 +1,11 @@
 // src/components/settings/Australia88Section/index.jsx
-// Working Holiday visa rows, shown in the Location group when the country is
-// Australia: which visa year (and its subclass/rule) and the days already
-// done before using Orary. Saves by itself.
+// Australia's Working Holiday visa rows, in their own Settings card (see
+// visaSettings): visa year, subclass and 2nd-visa rule (opened as details,
+// so the card stays compact) and the days done before using Orary.
+// Saves by itself.
 
 import { useState, useEffect } from 'react';
-import { Plane, CalendarPlus, Plus, Minus } from 'lucide-react';
+import { Plane, CalendarPlus, Plus, Minus, IdCard, Scale } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
@@ -34,7 +35,7 @@ const Stepper = ({ value, max, onChange, label }) => {
 
 const Australia88Section = () => {
   const { t } = useTranslation();
-  const { australia88VisaYear, australia88ManualDays, australia88SecondVisaRule, savePreferences } = useApp();
+  const { australia88VisaYear, australia88ManualDays, australia88SecondVisaRule, australia88Subclass, savePreferences } = useApp();
   const storedYear = australia88VisaYear ?? 1;
   const storedDays = australia88ManualDays ?? 0;
   const [year, setYear] = useState(storedYear);
@@ -67,7 +68,7 @@ const Australia88Section = () => {
     <>
       <SettingsRow
         icon={Plane}
-        title={t('australia88.visaTitle')}
+        title={t('settings.rows.visaYear')}
         description={t('settings.rows.visaGoal', { days: goal })}
         status={status}
         wide
@@ -75,7 +76,7 @@ const Australia88Section = () => {
           <SegmentedControl
             fit
             size="sm"
-            ariaLabel={t('australia88.visaTitle')}
+            ariaLabel={t('settings.rows.visaYear')}
             value={year}
             onChange={changeYear}
             options={[
@@ -84,12 +85,25 @@ const Australia88Section = () => {
             ]}
           />
         )}
-      >
-        <div className="space-y-4">
-          <VisaSubclassField />
-          {year === 1 && <SecondVisaRuleField />}
-        </div>
-      </SettingsRow>
+      />
+
+      <SettingsRow
+        icon={IdCard}
+        title={t('australia88.subclass.label')}
+        description={t('settings.rows.subclassHint')}
+        value={australia88Subclass || t('settings.rows.choose')}
+        detail={<VisaSubclassField />}
+      />
+
+      {year === 1 && (
+        <SettingsRow
+          icon={Scale}
+          title={t('australia88.rule.label')}
+          description={t('settings.rows.ruleHint')}
+          value={`${goal} ${t('australia88.daysUnit')}`}
+          detail={<SecondVisaRuleField />}
+        />
+      )}
 
       <SettingsRow
         icon={CalendarPlus}

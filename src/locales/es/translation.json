@@ -945,9 +945,7 @@
       },
       "location": {
         "title": "Ubicación",
-        "titleVisa": "Ubicación y visa",
-        "summary": "País, moneda y feriados",
-        "summaryVisa": "País, moneda, feriados y tu Working Holiday"
+        "summary": "País, moneda y feriados"
       },
       "app": {
         "title": "App",
@@ -956,6 +954,9 @@
       "account": {
         "title": "Cuenta",
         "summary": "Premium, legales, cerrar sesión, borrar cuenta"
+      },
+      "visa": {
+        "summaryAU": "Año de visa, subclase y días ya hechos"
       }
     },
     "rows": {
@@ -986,7 +987,10 @@
       "goalDaily": "≈ {{hours}} h por día",
       "goalWeekday": "≈ {{hours}} h por día hábil (lun–vie)",
       "smokoDefault": "Descanso por defecto en los turnos nuevos",
-      "platformsOff": "Activá delivery para usar tus plataformas"
+      "platformsOff": "Activá delivery para usar tus plataformas",
+      "visaYear": "Año de visa",
+      "subclassHint": "Qué trabajos cuentan para tus días",
+      "ruleHint": "Días necesarios para la 2.ª visa"
     }
   },
   "shifts": {

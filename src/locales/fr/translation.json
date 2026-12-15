@@ -945,9 +945,7 @@
       },
       "location": {
         "title": "Localisation",
-        "titleVisa": "Localisation et visa",
-        "summary": "Pays, devise et jours fériés",
-        "summaryVisa": "Pays, devise, jours fériés et votre visa Working Holiday"
+        "summary": "Pays, devise et jours fériés"
       },
       "app": {
         "title": "Appli",
@@ -956,6 +954,9 @@
       "account": {
         "title": "Compte",
         "summary": "Premium, mentions légales, déconnexion, suppression du compte"
+      },
+      "visa": {
+        "summaryAU": "Année de visa, sous-classe et jours déjà faits"
       }
     },
     "rows": {
@@ -986,7 +987,10 @@
       "goalDaily": "≈ {{hours}} h par jour",
       "goalWeekday": "≈ {{hours}} h par jour ouvré (lun–ven)",
       "smokoDefault": "Pause par défaut des nouveaux quarts",
-      "platformsOff": "Activez la livraison pour utiliser vos plateformes"
+      "platformsOff": "Activez la livraison pour utiliser vos plateformes",
+      "visaYear": "Année de visa",
+      "subclassHint": "Quels emplois comptent pour vos jours",
+      "ruleHint": "Jours nécessaires pour le 2e visa"
     }
   },
   "shifts": {

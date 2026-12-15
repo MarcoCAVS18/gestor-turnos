@@ -1,12 +1,13 @@
 // src/pages/Settings.jsx
 // Settings as rows grouped in cards, like the phone's own settings: the
 // profile card on top, then groups from most to least used (work and pay,
-// location, app) and the account last (two columns on desktop), with the destructive actions at the very end.
+// location, the visa when the country has one, app) and the account last
+// (two columns on desktop), with the destructive actions at the very end.
 // Everything saves by itself; groups fold and remember it, and links like
 // /settings#goals open theirs.
 
 import { Helmet } from 'react-helmet-async';
-import { Settings as SettingsIcon, User, Briefcase, MapPin, Smartphone, Puzzle } from 'lucide-react';
+import { Settings as SettingsIcon, User, Briefcase, MapPin, Smartphone, Puzzle, Plane } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import PageHeader from '../components/layout/PageHeader';
 import SettingsGroup from '../components/settings/SettingsGroup';
@@ -31,7 +32,92 @@ const Settings = () => {
   const { t } = useTranslation();
   useScrollToAnchor();
   const { holidayCountry } = useApp();
-  const VisaSettings = getVisaSettings(holidayCountry);
+  const visa = getVisaSettings(holidayCountry);
+
+  const groups = {
+    work: (
+      <SettingsGroup
+        key="work"
+        id="work"
+        className="order-1"
+        icon={Briefcase}
+        title={t('settings.groups.work.title')}
+        summary={t('settings.groups.work.summary')}
+        anchors={['goals', 'smoko-section']}
+      >
+        <PreferencesSection />
+        <TurnRangeSection />
+        <SmokoSection />
+        <GoalsSection />
+        <DeliverySection />
+      </SettingsGroup>
+    ),
+    location: (
+      <SettingsGroup
+        key="location"
+        id="location"
+        className="order-2"
+        icon={MapPin}
+        title={t('settings.groups.location.title')}
+        summary={t('settings.groups.location.summary')}
+        anchors={['country']}
+      >
+        <HolidaySettingsSection />
+        <CurrencyField />
+      </SettingsGroup>
+    ),
+    visa: visa && (
+      <SettingsGroup
+        key="visa"
+        id="visa"
+        className="order-3"
+        icon={Plane}
+        title={t(visa.titleKey)}
+        summary={t(visa.summaryKey)}
+        alwaysOpen
+      >
+        <visa.Rows />
+      </SettingsGroup>
+    ),
+    app: (
+      <SettingsGroup
+        key="app"
+        id="app"
+        className="order-4"
+        icon={Smartphone}
+        title={t('settings.groups.app.title')}
+        summary={t('settings.groups.app.summary')}
+        anchors={['notifications-section']}
+      >
+        <CustomizationSection />
+        <NotificationsSection />
+        <SettingsRow
+          icon={Puzzle}
+          title={t('settings.integrationsBanner.title')}
+          description={t('settings.integrationsBanner.description')}
+          to="/integrations"
+        />
+      </SettingsGroup>
+    ),
+    account: (
+      <SettingsGroup
+        key="account"
+        id="account"
+        className="order-5"
+        icon={User}
+        title={t('settings.groups.account.title')}
+        summary={t('settings.groups.account.summary')}
+        columns
+      >
+        <SessionSection />
+      </SettingsGroup>
+    ),
+  };
+
+  // Desktop columns, balanced by height
+  const columns = visa
+    ? [['work', 'app'], ['location', 'visa', 'account']]
+    : [['work', 'location'], ['app', 'account']];
 
   return (
     <div className="px-4 py-6 space-y-6">
@@ -48,74 +134,20 @@ const Settings = () => {
 
       <ProfileSection />
 
-      {/* Phone: one column, by how often each group is used. Desktop: two
-          columns of the same height (work + location | app + account). With
-          every group of a column open, its last group sits at the bottom, so
-          location and account end on the same line (the slack goes between
-          the groups, never inside a card). Once one folds, the column stacks
-          from the top, so nothing slides down. Row editors open in place
-          (SettingsDetail), so open groups keep their height. The columns are
-          `contents` on phones so `order` sorts them. */}
+      {/* Phone: one column, by how often each group is used (`order`; the
+          columns are `contents` there). Desktop: two columns balanced by
+          height, depending on whether the country has a visa card. With every
+          group of a column open, its last group sits at the bottom so both
+          columns end on the same line (slack goes between groups, never
+          inside a card); once one folds, the column stacks from the top so
+          nothing slides down. Row editors open in place (SettingsDetail), so
+          open groups keep their height. */}
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2">
-        <div className="contents lg:flex lg:flex-col lg:gap-4 lg:justify-between lg:[&:has(>section>div[aria-hidden=true])]:justify-start">
-          <SettingsGroup
-            id="work"
-            className="order-1"
-            icon={Briefcase}
-            title={t('settings.groups.work.title')}
-            summary={t('settings.groups.work.summary')}
-            anchors={['goals', 'smoko-section']}
-          >
-            <PreferencesSection />
-            <TurnRangeSection />
-            <SmokoSection />
-            <GoalsSection />
-            <DeliverySection />
-          </SettingsGroup>
-
-          <SettingsGroup
-            id="location"
-            className="order-2"
-            icon={MapPin}
-            title={t(VisaSettings ? 'settings.groups.location.titleVisa' : 'settings.groups.location.title')}
-            summary={t(VisaSettings ? 'settings.groups.location.summaryVisa' : 'settings.groups.location.summary')}
-            anchors={['country']}
-          >
-            <HolidaySettingsSection />
-            <CurrencyField />
-            {VisaSettings && <VisaSettings />}
-          </SettingsGroup>
-        </div>
-        <div className="contents lg:flex lg:flex-col lg:gap-4 lg:justify-between lg:[&:has(>section>div[aria-hidden=true])]:justify-start">
-          <SettingsGroup
-            id="app"
-            className="order-3"
-            icon={Smartphone}
-            title={t('settings.groups.app.title')}
-            summary={t('settings.groups.app.summary')}
-            anchors={['notifications-section']}
-          >
-            <CustomizationSection />
-            <NotificationsSection />
-            <SettingsRow
-              icon={Puzzle}
-              title={t('settings.integrationsBanner.title')}
-              description={t('settings.integrationsBanner.description')}
-              to="/integrations"
-            />
-          </SettingsGroup>
-
-          <SettingsGroup
-            id="account"
-            className="order-4"
-            columns
-            icon={User}
-            title={t('settings.groups.account.title')}
-            summary={t('settings.groups.account.summary')}
-          >
-            <SessionSection />
-          </SettingsGroup>
-        </div>
+        {columns.map((column, i) => (
+          <div key={i} className="contents lg:flex lg:flex-col lg:gap-4 lg:justify-between lg:[&:has(>section>div[aria-hidden=true])]:justify-start">
+            {column.map((key) => groups[key])}
+          </div>
+        ))}
       </div>
 
       <FooterSection />

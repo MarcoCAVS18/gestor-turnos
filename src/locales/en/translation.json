@@ -986,9 +986,7 @@
       },
       "location": {
         "title": "Location",
-        "titleVisa": "Location and visa",
-        "summary": "Country, currency and public holidays",
-        "summaryVisa": "Country, currency, holidays and your Working Holiday visa"
+        "summary": "Country, currency and public holidays"
       },
       "app": {
         "title": "App",
@@ -997,6 +995,9 @@
       "account": {
         "title": "Account",
         "summary": "Premium, legal, log out, delete account"
+      },
+      "visa": {
+        "summaryAU": "Visa year, subclass and days already done"
       }
     },
     "rows": {
@@ -1027,7 +1028,10 @@
       "goalDaily": "≈ {{hours}} h a day",
       "goalWeekday": "≈ {{hours}} h a weekday (Mon–Fri)",
       "smokoDefault": "Default break for new shifts",
-      "platformsOff": "Turn on delivery to use your platforms"
+      "platformsOff": "Turn on delivery to use your platforms",
+      "visaYear": "Visa year",
+      "subclassHint": "Which jobs count for your days",
+      "ruleHint": "Days needed for the 2nd visa"
     }
   },
   "shifts": {
