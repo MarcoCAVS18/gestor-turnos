@@ -1,9 +1,13 @@
 // src/pages/Settings.jsx
+// Settings in four foldable groups instead of one long page: account, work
+// and pay, location (and the visa in Australia), and the app itself. Each
+// group remembers if it was open; links like /settings#goals open theirs.
 
 import { Helmet } from 'react-helmet-async';
-import { Settings as SettingsIcon } from 'lucide-react';
+import { Settings as SettingsIcon, User, Briefcase, MapPin, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import PageHeader from '../components/layout/PageHeader';
+import SettingsGroup from '../components/settings/SettingsGroup';
 import ProfileSection from '../components/settings/ProfileSection';
 import ProfilePhotoSection from '../components/settings/ProfilePhotoSection';
 import CustomizationSection from '../components/settings/CustomizationSection';
@@ -15,11 +19,11 @@ import FooterSection from '../components/settings/FooterSection';
 import DeliverySection from '../components/settings/DeliverySection';
 import DeliveryPlatformsSection from '../components/settings/DeliveryPlatformsSection';
 import SmokoSection from '../components/settings/SmokoSection';
-import { useScrollToAnchor } from '../hooks/useScrollToAnchor';
 import NotificationsSection from '../components/settings/NotificationsSection';
 import HolidaySettingsSection from '../components/settings/HolidaySettingsSection';
+import Australia88Section from '../components/settings/Australia88Section';
 import IntegrationsBanner from '../components/settings/IntegrationsBanner';
-
+import { useScrollToAnchor } from '../hooks/useScrollToAnchor';
 import { useApp } from '../contexts/AppContext';
 
 const Settings = () => {
@@ -27,6 +31,7 @@ const Settings = () => {
   useScrollToAnchor();
   const { deliveryEnabled, holidayCountry } = useApp();
   const isAustraliaMode = holidayCountry === 'AU';
+
   return (
     <div className="px-4 py-6 space-y-6">
       <Helmet>
@@ -40,87 +45,55 @@ const Settings = () => {
         icon={SettingsIcon}
       />
 
-      {/* MAIN CONTAINER WITH FULL HEIGHT */}
-      <div className="h-full">
-        {/* MAIN RESPONSIVE LAYOUT */}
-        <div className="space-y-6">
+      <div className="space-y-4">
+        <SettingsGroup
+          id="work"
+          icon={Briefcase}
+          title={t('settings.groups.work.title')}
+          summary={t('settings.groups.work.summary')}
+          anchors={['goals', 'smoko-section']}
+        >
+          <PreferencesSection />
+          <GoalsSection />
+          <SmokoSection />
+          <TurnRangeSection />
+          <DeliverySection />
+          {deliveryEnabled && <DeliveryPlatformsSection />}
+        </SettingsGroup>
 
-          {/* DESKTOP: Dynamic grid with different distributions */}
-          <div className="hidden lg:block space-y-6">
+        <SettingsGroup
+          id="location"
+          icon={MapPin}
+          title={t(isAustraliaMode ? 'settings.groups.location.titleVisa' : 'settings.groups.location.title')}
+          summary={t(isAustraliaMode ? 'settings.groups.location.summaryVisa' : 'settings.groups.location.summary')}
+          anchors={['country']}
+        >
+          <HolidaySettingsSection />
+          {isAustraliaMode && <Australia88Section />}
+        </SettingsGroup>
 
-            {/* FIRST ROW: 3 columns with vertical containers */}
-            <div className="grid grid-cols-3 gap-6">
-              {/* CONTAINER 1: Profile Photo + Profile + Holiday + Goals + Work Configuration */}
-              <div className="flex flex-col gap-6 h-full">
-                <ProfilePhotoSection
-                  className="flex-grow"
-                />
-                <ProfileSection
-                  className="flex-grow"
-                />
-                <HolidaySettingsSection className="flex-grow" />
-                <GoalsSection className="flex-grow" />
-                <PreferencesSection className="flex-grow" />
-              </div>
+        <SettingsGroup
+          id="app"
+          icon={Smartphone}
+          title={t('settings.groups.app.title')}
+          summary={t('settings.groups.app.summary')}
+        >
+          <CustomizationSection />
+          <NotificationsSection />
+          {/* Below md, Integrations already has a row in the "More" hub */}
+          <IntegrationsBanner className="hidden md:block" />
+        </SettingsGroup>
 
-              {/* CONTAINER 2: Integrations Banner + Customization + Smoko + Session */}
-              <div className="flex flex-col gap-6 h-full">
-                <IntegrationsBanner className="flex-grow" />
-                <CustomizationSection className="flex-grow" />
-                <SmokoSection className="flex-grow" />
-                <NotificationsSection className="flex-grow" />
-                <SessionSection
-                  className="flex-grow"
-                />
-              </div>
-
-              {/* CONTAINER 3: Delivery + Platforms + Shift Range */}
-              <div className="flex flex-col gap-6 h-full">
-                <DeliverySection className="flex-grow" />
-                <div className={!deliveryEnabled && !isAustraliaMode ? 'opacity-40 pointer-events-none' : ''}>
-                  <DeliveryPlatformsSection className="flex-grow" />
-                </div>
-                <TurnRangeSection className="flex-grow" />
-              </div>
-            </div>
-
-          </div>
-
-          {/* MOBILE: Vertical stack */}
-          <div className="block lg:hidden space-y-6">
-            {/* Oculto bajo md: ahí Integraciones ya tiene fila en el hub "Más".
-                Entre md y lg (tablet con sidebar) el banner sigue siendo la única entrada. */}
-            <IntegrationsBanner className="hidden md:block" />
-            <ProfilePhotoSection
-            />
-
-            <ProfileSection
-            />
-
-            <HolidaySettingsSection />
-
-            <CustomizationSection />
-
-            <DeliverySection />
-
-            <div className={!deliveryEnabled && !isAustraliaMode ? 'opacity-40 pointer-events-none' : ''}>
-              <DeliveryPlatformsSection />
-            </div>
-
-            <SmokoSection />
-
-            <NotificationsSection />
-
-            <GoalsSection />
-
-            <TurnRangeSection />
-
-            <PreferencesSection />
-
-            <SessionSection
-            />
-          </div>
-        </div>
+        <SettingsGroup
+          id="account"
+          icon={User}
+          title={t('settings.groups.account.title')}
+          summary={t('settings.groups.account.summary')}
+        >
+          <ProfilePhotoSection />
+          <ProfileSection />
+          <SessionSection />
+        </SettingsGroup>
       </div>
 
       <FooterSection />

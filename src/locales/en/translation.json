@@ -518,7 +518,8 @@
       "visaDesc": "To check your job counts for the visa",
       "done": "Done",
       "country": "Tell us where you work",
-      "countryDesc": "For public holidays, and the visa tools in Australia"
+      "countryDesc": "For public holidays, and the visa tools in Australia",
+      "dismiss": "Hide"
     }
   },
   "deliveryVehicle": {
@@ -977,6 +978,26 @@
       "label": "Currency",
       "automatic": "Automatic from your country · {{currency}}",
       "hint": "Only changes how amounts are shown. Nothing is converted."
+    },
+    "groups": {
+      "work": {
+        "title": "Work and pay",
+        "summary": "Taxes, goals, breaks, shift times, delivery"
+      },
+      "location": {
+        "title": "Location",
+        "titleVisa": "Location and visa",
+        "summary": "Country, currency and public holidays",
+        "summaryVisa": "Country, currency, holidays and your Working Holiday visa"
+      },
+      "app": {
+        "title": "App",
+        "summary": "Appearance, notifications, integrations"
+      },
+      "account": {
+        "title": "Profile and account",
+        "summary": "Photo, name, sign out, delete account"
+      }
     }
   },
   "shifts": {

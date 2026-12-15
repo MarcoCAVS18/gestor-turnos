@@ -760,7 +760,8 @@
       "visaDesc": "Pour vérifier que votre emploi compte pour le visa",
       "done": "Fait",
       "country": "Dites-nous où vous travaillez",
-      "countryDesc": "Pour les jours fériés et, en Australie, les outils de visa"
+      "countryDesc": "Pour les jours fériés et, en Australie, les outils de visa",
+      "dismiss": "Masquer"
     }
   },
   "settings": {
@@ -936,6 +937,26 @@
       "label": "Devise",
       "automatic": "Automatique selon votre pays · {{currency}}",
       "hint": "Change seulement l'affichage des montants. Rien n'est converti."
+    },
+    "groups": {
+      "work": {
+        "title": "Travail et paie",
+        "summary": "Impôts, objectifs, pauses, horaires, livraison"
+      },
+      "location": {
+        "title": "Localisation",
+        "titleVisa": "Localisation et visa",
+        "summary": "Pays, devise et jours fériés",
+        "summaryVisa": "Pays, devise, jours fériés et votre visa Working Holiday"
+      },
+      "app": {
+        "title": "Appli",
+        "summary": "Apparence, notifications, intégrations"
+      },
+      "account": {
+        "title": "Profil et compte",
+        "summary": "Photo, nom, déconnexion, suppression du compte"
+      }
     }
   },
   "shifts": {

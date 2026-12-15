@@ -5,8 +5,10 @@
 // - storageKey: remembers open/closed in localStorage between visits
 // - summary: short hint shown in the header (what's inside)
 // - The body stays mounted (CSS grid 0fr/1fr), so charts keep their state.
+// - forceOpen: opens it whenever it turns true (e.g. a link to a section
+//   inside, /settings#goals), without touching the stored preference.
 
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
@@ -21,10 +23,14 @@ const readStored = (key, fallback) => {
   }
 };
 
-const CollapsibleSection = ({ title, summary, icon: Icon, storageKey, defaultOpen = false, children, className = '' }) => {
+const CollapsibleSection = ({ title, summary, icon: Icon, storageKey, defaultOpen = false, forceOpen = false, children, className = '' }) => {
   const colors = useThemeColors();
   const [open, setOpen] = useState(() => readStored(storageKey, defaultOpen));
   const bodyId = useId();
+
+  useEffect(() => {
+    if (forceOpen) setOpen(true);
+  }, [forceOpen]);
 
   const toggle = () => {
     setOpen((prev) => {

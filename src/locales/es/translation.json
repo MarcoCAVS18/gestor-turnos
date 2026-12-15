@@ -760,7 +760,8 @@
       "visaDesc": "Para chequear que tu trabajo cuente para la visa",
       "done": "Hecho",
       "country": "Contanos dónde trabajás",
-      "countryDesc": "Para los feriados y, en Australia, las herramientas de visa"
+      "countryDesc": "Para los feriados y, en Australia, las herramientas de visa",
+      "dismiss": "Ocultar"
     }
   },
   "settings": {
@@ -936,6 +937,26 @@
       "label": "Moneda",
       "automatic": "Automática según tu país · {{currency}}",
       "hint": "Solo cambia cómo se muestran los montos. No se convierte nada."
+    },
+    "groups": {
+      "work": {
+        "title": "Trabajo y pagos",
+        "summary": "Impuestos, metas, descansos, horarios de turno, delivery"
+      },
+      "location": {
+        "title": "Ubicación",
+        "titleVisa": "Ubicación y visa",
+        "summary": "País, moneda y feriados",
+        "summaryVisa": "País, moneda, feriados y tu Working Holiday"
+      },
+      "app": {
+        "title": "App",
+        "summary": "Apariencia, notificaciones, integraciones"
+      },
+      "account": {
+        "title": "Perfil y cuenta",
+        "summary": "Foto, nombre, cerrar sesión, borrar cuenta"
+      }
     }
   },
   "shifts": {
