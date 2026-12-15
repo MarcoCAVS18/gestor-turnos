@@ -149,7 +149,7 @@ const HolidaySettingsSection = ({ onError, onSuccess, className }) => {
   };
 
   return (
-    <SettingsSection icon={MapPin} title={t('settings.holidays.title')} className={className}>
+    <SettingsSection icon={MapPin} title={t('settings.holidays.title')} className={className} anchor="country">
       <div className="space-y-3">
 
         <p className="text-xs text-gray-500 dark:text-gray-400">

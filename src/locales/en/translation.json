@@ -509,14 +509,16 @@
     },
     "gettingStarted": {
       "title": "Get started",
-      "subtitle": "Two steps and Orary starts working for you.",
+      "subtitle": "A few steps and Orary starts working for you.",
       "work": "Add your first job",
       "workDesc": "Name and hourly rate",
       "shift": "Log your first shift",
       "shiftDesc": "By hand or with Live mode",
       "visa": "Add postcode and industry",
       "visaDesc": "To check your job counts for the visa",
-      "done": "Done"
+      "done": "Done",
+      "country": "Tell us where you work",
+      "countryDesc": "For public holidays, and the visa tools in Australia"
     }
   },
   "deliveryVehicle": {

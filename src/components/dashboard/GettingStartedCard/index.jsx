@@ -1,12 +1,13 @@
 // src/components/dashboard/GettingStartedCard/index.jsx
 // First steps checklist at the top of the dashboard: add a job, log a shift.
-// Gone for good once both are done. A visa step joins in Australia when an
-// eligible job lacks the postcode or industry for the specified-work check.
+// Gone for good once both are done. A country step leads when it is unknown,
+// and a visa step joins in Australia when an eligible job lacks the postcode
+// or industry for the specified-work check.
 
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { Briefcase, Timer, MapPin, Check, ArrowRight, Rocket } from 'lucide-react';
+import { Briefcase, Timer, MapPin, Globe2, Check, ArrowRight, Rocket } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useSpecifiedWorkIssues } from '../../../hooks/useSpecifiedWorkIssues';
 import { useApp } from '../../../contexts/AppContext';
@@ -56,7 +57,18 @@ const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, c
 
   if (hasWorks && hasShifts) return null;
 
-  const showVisaStep = holidayCountry === 'AU' && missingData.length > 0;
+  // Country first: without it there are no holidays and no visa tools
+  const steps = [
+    !holidayCountry && {
+      key: 'country', icon: Globe2, title: 'country', desc: 'countryDesc',
+      onClick: () => navigate('/settings#country'),
+    },
+    { key: 'work', icon: Briefcase, title: 'work', desc: 'workDesc', done: hasWorks, onClick: onNewWork },
+    { key: 'shift', icon: Timer, title: 'shift', desc: 'shiftDesc', done: hasShifts, disabled: !hasWorks, onClick: onNewShift },
+    holidayCountry === 'AU' && missingData.length > 0 && {
+      key: 'visa', icon: MapPin, title: 'visa', desc: 'visaDesc', onClick: () => navigate('/works'),
+    },
+  ].filter(Boolean);
 
   return (
     <Card className={className}>
@@ -67,35 +79,16 @@ const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, c
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{t('dashboard.gettingStarted.subtitle')}</p>
 
       <div className="space-y-2">
-        <Step
-          number={1}
-          icon={Briefcase}
-          title={t('dashboard.gettingStarted.work')}
-          desc={t('dashboard.gettingStarted.workDesc')}
-          done={hasWorks}
-          onClick={onNewWork}
-          colors={colors}
-        />
-        <Step
-          number={2}
-          icon={Timer}
-          title={t('dashboard.gettingStarted.shift')}
-          desc={t('dashboard.gettingStarted.shiftDesc')}
-          done={hasShifts}
-          disabled={!hasWorks}
-          onClick={onNewShift}
-          colors={colors}
-        />
-        {showVisaStep && (
+        {steps.map(({ key, title, desc, ...step }, index) => (
           <Step
-            number={3}
-            icon={MapPin}
-            title={t('dashboard.gettingStarted.visa')}
-            desc={t('dashboard.gettingStarted.visaDesc')}
-            onClick={() => navigate('/works')}
+            key={key}
+            number={index + 1}
+            title={t(`dashboard.gettingStarted.${title}`)}
+            desc={t(`dashboard.gettingStarted.${desc}`)}
             colors={colors}
+            {...step}
           />
-        )}
+        ))}
       </div>
 
       <p className="text-xs text-gray-500 dark:text-gray-400 mt-4 text-center">

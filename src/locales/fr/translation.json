@@ -751,14 +751,16 @@
     },
     "gettingStarted": {
       "title": "Commencez ici",
-      "subtitle": "Deux étapes et Orary travaille pour vous.",
+      "subtitle": "Quelques étapes et Orary travaille pour vous.",
       "work": "Ajoutez votre premier emploi",
       "workDesc": "Nom et taux horaire",
       "shift": "Notez votre premier quart",
       "shiftDesc": "À la main ou avec le mode Live",
       "visa": "Ajoutez code postal et secteur",
       "visaDesc": "Pour vérifier que votre emploi compte pour le visa",
-      "done": "Fait"
+      "done": "Fait",
+      "country": "Dites-nous où vous travaillez",
+      "countryDesc": "Pour les jours fériés et, en Australie, les outils de visa"
     }
   },
   "settings": {

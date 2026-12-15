@@ -47,12 +47,16 @@ export const guessCountry = ({ timeZone, languages = [], isSupported = () => tru
   return candidates.find((code) => code && isSupported(code)) || null;
 };
 
-/** guessCountry() with the values of the current device. */
-export const guessDeviceCountry = (isSupported) => {
+/**
+ * guessCountry() with the values of the current device.
+ * timeZoneOnly: ignore the languages. The time zone says where the phone is,
+ * so it is safe to save without asking; a language (es-AR in Sydney) is not.
+ */
+export const guessDeviceCountry = (isSupported, { timeZoneOnly = false } = {}) => {
   let timeZone;
   try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { /* old engines */ }
-  const languages = typeof navigator !== 'undefined'
-    ? (navigator.languages?.length ? navigator.languages : [navigator.language])
-    : [];
+  const languages = timeZoneOnly || typeof navigator === 'undefined'
+    ? []
+    : (navigator.languages?.length ? navigator.languages : [navigator.language]);
   return guessCountry({ timeZone, languages, isSupported });
 };

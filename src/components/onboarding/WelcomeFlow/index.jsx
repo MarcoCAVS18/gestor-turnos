@@ -45,10 +45,17 @@ const WelcomeFlow = () => {
     if (isOpen) trackActivation('onboarding_step', { step });
   }, [isOpen, step]);
 
+  // Closed before the country step: visa people work in Australia, anyone
+  // else gets the country of their time zone (never the language guess).
+  // Without a country there are no holidays and no visa tools.
+  const sawCountry = stepIndex >= STEPS.indexOf('country');
+  const unconfirmedCountry = () => (purposes.includes('visa')
+    ? 'AU'
+    : guessDeviceCountry(isCountrySupported, { timeZoneOnly: true }));
   const end = (withWork) => finish({
     purposes,
-    country: location.country,
-    region: location.region,
+    country: sawCountry ? location.country : unconfirmedCountry(),
+    region: sawCountry ? location.region : null,
     work: withWork && canCreateWork ? toWorkData(draft, { color: colors.primary, withVisa }) : null,
     endedAt: step,
   });
