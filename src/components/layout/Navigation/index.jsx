@@ -22,7 +22,9 @@ import NavQuickActions from './NavQuickActions';
 import NavMainLinks from './NavMainLinks';
 import NavPremiumSection from './NavPremiumSection';
 
+import { scrollAppToTop } from '../../../utils/scroll';
 import './index.css';
+
 
 const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
   const { t } = useTranslation();
@@ -99,7 +101,7 @@ const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
       'statistics/australia88': '/statistics/australia88',
       calendar: '/calendar', settings: '/settings', more: '/more', premium: '/premium'
     };
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollAppToTop('smooth');
     navigate(routes[view]);
   }, [navigate, hasWorks]);
 

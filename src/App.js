@@ -123,6 +123,7 @@ function AppLayout() {
       {/* Main content — Suspense here so ProtectedLayout's SplashLoader is never inside
           a Suspense boundary and never gets hidden when a lazy page chunk is loading */}
       <main
+        data-scroll-root
         className="max-w-md mx-auto px-4 md:max-w-none md:ml-72 md:px-6 md:pb-6 md:flex-1 md:overflow-y-auto md:h-screen"
         style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))' }}
       >
