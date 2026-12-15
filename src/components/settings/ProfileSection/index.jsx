@@ -1,81 +1,90 @@
-// src/components/settings/ProfileSection/index.jsx - REFACTORED
+// src/components/settings/ProfileSection/index.jsx
+// Profile card at the top of Settings: photo, name (edit in place, saves on
+// Enter or when leaving the field) and the account email.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { User, Edit2, Save } from 'lucide-react';
+import { Pencil } from 'lucide-react';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
-import SettingsSection from '../SettingsSection';
-import Button from '../../ui/Button';
+import Card from '../../ui/Card';
+import ProfilePhotoSection from '../ProfilePhotoSection';
+import logger from '../../../utils/logger';
 
-const ProfileSection = ({ onError, onSuccess, className }) => {
+const ProfileSection = () => {
   const { t } = useTranslation();
   const { currentUser, updateUserName } = useAuth();
   const colors = useThemeColors();
-  const [displayName, setDisplayName] = useState(currentUser?.displayName || '');
-  const [editingName, setEditingName] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const stored = currentUser?.displayName || '';
+  const [name, setName] = useState(stored);
+  const [editing, setEditing] = useState(false);
 
-  const handleSaveName = async () => {
+  useEffect(() => setName(stored), [stored]);
+
+  const commit = async () => {
+    setEditing(false);
+    const trimmed = name.trim();
+    if (!trimmed || trimmed === stored) {
+      setName(stored);
+      return;
+    }
     try {
-      setLoading(true);
-      await updateUserName(displayName);
-      setEditingName(false);
-      onSuccess?.('Name updated successfully');
+      await updateUserName(trimmed);
     } catch (error) {
-      onError?.('Error updating name: ' + error.message);
-    } finally {
-      setLoading(false);
+      logger.error('Error updating name:', error);
+      setName(stored);
     }
   };
 
   return (
-    <SettingsSection icon={User} title={t('settings.profile.title')} className={className}>
-      <div className="space-y-4">
-        {/* Email and Name on the same line on desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="min-w-0">
-            <label className="block text-sm font-medium text-gray-700">{t('settings.profile.email')}</label>
-            <div className="mt-1 text-gray-900 truncate">{currentUser?.email}</div>
-          </div>
-
-          <div className="min-w-0">
-            <label className="block text-sm font-medium text-gray-700 mb-1">{t('settings.profile.name')}</label>
-            {editingName ? (
-              <div className="flex items-center gap-2">
+    <Card variant="transparent" padding="none">
+      <div className="flex items-center gap-4 py-2">
+        <ProfilePhotoSection size={64}>
+          {(removePhoto) => (
+            <div className="flex-1 min-w-0">
+              {editing ? (
                 <input
                   type="text"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 transition-colors"
-                  style={{ '--tw-ring-color': colors.primary }}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  onBlur={commit}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') e.currentTarget.blur();
+                    if (e.key === 'Escape') { setName(stored); setEditing(false); }
+                  }}
+                  aria-label={t('settings.profile.name')}
+                  className="w-full px-2 py-1 -ml-2 rounded-lg border border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-lg font-semibold text-gray-900 dark:text-white focus:outline-none focus:ring-2"
+                  autoFocus
                 />
-                <Button
-                  onClick={handleSaveName}
-                  disabled={loading}
-                  loading={loading}
-                  size="sm"
-                  className="!p-2"
-                  icon={Save}
-                  themeColor={colors.primary}
-                />
-              </div>
-            ) : (
-              <div className="flex items-center">
-                <div className="text-gray-900">{displayName}</div>
+              ) : (
                 <button
-                  onClick={() => setEditingName(true)}
-                  className="ml-2 transition-colors p-1 rounded hover:bg-gray-100"
-                  style={{ color: colors.primary }}
+                  type="button"
+                  onClick={() => setEditing(true)}
+                  className="group inline-flex items-center gap-2 max-w-full text-left"
+                  aria-label={`${t('common.edit')} ${t('settings.profile.name')}`}
                 >
-                  <Edit2 className="h-4 w-4" />
+                  <span className="text-lg font-semibold text-gray-900 dark:text-white truncate">
+                    {name || t('settings.profile.name')}
+                  </span>
+                  <Pencil size={14} className="flex-shrink-0 opacity-60 group-hover:opacity-100" style={{ color: colors.primary }} />
                 </button>
-              </div>
-            )}
-          </div>
-        </div>
+              )}
+              <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{currentUser?.email}</p>
+              {removePhoto.visible && (
+                <button
+                  type="button"
+                  onClick={removePhoto.onClick}
+                  disabled={removePhoto.disabled}
+                  className="mt-1 text-xs font-medium text-red-500 hover:text-red-600 disabled:opacity-50"
+                >
+                  {t('settings.profile.removePhoto')}
+                </button>
+              )}
+            </div>
+          )}
+        </ProfilePhotoSection>
       </div>
-    </SettingsSection>
+    </Card>
   );
 };
 

@@ -941,7 +941,7 @@
     "groups": {
       "work": {
         "title": "Trabajo y pagos",
-        "summary": "Impuestos, metas, descansos, horarios de turno, delivery"
+        "summary": "Impuestos, horarios de turno, descansos, meta, delivery"
       },
       "location": {
         "title": "Ubicación",
@@ -954,9 +954,39 @@
         "summary": "Apariencia, notificaciones, integraciones"
       },
       "account": {
-        "title": "Perfil y cuenta",
-        "summary": "Foto, nombre, cerrar sesión, borrar cuenta"
+        "title": "Cuenta",
+        "summary": "Premium, legales, cerrar sesión, borrar cuenta"
       }
+    },
+    "rows": {
+      "taxTitle": "Impuestos y deducciones",
+      "taxRange": "Poné un valor entre 0 y 100%",
+      "goalRange": "Entre 1 y 168 horas",
+      "goalNone": "Sin meta",
+      "goalValue": "{{hours}} h/semana",
+      "goalCustom": "Otra",
+      "smokoRange": "Entre 5 y 120 minutos",
+      "smokoCustom": "Otro",
+      "platformsHint": "tocá una para que sea la predeterminada",
+      "currencyAuto": "Automática ({{code}})",
+      "countryHint": "Feriados y moneda",
+      "regionHint": "Para los feriados regionales",
+      "choose": "Elegir…",
+      "allRegions": "Todas",
+      "visaGoal": "Meta: {{days}} días de trabajo específico",
+      "appearance": "Apariencia",
+      "appearanceHint": "Tema y color principal",
+      "accentColor": "Color principal",
+      "shiftRangesHint": "Cuándo empiezan los turnos de día, tarde y noche",
+      "on": "Activado",
+      "off": "Desactivado",
+      "start": "Inicio",
+      "end": "Fin",
+      "smokoExample": "Ejemplo: un turno de {{shift}} se paga como {{paid}}.",
+      "goalDaily": "≈ {{hours}} h por día",
+      "goalWeekday": "≈ {{hours}} h por día hábil (lun–vie)",
+      "smokoDefault": "Descanso por defecto en los turnos nuevos",
+      "platformsOff": "Activá delivery para usar tus plataformas"
     }
   },
   "shifts": {

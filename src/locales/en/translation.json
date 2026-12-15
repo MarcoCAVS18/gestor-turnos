@@ -905,7 +905,7 @@
       "nightShift": "Night Shift",
       "startTime": "Start time",
       "endTime": "End time",
-      "nightNote": "The night shift extends until the end of the day",
+      "nightNote": "The night shift runs until the day shift starts",
       "save": "Save shift ranges",
       "blockedByLive": "Blocked by Live Mode",
       "validationDay": "The day shift start time must be earlier than the end time",
@@ -982,7 +982,7 @@
     "groups": {
       "work": {
         "title": "Work and pay",
-        "summary": "Taxes, goals, breaks, shift times, delivery"
+        "summary": "Taxes, shift times, breaks, goal, delivery"
       },
       "location": {
         "title": "Location",
@@ -995,9 +995,39 @@
         "summary": "Appearance, notifications, integrations"
       },
       "account": {
-        "title": "Profile and account",
-        "summary": "Photo, name, sign out, delete account"
+        "title": "Account",
+        "summary": "Premium, legal, log out, delete account"
       }
+    },
+    "rows": {
+      "taxTitle": "Taxes and deductions",
+      "taxRange": "Enter a value between 0 and 100%",
+      "goalRange": "Between 1 and 168 hours",
+      "goalNone": "No goal",
+      "goalValue": "{{hours}} h/week",
+      "goalCustom": "Other",
+      "smokoRange": "Between 5 and 120 minutes",
+      "smokoCustom": "Other",
+      "platformsHint": "tap one to make it the default",
+      "currencyAuto": "Automatic ({{code}})",
+      "countryHint": "Public holidays and currency",
+      "regionHint": "For regional public holidays",
+      "choose": "Choose…",
+      "allRegions": "All",
+      "visaGoal": "Goal: {{days}} days of specified work",
+      "appearance": "Appearance",
+      "appearanceHint": "Theme and accent color",
+      "accentColor": "Accent color",
+      "shiftRangesHint": "When day, afternoon and night shifts start",
+      "on": "On",
+      "off": "Off",
+      "start": "Start",
+      "end": "End",
+      "smokoExample": "Example: an {{shift}} shift is paid as {{paid}}.",
+      "goalDaily": "≈ {{hours}} h a day",
+      "goalWeekday": "≈ {{hours}} h a weekday (Mon–Fri)",
+      "smokoDefault": "Default break for new shifts",
+      "platformsOff": "Turn on delivery to use your platforms"
     }
   },
   "shifts": {

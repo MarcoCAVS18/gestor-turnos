@@ -864,7 +864,7 @@
       "nightShift": "Quart de nuit",
       "startTime": "Heure de début",
       "endTime": "Heure de fin",
-      "nightNote": "Le quart de nuit s'étend jusqu'à la fin de la journée",
+      "nightNote": "Le quart de nuit dure jusqu’au début du quart de jour",
       "save": "Enregistrer les plages horaires",
       "blockedByLive": "Bloqué par le mode en direct",
       "validationDay": "L'heure de début du quart de jour doit être antérieure à l'heure de fin",
@@ -941,7 +941,7 @@
     "groups": {
       "work": {
         "title": "Travail et paie",
-        "summary": "Impôts, objectifs, pauses, horaires, livraison"
+        "summary": "Impôts, horaires, pauses, objectif, livraison"
       },
       "location": {
         "title": "Localisation",
@@ -954,9 +954,39 @@
         "summary": "Apparence, notifications, intégrations"
       },
       "account": {
-        "title": "Profil et compte",
-        "summary": "Photo, nom, déconnexion, suppression du compte"
+        "title": "Compte",
+        "summary": "Premium, mentions légales, déconnexion, suppression du compte"
       }
+    },
+    "rows": {
+      "taxTitle": "Impôts et déductions",
+      "taxRange": "Saisissez une valeur entre 0 et 100 %",
+      "goalRange": "Entre 1 et 168 heures",
+      "goalNone": "Aucun objectif",
+      "goalValue": "{{hours}} h/semaine",
+      "goalCustom": "Autre",
+      "smokoRange": "Entre 5 et 120 minutes",
+      "smokoCustom": "Autre",
+      "platformsHint": "touchez-en une pour la définir par défaut",
+      "currencyAuto": "Automatique ({{code}})",
+      "countryHint": "Jours fériés et devise",
+      "regionHint": "Pour les jours fériés régionaux",
+      "choose": "Choisir…",
+      "allRegions": "Toutes",
+      "visaGoal": "Objectif : {{days}} jours de travail spécifique",
+      "appearance": "Apparence",
+      "appearanceHint": "Thème et couleur principale",
+      "accentColor": "Couleur principale",
+      "shiftRangesHint": "Quand commencent les services de jour, d’après-midi et de nuit",
+      "on": "Activé",
+      "off": "Désactivé",
+      "start": "Début",
+      "end": "Fin",
+      "smokoExample": "Exemple : un quart de {{shift}} est payé {{paid}}.",
+      "goalDaily": "≈ {{hours}} h par jour",
+      "goalWeekday": "≈ {{hours}} h par jour ouvré (lun–ven)",
+      "smokoDefault": "Pause par défaut des nouveaux quarts",
+      "platformsOff": "Activez la livraison pour utiliser vos plateformes"
     }
   },
   "shifts": {

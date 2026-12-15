@@ -1,17 +1,20 @@
 // src/components/settings/PreferencesSection/index.jsx
+// Default tax/deduction % (and per job, with 2+ jobs). Saves by itself.
 
 import { useState, useEffect, useMemo } from 'react';
-import { Info, Receipt, Check } from 'lucide-react';
+import { Info, Receipt } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useWorks } from '../../../hooks/useWorks';
-import SettingsSection from '../SettingsSection';
-import Button from '../../ui/Button';
+import SettingsRow from '../SettingsRow';
+import MoneyInput from '../../forms/fields/MoneyInput';
+import { useAutoSave } from '../../../hooks/useAutoSave';
+import { parseDecimal } from '../../../utils/currency';
 import Popover from '../../ui/Popover';
 import WorkAvatar from '../../work/WorkAvatar';
 
-const PreferencesSection = ({ onError, onSuccess, className }) => {
+const PreferencesSection = () => {
   const { t } = useTranslation();
   const {
     defaultDiscount,
@@ -24,10 +27,7 @@ const PreferencesSection = ({ onError, onSuccess, className }) => {
 
   const [defaultTax, setDefaultTax] = useState(defaultDiscount || 0);
   const [localTaxes, setLocalTaxes] = useState({});
-  const [showMultiRate, setShowMultiRate] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [hasChanges, setHasChanges] = useState(false);
+  const [showPerJob, setShowPerJob] = useState(false);
 
   const traditionalWorks = useMemo(() =>
     (allWorks || []).filter(w => w.type === 'regular'),
@@ -46,50 +46,18 @@ const PreferencesSection = ({ onError, onSuccess, className }) => {
     setLocalTaxes(initialTaxes);
   }, [traditionalWorks, taxesPerWork, defaultDiscount]);
 
-  useEffect(() => {
-    const defaultChanged = defaultTax !== (defaultDiscount || 0);
-    const localTaxesChanged = traditionalWorks.some(work => {
-      const originalValue = taxesPerWork[work.id] ?? defaultDiscount ?? 0;
-      const currentValue = localTaxes[work.id];
-      return originalValue !== currentValue;
-    });
+  const isDirty = defaultTax !== (defaultDiscount || 0)
+    || traditionalWorks.some((work) => (taxesPerWork[work.id] ?? defaultDiscount ?? 0) !== localTaxes[work.id]);
 
-    const isDirty = defaultChanged || localTaxesChanged;
-    setHasChanges(isDirty);
+  const status = useAutoSave({ defaultTax, localTaxes }, {
+    isDirty,
+    validate: ({ defaultTax: tax }) => (tax < 0 || tax > 100 ? t('settings.rows.taxRange') : null),
+    save: ({ defaultTax: tax, localTaxes: perJob }) => savePreferences({ defaultDiscount: tax, taxesPerWork: perJob }),
+  });
 
-    if (isDirty && showSuccess) {
-      setShowSuccess(false);
-    }
-  }, [defaultTax, localTaxes, defaultDiscount, taxesPerWork, traditionalWorks, showSuccess]);
-
-  const handleLocalTaxChange = (jobId, value) => {
-    setLocalTaxes(prev => ({
-      ...prev,
-      [jobId]: value,
-    }));
-  };
-
-  const handleSave = async () => {
-    try {
-      setLoading(true);
-      await savePreferences({
-        defaultDiscount: defaultTax,
-        taxesPerWork: localTaxes
-      });
-
-      setShowSuccess(true);
-      setHasChanges(false);
-      onSuccess?.('Tax settings saved successfully');
-
-      setTimeout(() => {
-        setShowSuccess(false);
-      }, 3000);
-
-    } catch (error) {
-      onError?.('Error saving settings: ' + error.message);
-    } finally {
-      setLoading(false);
-    }
+  const toPercent = (value) => {
+    const n = parseDecimal(value);
+    return Number.isNaN(n) ? 0 : n;
   };
 
   const popoverContent = (
@@ -108,107 +76,52 @@ const PreferencesSection = ({ onError, onSuccess, className }) => {
     </div>
   );
 
+  const percentInput = (id, value, onChange) => (
+    <div className="w-24">
+      <MoneyInput id={id} value={String(value)} onChange={(v) => onChange(toPercent(v))} prefix={null} suffix="%" placeholder="15" />
+    </div>
+  );
+
   return (
-    <SettingsSection icon={Receipt} title={t('settings.preferences.title')} className={className}>
-      <div className="space-y-4">
-
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <label className="block text-sm font-semibold text-gray-700">
-              {t('settings.preferences.taxLabel')}
-            </label>
-
-            <Popover
-              content={popoverContent}
-              title={t('settings.preferences.taxHelp')}
-              position="top"
-              trigger="click"
-            >
-              <button className="flex items-center gap-1.5 text-xs font-medium text-blue-600 hover:text-blue-700 transition-colors focus:outline-none">
-                <Info size={14} />
-                <span>{t('settings.preferences.taxHelpBtn')}</span>
-              </button>
-            </Popover>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="flex rounded-md shadow-sm w-28">
-              <input
-                type="number"
-                min="0"
-                max="100"
-                step="0.5"
-                value={defaultTax}
-                onChange={(e) => setDefaultTax(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-l-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-opacity-50 transition-all text-gray-900 font-medium text-center"
-                style={{ '--tw-ring-color': colors.primary }}
-                placeholder="15"
-              />
-              <span className="inline-flex items-center px-3 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 font-medium">
-                %
-              </span>
-            </div>
-            <p className="text-xs text-gray-500 flex-1">
-              {t('settings.preferences.taxDefault')}
-            </p>
-          </div>
-        </div>
-
-        {showMultiRate && traditionalWorks.length > 1 && (
-          <div className="space-y-4 pt-4 border-t animate-in fade-in slide-in-from-top-2">
-            <h3 className="text-md font-semibold text-gray-800">{t('settings.preferences.perJobRates')}</h3>
-            {traditionalWorks.map(work => (
-              <div key={work.id} className="flex items-center gap-4">
-                <WorkAvatar name={work.name} color={work.color} size="md" />
-                <div className="flex-1">
-                  <span className="font-medium text-gray-700">{work.name}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="number"
-                    min="0"
-                    max="100"
-                    step="0.5"
-                    value={localTaxes[work.id] || 0}
-                    onChange={(e) => handleLocalTaxChange(work.id, Number(e.target.value))}
-                    className="w-24 px-2 py-1.5 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-opacity-50 text-center"
-                    style={{'--tw-ring-color': colors.primary}}
-                    placeholder="e.g.: 15"
-                  />
-                  <span className="text-gray-500 font-medium">%</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
+    <SettingsRow
+      icon={Receipt}
+      title={t('settings.rows.taxTitle')}
+      description={t('settings.preferences.taxDefault')}
+      status={status}
+      control={percentInput('settings-default-tax', defaultTax, setDefaultTax)}
+    >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Popover content={popoverContent} title={t('settings.preferences.taxHelp')} position="top" trigger="click">
+          <button type="button" className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: colors.primary }}>
+            <Info size={13} />
+            {t('settings.preferences.taxHelp')}
+          </button>
+        </Popover>
         {traditionalWorks.length > 1 && (
-          <div className="pt-3">
-            <Button
-              onClick={() => setShowMultiRate(prev => !prev)}
-              variant="outline"
-              themeColor={colors.primary}
-              size="sm"
-            >
-              {showMultiRate ? t('settings.preferences.hideRates') : t('settings.preferences.configureRates')}
-            </Button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowPerJob((v) => !v)}
+            aria-expanded={showPerJob}
+            className="text-xs font-medium"
+            style={{ color: colors.primary }}
+          >
+            {showPerJob ? t('settings.preferences.hideRates') : t('settings.preferences.configureRates')}
+          </button>
         )}
-
-        <Button
-          onClick={handleSave}
-          disabled={loading || !hasChanges}
-          loading={loading}
-          className="w-full mt-4"
-          themeColor={colors.primary}
-          icon={showSuccess ? Check : undefined}
-        >
-          {loading ? t('common.saving') :
-           showSuccess ? t('common.saved') :
-           hasChanges ? t('settings.preferences.saveTax') : t('common.noChanges')}
-        </Button>
       </div>
-    </SettingsSection>
+
+      {showPerJob && traditionalWorks.length > 1 && (
+        <div className="mt-3 space-y-2">
+          {traditionalWorks.map((work) => (
+            <div key={work.id} className="flex items-center gap-3">
+              <WorkAvatar name={work.name} color={work.color} size="sm" />
+              <span className="flex-1 min-w-0 truncate text-sm text-gray-700 dark:text-gray-200">{work.name}</span>
+              {percentInput(`settings-tax-${work.id}`, localTaxes[work.id] ?? 0, (v) => setLocalTaxes((prev) => ({ ...prev, [work.id]: v })))}
+            </div>
+          ))}
+        </div>
+      )}
+    </SettingsRow>
   );
 };
 

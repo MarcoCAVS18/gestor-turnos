@@ -1,13 +1,15 @@
 // src/components/settings/HolidaySettingsSection/index.jsx
+// Country and state/region rows: they set public holidays, the default
+// currency and (in Australia) the visa tools. "Use my location" fills both.
+// Saves by itself.
 
 import { useState, useEffect, useMemo } from 'react';
-import { MapPin, Loader } from 'lucide-react';
+import { Globe, Map, LocateFixed, Loader } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
-import SettingsSection from '../SettingsSection';
-import CurrencyField from '../CurrencyField';
-import Button from '../../ui/Button';
+import { useAutoSave } from '../../../hooks/useAutoSave';
+import SettingsRow, { SettingsSelect } from '../SettingsRow';
 import {
   getAvailableCountries,
   getAvailableRegions,
@@ -16,205 +18,105 @@ import {
 } from '../../../services/holidayService';
 import logger from '../../../utils/logger';
 
-const HolidaySettingsSection = ({ onError, onSuccess, className }) => {
-  const { t } = useTranslation();
-  const {
-    holidayCountry,
-    holidayRegion,
-    savePreferences
-  } = useApp();
+const LOCATION_ERRORS = { 1: 'locationDenied', 2: 'locationUnavailable', 3: 'locationTimeout' };
 
+const HolidaySettingsSection = () => {
+  const { t } = useTranslation();
+  const { holidayCountry, holidayRegion, savePreferences } = useApp();
   const colors = useThemeColors();
 
-  // Data states
-  const [selectedCountry, setSelectedCountry] = useState(holidayCountry || '');
-  const [selectedRegion, setSelectedRegion] = useState(holidayRegion || '');
-
-  // UI/Feedback states
-  const [loading, setLoading] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [hasChanges, setHasChanges] = useState(false);
-  const [detectingLocation, setDetectingLocation] = useState(false);
+  const [country, setCountry] = useState(holidayCountry || '');
+  const [region, setRegion] = useState(holidayRegion || '');
+  const [detecting, setDetecting] = useState(false);
   const [locationError, setLocationError] = useState(null);
 
-  // Get available countries and regions
   const countries = useMemo(() => getAvailableCountries(), []);
-  const regions = useMemo(() => {
-    if (!selectedCountry) return [];
-    return getAvailableRegions(selectedCountry);
-  }, [selectedCountry]);
+  const regions = useMemo(() => (country ? getAvailableRegions(country) : []), [country]);
 
-  // Initialize local state when context changes
   useEffect(() => {
-    setSelectedCountry(holidayCountry || '');
-    setSelectedRegion(holidayRegion || '');
+    setCountry(holidayCountry || '');
+    setRegion(holidayRegion || '');
   }, [holidayCountry, holidayRegion]);
 
-  // Detect changes
-  useEffect(() => {
-    const countryChanged = selectedCountry !== (holidayCountry || '');
-    const regionChanged = selectedRegion !== (holidayRegion || '');
+  const status = useAutoSave({ country, region }, {
+    isDirty: country !== (holidayCountry || '') || region !== (holidayRegion || ''),
+    delay: 300,
+    save: (v) => savePreferences({
+      useAutoHolidays: !!v.country,
+      holidayCountry: v.country || null,
+      holidayRegion: v.region || null,
+    }),
+  });
 
-    const isDirty = countryChanged || regionChanged;
-    setHasChanges(isDirty);
+  const changeCountry = (code) => {
+    setCountry(code);
+    // A region only makes sense inside its country
+    if (!getAvailableRegions(code).some((r) => r.code === region)) setRegion('');
+  };
 
-    if (isDirty && showSuccess) {
-      setShowSuccess(false);
-    }
-  }, [selectedCountry, selectedRegion, holidayCountry, holidayRegion, showSuccess]);
-
-  // When country changes, reset region if it's not valid for the new country
-  useEffect(() => {
-    if (selectedCountry && selectedRegion) {
-      const validRegions = getAvailableRegions(selectedCountry);
-      const isValidRegion = validRegions.some(r => r.code === selectedRegion);
-      if (!isValidRegion) {
-        setSelectedRegion('');
-      }
-    }
-  }, [selectedCountry, selectedRegion]);
-
-  // Auto-save when country or region changes
-  useEffect(() => {
-    const autoSave = async () => {
-      // Only save if there are actual changes
-      if (!hasChanges) return;
-
-      try {
-        setLoading(true);
-
-        // Auto-detect is enabled if a country is selected
-        const autoDetectEnabled = !!selectedCountry;
-
-        await savePreferences({
-          useAutoHolidays: autoDetectEnabled,
-          holidayCountry: selectedCountry || null,
-          holidayRegion: selectedRegion || null,
-        });
-
-        setShowSuccess(true);
-        setHasChanges(false);
-
-        setTimeout(() => {
-          setShowSuccess(false);
-        }, 2000);
-
-      } catch (error) {
-        logger.error('Error saving location settings:', error);
-        onError?.('Error saving settings: ' + error.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    // Debounce auto-save to avoid too many writes
-    const timeoutId = setTimeout(() => {
-      autoSave();
-    }, 500);
-
-    return () => clearTimeout(timeoutId);
-  }, [selectedCountry, selectedRegion, hasChanges, savePreferences, onError]);
-
-  const handleUseLocation = async () => {
+  const useLocation = async () => {
     setLocationError(null);
+    setDetecting(true);
     try {
-      setDetectingLocation(true);
       const location = await detectUserLocation();
-      const supported = isCountrySupported(location.country);
-
-      if (location.country && supported) {
-        setSelectedCountry(location.country);
-        if (location.region) {
-          setSelectedRegion(location.region);
-        }
-        onSuccess?.(`Location detected: ${location.country}${location.region ? ` · ${location.region}` : ''}`);
+      if (location.country && isCountrySupported(location.country)) {
+        setCountry(location.country);
+        setRegion(location.region || '');
       } else {
         setLocationError(t('settings.holidays.locationNotSupported'));
-        onError?.('Could not detect a supported country from your location');
       }
     } catch (error) {
       logger.error('Error detecting location:', error);
-      if (error.code === 1) {
-        setLocationError(t('settings.holidays.locationDenied'));
-      } else if (error.code === 2) {
-        setLocationError(t('settings.holidays.locationUnavailable'));
-      } else if (error.code === 3) {
-        setLocationError(t('settings.holidays.locationTimeout'));
-      } else {
-        setLocationError(t('settings.holidays.locationError'));
-      }
-      onError?.('Error accessing location. Please check browser permissions.');
+      setLocationError(t(`settings.holidays.${LOCATION_ERRORS[error.code] || 'locationError'}`));
     } finally {
-      setDetectingLocation(false);
+      setDetecting(false);
     }
   };
 
   return (
-    <SettingsSection icon={MapPin} title={t('settings.holidays.title')} className={className} anchor="country">
-      <div className="space-y-3">
-
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          {t('settings.holidays.description')}
-        </p>
-
-        {/* Location Button */}
-        <Button
-          onClick={handleUseLocation}
-          disabled={detectingLocation || loading}
-          loading={detectingLocation}
-          variant="outline"
-          className="w-full"
-          icon={detectingLocation ? Loader : MapPin}
-          themeColor={colors.primary}
-        >
-          {detectingLocation ? t('settings.holidays.detectingLocation') : t('settings.holidays.useLocation')}
-        </Button>
-
-        {/* Inline location error */}
-        {locationError && (
-          <p className="text-xs text-red-500 dark:text-red-400 px-1">
-            {locationError}
-          </p>
+    <>
+      <SettingsRow
+        anchor="country"
+        icon={Globe}
+        title={t('settings.holidays.country')}
+        description={t('settings.rows.countryHint')}
+        status={status}
+        wide
+        control={(
+          <SettingsSelect aria-label={t('settings.holidays.country')} value={country} onChange={(e) => changeCountry(e.target.value)}>
+            <option value="">{t('settings.rows.choose')}</option>
+            {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+          </SettingsSelect>
         )}
+      >
+        <button
+          type="button"
+          onClick={useLocation}
+          disabled={detecting}
+          className="inline-flex items-center gap-1.5 text-xs font-medium disabled:opacity-60"
+          style={{ color: colors.primary }}
+        >
+          {detecting ? <Loader size={13} className="animate-spin" /> : <LocateFixed size={13} />}
+          {detecting ? t('settings.holidays.detectingLocation') : t('settings.holidays.useLocation')}
+        </button>
+        {locationError && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{locationError}</p>}
+      </SettingsRow>
 
-        {/* Country and Region Selectors */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {/* Country Selector */}
-          <select
-            value={selectedCountry}
-            onChange={(e) => setSelectedCountry(e.target.value)}
-            className="w-full px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-slate-700 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-opacity-50 transition-all"
-            style={{ '--tw-ring-color': colors.primary }}
-            disabled={loading}
-          >
-            <option value="">{t('settings.holidays.country')}</option>
-            {countries.map((country) => (
-              <option key={country.code} value={country.code}>
-                {country.name}
-              </option>
-            ))}
-          </select>
-
-          {/* Region Selector */}
-          <select
-            value={selectedRegion}
-            onChange={(e) => setSelectedRegion(e.target.value)}
-            className="w-full px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-slate-700 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-opacity-50 transition-all"
-            style={{ '--tw-ring-color': colors.primary }}
-            disabled={loading || !selectedCountry || regions.length === 0}
-          >
-            <option value="">{t('settings.holidays.stateProvince')}</option>
-            {regions.map((region) => (
-              <option key={region.code} value={region.code}>
-                {region.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <CurrencyField />
-      </div>
-    </SettingsSection>
+      {regions.length > 0 && (
+        <SettingsRow
+          icon={Map}
+          title={t('settings.holidays.stateProvince')}
+          description={t('settings.rows.regionHint')}
+          wide
+          control={(
+            <SettingsSelect aria-label={t('settings.holidays.stateProvince')} value={region} onChange={(e) => setRegion(e.target.value)}>
+              <option value="">{t('settings.rows.allRegions')}</option>
+              {regions.map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
+            </SettingsSelect>
+          )}
+        />
+      )}
+    </>
   );
 };
 

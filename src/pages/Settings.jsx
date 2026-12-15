@@ -1,15 +1,17 @@
 // src/pages/Settings.jsx
-// Settings in four foldable groups instead of one long page: account, work
-// and pay, location (and the visa in Australia), and the app itself. Each
-// group remembers if it was open; links like /settings#goals open theirs.
+// Settings as rows grouped in cards, like the phone's own settings: the
+// profile card on top, then groups from most to least used (work and pay,
+// location, app) and the account last (two columns on desktop), with the destructive actions at the very end.
+// Everything saves by itself; groups fold and remember it, and links like
+// /settings#goals open theirs.
 
 import { Helmet } from 'react-helmet-async';
-import { Settings as SettingsIcon, User, Briefcase, MapPin, Smartphone } from 'lucide-react';
+import { Settings as SettingsIcon, User, Briefcase, MapPin, Smartphone, Puzzle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import PageHeader from '../components/layout/PageHeader';
 import SettingsGroup from '../components/settings/SettingsGroup';
+import SettingsRow from '../components/settings/SettingsRow';
 import ProfileSection from '../components/settings/ProfileSection';
-import ProfilePhotoSection from '../components/settings/ProfilePhotoSection';
 import CustomizationSection from '../components/settings/CustomizationSection';
 import TurnRangeSection from '../components/settings/TurnRangeSection';
 import GoalsSection from '../components/settings/GoalsSection';
@@ -17,20 +19,19 @@ import PreferencesSection from '../components/settings/PreferencesSection';
 import SessionSection from '../components/settings/SessionSection';
 import FooterSection from '../components/settings/FooterSection';
 import DeliverySection from '../components/settings/DeliverySection';
-import DeliveryPlatformsSection from '../components/settings/DeliveryPlatformsSection';
 import SmokoSection from '../components/settings/SmokoSection';
 import NotificationsSection from '../components/settings/NotificationsSection';
 import HolidaySettingsSection from '../components/settings/HolidaySettingsSection';
-import Australia88Section from '../components/settings/Australia88Section';
-import IntegrationsBanner from '../components/settings/IntegrationsBanner';
+import CurrencyField from '../components/settings/CurrencyField';
+import { getVisaSettings } from '../components/settings/visaSettings';
 import { useScrollToAnchor } from '../hooks/useScrollToAnchor';
 import { useApp } from '../contexts/AppContext';
 
 const Settings = () => {
   const { t } = useTranslation();
   useScrollToAnchor();
-  const { deliveryEnabled, holidayCountry } = useApp();
-  const isAustraliaMode = holidayCountry === 'AU';
+  const { holidayCountry } = useApp();
+  const VisaSettings = getVisaSettings(holidayCountry);
 
   return (
     <div className="px-4 py-6 space-y-6">
@@ -45,55 +46,76 @@ const Settings = () => {
         icon={SettingsIcon}
       />
 
-      <div className="space-y-4">
-        <SettingsGroup
-          id="work"
-          icon={Briefcase}
-          title={t('settings.groups.work.title')}
-          summary={t('settings.groups.work.summary')}
-          anchors={['goals', 'smoko-section']}
-        >
-          <PreferencesSection />
-          <GoalsSection />
-          <SmokoSection />
-          <TurnRangeSection />
-          <DeliverySection />
-          {deliveryEnabled && <DeliveryPlatformsSection />}
-        </SettingsGroup>
+      <ProfileSection />
 
-        <SettingsGroup
-          id="location"
-          icon={MapPin}
-          title={t(isAustraliaMode ? 'settings.groups.location.titleVisa' : 'settings.groups.location.title')}
-          summary={t(isAustraliaMode ? 'settings.groups.location.summaryVisa' : 'settings.groups.location.summary')}
-          anchors={['country']}
-        >
-          <HolidaySettingsSection />
-          {isAustraliaMode && <Australia88Section />}
-        </SettingsGroup>
+      {/* Phone: one column, by how often each group is used. Desktop: two
+          columns of the same height (work + location | app + account). With
+          every group of a column open, its last group sits at the bottom, so
+          location and account end on the same line (the slack goes between
+          the groups, never inside a card). Once one folds, the column stacks
+          from the top, so nothing slides down. Row editors open in place
+          (SettingsDetail), so open groups keep their height. The columns are
+          `contents` on phones so `order` sorts them. */}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2">
+        <div className="contents lg:flex lg:flex-col lg:gap-4 lg:justify-between lg:[&:has(>section>div[aria-hidden=true])]:justify-start">
+          <SettingsGroup
+            id="work"
+            className="order-1"
+            icon={Briefcase}
+            title={t('settings.groups.work.title')}
+            summary={t('settings.groups.work.summary')}
+            anchors={['goals', 'smoko-section']}
+          >
+            <PreferencesSection />
+            <TurnRangeSection />
+            <SmokoSection />
+            <GoalsSection />
+            <DeliverySection />
+          </SettingsGroup>
 
-        <SettingsGroup
-          id="app"
-          icon={Smartphone}
-          title={t('settings.groups.app.title')}
-          summary={t('settings.groups.app.summary')}
-        >
-          <CustomizationSection />
-          <NotificationsSection />
-          {/* Below md, Integrations already has a row in the "More" hub */}
-          <IntegrationsBanner className="hidden md:block" />
-        </SettingsGroup>
+          <SettingsGroup
+            id="location"
+            className="order-2"
+            icon={MapPin}
+            title={t(VisaSettings ? 'settings.groups.location.titleVisa' : 'settings.groups.location.title')}
+            summary={t(VisaSettings ? 'settings.groups.location.summaryVisa' : 'settings.groups.location.summary')}
+            anchors={['country']}
+          >
+            <HolidaySettingsSection />
+            <CurrencyField />
+            {VisaSettings && <VisaSettings />}
+          </SettingsGroup>
+        </div>
+        <div className="contents lg:flex lg:flex-col lg:gap-4 lg:justify-between lg:[&:has(>section>div[aria-hidden=true])]:justify-start">
+          <SettingsGroup
+            id="app"
+            className="order-3"
+            icon={Smartphone}
+            title={t('settings.groups.app.title')}
+            summary={t('settings.groups.app.summary')}
+            anchors={['notifications-section']}
+          >
+            <CustomizationSection />
+            <NotificationsSection />
+            <SettingsRow
+              icon={Puzzle}
+              title={t('settings.integrationsBanner.title')}
+              description={t('settings.integrationsBanner.description')}
+              to="/integrations"
+            />
+          </SettingsGroup>
 
-        <SettingsGroup
-          id="account"
-          icon={User}
-          title={t('settings.groups.account.title')}
-          summary={t('settings.groups.account.summary')}
-        >
-          <ProfilePhotoSection />
-          <ProfileSection />
-          <SessionSection />
-        </SettingsGroup>
+          <SettingsGroup
+            id="account"
+            className="order-4"
+            columns
+            icon={User}
+            title={t('settings.groups.account.title')}
+            summary={t('settings.groups.account.summary')}
+          >
+            <SessionSection />
+          </SettingsGroup>
+        </div>
       </div>
 
       <FooterSection />
