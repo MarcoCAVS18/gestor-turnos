@@ -3,11 +3,13 @@
 // Gone for good once both are done. A country step leads when it is unknown,
 // and a visa step joins in Australia when an eligible job lacks the postcode
 // or industry for the specified-work check.
+// Existing users with jobs and shifts but no country see it for the country
+// alone, and can close it (their country may have no holiday data).
 
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { Briefcase, Timer, MapPin, Globe2, Check, ArrowRight, Rocket } from 'lucide-react';
+import { Briefcase, Timer, MapPin, Globe2, Check, ArrowRight, Rocket, X } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useSpecifiedWorkIssues } from '../../../hooks/useSpecifiedWorkIssues';
 import { useApp } from '../../../contexts/AppContext';
@@ -48,6 +50,8 @@ const Step = ({ number, icon: Icon, title, desc, done, disabled, onClick, colors
   );
 };
 
+const COUNTRY_DISMISSED_KEY = 'orary_country_prompt_dismissed';
+
 const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, className = '' }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -55,7 +59,17 @@ const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, c
   const { holidayCountry } = useApp();
   const { missingData } = useSpecifiedWorkIssues();
 
-  if (hasWorks && hasShifts) return null;
+  const [countryDismissed, setCountryDismissed] = useState(() => {
+    try { return localStorage.getItem(COUNTRY_DISMISSED_KEY) === '1'; } catch { return false; }
+  });
+
+  const onlyCountryLeft = hasWorks && hasShifts;
+  if (onlyCountryLeft && (holidayCountry || countryDismissed)) return null;
+
+  const dismissCountry = () => {
+    setCountryDismissed(true);
+    try { localStorage.setItem(COUNTRY_DISMISSED_KEY, '1'); } catch { /* private mode */ }
+  };
 
   // Country first: without it there are no holidays and no visa tools
   const steps = [
@@ -75,6 +89,16 @@ const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, c
       <div className="flex items-center mb-1">
         <Rocket size={20} style={{ color: colors.primary }} className="mr-2" />
         <h3 className="text-lg font-semibold dark:text-white">{t('dashboard.gettingStarted.title')}</h3>
+        {onlyCountryLeft && (
+          <button
+            type="button"
+            onClick={dismissCountry}
+            aria-label={t('dashboard.gettingStarted.dismiss')}
+            className="ml-auto p-1.5 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700"
+          >
+            <X size={16} />
+          </button>
+        )}
       </div>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{t('dashboard.gettingStarted.subtitle')}</p>
 
