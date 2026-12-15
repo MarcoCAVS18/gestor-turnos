@@ -25,7 +25,7 @@ const Disclosure = ({ label, hint, defaultOpen = false, children, className = ''
         {hint && !open && <span className="min-w-0 text-xs font-normal text-gray-400 truncate text-left">{hint}</span>}
         <ChevronDown size={16} className={`ml-auto transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      <div id={id} className="grid transition-all duration-200" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={open ? undefined : ''}>
+      <div id={id} className="grid transition-all duration-200" style={{ gridTemplateRows: open ? '1fr' : '0fr' }} inert={!open}>
         <div className="overflow-hidden">
           <div className="pt-2 space-y-4">{children}</div>
         </div>

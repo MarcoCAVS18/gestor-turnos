@@ -69,7 +69,7 @@ const CollapsibleSection = ({ title, summary, icon: Icon, storageKey, defaultOpe
         className="grid transition-all duration-300 ease-in-out"
         style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
         aria-hidden={!open}
-        inert={open ? undefined : ''}
+        inert={!open}
       >
         <div className="overflow-hidden">
           <div className="pt-4">{children}</div>
