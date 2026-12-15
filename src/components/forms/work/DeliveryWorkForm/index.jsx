@@ -4,7 +4,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { vehicleNeedsFuel } from '../../../../utils/deliveryUtils';
+import { vehicleNeedsFuel, getDefaultDeliveryConfig } from '../../../../utils/deliveryUtils';
 import { DELIVERY_VEHICLES } from '../../../../constants/delivery';
 import BaseForm, { FormSection, FormError, getInputClasses } from '../../base/BaseForm';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
@@ -17,22 +17,13 @@ import ColorSwatches from '../../fields/ColorSwatches';
 import PlatformSelector from '../../../delivery/PlatformSelector';
 import VehicleSelector from '../../../delivery/VehicleSelector';
 
-const DEFAULT_CONFIG = {
-  calculateByKm: false,
-  ratePerKm: 0,
-  calculateByOrder: true,
-  baseRatePerOrder: 0,
-  includeTips: true,
-  trackFuel: true,
-};
-
 const toFormData = (work) => ({
   name: work?.name || '',
   platform: work?.platform || '',
   vehicle: work?.vehicle || '',
   description: work?.description || '',
   avatarColor: work?.avatarColor || '#10B981',
-  configuration: work?.configuration || { ...DEFAULT_CONFIG, trackFuel: vehicleNeedsFuel(work?.vehicle || '') },
+  configuration: work?.configuration || getDefaultDeliveryConfig(work?.vehicle || ''),
 });
 
 const SettingRow = ({ label, checked, onChange }) => (

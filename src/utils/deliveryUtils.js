@@ -27,6 +27,20 @@ export const vehicleNeedsFuel = (vehicle) => {
 };
 
 /**
+ * Tracking options of a new delivery job: paid per order, tips included,
+ * fuel tracked only for motorised vehicles.
+ * @param {string} vehicle - vehicle id or name
+ */
+export const getDefaultDeliveryConfig = (vehicle) => ({
+  calculateByKm: false,
+  ratePerKm: 0,
+  calculateByOrder: true,
+  baseRatePerOrder: 0,
+  includeTips: true,
+  trackFuel: vehicleNeedsFuel(vehicle),
+});
+
+/**
  * Fuel expense for a delivery shift, tolerant of the legacy field name.
  * New shifts use `fuelExpense`; older ones used `expenses`.
  * @param {object} shift

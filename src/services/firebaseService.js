@@ -291,6 +291,9 @@ export const addJob = async (userUid, newJob, isDelivery = false) => {
       platform: newJob.platform || '',
       vehicle: newJob.vehicle || '',
       avatarColor: newJob.avatarColor || '#10B981',
+      // Tips/fuel/km options and the note were only kept on edit before
+      ...(newJob.configuration ? { configuration: newJob.configuration } : {}),
+      ...(newJob.description ? { description: newJob.description } : {}),
     };
   } else {
     // For regular jobs, add all fields
