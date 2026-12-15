@@ -9,7 +9,7 @@ import { useApp } from '../../../../contexts/AppContext';
 import { calculateShiftHours, toLocalDateKey, addDaysToDateKey } from '../../../../utils/time';
 import { getSuggestedShiftTimes } from '../../../../utils/shiftUtils';
 import BaseForm, { FormSection, FormLabel, FormError, getInputClasses } from '../../base/BaseForm';
-import ChipGroup from '../../fields/ChipGroup';
+import BreakChips from '../../fields/BreakChips';
 import JobPicker from '../../fields/JobPicker';
 import DateChipsField from '../../fields/DateChipsField';
 import SectionLabel from '../../fields/SectionLabel';
@@ -264,13 +264,7 @@ const ShiftForm = ({
   // Archived jobs are hidden from the picker, except the one this shift already uses
   const selectableWorks = works.filter(w => w.active !== false || w.id === formData.workId || w.id === shift?.workId);
 
-  const breakValues = [0, 15, 30, 45, 60];
   const currentBreak = formData.hadBreak ? Number(formData.breakMinutes) || 0 : 0;
-  if (!breakValues.includes(currentBreak)) breakValues.push(currentBreak);
-  const breakOptions = breakValues.sort((x, y) => x - y).map((m) => ({
-    value: m,
-    label: m === 0 ? t('forms.fields.noBreak') : t('forms.fields.minutes', { n: m }),
-  }));
   const setBreak = (m) => {
     setFormData((prev) => ({ ...prev, hadBreak: m > 0, breakMinutes: m > 0 ? m : prev.breakMinutes }));
   };
@@ -326,7 +320,7 @@ const ShiftForm = ({
       {smokoEnabled && (
         <FormSection>
           <SectionLabel>{t('forms.shift.break')}</SectionLabel>
-          <ChipGroup options={breakOptions} value={currentBreak} onChange={setBreak} ariaLabel={t('forms.shift.break')} />
+          <BreakChips value={currentBreak} onChange={setBreak} ariaLabel={t('forms.shift.break')} />
         </FormSection>
       )}
 
