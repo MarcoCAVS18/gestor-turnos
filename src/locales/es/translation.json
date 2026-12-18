@@ -2389,7 +2389,7 @@
   },
   "admin": {
     "title": "Admin",
-    "subtitle": "Moderación y consumo",
+    "subtitle": "Reporte del producto, usuarios y comunicación",
     "error": "Ocurrió un error al cargar los datos de admin.",
     "reauth": {
       "wrongPassword": "Contraseña incorrecta.",
@@ -2398,29 +2398,12 @@
       "genericError": "No se pudo verificar tu identidad. Intentá de nuevo."
     },
     "usage": {
-      "title": "Consumo y drivers de costo",
-      "note": "Conteos on-demand. El costo exacto está en la consola de Firebase.",
-      "refresh": "Actualizar",
-      "totalUsers": "Usuarios totales",
-      "newUsers30d": "Nuevos usuarios (30d)",
-      "totalShifts": "Turnos totales",
-      "shifts30d": "Turnos (30d)",
-      "totalWorks": "Trabajos totales",
-      "totalLiveSessions": "Sesiones Live Mode",
-      "totalFeedback": "Opiniones totales",
-      "pendingFeedback": "Opiniones pendientes"
+      "refresh": "Actualizar"
     },
     "metrics": {
-      "title": "Suscripciones y conversión",
       "note": "Aproximado, según los estados de suscripción actuales.",
-      "premiumTotal": "Premium (activos)",
       "trialsStarted": "Trials iniciados",
-      "trialing": "En trial ahora",
-      "activePaid": "Activos (pagos)",
-      "cancelling": "Cancelando",
-      "cancelled": "Cancelados",
-      "conversion": "Trial → pago",
-      "churn": "Churn"
+      "conversion": "Trial → pago"
     },
     "moderation": {
       "title": "Moderación de comentarios",
@@ -2468,6 +2451,151 @@
       "testSent": "{{count}} email(s) de prueba enviados a {{email}}.",
       "sent": "Enviado a {{sent}} de {{total}} usuarios. Fallidos: {{failed}}. Dados de baja (salteados): {{optedOut}}.",
       "byLanguage": "Por idioma: EN {{en}} · ES {{es}} · FR {{fr}} · sin idioma {{unknown}} (recibe inglés)"
+    },
+    "report": {
+      "tabs": {
+        "overview": "Resumen",
+        "users": "Usuarios",
+        "usage": "Uso",
+        "revenue": "Ingresos",
+        "comms": "Emails y reseñas"
+      },
+      "generated": "Generado {{time}} · {{ms}} ms",
+      "copy": "Copiar reporte",
+      "copied": "Copiado",
+      "copyHint": "Markdown solo con totales, sin nombres ni emails",
+      "loading": "Armando el reporte…",
+      "unset": "Sin definir",
+      "kpi": {
+        "users": "Usuarios",
+        "new30": "+{{n}} en 30 días",
+        "active7": "Activos 7 días",
+        "active30": "{{n}} en 30 días",
+        "logging30": "Cargando 30 días",
+        "logging7": "{{n}} en 7 días",
+        "stickiness": "DAU / MAU",
+        "stickinessHint": "Activos diarios sobre mensuales",
+        "shifts30": "Turnos 30 días",
+        "total": "{{n}} en total",
+        "paying": "Pagando",
+        "manual": "{{n}} otorgados a mano",
+        "last30": "{{n}} en 30 días"
+      },
+      "charts": {
+        "signups": "Registros por semana",
+        "active": "Última actividad por semana",
+        "activeNote": "Semana en que cada usuario abrió la app por última vez",
+        "shifts": "Turnos creados por semana"
+      },
+      "funnel": {
+        "title": "Embudo de activación",
+        "note": "Sin cuentas de admin. \"Cargando\" = creó un turno en los últimos 30 días.",
+        "step": "Paso",
+        "users": "Usuarios",
+        "ofSignups": "De los registros",
+        "ofPrevious": "Del paso anterior",
+        "steps": {
+          "signedUp": "Se registró",
+          "onboarded": "Terminó el onboarding",
+          "createdWork": "Creó un trabajo",
+          "firstShift": "Cargó su primer turno",
+          "fiveShifts": "5 turnos o más",
+          "twentyShifts": "20 turnos o más",
+          "logging30d": "Cargando en los últimos 30 días"
+        }
+      },
+      "breakdown": {
+        "country": "País",
+        "language": "Idioma",
+        "provider": "Método de ingreso",
+        "verified": "{{n}} emails verificados",
+        "purpose": "Para qué usa Orary",
+        "onboarded": "{{n}} terminaron el onboarding ({{pct}})"
+      },
+      "users": {
+        "note": "Incluye {{n}} cuenta(s) de admin, que quedan fuera de todas las métricas.",
+        "search": "Buscar nombre, email, país o ID",
+        "filter": "Filtrar usuarios",
+        "filters": {
+          "all": "Todos",
+          "active": "Activos 30d",
+          "logging": "Cargando 30d",
+          "premium": "Premium",
+          "visa": "Visa",
+          "inactive": "Sin turnos"
+        },
+        "columns": {
+          "user": "Usuario",
+          "country": "País",
+          "createdAt": "Registro",
+          "lastActiveAt": "Última actividad",
+          "shifts": "Turnos",
+          "works": "Trabajos",
+          "plan": "Plan"
+        },
+        "unverified": "sin verificar",
+        "visa": "visa"
+      },
+      "usage": {
+        "shifts": "Turnos",
+        "perUser": "{{n}} por usuario que carga (30d)",
+        "delivery": "Turnos de delivery",
+        "live": "{{n}} desde Live Mode",
+        "works": "Trabajos",
+        "archived": "{{n}} archivados",
+        "visaJobs": "Trabajos válidos para visa",
+        "liveSessions": "Sesiones Live Mode",
+        "payslips": "Recibos"
+      },
+      "features": {
+        "title": "Adopción de funciones",
+        "note": "Porcentaje de usuarios que usa cada función",
+        "visaTracker": "Tracker de visa",
+        "delivery": "Delivery",
+        "liveMode": "Live Mode",
+        "payslips": "Recibos",
+        "dailyReminder": "Recordatorio diario",
+        "autoHolidays": "Feriados automáticos",
+        "darkTheme": "Tema oscuro",
+        "emailOptOut": "Dados de baja de emails"
+      },
+      "cohorts": {
+        "title": "Retención semanal",
+        "note": "Porcentaje de cada semana de registro que cargó al menos un turno N semanas después",
+        "cohort": "Semana de registro",
+        "size": "Usuarios",
+        "week": "S{{n}}"
+      },
+      "visa": {
+        "year": "Año de visa (usuarios con trabajo válido)",
+        "subclass": "Subclase",
+        "year1": "Primera visa (cuenta para la 2da)",
+        "year2": "Segunda visa (cuenta para la 3ra)"
+      },
+      "revenue": {
+        "last30": "Ingresos 30 días",
+        "status": "Estado de suscripción",
+        "live": "Datos en vivo de Stripe",
+        "test": "Stripe en modo TEST",
+        "unavailable": "Stripe no disponible",
+        "active": "Suscripciones activas",
+        "trialing": "En prueba",
+        "pastDue": "Pago vencido",
+        "cancelling": "Se cancelan al fin del período",
+        "failedCharges": "Cobros fallidos (30d)"
+      },
+      "emails": {
+        "title": "Emails enviados",
+        "none": "Todavía no se envió ningún aviso por email.",
+        "date": "Fecha",
+        "subject": "Asunto",
+        "sent": "Enviados",
+        "failed": "Fallidos",
+        "optedOut": "Dados de baja"
+      },
+      "feedback": {
+        "summary": "{{total}} reseñas · {{pending}} pendientes · promedio {{avg}}"
+      }
     }
   },
   "notifications": {

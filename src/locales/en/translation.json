@@ -2389,7 +2389,7 @@
   },
   "admin": {
     "title": "Admin",
-    "subtitle": "Moderation & usage",
+    "subtitle": "Product report, users and communication",
     "error": "Something went wrong loading admin data.",
     "reauth": {
       "wrongPassword": "Incorrect password.",
@@ -2398,29 +2398,12 @@
       "genericError": "Could not verify your identity. Please try again."
     },
     "usage": {
-      "title": "Usage & cost drivers",
-      "note": "On-demand counts. Exact billing lives in the Firebase console.",
-      "refresh": "Refresh",
-      "totalUsers": "Total users",
-      "newUsers30d": "New users (30d)",
-      "totalShifts": "Total shifts",
-      "shifts30d": "Shifts (30d)",
-      "totalWorks": "Total works",
-      "totalLiveSessions": "Live Mode sessions",
-      "totalFeedback": "Total reviews",
-      "pendingFeedback": "Pending reviews"
+      "refresh": "Refresh"
     },
     "metrics": {
-      "title": "Subscriptions & conversion",
       "note": "Approximate, from current subscription states.",
-      "premiumTotal": "Premium (active)",
       "trialsStarted": "Trials started",
-      "trialing": "Trialing now",
-      "activePaid": "Active (paid)",
-      "cancelling": "Cancelling",
-      "cancelled": "Cancelled",
-      "conversion": "Trial → paid",
-      "churn": "Churn"
+      "conversion": "Trial → paid"
     },
     "moderation": {
       "title": "Comment moderation",
@@ -2468,6 +2451,151 @@
       "testSent": "{{count}} test email(s) sent to {{email}}.",
       "sent": "Sent to {{sent}} of {{total}} users. Failed: {{failed}}. Unsubscribed and skipped: {{optedOut}}.",
       "byLanguage": "By language: EN {{en}} · ES {{es}} · FR {{fr}} · not set {{unknown}} (gets English)"
+    },
+    "report": {
+      "tabs": {
+        "overview": "Overview",
+        "users": "Users",
+        "usage": "Usage",
+        "revenue": "Revenue",
+        "comms": "Emails & reviews"
+      },
+      "generated": "Generated {{time}} · {{ms}} ms",
+      "copy": "Copy report",
+      "copied": "Copied",
+      "copyHint": "Markdown with aggregates only, no names or emails",
+      "loading": "Building the report…",
+      "unset": "Not set",
+      "kpi": {
+        "users": "Users",
+        "new30": "+{{n}} in 30 days",
+        "active7": "Active 7 days",
+        "active30": "{{n}} in 30 days",
+        "logging30": "Logging 30 days",
+        "logging7": "{{n}} in 7 days",
+        "stickiness": "DAU / MAU",
+        "stickinessHint": "Daily over monthly active",
+        "shifts30": "Shifts 30 days",
+        "total": "{{n}} total",
+        "paying": "Paying",
+        "manual": "{{n}} manual grants",
+        "last30": "{{n}} in 30 days"
+      },
+      "charts": {
+        "signups": "Signups per week",
+        "active": "Last active per week",
+        "activeNote": "Week each user last opened the app",
+        "shifts": "Shifts created per week"
+      },
+      "funnel": {
+        "title": "Activation funnel",
+        "note": "Admin accounts excluded. \"Logging\" = created a shift in the last 30 days.",
+        "step": "Step",
+        "users": "Users",
+        "ofSignups": "Of signups",
+        "ofPrevious": "Of previous",
+        "steps": {
+          "signedUp": "Signed up",
+          "onboarded": "Finished onboarding",
+          "createdWork": "Created a job",
+          "firstShift": "Logged a first shift",
+          "fiveShifts": "5+ shifts",
+          "twentyShifts": "20+ shifts",
+          "logging30d": "Logging in the last 30 days"
+        }
+      },
+      "breakdown": {
+        "country": "Country",
+        "language": "Language",
+        "provider": "Sign-in method",
+        "verified": "{{n}} verified emails",
+        "purpose": "Onboarding purpose",
+        "onboarded": "{{n}} finished onboarding ({{pct}})"
+      },
+      "users": {
+        "note": "Includes {{n}} admin account(s), which are left out of every metric.",
+        "search": "Search name, email, country or ID",
+        "filter": "Filter users",
+        "filters": {
+          "all": "All",
+          "active": "Active 30d",
+          "logging": "Logging 30d",
+          "premium": "Premium",
+          "visa": "Visa",
+          "inactive": "No shifts"
+        },
+        "columns": {
+          "user": "User",
+          "country": "Country",
+          "createdAt": "Signed up",
+          "lastActiveAt": "Last active",
+          "shifts": "Shifts",
+          "works": "Jobs",
+          "plan": "Plan"
+        },
+        "unverified": "unverified",
+        "visa": "visa"
+      },
+      "usage": {
+        "shifts": "Shifts",
+        "perUser": "{{n}} per logging user (30d)",
+        "delivery": "Delivery shifts",
+        "live": "{{n}} from Live Mode",
+        "works": "Jobs",
+        "archived": "{{n}} archived",
+        "visaJobs": "Visa-eligible jobs",
+        "liveSessions": "Live Mode sessions",
+        "payslips": "Payslips"
+      },
+      "features": {
+        "title": "Feature adoption",
+        "note": "Share of users using each feature",
+        "visaTracker": "Visa tracker",
+        "delivery": "Delivery",
+        "liveMode": "Live Mode",
+        "payslips": "Payslips",
+        "dailyReminder": "Daily reminder",
+        "autoHolidays": "Automatic holidays",
+        "darkTheme": "Dark theme",
+        "emailOptOut": "Unsubscribed from emails"
+      },
+      "cohorts": {
+        "title": "Weekly retention",
+        "note": "Share of each signup week that logged at least one shift N weeks later",
+        "cohort": "Signup week",
+        "size": "Users",
+        "week": "W{{n}}"
+      },
+      "visa": {
+        "year": "Visa year (users with an eligible job)",
+        "subclass": "Subclass",
+        "year1": "First visa (counting for the 2nd)",
+        "year2": "Second visa (counting for the 3rd)"
+      },
+      "revenue": {
+        "last30": "Revenue 30 days",
+        "status": "Subscription status",
+        "live": "Live data from Stripe",
+        "test": "Stripe TEST mode",
+        "unavailable": "Stripe not available",
+        "active": "Active subscriptions",
+        "trialing": "In trial",
+        "pastDue": "Past due",
+        "cancelling": "Cancelling at period end",
+        "failedCharges": "Failed charges (30d)"
+      },
+      "emails": {
+        "title": "Emails sent",
+        "none": "No announcement emails sent yet.",
+        "date": "Date",
+        "subject": "Subject",
+        "sent": "Sent",
+        "failed": "Failed",
+        "optedOut": "Opted out"
+      },
+      "feedback": {
+        "summary": "{{total}} reviews · {{pending}} pending · average {{avg}}"
+      }
     }
   },
   "notifications": {

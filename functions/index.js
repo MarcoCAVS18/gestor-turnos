@@ -10,6 +10,7 @@ const { getFirestore, Timestamp, FieldValue, FieldPath } = require('firebase-adm
 const { getStorage } = require('firebase-admin/storage');
 const emailService = require('./emailService');
 const announcements = require('./announcements');
+const { buildAdminReport } = require('./adminReport');
 const {
   idOf,
   getExpiryMillis,
@@ -833,6 +834,130 @@ exports.adminSetPremiumStatus = functions.https.onCall(async (data, context) => 
   console.log(`adminSetPremiumStatus: admin ${adminUid} (${context.auth.token.email || 'unknown'}) set grant=${grant} for user ${targetUserId}`);
   return { success: true, targetUserId, grant };
 });
+
+/**
+ * adminGetReport
+ * The /admin report: users, activity, activation funnel, retention cohorts,
+ * feature usage, subscriptions (+ live numbers from Stripe) and emails.
+ * Reads whole collections with only the fields it needs (select). Fine for
+ * thousands of users/shifts; past that, move to scheduled pre-aggregation.
+ * Returns { report, userRows }: `report` has no personal data.
+ */
+const LIST_USERS_PAGE = 1000;
+
+async function listAllAuthUsers() {
+  const out = [];
+  let pageToken;
+  do {
+    const page = await getAuth().listUsers(LIST_USERS_PAGE, pageToken);
+    page.users.forEach((u) => out.push({
+      uid: u.uid,
+      email: u.email || null,
+      providers: (u.providerData || []).map((p) => p.providerId),
+      emailVerified: u.emailVerified,
+      disabled: u.disabled,
+      admin: u.customClaims?.admin === true,
+      createdAt: u.metadata.creationTime || null,
+      lastSignInAt: u.metadata.lastSignInTime || null,
+      // Updated whenever the app refreshes the session: the best "opened the app" signal.
+      lastActiveAt: u.metadata.lastRefreshTime || null,
+    }));
+    pageToken = page.pageToken;
+  } while (pageToken);
+  return out;
+}
+
+const docs = (snap) => snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+/** Live subscription and revenue numbers from Stripe, amounts in major units per currency. */
+async function getStripeSummary(now) {
+  const since = (days) => Math.floor((now - days * 86400000) / 1000);
+  const add = (bucket, currency, cents) => {
+    const c = String(currency || '').toUpperCase();
+    bucket[c] = Math.round(((bucket[c] || 0) + cents / 100) * 100) / 100;
+  };
+
+  const subscriptions = { active: 0, trialing: 0, past_due: 0, cancelAtPeriodEnd: 0 };
+  const mrr = {};
+  for (const status of ['active', 'trialing', 'past_due']) {
+    for await (const sub of stripe.subscriptions.list({ status, limit: 100 })) {
+      subscriptions[status] += 1;
+      if (sub.cancel_at_period_end) subscriptions.cancelAtPeriodEnd += 1;
+      if (status === 'trialing') continue; // not paying yet
+      (sub.items?.data || []).forEach((item) => {
+        const price = item.price || {};
+        const interval = price.recurring?.interval;
+        const count = price.recurring?.interval_count || 1;
+        const monthly = interval === 'year' ? 1 / (12 * count) : interval === 'week' ? 52 / (12 * count) : interval === 'day' ? 365 / (12 * count) : 1 / count;
+        add(mrr, price.currency, (price.unit_amount || 0) * (item.quantity || 1) * monthly);
+      });
+    }
+  }
+
+  const revenue30d = {};
+  const revenue90d = {};
+  for await (const inv of stripe.invoices.list({ status: 'paid', created: { gte: since(90) }, limit: 100 })) {
+    if (!inv.amount_paid) continue;
+    add(revenue90d, inv.currency, inv.amount_paid);
+    if (inv.created >= since(30)) add(revenue30d, inv.currency, inv.amount_paid);
+  }
+
+  let failedCharges30d = 0;
+  for await (const ch of stripe.charges.list({ created: { gte: since(30) }, limit: 100 })) {
+    if (ch.status === 'failed') failedCharges30d += 1;
+  }
+
+  return {
+    livemode: !String(process.env.STRIPE_SECRET_KEY || '').startsWith('sk_test'),
+    subscriptions,
+    mrr,
+    revenue30d,
+    revenue90d,
+    failedCharges30d,
+  };
+}
+
+exports.adminGetReport = functions
+  .runWith({ timeoutSeconds: 300, memory: '1GB' })
+  .https.onCall(async (data, context) => {
+    assertRecentAdmin(context);
+    const allowed = await checkRateLimit(context.auth.uid, 'adminGetReport', 10, 60000);
+    if (!allowed) {
+      throw new functions.https.HttpsError('resource-exhausted', 'Too many requests. Please slow down.');
+    }
+
+    const now = Date.now();
+    const errors = [];
+    // One failing source must not blank the whole report.
+    const soft = (name, promise, fallback) => promise.catch((err) => {
+      console.error(`adminGetReport: ${name} failed`, err);
+      errors.push(`${name}: ${err.code || err.type || err.message || 'unknown'}`);
+      return fallback;
+    });
+
+    const [users, authUsers, shifts, works, liveSessions, payslips, feedback, announcementLog, trialRecords, sharedWorks, stripeSummary] = await Promise.all([
+      soft('users', db.collection('users').select('email', 'displayName', 'createdAt', 'demoDone', 'onboarding', 'settings', 'subscription').get().then(docs), []),
+      soft('auth', listAllAuthUsers(), []),
+      soft('shifts', db.collection('shifts').select('userId', 'type', 'isLive', 'createdAt').get().then(docs), []),
+      soft('works', db.collection('works').select('userId', 'type', 'archived', 'australia88Eligible').get().then(docs), []),
+      soft('liveSessions', db.collection('liveSessions').select('userId', 'createdAt').get().then(docs), []),
+      soft('payslips', db.collection('payslips').select('userId', 'createdAt').get().then(docs), []),
+      soft('feedback', db.collection('feedback').select('rating', 'status', 'createdAt').get().then(docs), []),
+      soft('announcements', db.collection('announcements').orderBy('createdAt', 'desc').limit(20).get().then(docs), []),
+      soft('trialRecords', db.collection('trial_records').count().get().then((s) => s.data().count), null),
+      soft('sharedWorks', db.collection('shared_works').count().get().then((s) => s.data().count), null),
+      soft('stripe', getStripeSummary(now), null),
+    ]);
+
+    const result = buildAdminReport({
+      now, users, authUsers, shifts, works, liveSessions, payslips, feedback,
+      announcements: announcementLog, trialRecords, sharedWorks,
+      stripe: stripeSummary,
+    });
+    result.report.errors = errors;
+    result.report.durationMs = Date.now() - now;
+    return result;
+  });
 
 /**
  * adminSendAnnouncement

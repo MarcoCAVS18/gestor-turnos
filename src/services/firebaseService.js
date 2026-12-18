@@ -17,7 +17,6 @@ import {
   writeBatch,
   serverTimestamp,
   limit,
-  getCountFromServer,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { db, functions } from './firebase';
@@ -853,94 +852,10 @@ export const sendAdminAnnouncement = async (mode, content) => {
   return result.data;
 };
 
-// Basic user list for the admin panel.
-export const getAllUsers = async (max = 100) => {
-  const { usersRef } = getCollections();
-  const snapshot = await getDocs(query(usersRef, limit(max)));
-  return snapshot.docs.map((d) => {
-    const data = d.data();
-    return {
-      id: d.id,
-      email: data.email || '',
-      displayName: data.displayName || '',
-      isPremium: data.subscription?.isPremium === true,
-      plan: data.subscription?.plan || 'free',
-      manualGrant: data.subscription?.manualGrant === true,
-      hasStripeSubscription: !!data.subscription?.stripeSubscriptionId,
-      createdAt: data.createdAt?.toDate?.() || data.createdAt || null,
-    };
-  });
-};
-
-// count() that fails soft (UI shows "—") but records WHY in `errors`, so the
-// admin panel can surface it instead of silently rendering an empty dashboard.
-const makeSafeCount = (errors) => async (label, q) => {
-  try {
-    const snap = await getCountFromServer(q);
-    return snap.data().count;
-  } catch (err) {
-    errors.push(`${label}: ${err?.code || err?.message || 'unknown'}`);
-    return null;
-  }
-};
-
-// On-demand usage counts for the cost dashboard. Uses count() aggregation —
-// each count is ONE read regardless of collection size, so this stays cheap.
-export const getUsageStats = async () => {
-  const { usersRef, shiftsRef, worksRef, feedbackRef } = getCollections();
-  const liveSessionsRef = collection(db, 'liveSessions');
-
-  const days30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-
-  const errors = [];
-  const safeCount = makeSafeCount(errors);
-
-  const [
-    totalUsers, newUsers30d,
-    totalShifts, shifts30d,
-    totalWorks,
-    totalFeedback, pendingFeedback,
-    totalLiveSessions,
-  ] = await Promise.all([
-    safeCount('totalUsers', usersRef),
-    safeCount('newUsers30d', query(usersRef, where('createdAt', '>=', days30))),
-    safeCount('totalShifts', shiftsRef),
-    safeCount('shifts30d', query(shiftsRef, where('createdAt', '>=', days30))),
-    safeCount('totalWorks', worksRef),
-    safeCount('totalFeedback', feedbackRef),
-    safeCount('pendingFeedback', query(feedbackRef, where('status', '==', 'pending'))),
-    safeCount('totalLiveSessions', liveSessionsRef),
-  ]);
-
-  return {
-    totalUsers, newUsers30d,
-    totalShifts, shifts30d,
-    totalWorks,
-    totalFeedback, pendingFeedback,
-    totalLiveSessions,
-    errors,
-  };
-};
-
-// Subscription & trial funnel for the admin panel. On-demand count() queries
-// (~1 read each). trialsStarted = users who ever started the trial (trial_records
-// is a one-time record per user). Conversion/churn are derived in the UI.
-export const getSubscriptionMetrics = async () => {
-  const { usersRef } = getCollections();
-  const trialRecordsRef = collection(db, 'trial_records');
-
-  const errors = [];
-  const safeCount = makeSafeCount(errors);
-  const byStatus = (s) => safeCount(s, query(usersRef, where('subscription.status', '==', s)));
-
-  const [trialsStarted, trialing, activePaid, cancelling, cancelled, pastDue] = await Promise.all([
-    safeCount('trialsStarted', trialRecordsRef),
-    byStatus('trialing'),
-    byStatus('active'),
-    byStatus('cancelling'),
-    byStatus('cancelled'),
-    byStatus('past_due'),
-  ]);
-
-  return { trialsStarted, trialing, activePaid, cancelling, cancelled, pastDue, errors };
+// Full admin report (adminGetReport Cloud Function): { report, userRows }.
+// `report` is aggregates only (safe to share); `userRows` carry personal data.
+export const getAdminReport = async () => {
+  const fn = httpsCallable(functions, 'adminGetReport', { timeout: 300000 });
+  const result = await fn();
+  return result.data;
 };

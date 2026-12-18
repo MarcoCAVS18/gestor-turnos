@@ -1,13 +1,14 @@
 // src/pages/Admin.jsx
-// Admin-only panel: usage/cost dashboard + announcement emails + comment
-// moderation + user list.
-// Gated by the `admin` custom claim (useAuth().isAdmin); firestore.rules enforce
-// the data access server-side. Non-admins are redirected away.
+// Admin-only panel: the full product report (users, activity, funnel,
+// retention, usage, revenue), user management, announcement emails and review
+// moderation. The report is built server-side by the adminGetReport function.
+// Gated by the `admin` custom claim plus a fresh sign-in on every visit;
+// firestore.rules and the functions enforce it server-side too.
 
-import React, { useEffect, useState, useCallback } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Shield, Check, X, RefreshCw, Star, Clock } from 'lucide-react';
+import { Shield, RefreshCw, Copy, Check, Download } from 'lucide-react';
 import {
   reauthenticateWithCredential,
   reauthenticateWithPopup,
@@ -15,44 +16,38 @@ import {
   GoogleAuthProvider,
 } from 'firebase/auth';
 import { auth } from '../services/firebase';
-import logger from '../utils/logger';
 import { useAuth } from '../contexts/AuthContext';
+import useAdminReport from '../hooks/useAdminReport';
+import { setUserPremiumStatus } from '../services/firebaseService';
+import { adminReportToMarkdown } from '../utils/adminReportText';
 import PageHeader from '../components/layout/PageHeader';
 import ConfirmActionModal from '../components/modals/ConfirmActionModal';
+import SegmentedControl from '../components/ui/SegmentedControl';
+import StatTile from '../components/ui/StatTile';
 import AnnouncementComposer from '../components/admin/AnnouncementComposer';
-import {
-  getUsageStats,
-  getSubscriptionMetrics,
-  getAllFeedback,
-  getAllUsers,
-  updateFeedbackStatus,
-  setUserPremiumStatus,
-} from '../services/firebaseService';
+import AdminPanel from '../components/admin/AdminPanel';
+import WeeklyBars from '../components/admin/WeeklyBars';
+import BreakdownList from '../components/admin/BreakdownList';
+import FunnelTable from '../components/admin/FunnelTable';
+import CohortTable from '../components/admin/CohortTable';
+import UsersTable from '../components/admin/UsersTable';
+import FeedbackModeration from '../components/admin/FeedbackModeration';
+import AnnouncementLog from '../components/admin/AnnouncementLog';
 
-const fmt = (n) => (n === null || n === undefined ? '—' : n.toLocaleString());
+const TABS = ['overview', 'users', 'usage', 'revenue', 'comms'];
+const PROVIDERS = { password: 'Email', 'google.com': 'Google', 'apple.com': 'Apple' };
 
-const StatCard = ({ label, value, accent }) => (
-  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-    <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">{label}</p>
-    <p className="text-2xl font-bold mt-1" style={{ color: accent }}>{value}</p>
-  </div>
-);
-
-const StatusPill = ({ status, t }) => {
-  const map = {
-    approved: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
-    pending: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-    rejected: 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400',
-  };
-  return (
-    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${map[status] || map.pending}`}>
-      {t(`admin.moderation.${status || 'pending'}`)}
-    </span>
-  );
+const num = (v) => (v === null || v === undefined ? '—' : Number(v).toLocaleString());
+const pct = (v) => (v === null || v === undefined ? '—' : `${v}%`);
+const money = (obj) => {
+  const entries = Object.entries(obj || {});
+  return entries.length ? entries.map(([c, v]) => `${v.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${c}`).join(' + ') : '0';
 };
 
+const KpiGrid = ({ children }) => <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">{children}</div>;
+
 const Admin = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { isAdmin, loading: authLoading, currentUser } = useAuth();
 
@@ -64,47 +59,22 @@ const Admin = () => {
   const [reAuthBusy, setReAuthBusy] = useState(false);
   const [reAuthError, setReAuthError] = useState(null);
 
-  const [stats, setStats] = useState(null);
-  const [metrics, setMetrics] = useState(null);
-  const [feedback, setFeedback] = useState([]);
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [busyId, setBusyId] = useState(null);
+  const { report, userRows, loading, error, load, patchUser } = useAdminReport();
   const [busyUserId, setBusyUserId] = useState(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(false);
-    // allSettled (not all): one failing section must not blank the whole panel.
-    // Failed sections are surfaced with their Firebase error code so the cause
-    // is visible instead of an empty dashboard.
-    const sections = [
-      ['usage', getUsageStats, setStats],
-      ['metrics', getSubscriptionMetrics, setMetrics],
-      ['feedback', getAllFeedback, setFeedback],
-      ['users', getAllUsers, setUsers],
-    ];
-    const results = await Promise.allSettled(sections.map(([, fn]) => fn()));
-    const failures = [];
-    results.forEach((r, i) => {
-      const [name, , setter] = sections[i];
-      if (r.status === 'fulfilled') {
-        setter(r.value);
-        // Count sections fail soft per-metric; collect those too.
-        (r.value?.errors || []).forEach((e) => failures.push(`${name}.${e}`));
-      } else {
-        logger.error(`[admin] ${name} failed`, r.reason);
-        failures.push(`${name}: ${r.reason?.code || r.reason?.message || 'unknown'}`);
-      }
-    });
-    setError(failures.length ? failures.join(' · ') : false);
-    setLoading(false);
-  }, []);
+  const [copied, setCopied] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const tab = TABS.includes(params.get('tab')) ? params.get('tab') : 'overview';
 
   useEffect(() => {
     if (isAdmin && reauthed) load();
   }, [isAdmin, reauthed, load]);
+
+  const names = useMemo(() => {
+    const make = (type) => {
+      try { return new Intl.DisplayNames([i18n.language], { type }); } catch { return null; }
+    };
+    return { region: make('region'), language: make('language') };
+  }, [i18n.language]);
 
   // Redirect non-admins once auth has resolved.
   if (!authLoading && !isAdmin) return <Navigate to="/dashboard" replace />;
@@ -158,33 +128,27 @@ const Admin = () => {
     );
   }
 
-  const moderate = async (id, status) => {
-    setBusyId(id);
-    try {
-      await updateFeedbackStatus(id, status);
-      setFeedback((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
-    } catch (err) {
-      setError(`moderation: ${err?.code || err?.message || 'unknown'}`);
-    } finally {
-      setBusyId(null);
-    }
+  const label = {
+    country: (k) => (k === 'unset' ? t('admin.report.unset') : names.region?.of(k) || k),
+    language: (k) => (k === 'unset' ? t('admin.report.unset') : names.language?.of(k) || k),
+    provider: (k) => PROVIDERS[k] || k,
+    plain: (k) => (k === 'unset' ? t('admin.report.unset') : k),
   };
 
-  const togglePremium = async (u) => {
-    const grant = !u.isPremium;
-    const confirmMsg = grant
-      ? t('admin.users.confirmGrant', { name: u.displayName || u.email || u.id })
-      : t('admin.users.confirmRevoke', { name: u.displayName || u.email || u.id });
-    if (!window.confirm(confirmMsg)) return;
+  const setTab = (next) => setParams((prev) => {
+    const p = new URLSearchParams(prev);
+    p.set('tab', next);
+    return p;
+  }, { replace: true });
 
+  const togglePremium = async (u) => {
+    const grant = u.plan !== 'premium';
+    const name = u.displayName || u.email || u.id;
+    if (!window.confirm(t(grant ? 'admin.users.confirmGrant' : 'admin.users.confirmRevoke', { name }))) return;
     setBusyUserId(u.id);
     try {
       await setUserPremiumStatus(u.id, grant);
-      setUsers((prev) =>
-        prev.map((row) =>
-          row.id === u.id ? { ...row, isPremium: grant, plan: grant ? 'premium' : 'free', manualGrant: grant } : row
-        )
-      );
+      patchUser(u.id, { plan: grant ? 'premium' : 'free', status: grant ? 'active' : 'cancelled', manualGrant: grant });
     } catch (err) {
       window.alert(err?.message || t('admin.users.actionError'));
     } finally {
@@ -192,188 +156,184 @@ const Admin = () => {
     }
   };
 
-  const stat = (key, accent) => (
-    <StatCard label={t(`admin.usage.${key}`)} value={fmt(stats?.[key])} accent={accent} />
-  );
+  const copyReport = async () => {
+    await navigator.clipboard.writeText(adminReportToMarkdown(report));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  const downloadReport = () => {
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `orary-report-${report.generatedAt.slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
-  // Derived subscription funnel (approximate, from current point-in-time states).
-  const n = (v) => (typeof v === 'number' ? v : 0);
-  const paid = n(metrics?.activePaid) + n(metrics?.cancelling);
-  const premiumTotal = metrics ? n(metrics.trialing) + paid : null;
-  const conversion = metrics && metrics.trialsStarted ? Math.round((paid / metrics.trialsStarted) * 100) : null;
-  const churnDenom = paid + n(metrics?.cancelled);
-  const churn = metrics && churnDenom > 0 ? Math.round((n(metrics.cancelled) / churnDenom) * 100) : null;
-  const pct = (v) => (v === null || v === undefined ? '—' : `${v}%`);
+  const r = report;
+  const stripe = r?.revenue.stripe;
+  const btn = 'inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
 
   return (
-    <div className="px-4 py-6 pb-32 space-y-8">
-      <PageHeader
-        title={t('admin.title')}
-        subtitle={t('admin.subtitle')}
-        icon={Shield}
-        action={{ onClick: load, icon: RefreshCw, label: t('admin.usage.refresh') }}
-      />
+    <div className="space-y-5 px-4 py-6 pb-32">
+      <PageHeader title={t('admin.title')} subtitle={t('admin.subtitle')} icon={Shield} />
 
-      {error && (
-        <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm">
-          {t('admin.error')}
-          {typeof error === 'string' && (
-            <span className="block mt-1 font-mono text-xs opacity-80">{error}</span>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <SegmentedControl
+          fit
+          ariaLabel={t('admin.title')}
+          value={tab}
+          onChange={setTab}
+          options={TABS.map((k) => ({ value: k, label: t(`admin.report.tabs.${k}`) }))}
+        />
+        <div className="flex flex-wrap items-center gap-2">
+          {r && (
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              {t('admin.report.generated', { time: new Date(r.generatedAt).toLocaleString(i18n.language), ms: r.durationMs })}
+            </span>
           )}
+          <button type="button" onClick={load} disabled={loading} className={btn}>
+            <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> {t('admin.usage.refresh')}
+          </button>
+          <button type="button" onClick={copyReport} disabled={!r} className={btn} title={t('admin.report.copyHint')}>
+            {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? t('admin.report.copied') : t('admin.report.copy')}
+          </button>
+          <button type="button" onClick={downloadReport} disabled={!r} className={btn}>
+            <Download size={13} /> JSON
+          </button>
+        </div>
+      </div>
+
+      {(error || r?.errors?.length > 0) && (
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-800 dark:bg-rose-900/20 dark:text-rose-300">
+          {t('admin.error')}
+          <span className="mt-1 block font-mono text-xs opacity-80">{error || r.errors.join(' · ')}</span>
         </div>
       )}
 
-      {/* ── Usage / cost dashboard ─────────────────────────────────────── */}
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{t('admin.usage.title')}</h2>
-          <p className="text-xs text-gray-400 dark:text-gray-500">{t('admin.usage.note')}</p>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {stat('totalUsers', '#6366F1')}
-          {stat('newUsers30d', '#6366F1')}
-          {stat('totalShifts', '#EC4899')}
-          {stat('shifts30d', '#EC4899')}
-          {stat('totalWorks', '#0EA5E9')}
-          {stat('totalLiveSessions', '#F59E0B')}
-          {stat('totalFeedback', '#10B981')}
-          {stat('pendingFeedback', '#F59E0B')}
-        </div>
-      </section>
+      {!r && loading && <p className="text-sm text-slate-400">{t('admin.report.loading')}</p>}
 
-      {/* ── Subscriptions & conversion ─────────────────────────────────── */}
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{t('admin.metrics.title')}</h2>
-          <p className="text-xs text-gray-400 dark:text-gray-500">{t('admin.metrics.note')}</p>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          <StatCard label={t('admin.metrics.premiumTotal')} value={fmt(premiumTotal)} accent="#EC4899" />
-          <StatCard label={t('admin.metrics.trialsStarted')} value={fmt(metrics?.trialsStarted)} accent="#6366F1" />
-          <StatCard label={t('admin.metrics.trialing')} value={fmt(metrics?.trialing)} accent="#F59E0B" />
-          <StatCard label={t('admin.metrics.activePaid')} value={fmt(metrics?.activePaid)} accent="#10B981" />
-          <StatCard label={t('admin.metrics.cancelling')} value={fmt(metrics?.cancelling)} accent="#F59E0B" />
-          <StatCard label={t('admin.metrics.cancelled')} value={fmt(metrics?.cancelled)} accent="#F43F5E" />
-          <StatCard label={t('admin.metrics.conversion')} value={pct(conversion)} accent="#10B981" />
-          <StatCard label={t('admin.metrics.churn')} value={pct(churn)} accent="#F43F5E" />
-        </div>
-      </section>
-
-      {/* ── Announcement email to all users ─────────────────────────────── */}
-      <AnnouncementComposer />
-
-      {/* ── Comment moderation ─────────────────────────────────────────── */}
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
-          {t('admin.moderation.title')}
-          {stats?.pendingFeedback ? (
-            <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
-              {stats.pendingFeedback} {t('admin.moderation.pending').toLowerCase()}
-            </span>
-          ) : null}
-        </h2>
-
-        {loading && !feedback.length ? (
-          <p className="text-sm text-gray-400">…</p>
-        ) : !feedback.length ? (
-          <p className="text-sm text-gray-400 dark:text-gray-500">{t('admin.moderation.empty')}</p>
-        ) : (
-          <div className="space-y-2">
-            {feedback.map((r) => (
-              <div
-                key={r.id}
-                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3"
-              >
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">
-                      {r.isAnonymous ? t('admin.moderation.anonymous') : (r.displayName || t('admin.moderation.anonymous'))}
-                    </span>
-                    <span className="flex items-center gap-0.5 text-amber-400">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} size={12} className={i < (r.rating || 0) ? 'fill-current' : 'opacity-25'} />
-                      ))}
-                    </span>
-                    <StatusPill status={r.status} t={t} />
-                  </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 break-words">
-                    {r.comment || <span className="italic text-gray-400">{t('admin.moderation.noComment')}</span>}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    onClick={() => moderate(r.id, 'approved')}
-                    disabled={busyId === r.id || r.status === 'approved'}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-green-600 text-white hover:bg-green-700 disabled:opacity-40 transition-colors"
-                  >
-                    <Check size={13} /> {t('admin.moderation.approve')}
-                  </button>
-                  <button
-                    onClick={() => moderate(r.id, 'rejected')}
-                    disabled={busyId === r.id || r.status === 'rejected'}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-600 disabled:opacity-40 transition-colors"
-                  >
-                    <X size={13} /> {t('admin.moderation.reject')}
-                  </button>
-                </div>
-              </div>
-            ))}
+      {r && tab === 'overview' && (
+        <>
+          <KpiGrid>
+            <StatTile label={t('admin.report.kpi.users')} hint={t('admin.report.kpi.new30', { n: r.users.new30d })}>{num(r.users.total)}</StatTile>
+            <StatTile label={t('admin.report.kpi.active7')} hint={t('admin.report.kpi.active30', { n: r.activity.active30d })}>{num(r.activity.active7d)}</StatTile>
+            <StatTile label={t('admin.report.kpi.logging30')} hint={t('admin.report.kpi.logging7', { n: r.activity.logging7d })}>{num(r.activity.logging30d)}</StatTile>
+            <StatTile label={t('admin.report.kpi.stickiness')} hint={t('admin.report.kpi.stickinessHint')}>{pct(r.activity.stickiness)}</StatTile>
+            <StatTile label={t('admin.report.kpi.shifts30')} hint={t('admin.report.kpi.total', { n: num(r.usage.shifts.total) })}>{num(r.usage.shifts.last30d)}</StatTile>
+            <StatTile label={t('admin.report.kpi.paying')} hint={stripe && !stripe.error ? `MRR ${money(stripe.mrr)}` : t('admin.report.kpi.manual', { n: r.revenue.manualGrants })}>{num(r.revenue.paying)}</StatTile>
+          </KpiGrid>
+          <div className="grid gap-4 lg:grid-cols-3">
+            <AdminPanel title={t('admin.report.charts.signups')}><WeeklyBars series={r.users.signupsByWeek} /></AdminPanel>
+            <AdminPanel title={t('admin.report.charts.active')} note={t('admin.report.charts.activeNote')}><WeeklyBars series={r.activity.activeByWeek} /></AdminPanel>
+            <AdminPanel title={t('admin.report.charts.shifts')}><WeeklyBars series={r.usage.shifts.byWeek} /></AdminPanel>
           </div>
-        )}
-      </section>
+          <AdminPanel title={t('admin.report.funnel.title')} note={t('admin.report.funnel.note')}>
+            <FunnelTable funnel={r.funnel} />
+          </AdminPanel>
+        </>
+      )}
 
-      {/* ── Users ──────────────────────────────────────────────────────── */}
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
-          {t('admin.users.title')}
-          {users.length ? <span className="ml-2 text-sm text-gray-400">({users.length})</span> : null}
-        </h2>
-        {!users.length ? (
-          <p className="text-sm text-gray-400 dark:text-gray-500">{t('admin.users.empty')}</p>
-        ) : (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
-            {users.map((u) => (
-              <div key={u.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">{u.displayName || u.email || u.id}</p>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 truncate flex items-center gap-1">
-                    <Clock size={10} />
-                    {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '—'}
-                    {u.manualGrant ? ` · ${t('admin.users.manualGrant')}` : ''}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span
-                    className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                      u.isPremium
-                        ? 'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-400'
-                        : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
-                    }`}
-                  >
-                    {u.isPremium ? t('admin.users.premium') : t('admin.users.free')}
-                  </span>
-                  {u.hasStripeSubscription ? (
-                    <span className="text-[10px] text-gray-400 dark:text-gray-500">{t('admin.users.stripeManaged')}</span>
-                  ) : (
-                    <button
-                      onClick={() => togglePremium(u)}
-                      disabled={busyUserId === u.id}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors disabled:opacity-40 ${
-                        u.isPremium
-                          ? 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-600'
-                          : 'bg-pink-600 text-white hover:bg-pink-700'
-                      }`}
-                    >
-                      <Star size={12} />
-                      {u.isPremium ? t('admin.users.revoke') : t('admin.users.grant')}
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
+      {r && tab === 'users' && (
+        <>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <AdminPanel title={t('admin.report.breakdown.country')}><BreakdownList items={r.users.byCountry} labelFor={label.country} /></AdminPanel>
+            <AdminPanel title={t('admin.report.breakdown.language')}><BreakdownList items={r.users.byLanguage} labelFor={label.language} /></AdminPanel>
+            <AdminPanel title={t('admin.report.breakdown.provider')} note={t('admin.report.breakdown.verified', { n: r.users.emailVerified })}>
+              <BreakdownList items={r.users.byProvider} labelFor={label.provider} />
+            </AdminPanel>
+            <AdminPanel title={t('admin.report.breakdown.purpose')} note={t('admin.report.breakdown.onboarded', { n: r.users.onboarding.completed, pct: pct(r.users.onboarding.completedPct) })}>
+              <BreakdownList items={r.users.onboarding.byPurpose} labelFor={(k) => t(`welcome.purpose.${k}.title`, k)} />
+            </AdminPanel>
           </div>
-        )}
-      </section>
+          <AdminPanel title={t('admin.users.title')} note={t('admin.report.users.note', { n: r.excludedAdminAccounts })}>
+            <UsersTable users={userRows} onTogglePremium={togglePremium} busyId={busyUserId} />
+          </AdminPanel>
+        </>
+      )}
+
+      {r && tab === 'usage' && (
+        <>
+          <KpiGrid>
+            <StatTile label={t('admin.report.usage.shifts')} hint={t('admin.report.usage.perUser', { n: num(r.usage.shifts.perLoggingUser30d) })}>{num(r.usage.shifts.total)}</StatTile>
+            <StatTile label={t('admin.report.usage.delivery')} hint={t('admin.report.usage.live', { n: num(r.usage.shifts.fromLiveMode) })}>{num(r.usage.shifts.delivery)}</StatTile>
+            <StatTile label={t('admin.report.usage.works')} hint={t('admin.report.usage.archived', { n: num(r.usage.works.archived) })}>{num(r.usage.works.total)}</StatTile>
+            <StatTile label={t('admin.report.usage.visaJobs')}>{num(r.usage.works.visaEligible)}</StatTile>
+            <StatTile label={t('admin.report.usage.liveSessions')} hint={t('admin.report.kpi.last30', { n: num(r.usage.liveSessions.last30d) })}>{num(r.usage.liveSessions.total)}</StatTile>
+            <StatTile label={t('admin.report.usage.payslips')} hint={t('admin.report.kpi.last30', { n: num(r.usage.payslips.last30d) })}>{num(r.usage.payslips.total)}</StatTile>
+          </KpiGrid>
+          <div className="grid gap-4 lg:grid-cols-3">
+            <AdminPanel title={t('admin.report.features.title')} note={t('admin.report.features.note')}>
+              <BreakdownList
+                items={Object.entries(r.usage.features).map(([key, v]) => ({ key, count: v.users, pct: v.pct })).sort((a, b) => b.count - a.count)}
+                labelFor={(k) => t(`admin.report.features.${k}`)}
+                limit={10}
+              />
+            </AdminPanel>
+            <AdminPanel className="lg:col-span-2" title={t('admin.report.cohorts.title')} note={t('admin.report.cohorts.note')}>
+              <CohortTable cohorts={r.cohorts} />
+            </AdminPanel>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <AdminPanel title={t('admin.report.visa.year')}><BreakdownList items={r.usage.visa.byYear} labelFor={(k) => t(`admin.report.visa.${k}`, k)} /></AdminPanel>
+            <AdminPanel title={t('admin.report.visa.subclass')}><BreakdownList items={r.usage.visa.bySubclass} /></AdminPanel>
+          </div>
+        </>
+      )}
+
+      {r && tab === 'revenue' && (
+        <>
+          <KpiGrid>
+            <StatTile label={t('admin.report.kpi.paying')} hint={pct(r.revenue.payingPctOfUsers)}>{num(r.revenue.paying)}</StatTile>
+            <StatTile label={t('admin.metrics.trialsStarted')}>{num(r.revenue.trialsStarted)}</StatTile>
+            <StatTile label={t('admin.metrics.conversion')}>{pct(r.revenue.trialToPaid)}</StatTile>
+            <StatTile label={t('admin.users.manualGrant')}>{num(r.revenue.manualGrants)}</StatTile>
+            <StatTile label="MRR" hint={stripe?.livemode === false ? 'TEST' : undefined} size="sm">{stripe && !stripe.error ? money(stripe.mrr) : '—'}</StatTile>
+            <StatTile label={t('admin.report.revenue.last30')} hint={stripe && !stripe.error ? `90d ${money(stripe.revenue90d)}` : undefined} size="sm">{stripe && !stripe.error ? money(stripe.revenue30d) : '—'}</StatTile>
+          </KpiGrid>
+          <div className="grid gap-4 md:grid-cols-2">
+            <AdminPanel title={t('admin.report.revenue.status')} note={t('admin.metrics.note')}>
+              <BreakdownList items={r.revenue.byStatus} labelFor={label.plain} />
+            </AdminPanel>
+            <AdminPanel title="Stripe" note={stripe ? (stripe.livemode ? t('admin.report.revenue.live') : t('admin.report.revenue.test')) : t('admin.report.revenue.unavailable')}>
+              {stripe && !stripe.error && (
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                  {[
+                    ['active', stripe.subscriptions.active],
+                    ['trialing', stripe.subscriptions.trialing],
+                    ['pastDue', stripe.subscriptions.past_due],
+                    ['cancelling', stripe.subscriptions.cancelAtPeriodEnd],
+                    ['failedCharges', stripe.failedCharges30d],
+                  ].map(([k, v]) => (
+                    <React.Fragment key={k}>
+                      <dt className="text-slate-500 dark:text-slate-400">{t(`admin.report.revenue.${k}`)}</dt>
+                      <dd className={`text-right font-semibold tabular-nums ${k === 'failedCharges' && v ? 'text-rose-600' : 'text-slate-900 dark:text-white'}`}>{num(v)}</dd>
+                    </React.Fragment>
+                  ))}
+                </dl>
+              )}
+            </AdminPanel>
+          </div>
+        </>
+      )}
+
+      {r && tab === 'comms' && (
+        <div className="grid items-start gap-4 xl:grid-cols-2">
+          <div className="space-y-4">
+            <AnnouncementComposer />
+            <AdminPanel title={t('admin.report.emails.title')}>
+              <AnnouncementLog items={r.announcements} />
+            </AdminPanel>
+          </div>
+          <AdminPanel
+            title={t('admin.moderation.title')}
+            note={t('admin.report.feedback.summary', { total: r.feedback.total, pending: r.feedback.pending, avg: r.feedback.averageRating ?? '—' })}
+          >
+            <FeedbackModeration />
+          </AdminPanel>
+        </div>
+      )}
     </div>
   );
 };

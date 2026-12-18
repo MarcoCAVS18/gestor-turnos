@@ -2389,7 +2389,7 @@
   },
   "admin": {
     "title": "Admin",
-    "subtitle": "Modération et consommation",
+    "subtitle": "Rapport produit, utilisateurs et communication",
     "error": "Une erreur est survenue lors du chargement des données admin.",
     "reauth": {
       "wrongPassword": "Mot de passe incorrect.",
@@ -2398,29 +2398,12 @@
       "genericError": "Impossible de vérifier votre identité. Veuillez réessayer."
     },
     "usage": {
-      "title": "Consommation et facteurs de coût",
-      "note": "Comptes à la demande. La facturation exacte est dans la console Firebase.",
-      "refresh": "Actualiser",
-      "totalUsers": "Utilisateurs totaux",
-      "newUsers30d": "Nouveaux utilisateurs (30j)",
-      "totalShifts": "Quarts totaux",
-      "shifts30d": "Quarts (30j)",
-      "totalWorks": "Travaux totaux",
-      "totalLiveSessions": "Sessions Live Mode",
-      "totalFeedback": "Avis totaux",
-      "pendingFeedback": "Avis en attente"
+      "refresh": "Actualiser"
     },
     "metrics": {
-      "title": "Abonnements et conversion",
       "note": "Approximatif, selon les états d'abonnement actuels.",
-      "premiumTotal": "Premium (actifs)",
       "trialsStarted": "Essais commencés",
-      "trialing": "En essai maintenant",
-      "activePaid": "Actifs (payants)",
-      "cancelling": "En annulation",
-      "cancelled": "Annulés",
-      "conversion": "Essai → payant",
-      "churn": "Churn"
+      "conversion": "Essai → payant"
     },
     "moderation": {
       "title": "Modération des commentaires",
@@ -2468,6 +2451,151 @@
       "testSent": "{{count}} e-mail(s) de test envoyé(s) à {{email}}.",
       "sent": "Envoyé à {{sent}} utilisateurs sur {{total}}. Échecs : {{failed}}. Désabonnés ignorés : {{optedOut}}.",
       "byLanguage": "Par langue : EN {{en}} · ES {{es}} · FR {{fr}} · non défini {{unknown}} (reçoit l’anglais)"
+    },
+    "report": {
+      "tabs": {
+        "overview": "Vue d'ensemble",
+        "users": "Utilisateurs",
+        "usage": "Utilisation",
+        "revenue": "Revenus",
+        "comms": "E-mails et avis"
+      },
+      "generated": "Généré {{time}} · {{ms}} ms",
+      "copy": "Copier le rapport",
+      "copied": "Copié",
+      "copyHint": "Markdown avec des totaux uniquement, sans noms ni e-mails",
+      "loading": "Préparation du rapport…",
+      "unset": "Non défini",
+      "kpi": {
+        "users": "Utilisateurs",
+        "new30": "+{{n}} en 30 jours",
+        "active7": "Actifs 7 jours",
+        "active30": "{{n}} en 30 jours",
+        "logging30": "Saisie 30 jours",
+        "logging7": "{{n}} en 7 jours",
+        "stickiness": "DAU / MAU",
+        "stickinessHint": "Actifs quotidiens sur mensuels",
+        "shifts30": "Services 30 jours",
+        "total": "{{n}} au total",
+        "paying": "Payants",
+        "manual": "{{n}} attribués manuellement",
+        "last30": "{{n}} en 30 jours"
+      },
+      "charts": {
+        "signups": "Inscriptions par semaine",
+        "active": "Dernière activité par semaine",
+        "activeNote": "Semaine où chaque utilisateur a ouvert l'app pour la dernière fois",
+        "shifts": "Services créés par semaine"
+      },
+      "funnel": {
+        "title": "Entonnoir d'activation",
+        "note": "Comptes admin exclus. « Saisie » = a créé un service ces 30 derniers jours.",
+        "step": "Étape",
+        "users": "Utilisateurs",
+        "ofSignups": "Des inscrits",
+        "ofPrevious": "De l'étape précédente",
+        "steps": {
+          "signedUp": "Inscrit",
+          "onboarded": "Accueil terminé",
+          "createdWork": "A créé un emploi",
+          "firstShift": "Premier service saisi",
+          "fiveShifts": "5 services ou plus",
+          "twentyShifts": "20 services ou plus",
+          "logging30d": "Saisie ces 30 derniers jours"
+        }
+      },
+      "breakdown": {
+        "country": "Pays",
+        "language": "Langue",
+        "provider": "Méthode de connexion",
+        "verified": "{{n}} e-mails vérifiés",
+        "purpose": "Objectif à l'accueil",
+        "onboarded": "{{n}} ont terminé l'accueil ({{pct}})"
+      },
+      "users": {
+        "note": "Inclut {{n}} compte(s) admin, exclus de toutes les métriques.",
+        "search": "Rechercher nom, e-mail, pays ou ID",
+        "filter": "Filtrer les utilisateurs",
+        "filters": {
+          "all": "Tous",
+          "active": "Actifs 30j",
+          "logging": "Saisie 30j",
+          "premium": "Premium",
+          "visa": "Visa",
+          "inactive": "Sans service"
+        },
+        "columns": {
+          "user": "Utilisateur",
+          "country": "Pays",
+          "createdAt": "Inscription",
+          "lastActiveAt": "Dernière activité",
+          "shifts": "Services",
+          "works": "Emplois",
+          "plan": "Offre"
+        },
+        "unverified": "non vérifié",
+        "visa": "visa"
+      },
+      "usage": {
+        "shifts": "Services",
+        "perUser": "{{n}} par utilisateur actif (30j)",
+        "delivery": "Services de livraison",
+        "live": "{{n}} depuis Live Mode",
+        "works": "Emplois",
+        "archived": "{{n}} archivés",
+        "visaJobs": "Emplois éligibles au visa",
+        "liveSessions": "Sessions Live Mode",
+        "payslips": "Fiches de paie"
+      },
+      "features": {
+        "title": "Adoption des fonctions",
+        "note": "Part des utilisateurs qui utilisent chaque fonction",
+        "visaTracker": "Suivi du visa",
+        "delivery": "Livraison",
+        "liveMode": "Live Mode",
+        "payslips": "Fiches de paie",
+        "dailyReminder": "Rappel quotidien",
+        "autoHolidays": "Jours fériés automatiques",
+        "darkTheme": "Thème sombre",
+        "emailOptOut": "Désinscrits des e-mails"
+      },
+      "cohorts": {
+        "title": "Rétention hebdomadaire",
+        "note": "Part de chaque semaine d'inscription ayant saisi au moins un service N semaines plus tard",
+        "cohort": "Semaine d'inscription",
+        "size": "Utilisateurs",
+        "week": "S{{n}}"
+      },
+      "visa": {
+        "year": "Année de visa (utilisateurs avec un emploi éligible)",
+        "subclass": "Sous-classe",
+        "year1": "Premier visa (compte pour le 2e)",
+        "year2": "Deuxième visa (compte pour le 3e)"
+      },
+      "revenue": {
+        "last30": "Revenus 30 jours",
+        "status": "Statut d'abonnement",
+        "live": "Données en direct de Stripe",
+        "test": "Stripe en mode TEST",
+        "unavailable": "Stripe indisponible",
+        "active": "Abonnements actifs",
+        "trialing": "En essai",
+        "pastDue": "Paiement en retard",
+        "cancelling": "Résiliés en fin de période",
+        "failedCharges": "Paiements échoués (30j)"
+      },
+      "emails": {
+        "title": "E-mails envoyés",
+        "none": "Aucun e-mail d'annonce envoyé pour l'instant.",
+        "date": "Date",
+        "subject": "Objet",
+        "sent": "Envoyés",
+        "failed": "Échoués",
+        "optedOut": "Désinscrits"
+      },
+      "feedback": {
+        "summary": "{{total}} avis · {{pending}} en attente · moyenne {{avg}}"
+      }
     }
   },
   "notifications": {
