@@ -33,8 +33,9 @@ import CohortTable from '../components/admin/CohortTable';
 import UsersTable from '../components/admin/UsersTable';
 import FeedbackModeration from '../components/admin/FeedbackModeration';
 import AnnouncementLog from '../components/admin/AnnouncementLog';
+import AdminAuditLog from '../components/admin/AdminAuditLog';
 
-const TABS = ['overview', 'users', 'usage', 'revenue', 'comms'];
+const TABS = ['overview', 'users', 'usage', 'revenue', 'comms', 'audit'];
 const PROVIDERS = { password: 'Email', 'google.com': 'Google', 'apple.com': 'Apple' };
 
 const num = (v) => (v === null || v === undefined ? '—' : Number(v).toLocaleString());
@@ -59,7 +60,7 @@ const Admin = () => {
   const [reAuthBusy, setReAuthBusy] = useState(false);
   const [reAuthError, setReAuthError] = useState(null);
 
-  const { report, userRows, loading, error, load, patchUser } = useAdminReport();
+  const { report, userRows, feedbackItems, auditLog, loading, error, load, patchUser, patchFeedback } = useAdminReport();
   const [busyUserId, setBusyUserId] = useState(null);
   const [copied, setCopied] = useState(false);
   const [params, setParams] = useSearchParams();
@@ -207,8 +208,10 @@ const Admin = () => {
 
       {(error || r?.errors?.length > 0) && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-800 dark:bg-rose-900/20 dark:text-rose-300">
-          {t('admin.error')}
-          <span className="mt-1 block font-mono text-xs opacity-80">{error || r.errors.join(' · ')}</span>
+          {error === 'admin-google-required' ? t('admin.report.googleRequired') : t('admin.error')}
+          {error !== 'admin-google-required' && (
+            <span className="mt-1 block font-mono text-xs opacity-80">{error || r.errors.join(' · ')}</span>
+          )}
         </div>
       )}
 
@@ -318,6 +321,12 @@ const Admin = () => {
         </>
       )}
 
+      {r && tab === 'audit' && (
+        <AdminPanel title={t('admin.report.audit.title')} note={t('admin.report.audit.note')}>
+          <AdminAuditLog entries={auditLog} />
+        </AdminPanel>
+      )}
+
       {r && tab === 'comms' && (
         <div className="grid items-start gap-4 xl:grid-cols-2">
           <div className="space-y-4">
@@ -330,7 +339,7 @@ const Admin = () => {
             title={t('admin.moderation.title')}
             note={t('admin.report.feedback.summary', { total: r.feedback.total, pending: r.feedback.pending, avg: r.feedback.averageRating ?? '—' })}
           >
-            <FeedbackModeration />
+            <FeedbackModeration items={feedbackItems} onChange={patchFeedback} />
           </AdminPanel>
         </div>
       )}

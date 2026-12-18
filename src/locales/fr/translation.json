@@ -2458,7 +2458,8 @@
         "users": "Utilisateurs",
         "usage": "Utilisation",
         "revenue": "Revenus",
-        "comms": "E-mails et avis"
+        "comms": "E-mails et avis",
+        "audit": "Journal admin"
       },
       "generated": "Généré {{time}} · {{ms}} ms",
       "copy": "Copier le rapport",
@@ -2595,6 +2596,40 @@
       },
       "feedback": {
         "summary": "{{total}} avis · {{pending}} en attente · moyenne {{avg}}"
+      },
+      "googleRequired": "L'accès admin nécessite une connexion Google (protégée par la validation en deux étapes de votre compte Google). Déconnectez-vous, reconnectez-vous avec Google et rouvrez /admin.",
+      "audit": {
+        "title": "Journal admin",
+        "note": "Chaque action admin, la plus récente en premier. Écrit uniquement par le serveur ; personne ne peut le modifier depuis l'app.",
+        "empty": "Rien n'est encore enregistré.",
+        "when": "Quand",
+        "admin": "Admin",
+        "action": "Action",
+        "target": "Cible",
+        "details": "Détails",
+        "groups": {
+          "all": "Tout",
+          "changes": "Modifications",
+          "views": "Consultations du rapport"
+        },
+        "actions": {
+          "premium": {
+            "grant": "Premium accordé",
+            "revoke": "Premium retiré"
+          },
+          "feedback": {
+            "approved": "Avis approuvé",
+            "rejected": "Avis refusé",
+            "pending": "Avis remis en attente"
+          },
+          "announcement": {
+            "test": "E-mail de test",
+            "send": "E-mail à tous"
+          },
+          "report": {
+            "view": "Rapport consulté"
+          }
+        }
       }
     }
   },

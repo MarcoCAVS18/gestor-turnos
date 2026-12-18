@@ -814,24 +814,15 @@ export const getFeedbackReviews = async () => {
   return seededShuffle(allReviews, daySeed).slice(0, 10);
 };
 
-// ─── Admin panel: moderation & usage ─────────────────────────────────────────
-// All functions below are admin-only; firestore.rules enforces the access.
+// ─── Admin panel ─────────────────────────────────────────────────────────────
+// All admin-only, through Cloud Functions (admin claim + Google sign-in +
+// recent login, checked server-side). The rules give admins no direct access.
 
-// Every review (any status) for the moderation panel.
-export const getAllFeedback = async () => {
-  const { feedbackRef } = getCollections();
-  const q = query(feedbackRef, orderBy('createdAt', 'desc'), limit(200));
-  const snapshot = await getDocs(q);
-  return snapshot.docs.map((d) => ({
-    id: d.id,
-    ...d.data(),
-    createdAt: d.data().createdAt?.toDate?.() || null,
-  }));
-};
-
-// Approve / reject a review (status: 'approved' | 'rejected' | 'pending').
-export const updateFeedbackStatus = async (feedbackId, status) => {
-  await updateDoc(doc(db, 'feedback', feedbackId), { status });
+// Approve / reject a review (adminModerateFeedback: admin + Google sign-in, logged).
+export const moderateFeedback = async (feedbackId, status) => {
+  const fn = httpsCallable(functions, 'adminModerateFeedback');
+  const result = await fn({ feedbackId, status });
+  return result.data;
 };
 
 // Manually grant/revoke Premium for a user, bypassing Stripe entirely.

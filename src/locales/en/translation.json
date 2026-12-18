@@ -2458,7 +2458,8 @@
         "users": "Users",
         "usage": "Usage",
         "revenue": "Revenue",
-        "comms": "Emails & reviews"
+        "comms": "Emails & reviews",
+        "audit": "Admin log"
       },
       "generated": "Generated {{time}} · {{ms}} ms",
       "copy": "Copy report",
@@ -2595,6 +2596,40 @@
       },
       "feedback": {
         "summary": "{{total}} reviews · {{pending}} pending · average {{avg}}"
+      },
+      "googleRequired": "Admin access needs a Google sign-in (protected by your Google 2-step verification). Sign out, sign back in with Google and open /admin again.",
+      "audit": {
+        "title": "Admin log",
+        "note": "Every admin action, newest first. Written by the server only; nobody can edit it from the app.",
+        "empty": "Nothing logged yet.",
+        "when": "When",
+        "admin": "Admin",
+        "action": "Action",
+        "target": "Target",
+        "details": "Details",
+        "groups": {
+          "all": "All",
+          "changes": "Changes",
+          "views": "Report views"
+        },
+        "actions": {
+          "premium": {
+            "grant": "Granted Premium",
+            "revoke": "Revoked Premium"
+          },
+          "feedback": {
+            "approved": "Approved review",
+            "rejected": "Rejected review",
+            "pending": "Review back to pending"
+          },
+          "announcement": {
+            "test": "Test email",
+            "send": "Email to all users"
+          },
+          "report": {
+            "view": "Opened the report"
+          }
+        }
       }
     }
   },

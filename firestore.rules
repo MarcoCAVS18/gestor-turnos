@@ -2,11 +2,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Admin role via custom claim (set server-side with the Admin SDK; the
-    // client cannot forge it). Gates the moderation/admin panel.
-    function isAdmin() {
-      return request.auth != null && request.auth.token.admin == true;
-    }
+    // No admin bypass in these rules: everything /admin does goes through
+    // Cloud Functions (assertRecentAdmin: admin claim + Google sign-in +
+    // recent login). A stolen admin session can't read other users' data
+    // straight from the client.
 
     // Users collection - SECURED
     // Each user can only read/write their own profile
@@ -42,7 +41,7 @@ service cloud.firestore {
           );
       }
 
-      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow read: if request.auth != null && request.auth.uid == userId;
 
       // Create: subscription must NOT be premium, usage counter must start at 0,
       // and server-managed flags cannot be set by the client
@@ -85,7 +84,7 @@ service cloud.firestore {
     // Works collection
     match /works/{workId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow read: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if request.auth != null && (resource.data.userId == request.auth.uid);
       allow update: if request.auth != null
                     && resource.data.userId == request.auth.uid
                     && request.resource.data.userId == request.auth.uid; // can't hand it to another account
@@ -95,7 +94,7 @@ service cloud.firestore {
     // Shifts collection
     match /shifts/{shiftId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow read: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if request.auth != null && (resource.data.userId == request.auth.uid);
       allow update: if request.auth != null
                     && resource.data.userId == request.auth.uid
                     && request.resource.data.userId == request.auth.uid; // can't hand it to another account
@@ -116,7 +115,7 @@ service cloud.firestore {
     // read allows null resource so that transactions can check the lock doc before it exists
     match /liveSessions/{sessionId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow read: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid);
       allow update: if request.auth != null
                     && resource.data.userId == request.auth.uid
                     && request.resource.data.userId == request.auth.uid; // can't hand it to another account
@@ -168,8 +167,7 @@ service cloud.firestore {
       allow read: if resource.data.status == 'approved';
       // Authenticated users can read their own feedback (any status)
       allow read: if request.auth != null && feedbackId == request.auth.uid;
-      // Admins can read every review (moderation panel) and change its status
-      allow read, update: if isAdmin();
+      // Moderation goes through the adminModerateFeedback function.
       // Users can only create/update their own feedback, always as 'pending'
       allow create, update: if request.auth != null
                             && feedbackId == request.auth.uid
@@ -187,9 +185,14 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Announcement email log - written by adminSendAnnouncement, admins can read
+    // Admin action log - written by Cloud Functions only, shown via adminGetReport
+    match /admin_audit/{entryId} {
+      allow read, write: if false;
+    }
+
+    // Announcement email log - written by adminSendAnnouncement, shown via adminGetReport
     match /announcements/{announcementId} {
-      allow read: if isAdmin();
+      allow read: if false;
       allow write: if false;
     }
 
@@ -207,7 +210,7 @@ service cloud.firestore {
     // Persists across "Clear Everything" to prevent trial abuse.
     // Client can read their own record to show correct UI, but can NEVER write.
     match /trial_records/{userId} {
-      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow read: if request.auth != null && request.auth.uid == userId;
       allow write: if false;
     }
   }

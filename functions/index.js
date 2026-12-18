@@ -11,6 +11,7 @@ const { getStorage } = require('firebase-admin/storage');
 const emailService = require('./emailService');
 const announcements = require('./announcements');
 const { buildAdminReport } = require('./adminReport');
+const { adminDenial } = require('./adminGuard');
 const {
   idOf,
   getExpiryMillis,
@@ -756,21 +757,29 @@ exports.createBillingPortalSession = functions.https.onRequest((req, res) => {
  * manually-granted account. Refuses to touch any user who already has a real
  * Stripe subscription, so it can't be used to clobber Stripe-managed state.
  */
-const RECENT_LOGIN_WINDOW_SECONDS = 30 * 60; // 30 minutes
-
-// Admin claim + a sign-in from the last 30 minutes. Defense in depth: even if
-// the client-side re-auth gate were bypassed, auth_time is set by Firebase Auth
-// at login/reauthentication and cannot be forged by the client.
+// Admin claim + Google sign-in + a sign-in from the last 30 minutes (see adminGuard.js).
 function assertRecentAdmin(context) {
-  if (!context.auth || context.auth.token.admin !== true) {
-    throw new functions.https.HttpsError('permission-denied', 'Admin access required.');
-  }
-  const authAgeSeconds = Date.now() / 1000 - context.auth.token.auth_time;
-  if (authAgeSeconds > RECENT_LOGIN_WINDOW_SECONDS) {
-    throw new functions.https.HttpsError(
-      'failed-precondition',
-      'Recent authentication required. Please sign in again before performing this action.'
-    );
+  const denial = adminDenial(context.auth?.token, { emulator: process.env.FUNCTIONS_EMULATOR === 'true' });
+  if (denial) throw new functions.https.HttpsError(denial.code, denial.message);
+}
+
+/**
+ * Append-only log of admin actions (admin_audit). Clients can't read or write
+ * it (firestore.rules); /admin shows it through adminGetReport. Never throws:
+ * a logging failure must not undo the action itself.
+ */
+async function logAdminAction(context, action, target = null, details = {}) {
+  try {
+    await db.collection('admin_audit').add({
+      at: Timestamp.now(),
+      adminUid: context.auth.uid,
+      adminEmail: context.auth.token.email || null,
+      action,
+      target,
+      details,
+    });
+  } catch (err) {
+    console.error(`admin_audit: could not log ${action}`, err);
   }
 }
 
@@ -831,6 +840,7 @@ exports.adminSetPremiumStatus = functions.https.onCall(async (data, context) => 
   }
 
   console.log(`adminSetPremiumStatus: admin ${adminUid} (${context.auth.token.email || 'unknown'}) set grant=${grant} for user ${targetUserId}`);
+  await logAdminAction(context, grant ? 'premium.grant' : 'premium.revoke', targetUserId, { email: userDoc.data().email || null });
   return { success: true, targetUserId, grant };
 });
 
@@ -941,7 +951,7 @@ exports.adminGetReport = functions
       soft('works', db.collection('works').select('userId', 'type', 'archived', 'australia88Eligible').get().then(docs), []),
       soft('liveSessions', db.collection('liveSessions').select('userId', 'createdAt').get().then(docs), []),
       soft('payslips', db.collection('payslips').select('userId', 'createdAt').get().then(docs), []),
-      soft('feedback', db.collection('feedback').select('rating', 'status', 'createdAt').get().then(docs), []),
+      soft('feedback', db.collection('feedback').select('rating', 'status', 'createdAt', 'comment', 'displayName', 'isAnonymous').get().then(docs), []),
       soft('announcements', db.collection('announcements').orderBy('createdAt', 'desc').limit(20).get().then(docs), []),
       soft('trialRecords', db.collection('trial_records').count().get().then((s) => s.data().count), null),
       soft('sharedWorks', db.collection('shared_works').count().get().then((s) => s.data().count), null),
@@ -953,10 +963,62 @@ exports.adminGetReport = functions
       announcements: announcementLog, trialRecords, sharedWorks,
       stripe: stripeSummary,
     });
+    const auditLog = await soft('auditLog', db.collection('admin_audit').orderBy('at', 'desc').limit(100).get().then(docs), []);
+    const ms = (v) => (v && typeof v.toMillis === 'function' ? v.toMillis() : null);
+
     result.report.errors = errors;
     result.report.durationMs = Date.now() - now;
+    // Screen-only data (personal): reviews to moderate and the admin log.
+    result.feedbackItems = feedback
+      .map((f) => ({
+        id: f.id,
+        rating: f.rating || 0,
+        status: f.status || 'pending',
+        comment: f.comment || '',
+        displayName: f.isAnonymous ? null : (f.displayName || null),
+        createdAt: ms(f.createdAt),
+      }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+      .slice(0, 300);
+    result.auditLog = auditLog.map((a) => ({
+      id: a.id,
+      at: ms(a.at),
+      adminEmail: a.adminEmail || null,
+      action: a.action,
+      target: a.target || null,
+      details: a.details || {},
+    }));
+    await logAdminAction(context, 'report.view', null, { durationMs: result.report.durationMs });
     return result;
   });
+
+/**
+ * adminModerateFeedback — approve / reject / reset a review from /admin.
+ * data: { feedbackId, status: 'approved' | 'rejected' | 'pending' }
+ */
+const FEEDBACK_STATUSES = ['approved', 'rejected', 'pending'];
+
+exports.adminModerateFeedback = functions.https.onCall(async (data, context) => {
+  assertRecentAdmin(context);
+  const { feedbackId, status } = data || {};
+  if (!feedbackId || typeof feedbackId !== 'string' || feedbackId.includes('/')) {
+    throw new functions.https.HttpsError('invalid-argument', 'feedbackId is required.');
+  }
+  if (!FEEDBACK_STATUSES.includes(status)) {
+    throw new functions.https.HttpsError('invalid-argument', 'Invalid status.');
+  }
+  const allowed = await checkRateLimit(context.auth.uid, 'adminModerateFeedback', 60, 60000);
+  if (!allowed) {
+    throw new functions.https.HttpsError('resource-exhausted', 'Too many requests. Please slow down.');
+  }
+  const ref = db.collection('feedback').doc(feedbackId);
+  const snap = await ref.get();
+  if (!snap.exists) throw new functions.https.HttpsError('not-found', 'Review not found.');
+  const previous = snap.data().status || 'pending';
+  await ref.update({ status, moderatedAt: Timestamp.now(), moderatedBy: context.auth.uid });
+  await logAdminAction(context, `feedback.${status}`, feedbackId, { previous, rating: snap.data().rating || null });
+  return { feedbackId, status };
+});
 
 /**
  * adminSendAnnouncement
@@ -1054,6 +1116,7 @@ exports.adminSendAnnouncement = functions
         console.error('adminSendAnnouncement test error:', err);
         throw new functions.https.HttpsError('internal', 'Resend rejected the test email.');
       }
+      await logAdminAction(context, 'announcement.test', null, { subject: content.en.subject, languages: Object.keys(content) });
       return { mode, sent: emails.length, to: email };
     }
 
@@ -1093,6 +1156,7 @@ exports.adminSendAnnouncement = functions
     });
 
     console.log(`adminSendAnnouncement: admin ${adminUid} sent "${content.en.subject}" to ${sent}/${recipients.length} (${failed} failed)`);
+    await logAdminAction(context, 'announcement.send', logRef.id, { subject: content.en.subject, recipients: recipients.length, sent, failed });
     return { mode, recipients: recipients.length, sent, failed, optedOut };
   });
 

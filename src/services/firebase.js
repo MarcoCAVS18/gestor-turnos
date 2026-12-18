@@ -10,6 +10,7 @@ import {
 import { getAuth, initializeAuth, indexedDBLocalPersistence, connectAuthEmulator } from 'firebase/auth';
 import { getStorage, connectStorageEmulator } from 'firebase/storage';
 import { getFunctions, connectFunctionsEmulator } from 'firebase/functions';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { Capacitor } from '@capacitor/core';
 
 // Firebase configuration from environment variables only
@@ -54,6 +55,26 @@ if (process.env.REACT_APP_USE_EMULATOR === 'true' && !Capacitor.isNativePlatform
   connectFunctionsEmulator(functions, '127.0.0.1', 5001);
   // eslint-disable-next-line no-console
   console.info('%c[firebase] Using local emulators (Auth · Firestore · Storage · Functions)', 'color:#6366F1;font-weight:bold');
+}
+
+// App Check (web): every Firestore/Functions/Storage request carries a token
+// proving it comes from orary.app and not from a script. Off until the site key
+// is set (REACT_APP_RECAPTCHA_ENTERPRISE_SITE_KEY, Firebase console → App Check).
+// Not on native (needs Play Integrity / App Attest through a Capacitor plugin),
+// not with the emulators, not while prerendering. Enforcement is switched on in
+// the console only once the metrics show legitimate traffic carries tokens.
+const APP_CHECK_SITE_KEY = process.env.REACT_APP_RECAPTCHA_ENTERPRISE_SITE_KEY;
+if (
+  APP_CHECK_SITE_KEY
+  && !Capacitor.isNativePlatform()
+  && process.env.REACT_APP_USE_EMULATOR !== 'true'
+  && typeof navigator !== 'undefined'
+  && navigator.userAgent !== 'OraryPrerender'
+) {
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
+    isTokenAutoRefreshEnabled: true,
+  });
 }
 
 export { db, auth, storage, functions };

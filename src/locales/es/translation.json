@@ -2458,7 +2458,8 @@
         "users": "Usuarios",
         "usage": "Uso",
         "revenue": "Ingresos",
-        "comms": "Emails y reseñas"
+        "comms": "Emails y reseñas",
+        "audit": "Registro de admin"
       },
       "generated": "Generado {{time}} · {{ms}} ms",
       "copy": "Copiar reporte",
@@ -2595,6 +2596,40 @@
       },
       "feedback": {
         "summary": "{{total}} reseñas · {{pending}} pendientes · promedio {{avg}}"
+      },
+      "googleRequired": "El acceso de admin requiere iniciar sesión con Google (protegido por la verificación en dos pasos de tu cuenta de Google). Cerrá sesión, volvé a entrar con Google y abrí /admin de nuevo.",
+      "audit": {
+        "title": "Registro de admin",
+        "note": "Cada acción de admin, la más reciente primero. Lo escribe solo el servidor; nadie lo puede editar desde la app.",
+        "empty": "Todavía no hay nada registrado.",
+        "when": "Cuándo",
+        "admin": "Admin",
+        "action": "Acción",
+        "target": "Sobre",
+        "details": "Detalle",
+        "groups": {
+          "all": "Todo",
+          "changes": "Cambios",
+          "views": "Vistas del reporte"
+        },
+        "actions": {
+          "premium": {
+            "grant": "Dio Premium",
+            "revoke": "Quitó Premium"
+          },
+          "feedback": {
+            "approved": "Aprobó reseña",
+            "rejected": "Rechazó reseña",
+            "pending": "Reseña a pendiente"
+          },
+          "announcement": {
+            "test": "Email de prueba",
+            "send": "Email a todos"
+          },
+          "report": {
+            "view": "Abrió el reporte"
+          }
+        }
       }
     }
   },
