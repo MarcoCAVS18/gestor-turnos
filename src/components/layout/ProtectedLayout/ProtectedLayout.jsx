@@ -1,7 +1,7 @@
 // src/components/layout/ProtectedLayout/ProtectedLayout.jsx
 
 import React, { useState, useEffect } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useConfigContext } from '../../../contexts/ConfigContext';
@@ -30,6 +30,7 @@ const getMinSplashMs = () => {
 const AuthAndConfigGate = ({ children }) => {
   const { currentUser, loading: authLoading, isLocked } = useAuth();
   const { loading: configLoading } = useConfigContext();
+  const { pathname, search } = useLocation();
   const [minSplashMs] = useState(getMinSplashMs);
   const [minElapsed, setMinElapsed] = useState(minSplashMs === 0);
 
@@ -47,8 +48,11 @@ const AuthAndConfigGate = ({ children }) => {
     return <SplashLoader />;
   }
 
-  if (currentUser && isLocked) return <Navigate to="/login" replace />;
-  return currentUser ? children : <Navigate to="/login" replace />;
+  // Come back to the page that was asked for after signing in (e.g. the
+  // /works?new=work link in an email), instead of always the dashboard.
+  const toLogin = <Navigate to="/login" replace state={{ redirectTo: `${pathname}${search}` }} />;
+  if (currentUser && isLocked) return toLogin;
+  return currentUser ? children : toLogin;
 };
 
 const ProtectedLayout = ({ children }) => {

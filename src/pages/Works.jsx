@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useWorks } from '../hooks/useWorks';
 import { useLiveModeContext } from '../contexts/LiveModeContext';
@@ -16,6 +16,9 @@ import WorkModal from '../components/modals/work/WorkModal';
 import DeleteAlert from '../components/alerts/DeleteAlert';
 import { generateWorkDetails } from '../utils/workUtils';
 import { usePremium, PREMIUM_COLORS } from '../contexts/PremiumContext';
+
+// ?new=<value> → which form to open (null = let the user choose the kind).
+const NEW_WORK_LINKS = { work: 'traditional', delivery: 'delivery', any: null };
 
 // Empty state card component - matches BaseWorkCard height
 const EmptyWorkCard = ({ onClick, icon: Icon, title, subtitle, themeColor }) => (
@@ -90,6 +93,22 @@ const Works = () => {
   } = useWorks();
 
   const [liveModeError, setLiveModeError] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Deep link from emails and onboarding: /works?new=work | ?new=delivery opens
+  // the new-job form straight away. The param is dropped so a reload or the
+  // back button doesn't open it again.
+  useEffect(() => {
+    const type = NEW_WORK_LINKS[searchParams.get('new')];
+    if (type === undefined) return;
+    openNewModal(type);
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('new');
+      return next;
+    }, { replace: true });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
   const [showArchived, setShowArchived] = useState(false);
   const { setWorkActive } = useApp();
 
