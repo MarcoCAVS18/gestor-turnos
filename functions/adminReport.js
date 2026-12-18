@@ -139,7 +139,7 @@ function buildAdminReport(data) {
     disabled: users.filter((u) => authById.get(u.id)?.disabled).length,
     byProvider: ranked(tally(users, (u) => authById.get(u.id)?.providers || []), total),
     byCountry: ranked(tally(users, (u) => u.settings?.holidayCountry || 'unset'), total),
-    byLanguage: ranked(tally(users, (u) => String(u.settings?.language || 'unset').slice(0, 2)), total),
+    byLanguage: ranked(tally(users, (u) => (u.settings?.language ? String(u.settings.language).slice(0, 2) : 'unset')), total),
     byCurrency: ranked(tally(users, (u) => u.settings?.currencyCode || 'unset'), total),
     onboarding: {
       completed: onboarded.length,

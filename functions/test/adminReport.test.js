@@ -69,6 +69,7 @@ describe('buildAdminReport', () => {
   it('breaks users down by country and language', () => {
     assert.deepStrictEqual(report.users.byCountry[0], { key: 'AU', count: 2, pct: 66.7 });
     assert.strictEqual(report.users.byLanguage.find((l) => l.key === 'es').count, 1);
+    assert.strictEqual(report.users.byLanguage.find((l) => l.key === 'unset').count, 1); // not 'un'
   });
 
   it('only counts Stripe subscriptions as paying', () => {

@@ -67,3 +67,6 @@ ORARY_AUDIT.md
 
 # DMARC reports
 DMARC/
+
+# Reports downloaded from /admin
+/reports/
