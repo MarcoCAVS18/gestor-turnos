@@ -977,15 +977,21 @@ const listUnsubscribeHeaders = (url) => ({
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function getAnnouncementRecipients() {
-  const snapshot = await db.collection('users')
-    .select('email', 'displayName', 'settings.language', 'settings.emailAnnouncements')
-    .get();
+  const [snapshot, authUsers] = await Promise.all([
+    db.collection('users')
+      .select('displayName', 'settings.language', 'settings.emailAnnouncements')
+      .get(),
+    listAllAuthUsers(),
+  ]);
+  // The address comes from Firebase Auth, never from the user doc: the doc is
+  // client-writable, so a user could point it at someone else's inbox.
+  const authEmail = new Map(authUsers.map((a) => [a.uid, a.email]));
   const seen = new Set();
   const recipients = [];
   let optedOut = 0;
   snapshot.forEach((d) => {
     const u = d.data();
-    const email = String(u.email || '').trim().toLowerCase();
+    const email = String(authEmail.get(d.id) || '').trim().toLowerCase();
     if (!email || !email.includes('@') || seen.has(email)) return;
     if (u.settings?.emailAnnouncements === false) { optedOut += 1; return; }
     seen.add(email);

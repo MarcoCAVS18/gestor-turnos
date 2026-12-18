@@ -52,14 +52,17 @@ service cloud.firestore {
                         || request.resource.data.subscription.isPremium == false)
                     && (!('liveModeUsage' in request.resource.data)
                         || request.resource.data.liveModeUsage.monthlyCount == 0)
-                    && !request.resource.data.keys().hasAny(['isPremiumTest', 'calendarToken']);
+                    && !request.resource.data.keys().hasAny(['isPremiumTest', 'calendarToken'])
+                    // email is the Firebase Auth email (announcements are sent to it)
+                    && (!('email' in request.resource.data)
+                        || request.resource.data.email == request.auth.token.get('email', null));
 
       // Update: block subscription changes unless setting isPremium to false,
       // block server-managed flags, and constrain liveModeUsage changes
       allow update: if request.auth != null
                     && request.auth.uid == userId
                     && !request.resource.data.diff(resource.data).affectedKeys()
-                        .hasAny(['isPremiumTest', 'calendarToken'])
+                        .hasAny(['isPremiumTest', 'calendarToken', 'email'])
                     && (
                       !request.resource.data.diff(resource.data).affectedKeys().hasAny(['subscription'])
                       || request.resource.data.subscription.isPremium == false
@@ -83,21 +86,30 @@ service cloud.firestore {
     match /works/{workId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
       allow read: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
-      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid; // can't hand it to another account
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
     }
 
     // Shifts collection
     match /shifts/{shiftId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
       allow read: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
-      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid; // can't hand it to another account
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
     }
 
     // Payslips collection (datos extraídos de recibos cargados por el usuario)
     match /payslips/{payslipId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
       allow read: if request.auth != null && resource.data.userId == request.auth.uid;
-      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid; // can't hand it to another account
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
     }
 
     // Live Sessions collection (for Live Mode feature)
@@ -105,7 +117,10 @@ service cloud.firestore {
     match /liveSessions/{sessionId} {
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
       allow read: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid || isAdmin());
-      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid; // can't hand it to another account
+      allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
     }
 
     // Shared works collection - SECURED
