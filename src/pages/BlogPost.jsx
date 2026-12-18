@@ -2,16 +2,19 @@
 // Public SEO blog article at /blog/:slug (and localized /es|/fr/blog/:slug).
 // Pre-rendered for Google. Content comes from src/data/blogPosts.js.
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, Clock, Check, X, ExternalLink } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, X, ExternalLink } from 'lucide-react';
 import { getPost, getLocalizedPost, postLangs } from '../data/blogPosts';
 import NZWorkingHolidayFinder from '../components/blog/NZWorkingHolidayFinder';
 import AURegionExplorer from '../components/blog/AURegionExplorer';
 import Accordion from '../components/ui/Accordion';
-import { blogPath, WHM_RULES_POST_SLUG } from '../utils/blog';
+import BlogHeader from '../components/blog/BlogHeader';
+import BlogPostMeta from '../components/blog/BlogPostMeta';
+import BlogTableOfContents from '../components/blog/BlogTableOfContents';
+import { BLOG_ACCENT as ACCENT, blogPath, blogHeadingId, blogTopicLabel, WHM_RULES_POST_SLUG } from '../utils/blog';
 
 // Interactive components that posts can embed via { type: 'embed', component: '<key>' }.
 const EMBEDS = {
@@ -19,15 +22,13 @@ const EMBEDS = {
   auRegionExplorer: AURegionExplorer,
 };
 
-const GRADIENT = 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)';
-const PINK = '#EC4899';
 const BASE = 'https://orary.app';
 
 // Localized chrome strings (the article body comes from the post data).
 const UI = {
-  en: { updated: 'Updated', minRead: 'min read', keepReading: 'Keep reading', allArticles: '← All articles', tracker: '88-day visa tracker' },
-  es: { updated: 'Actualizado', minRead: 'min de lectura', keepReading: 'Seguí leyendo', allArticles: '← Todos los artículos', tracker: 'Tracker visa 88 días' },
-  fr: { updated: 'Mis à jour', minRead: 'min de lecture', keepReading: 'À lire ensuite', allArticles: '← Tous les articles', tracker: 'Suivi visa 88 jours' },
+  en: { updated: 'Updated', minRead: 'min read', keepReading: 'Keep reading', allArticles: '← All articles', onThisPage: 'On this page', tracker: '88-day visa tracker' },
+  es: { updated: 'Actualizado', minRead: 'min de lectura', keepReading: 'Seguí leyendo', allArticles: '← Todos los artículos', onThisPage: 'En este artículo', tracker: 'Tracker visa 88 días' },
+  fr: { updated: 'Mis à jour', minRead: 'min de lecture', keepReading: 'À lire ensuite', allArticles: '← Tous les articles', onThisPage: 'Dans cet article', tracker: 'Suivi visa 88 jours' },
 };
 
 // Notices for posts written before a rule change (post.rulesNotice). One place to
@@ -88,13 +89,9 @@ const BlogLink = ({ href, label, lang }) => {
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
             transition={{ duration: 0.18 }}
             className="absolute left-0 top-full z-20 mt-2 block w-72 max-w-[80vw] rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xl pointer-events-none"
-            style={{ borderTopColor: target.accent, borderTopWidth: 3 }}
           >
-            <span
-              className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold mb-2 not-italic align-middle"
-              style={{ backgroundColor: `${target.accent}1a`, color: target.accent }}
-            >
-              {target.tag}
+            <span className="mb-1.5 block text-[11px] font-semibold text-slate-500 not-italic">
+              {blogTopicLabel(target.topic, lang)}
             </span>
             <span className="block text-sm font-bold text-slate-800 leading-snug">{target.title}</span>
             <span className="block text-xs text-slate-500 leading-relaxed mt-1 line-clamp-3">{target.description}</span>
@@ -141,10 +138,10 @@ const renderCell = (cell, lang) => {
   return renderText(cell, lang);
 };
 
-const Block = ({ block, accent, lang }) => {
+const Block = ({ block, lang }) => {
   switch (block.type) {
     case 'h2':
-      return <h2 className="text-xl sm:text-2xl font-bold text-slate-800 mt-8 mb-3">{block.text}</h2>;
+      return <h2 id={blogHeadingId(block.text)} className="scroll-mt-24 text-xl sm:text-2xl font-bold text-slate-800 mt-8 mb-3">{block.text}</h2>;
     case 'ul':
       return (
         <ul className="list-disc pl-5 space-y-1.5 my-3 text-slate-600">
@@ -187,12 +184,12 @@ const Block = ({ block, accent, lang }) => {
               <div className="flex flex-col items-center">
                 <div
                   className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white"
-                  style={{ backgroundColor: accent }}
+                  style={{ backgroundColor: ACCENT }}
                 >
                   {i + 1}
                 </div>
                 {i < block.items.length - 1 && (
-                  <div className="w-0.5 flex-1 my-1" style={{ backgroundColor: `${accent}33` }} />
+                  <div className="w-0.5 flex-1 my-1" style={{ backgroundColor: `${ACCENT}33` }} />
                 )}
               </div>
               <div className="pb-5">
@@ -220,7 +217,7 @@ const Block = ({ block, accent, lang }) => {
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.7, delay: i * 0.08, ease: 'easeOut' }}
                   className="h-full rounded-full"
-                  style={{ backgroundColor: it.color || accent }}
+                  style={{ backgroundColor: it.color || ACCENT }}
                 />
               </div>
             </div>
@@ -232,7 +229,7 @@ const Block = ({ block, accent, lang }) => {
       return (
         <div className="my-6 space-y-3">
           {block.items.map((it, i) => (
-            <Accordion key={i} title={it.q} accentColor={accent}>
+            <Accordion key={i} title={it.q} accentColor={ACCENT}>
               {renderText(it.a, lang)}
             </Accordion>
           ))}
@@ -265,18 +262,18 @@ const Block = ({ block, accent, lang }) => {
       );
     case 'note':
       return (
-        <div className="my-5 rounded-xl border-l-4 bg-slate-50 px-4 py-3 text-sm text-slate-600" style={{ borderColor: accent }}>
+        <div className="my-5 rounded-xl border-l-4 bg-slate-50 px-4 py-3 text-sm text-slate-600" style={{ borderColor: ACCENT }}>
           {renderText(block.text, lang)}
         </div>
       );
     case 'cta':
       return (
-        <div className="my-7 rounded-2xl p-6 text-center" style={{ background: GRADIENT }}>
+        <div className="my-7 rounded-2xl bg-slate-900 p-6 text-center">
           <p className="text-white font-semibold mb-4">{block.text}</p>
           <Link
             to={block.to}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold text-white transition-all hover:scale-105"
-            style={{ backgroundColor: PINK, boxShadow: `0 4px 20px ${PINK}50` }}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            style={{ backgroundColor: ACCENT }}
           >
             {block.label} <ArrowRight size={15} />
           </Link>
@@ -291,16 +288,22 @@ const Block = ({ block, accent, lang }) => {
 const BlogPost = ({ lang = 'en' }) => {
   const { slug } = useParams();
   const post = getPost(slug);
+  const L = post ? getLocalizedPost(slug, lang) : null;
+  // Section titles for the sidebar index (memoised by article, not by render).
+  const headings = useMemo(
+    () => (getPost(slug) ? getLocalizedPost(slug, lang).content.filter((b) => b.type === 'h2').map((b) => b.text) : []),
+    [slug, lang]
+  );
 
   if (!post) return <Navigate to="/blog" replace />;
   // No translation for this language → send to the English version.
   if (lang !== 'en' && !post.translations?.[lang]) return <Navigate to={`/blog/${slug}`} replace />;
 
   const ui = UI[lang] || UI.en;
-  const L = getLocalizedPost(slug, lang);
   const langs = postLangs(post);
   const url = `${BASE}${blogPath(lang, slug)}`;
   const dateLocale = lang === 'en' ? 'en-US' : lang;
+  const formatDate = (d) => new Date(d).toLocaleDateString(dateLocale, { month: 'long', day: 'numeric', year: 'numeric' });
 
   const relatedPosts = (post.related || []).map(getPost).filter(Boolean);
   const relHref = (rp) => (lang !== 'en' && rp.translations?.[lang] ? blogPath(lang, rp.slug) : `/blog/${rp.slug}`);
@@ -371,102 +374,61 @@ const BlogPost = ({ lang = 'en' }) => {
         {faqJsonLd && <script type="application/ld+json">{faqJsonLd}</script>}
       </Helmet>
 
-      {/* Top bar */}
-      <div className="sticky top-0 z-10 border-b border-white/10" style={{ background: GRADIENT }}>
-        <div className="flex items-center justify-between px-5 xl:px-10 py-3.5 max-w-screen-xl mx-auto">
-          <Link to="/" className="flex items-center gap-2.5">
-            <img src="/assets/SVG/logo-white.svg" alt="Orary" className="w-7 h-7" />
-            <span className="text-white font-bold text-base">Orary</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            {langs.length > 1 && (
-              <div className="flex items-center gap-0.5 rounded-xl bg-white/10 p-0.5">
-                {langs.map((l) => (
-                  <Link
-                    key={l}
-                    to={blogPath(l, slug)}
-                    hrefLang={l}
-                    aria-current={l === lang ? 'true' : undefined}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold uppercase transition-colors ${
-                      l === lang ? 'bg-white text-slate-900' : 'text-white/60 hover:text-white'
-                    }`}
-                  >
-                    {l}
-                  </Link>
-                ))}
+      <BlogHeader lang={lang} languages={langs.map((l) => ({ lang: l, to: blogPath(l, slug) }))}>
+        <Link to={blogPath(lang)} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+          <ArrowLeft size={14} /> Blog
+        </Link>
+      </BlogHeader>
+
+      <div className="mx-auto max-w-screen-xl px-5 xl:px-10">
+        <div className="max-w-4xl pb-6 pt-10">
+          <BlogPostMeta post={L} lang={lang} minLabel={ui.minRead} />
+          <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">{L.title}</h1>
+          <p className="mt-3 text-xs text-slate-400">
+            {formatDate(post.date)}
+            {post.updated && <> · {ui.updated} {formatDate(post.updated)}</>}
+          </p>
+        </div>
+
+        {/* Desktop: the article takes the width, with a sticky sidebar (sections + related).
+            Mobile: one column, the related articles follow the article. */}
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_19rem] xl:gap-14">
+          <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-9 lg:p-10">
+            {post.rulesNotice && <RulesNotice notice={post.rulesNotice} lang={lang} />}
+            {L.content.map((block, i) => <Block key={i} block={block} lang={lang} />)}
+          </article>
+
+          <aside className="mt-10 space-y-8 lg:sticky lg:top-20 lg:mt-0 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-4">
+            <div className="hidden lg:block">
+              <BlogTableOfContents headings={headings} title={ui.onThisPage} />
+            </div>
+            {relatedPosts.length > 0 && (
+              <div>
+                <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{ui.keepReading}</h2>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                  {relatedPosts.map((rp) => {
+                    const rl = getLocalizedPost(rp.slug, lang);
+                    return (
+                      <Link
+                        key={rp.slug}
+                        to={relHref(rp)}
+                        className="group block rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300"
+                      >
+                        <p className="mb-1.5 text-xs font-semibold text-slate-500">{blogTopicLabel(rp.topic, lang)}</p>
+                        <p className="text-sm font-semibold leading-snug text-slate-900 group-hover:underline group-hover:decoration-slate-300 group-hover:underline-offset-4">{rl.title}</p>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             )}
-            <Link to={blogPath(lang)} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-              <ArrowLeft size={14} /> Blog
-            </Link>
-          </div>
+          </aside>
         </div>
-      </div>
-
-      {/* Hero */}
-      <div style={{ background: GRADIENT }} className="px-5 xl:px-10 pt-12 pb-28">
-        <div className="max-w-3xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-            <span
-              className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4 tracking-wide uppercase"
-              style={{ backgroundColor: `${post.accent}33`, color: '#c7d2fe' }}
-            >
-              {L.tag || post.tag}
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white leading-tight">{L.title}</h1>
-            <div className="flex items-center gap-3 mt-4 text-xs text-slate-400">
-              <span>{new Date(post.date).toLocaleDateString(dateLocale, { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-              {post.updated && (
-                <span>{ui.updated} {new Date(post.updated).toLocaleDateString(dateLocale, { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-              )}
-              <span className="flex items-center gap-1"><Clock size={12} /> {post.readingTime} {ui.minRead}</span>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Article card */}
-      <div className="px-5 xl:px-10 max-w-3xl mx-auto">
-        <motion.article
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0.05 }}
-          className="-mt-20 relative bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-9"
-        >
-          {post.rulesNotice && <RulesNotice notice={post.rulesNotice} lang={lang} />}
-          {L.content.map((block, i) => <Block key={i} block={block} accent={post.accent} lang={lang} />)}
-        </motion.article>
-
-        {relatedPosts.length > 0 && (
-          <div className="mt-10">
-            <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3">{ui.keepReading}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {relatedPosts.map((rp) => {
-                const rl = getLocalizedPost(rp.slug, lang);
-                return (
-                  <Link
-                    key={rp.slug}
-                    to={relHref(rp)}
-                    className="group block bg-white rounded-2xl border border-slate-200 shadow-sm p-4 transition-shadow hover:shadow-md"
-                  >
-                    <span
-                      className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold mb-2"
-                      style={{ backgroundColor: `${rp.accent}1a`, color: rp.accent }}
-                    >
-                      {rl.tag || rp.tag}
-                    </span>
-                    <p className="text-sm font-bold text-slate-800 leading-snug group-hover:text-slate-900">{rl.title}</p>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         <div className="mt-8 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
-          <Link to={blogPath(lang)} className="hover:text-pink-500 transition-colors">{ui.allArticles}</Link>
-          <Link to="/australia-88" className="hover:text-pink-500 transition-colors">{ui.tracker}</Link>
-          <Link to="/faq" className="hover:text-pink-500 transition-colors">FAQ</Link>
+          <Link to={blogPath(lang)} className="hover:text-slate-700 transition-colors">{ui.allArticles}</Link>
+          <Link to="/australia-88" className="hover:text-slate-700 transition-colors">{ui.tracker}</Link>
+          <Link to="/faq" className="hover:text-slate-700 transition-colors">FAQ</Link>
         </div>
       </div>
     </div>

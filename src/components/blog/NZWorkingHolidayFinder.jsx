@@ -162,7 +162,7 @@ const NZWorkingHolidayFinder = ({ lang = 'en' }) => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.placeholder}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2.5 text-sm text-slate-700 outline-none focus:border-indigo-400 focus:bg-white transition-colors"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2.5 text-sm text-slate-700 outline-none focus:border-slate-400 focus:bg-white transition-colors"
         />
         {query.trim() && (
           <div className="absolute z-20 mt-1 w-full max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
@@ -173,7 +173,7 @@ const NZWorkingHolidayFinder = ({ lang = 'en' }) => {
                 <button
                   key={c.key}
                   onClick={() => pick(c)}
-                  className="block w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-indigo-50 transition-colors"
+                  className="block w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
                 >
                   {c.name[lang]}
                 </button>

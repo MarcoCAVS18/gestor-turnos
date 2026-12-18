@@ -6,6 +6,9 @@
 // To add an article: append an object here, then add its `/blog/<slug>` route
 // to scripts/prerender.js ROUTES and to public/sitemap.xml.
 //
+// `topic` is a key of BLOG_TOPICS (src/utils/blog.js). `countries` lists the ISO
+// codes the article is about; leave it empty when it applies anywhere.
+//
 // `content` is an array of blocks:
 //   { type: 'p',    text }                  → paragraph (supports <strong> via **bold**)
 //   { type: 'h2',   text }                  → section heading
@@ -23,8 +26,8 @@ export const BLOG_POSTS = [
     date: '2026-11-11',
     updated: '2026-12-14',
     readingTime: 6,
-    tag: 'Working Holiday Visa',
-    accent: '#F59E0B',
+    topic: 'visa',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -260,8 +263,8 @@ export const BLOG_POSTS = [
     date: '2026-06-22',
     updated: '2026-12-14',
     readingTime: 8,
-    tag: 'Working Holiday Visa',
-    accent: '#0EA5E9',
+    topic: 'visa',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -648,8 +651,8 @@ export const BLOG_POSTS = [
     date: '2026-06-14',
     updated: '2026-12-14',
     readingTime: 7,
-    tag: 'Working Holiday Visa',
-    accent: '#6366F1',
+    topic: 'visa',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -805,8 +808,8 @@ export const BLOG_POSTS = [
     date: '2026-06-15',
     updated: '2026-12-14',
     readingTime: 7,
-    tag: 'Working Holiday Visa',
-    accent: '#6366F1',
+    topic: 'visa',
+    countries: ['AU'],
     content: [
       { type: 'p', text: 'Almost every backpacker counts their 88 days wrong. Some count only the days they showed up, which undercounts full-time work. Others use an hours table found online that turns one long shift into two days, which overcounts. This guide explains the rule Home Affairs actually describes and walks through real weeks so you can check your own total.' },
       { type: 'h2', text: 'The rule in one sentence' },
@@ -949,8 +952,8 @@ export const BLOG_POSTS = [
       'Most "best scheduling app" lists are written for bosses. Here is an honest comparison from the worker\'s side — what a casual, multi-job worker actually needs to track shifts and real pay in 2026.',
     date: '2026-06-15',
     readingTime: 7,
-    tag: 'Shift work',
-    accent: '#EC4899',
+    topic: 'shifts',
+    countries: [],
     content: [
       {
         type: 'p',
@@ -1028,8 +1031,8 @@ export const BLOG_POSTS = [
       'How working holiday makers are taxed in Australia, why so many backpackers overpay, and a worked example of the refund you can claim back — plus your superannuation (DASP).',
     date: '2026-06-15',
     readingTime: 8,
-    tag: 'Tax & refunds',
-    accent: '#10B981',
+    topic: 'tax',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -1196,8 +1199,8 @@ export const BLOG_POSTS = [
       'The app says $25/hour, but that is not what you keep. Here is the simple formula to work out your real delivery hourly rate after fuel and dead time — with a worked Friday-night example.',
     date: '2026-06-15',
     readingTime: 7,
-    tag: 'Delivery & gig',
-    accent: '#F59E0B',
+    topic: 'delivery',
+    countries: [],
     content: [
       {
         type: 'p',
@@ -1263,8 +1266,8 @@ export const BLOG_POSTS = [
     date: '2026-06-15',
     updated: '2026-12-14',
     readingTime: 10,
-    tag: 'Working Holiday Visa',
-    accent: '#6366F1',
+    topic: 'visa',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -1503,8 +1506,8 @@ export const BLOG_POSTS = [
     date: '2026-08-20',
     updated: '2026-12-14',
     readingTime: 8,
-    tag: 'Working Holiday Visa',
-    accent: '#8B5CF6',
+    topic: 'visa',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -1743,8 +1746,8 @@ export const BLOG_POSTS = [
     date: '2026-06-15',
     updated: '2026-12-14',
     readingTime: 6,
-    tag: 'Working Holiday Visa',
-    accent: '#6366F1',
+    topic: 'visa',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -1852,8 +1855,8 @@ export const BLOG_POSTS = [
     date: '2026-06-15',
     updated: '2026-12-14',
     readingTime: 7,
-    tag: 'Working Holiday Visa',
-    accent: '#6366F1',
+    topic: 'visa',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -1910,8 +1913,8 @@ export const BLOG_POSTS = [
       'Your pay is more than hours × rate once nights, weekends and overtime come in. Here is how to calculate what you should actually earn, with a worked example of a full mixed week.',
     date: '2026-06-15',
     readingTime: 7,
-    tag: 'Earnings',
-    accent: '#0EA5E9',
+    topic: 'earnings',
+    countries: [],
     content: [
       {
         type: 'p',
@@ -2039,8 +2042,8 @@ export const BLOG_POSTS = [
       'Gross, tax, super, net — your Australian payslip has more going on than the final number. Here is what every line means, including the 12% super rate, with an annotated example.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Earnings',
-    accent: '#0EA5E9',
+    topic: 'earnings',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -2099,8 +2102,8 @@ export const BLOG_POSTS = [
       'Delivery and gig work means you are a contractor — with an ABN, your own tax to set aside, and deductions to claim. Here is how it works, with a worked example of a rider’s return.',
     date: '2026-06-15',
     readingTime: 7,
-    tag: 'Tax & refunds',
-    accent: '#10B981',
+    topic: 'tax',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -2157,8 +2160,8 @@ export const BLOG_POSTS = [
       'Every kilometre you drive for delivery can lower your tax. Here are the official cents-per-km rates for Australia, the UK, the US, Canada and Ireland, with a worked example of what 200 km a week is worth.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Tax & refunds',
-    accent: '#10B981',
+    topic: 'tax',
+    countries: ['AU', 'GB', 'US', 'CA', 'IE'],
     content: [
       {
         type: 'p',
@@ -2262,8 +2265,8 @@ export const BLOG_POSTS = [
       'Running multiple delivery apps splits your money across three dashboards and none of them show your real total. Here is exactly what to track, a real multi-app week broken down day by day, and the numbers that reveal which app is actually worth your time.',
     date: '2026-06-15',
     readingTime: 9,
-    tag: 'Delivery & gig',
-    accent: '#F59E0B',
+    topic: 'delivery',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -2579,8 +2582,8 @@ export const BLOG_POSTS = [
       'Tracking your own shifts is the simplest way to catch underpayment and know your real earnings. Here is what to record, why spreadsheets break, and a real example of an error they hide.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Shift work',
-    accent: '#EC4899',
+    topic: 'shifts',
+    countries: [],
     content: [
       {
         type: 'p',
@@ -2696,8 +2699,8 @@ export const BLOG_POSTS = [
     date: '2026-06-15',
     updated: '2026-12-14',
     readingTime: 10,
-    tag: 'Working Holiday Visa',
-    accent: '#6366F1',
+    topic: 'visa',
+    countries: ['NZ'],
     content: [
       {
         type: 'p',
@@ -2916,8 +2919,8 @@ export const BLOG_POSTS = [
       "Canada's working holiday runs through International Experience Canada (IEC) — a pool-based system with three categories. Here is how the categories and the random selection work in 2026.",
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Working Holiday Visa',
-    accent: '#6366F1',
+    topic: 'visa',
+    countries: ['CA'],
     content: [
       {
         type: 'p',
@@ -2969,8 +2972,8 @@ export const BLOG_POSTS = [
       'Working in the UK or Ireland on a youth-mobility or working-holiday scheme? Here are the income tax bands, how Irish tax credits work, and worked examples of what you would actually pay.',
     date: '2026-06-15',
     readingTime: 7,
-    tag: 'Tax & refunds',
-    accent: '#10B981',
+    topic: 'tax',
+    countries: ['GB', 'IE'],
     content: [
       {
         type: 'p',
@@ -3026,8 +3029,8 @@ export const BLOG_POSTS = [
       'How income tax works for working holidaymakers in New Zealand — the IRD tax brackets (no tax-free threshold), the Independent Earner Tax Credit, ACC levy, and how to claim a refund.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Tax & refunds',
-    accent: '#10B981',
+    topic: 'tax',
+    countries: ['NZ'],
     content: [
       {
         type: 'p',
@@ -3085,8 +3088,8 @@ export const BLOG_POSTS = [
       'Penalty rates can add 50–150% to your pay for weekends, nights and public holidays — and they are often underpaid. Here is how they work, with a worked Sunday-plus-holiday example.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Earnings',
-    accent: '#0EA5E9',
+    topic: 'earnings',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -3139,8 +3142,8 @@ export const BLOG_POSTS = [
       'Casual loading, leave, security — the type of employment you take changes what you actually earn and keep. Here is a side-by-side comparison of the same role under each arrangement.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Earnings',
-    accent: '#0EA5E9',
+    topic: 'earnings',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -3198,8 +3201,8 @@ export const BLOG_POSTS = [
       'Wage underpayment is widespread, especially for casual and migrant workers. Here are the warning signs, how to check your correct rate, and a worked example of spotting an underpayment.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Earnings',
-    accent: '#0EA5E9',
+    topic: 'earnings',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -3252,8 +3255,8 @@ export const BLOG_POSTS = [
       'The vehicle you deliver on decides your costs, your range and your real hourly rate. Here is an honest cost-per-km comparison and when each one actually pays off.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Delivery & gig',
-    accent: '#F59E0B',
+    topic: 'delivery',
+    countries: [],
     content: [
       {
         type: 'p',
@@ -3301,8 +3304,8 @@ export const BLOG_POSTS = [
       'As a delivery contractor, the right deductions can save you hundreds at tax time. Here is the full checklist with example amounts, and a worked total for a typical rider.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Delivery & gig',
-    accent: '#F59E0B',
+    topic: 'delivery',
+    countries: ['AU'],
     content: [
       {
         type: 'p',
@@ -3356,8 +3359,8 @@ export const BLOG_POSTS = [
       'When your pay changes every week, normal budgeting breaks. Here is the "average low" method that works for casual, shift and gig workers, with a worked three-month example.',
     date: '2026-06-15',
     readingTime: 6,
-    tag: 'Shift work',
-    accent: '#EC4899',
+    topic: 'shifts',
+    countries: [],
     content: [
       {
         type: 'p',
@@ -3409,8 +3412,8 @@ export const BLOG_POSTS = [
       'Set your rates once and Orary turns every shift into accurate earnings — base pay, penalty rates, breaks and totals — without a single formula. Here is how it works.',
     date: '2026-06-15',
     readingTime: 5,
-    tag: 'Shift work',
-    accent: '#EC4899',
+    topic: 'shifts',
+    countries: [],
     content: [
       {
         type: 'p',
@@ -3453,8 +3456,8 @@ export const BLOG_POSTS = [
       'Spreadsheets are free and familiar, but they break in ways that cost you money and time. Here is an honest side-by-side of tracking your shifts in a spreadsheet vs in Orary.',
     date: '2026-06-15',
     readingTime: 5,
-    tag: 'Shift work',
-    accent: '#EC4899',
+    topic: 'shifts',
+    countries: [],
     content: [
       {
         type: 'p',
@@ -3501,8 +3504,8 @@ export const BLOG_POSTS = [
       'Tax time is painless when your records are already in order. Here is why clean shift and earnings data matters and how to export a tidy PDF or Excel report from Orary.',
     date: '2026-06-15',
     readingTime: 5,
-    tag: 'Shift work',
-    accent: '#EC4899',
+    topic: 'shifts',
+    countries: [],
     content: [
       {
         type: 'p',

@@ -17,3 +17,36 @@ export const toBlogLang = (language) => {
 // The guide to the 2027 Working Holiday Maker changes (120 days, registration
 // and invitation). Linked from the app, the visa settings and announcement emails.
 export const WHM_RULES_POST_SLUG = 'working-holiday-visa-ballot-second-third-year';
+
+// The one accent the blog uses (Orary pink). Articles no longer carry their own colour.
+export const BLOG_ACCENT = '#EC4899';
+
+// Article topics, in the order the filters show them.
+export const BLOG_TOPICS = {
+  visa: { en: 'Working Holiday Visa', es: 'Working Holiday Visa', fr: 'Working Holiday Visa' },
+  earnings: { en: 'Earnings', es: 'Sueldo y ganancias', fr: 'Revenus' },
+  tax: { en: 'Tax & refunds', es: 'Impuestos y devoluciones', fr: 'Impôts et remboursements' },
+  delivery: { en: 'Delivery & gig', es: 'Delivery y apps', fr: 'Livraison' },
+  shifts: { en: 'Shift work', es: 'Trabajo por turnos', fr: 'Travail en quarts' },
+};
+
+export const blogTopicLabel = (topic, lang = 'en') =>
+  BLOG_TOPICS[topic]?.[lang] || BLOG_TOPICS[topic]?.en || topic;
+
+/** "AU" → "Australia" / "Australie", in the blog language. */
+export const blogCountryLabel = (code, lang = 'en') => {
+  try {
+    return new Intl.DisplayNames([lang], { type: 'region' }).of(code) || code;
+  } catch {
+    return code;
+  }
+};
+
+/** Anchor id for an article heading ("Qué cambia" → "que-cambia"). */
+export const blogHeadingId = (text) =>
+  String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');

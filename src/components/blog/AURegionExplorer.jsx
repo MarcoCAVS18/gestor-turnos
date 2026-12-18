@@ -124,7 +124,7 @@ const AURegionExplorer = ({ lang = 'en' }) => {
             key={s}
             onClick={() => setSub(s)}
             className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-              sub === s ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+              sub === s ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'
             }`}
           >
             {s === '417' ? t.is417 : t.is462}
@@ -166,7 +166,7 @@ const AURegionExplorer = ({ lang = 'en' }) => {
               {INDUSTRIES_462.map((ind) => (
                 <div key={ind.key} className="flex flex-wrap items-center justify-between gap-1 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
                   <p className="text-sm font-semibold text-slate-800">{ind.name[lang]}</p>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 rounded-full px-2.5 py-1">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-100 rounded-full px-2.5 py-1">
                     <MapPin size={12} /> {ind.area[lang]}
                   </span>
                 </div>
@@ -174,8 +174,8 @@ const AURegionExplorer = ({ lang = 'en' }) => {
             </div>
           )}
 
-          <div className="mt-4 flex items-start gap-2 rounded-xl bg-indigo-50 px-3 py-2.5 text-xs text-indigo-900 leading-relaxed">
-            <Info size={15} className="flex-shrink-0 mt-0.5 text-indigo-500" />
+          <div className="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-700 leading-relaxed">
+            <Info size={15} className="flex-shrink-0 mt-0.5 text-slate-400" />
             <span>{sub === '417' ? t.note417 : t.note462}</span>
           </div>
         </motion.div>
