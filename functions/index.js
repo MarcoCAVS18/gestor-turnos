@@ -1732,6 +1732,20 @@ exports.cleanupDeletedUser = functions.auth.user().onDelete(async (user) => {
 const APP_URL = process.env.APP_URL || 'https://orary.app';
 
 /**
+ * The Firebase link opens Firebase's generic page. Orary has its own
+ * (/verify-email) that applies the same one-time code, so the email points
+ * there. Falls back to the Firebase link if it ever lacks the code.
+ */
+function toOraryVerifyLink(firebaseLink) {
+  try {
+    const code = new URL(firebaseLink).searchParams.get('oobCode');
+    return code ? `${APP_URL}/verify-email?oobCode=${encodeURIComponent(code)}` : firebaseLink;
+  } catch {
+    return firebaseLink;
+  }
+}
+
+/**
  * sendVerificationEmail
  * Called after user registration. Generates a Firebase email-verification
  * link and delivers it using the branded HTML template.
@@ -1754,9 +1768,10 @@ exports.sendVerificationEmail = functions.https.onCall(async (data, context) => 
       return { success: true, alreadyVerified: true };
     }
 
-    const link = await getAuth().generateEmailVerificationLink(user.email, {
+    const firebaseLink = await getAuth().generateEmailVerificationLink(user.email, {
       url: `${APP_URL}/dashboard`,
     });
+    const link = toOraryVerifyLink(firebaseLink);
 
     await emailService.sendVerificationEmail({
       email: user.email,

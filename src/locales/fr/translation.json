@@ -413,7 +413,25 @@
     "orWithEmail": "ou avec votre e-mail",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
-    "legal": "En utilisant Orary, vous acceptez notre <privacy>Politique de confidentialité</privacy> et nos <terms>Conditions d'utilisation</terms>"
+    "legal": "En utilisant Orary, vous acceptez notre <privacy>Politique de confidentialité</privacy> et nos <terms>Conditions d'utilisation</terms>",
+    "verifyEmail": {
+      "title": "Vérifiez votre e-mail",
+      "verifying": "Vérification de votre e-mail…",
+      "successTitle": "E-mail vérifié",
+      "successBody": "Votre compte est confirmé. Vous continuerez à recevoir vos rappels et résumés.",
+      "goToApp": "Aller sur Orary",
+      "goToLogin": "Se connecter",
+      "failedTitle": "Nous n'avons pas pu vérifier votre e-mail",
+      "errors": {
+        "expired": "Ce lien a expiré. Demandez-en un nouveau.",
+        "invalid": "Ce lien n'est pas valide ou a déjà été utilisé. Demandez-en un nouveau.",
+        "error": "Une erreur s'est produite. Réessayez dans un instant."
+      },
+      "resend": "Envoyer un nouveau lien",
+      "resending": "Envoi…",
+      "resent": "Nouveau lien envoyé. Vérifiez votre boîte de réception.",
+      "signInToResend": "Connectez-vous pour demander un nouveau lien depuis les Paramètres."
+    }
   },
   "landing": {
     "brandName": "Orary",
@@ -818,7 +836,15 @@
       "deletePhoto": "Supprimer la Photo de Profil",
       "currentProfile": "Photo de profil actuelle",
       "defaultLogo": "Logo par défaut",
-      "deletePhotoConfirm": "Êtes-vous sûr de vouloir supprimer votre photo de profil? Elle sera remplacée par le logo par défaut."
+      "deletePhotoConfirm": "Êtes-vous sûr de vouloir supprimer votre photo de profil? Elle sera remplacée par le logo par défaut.",
+      "verify": {
+        "notVerified": "E-mail non vérifié",
+        "cta": "Envoyer l'e-mail de vérification",
+        "sending": "Envoi…",
+        "sent": "Envoyé. Vérifiez votre boîte de réception (et les spams).",
+        "limited": "Trop de tentatives. Patientez quelques minutes.",
+        "error": "Envoi impossible. Réessayez."
+      }
     },
     "notifications": {
       "title": "Notifications",

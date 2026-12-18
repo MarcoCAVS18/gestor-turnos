@@ -30,6 +30,7 @@ const Login           = lazy(() => import('./pages/auth/Login'));
 const Register        = lazy(() => import('./pages/auth/Register'));
 const ForgotPassword  = lazy(() => import('./pages/auth/ForgotPassword'));
 const ResetPassword   = lazy(() => import('./pages/auth/ResetPassword'));
+const VerifyEmail     = lazy(() => import('./pages/auth/VerifyEmail'));
 
 const Australia88     = lazy(() => import('./pages/Australia88'));
 const FAQ             = lazy(() => import('./pages/FAQ'));
@@ -175,6 +176,7 @@ function App() {
         <Route path="/register" element={<Suspense fallback={<SplashLoader />}><Register /></Suspense>} />
         <Route path="/forgot-password" element={<Suspense fallback={<SplashLoader />}><ForgotPassword /></Suspense>} />
         <Route path="/reset-password" element={<Suspense fallback={<SplashLoader />}><ResetPassword /></Suspense>} />
+        <Route path="/verify-email" element={<Suspense fallback={<SplashLoader />}><VerifyEmail /></Suspense>} />
 
 
         {/* SPECIAL ROUTE for shared works - PUBLIC ACCESS */}

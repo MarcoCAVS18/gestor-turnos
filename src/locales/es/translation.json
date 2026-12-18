@@ -413,7 +413,25 @@
     "orWithEmail": "o con tu email",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
-    "legal": "Al usar Orary aceptas nuestra <privacy>Política de privacidad</privacy> y los <terms>Términos del servicio</terms>"
+    "legal": "Al usar Orary aceptas nuestra <privacy>Política de privacidad</privacy> y los <terms>Términos del servicio</terms>",
+    "verifyEmail": {
+      "title": "Verificá tu email",
+      "verifying": "Verificando tu email…",
+      "successTitle": "Email verificado",
+      "successBody": "Tu cuenta quedó confirmada. Vas a seguir recibiendo tus recordatorios y resúmenes.",
+      "goToApp": "Ir a Orary",
+      "goToLogin": "Iniciar sesión",
+      "failedTitle": "No pudimos verificar tu email",
+      "errors": {
+        "expired": "Este enlace expiró. Pedí uno nuevo.",
+        "invalid": "Este enlace no es válido o ya se usó. Pedí uno nuevo.",
+        "error": "Algo salió mal. Probá de nuevo en un momento."
+      },
+      "resend": "Enviar un enlace nuevo",
+      "resending": "Enviando…",
+      "resent": "Enlace nuevo enviado. Revisá tu bandeja.",
+      "signInToResend": "Iniciá sesión y podés pedir un enlace nuevo desde Ajustes."
+    }
   },
   "landing": {
     "brandName": "Orary",
@@ -818,7 +836,15 @@
       "deletePhoto": "Eliminar foto de perfil",
       "currentProfile": "Foto de perfil actual",
       "defaultLogo": "Logo por defecto",
-      "deletePhotoConfirm": "¿Estás seguro de que quieres eliminar tu foto de perfil? Será reemplazada por el logo por defecto."
+      "deletePhotoConfirm": "¿Estás seguro de que quieres eliminar tu foto de perfil? Será reemplazada por el logo por defecto.",
+      "verify": {
+        "notVerified": "Email sin verificar",
+        "cta": "Enviar email de verificación",
+        "sending": "Enviando…",
+        "sent": "Enviado. Revisá tu bandeja (y spam).",
+        "limited": "Demasiados intentos. Esperá unos minutos.",
+        "error": "No se pudo enviar. Probá de nuevo."
+      }
     },
     "notifications": {
       "title": "Notificaciones",

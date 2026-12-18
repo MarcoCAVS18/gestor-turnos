@@ -1,6 +1,7 @@
 // src/components/settings/ProfileSection/index.jsx
 // Profile card at the top of Settings: photo, name (edit in place, saves on
-// Enter or when leaving the field) and the account email.
+// Enter or when leaving the field) and the account email, with a resend
+// notice while it is unverified.
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +10,7 @@ import { useAuth } from '../../../contexts/AuthContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import Card from '../../ui/Card';
 import ProfilePhotoSection from '../ProfilePhotoSection';
+import EmailVerificationNotice from '../EmailVerificationNotice';
 import logger from '../../../utils/logger';
 
 const ProfileSection = () => {
@@ -70,6 +72,7 @@ const ProfileSection = () => {
                 </button>
               )}
               <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{currentUser?.email}</p>
+              <EmailVerificationNotice />
               {removePhoto.visible && (
                 <button
                   type="button"

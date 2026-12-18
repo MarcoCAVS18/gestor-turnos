@@ -42,6 +42,7 @@ export const useAuth = () => {
 // Context provider
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
+  const [, setUserRevision] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -235,6 +236,18 @@ export const AuthProvider = ({ children }) => {
       setError('Error sending verification email. Please try again.');
       throw error;
     }
+  };
+
+  // Re-read the signed-in user from Firebase (e.g. after the email was
+  // verified elsewhere). The User object is mutated in place, so a revision
+  // bump makes consumers re-render with the fresh fields.
+  const refreshUser = async () => {
+    if (!auth.currentUser) return null;
+    await auth.currentUser.reload();
+    await auth.currentUser.getIdToken(true);
+    setCurrentUser(auth.currentUser);
+    setUserRevision((n) => n + 1);
+    return auth.currentUser;
   };
 
   // Get user data
@@ -495,6 +508,7 @@ export const AuthProvider = ({ children }) => {
     logout,
     resetPassword,
     sendVerificationEmail,
+    refreshUser,
     getUserData,
     updateUserName,
     updateProfilePhoto,

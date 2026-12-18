@@ -783,7 +783,25 @@
     "orWithEmail": "or with email",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "legal": "By using Orary you agree to our <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms>"
+    "legal": "By using Orary you agree to our <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms>",
+    "verifyEmail": {
+      "title": "Verify your email",
+      "verifying": "Verifying your email…",
+      "successTitle": "Email verified",
+      "successBody": "Your account is confirmed. You will keep getting your reminders and summaries.",
+      "goToApp": "Go to Orary",
+      "goToLogin": "Log in",
+      "failedTitle": "We could not verify your email",
+      "errors": {
+        "expired": "This link has expired. Ask for a new one.",
+        "invalid": "This link is not valid or was already used. Ask for a new one.",
+        "error": "Something went wrong. Try again in a moment."
+      },
+      "resend": "Send a new link",
+      "resending": "Sending…",
+      "resent": "New link sent. Check your inbox.",
+      "signInToResend": "Log in and you can ask for a new link from Settings."
+    }
   },
   "landing": {
     "brandName": "Orary",
@@ -859,7 +877,15 @@
       "deletePhoto": "Delete Profile Photo",
       "currentProfile": "Current Profile Photo",
       "defaultLogo": "Default Logo",
-      "deletePhotoConfirm": "Are you sure you want to delete your profile photo? It will be replaced by the default logo."
+      "deletePhotoConfirm": "Are you sure you want to delete your profile photo? It will be replaced by the default logo.",
+      "verify": {
+        "notVerified": "Email not verified",
+        "cta": "Send verification email",
+        "sending": "Sending…",
+        "sent": "Sent. Check your inbox (and spam).",
+        "limited": "Too many tries. Wait a few minutes.",
+        "error": "Could not send it. Try again."
+      }
     },
     "notifications": {
       "title": "Notifications",
