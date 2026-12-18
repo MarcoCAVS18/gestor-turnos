@@ -18,15 +18,10 @@
 
 # misc
 .DS_Store
-.env
-.env.local
-.env.development
-.env.production
+.env*
+!.env.example
 functions/.env*
 !functions/.env.example
-.env.development.local
-.env.test.local
-.env.production.local
 
 npm-debug.log*
 yarn-debug.log*
@@ -42,7 +37,7 @@ firebase-debug.log*
 # Firebase
 service-account.json
 .firebase/
-..bfg-report/
+.bfg-report/
 
 # Firebase emulators (local test environment)
 *-debug.log
@@ -57,6 +52,10 @@ firebase-export-*/
 *.jks
 *.keystore
 android/app/google-services.json
+*.p12
+*.pem
+*.key
+*.mobileprovision
 ios/App/App/GoogleService-Info.plist
 
 # GSC CLI token (contains OAuth credentials)
@@ -65,3 +64,6 @@ scripts/.gsc-token.json
 # Internal strategy docs — do NOT push
 ORARY_AUDIT.md
 /docs/
+
+# DMARC reports
+DMARC/
