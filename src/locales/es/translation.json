@@ -2430,7 +2430,7 @@
       "actionError": "Algo salió mal. Intentá de nuevo."
     },
     "announce": {
-      "title": "Email a todos los usuarios",
+      "title": "Avisos por email",
       "note": "Se envía con Resend desde noreply@orary.app. Cada email tiene un botón para darse de baja y los usuarios pueden desactivarlo en Ajustes → Notificaciones.",
       "loadTemplate": "Cargar una plantilla…",
       "fallback": "Si dejás este idioma vacío, estos usuarios reciben la versión en inglés.",
@@ -2450,7 +2450,32 @@
       "confirmSend": "Enviar a {{count}}",
       "testSent": "{{count}} email(s) de prueba enviados a {{email}}.",
       "sent": "Enviado a {{sent}} de {{total}} usuarios. Fallidos: {{failed}}. Dados de baja (salteados): {{optedOut}}.",
-      "byLanguage": "Por idioma: EN {{en}} · ES {{es}} · FR {{fr}} · sin idioma {{unknown}} (recibe inglés)"
+      "byLanguage": "Por idioma: EN {{en}} · ES {{es}} · FR {{fr}} · sin idioma {{unknown}} (recibe inglés)",
+      "sendSegment": "Enviar a este segmento…",
+      "segment": {
+        "title": "A quién le llega",
+        "countries": "País",
+        "languages": "Idioma de la app",
+        "anyIfEmpty": "(sin elegir = cualquiera)",
+        "noFilters": "sin filtros",
+        "summary": "Segmento: {{audience}} · {{filters}}",
+        "audiences": {
+          "all": "Todos",
+          "noShift": "Nunca cargaron un turno",
+          "lapsed": "Dejaron de cargar",
+          "active": "Cargando ahora",
+          "visa": "Tracker de visa",
+          "new": "Nuevos (14 días)"
+        },
+        "hints": {
+          "all": "Todos los usuarios con email que no se dieron de baja.",
+          "noShift": "Se registraron pero nunca cargaron un turno. Ideal para empujarlos a crear su primer trabajo.",
+          "lapsed": "Cargaron turnos antes, pero ninguno en los últimos 30 días.",
+          "active": "Cargaron al menos un turno en los últimos 30 días.",
+          "visa": "Tienen un trabajo marcado como válido para los días de visa.",
+          "new": "Se registraron en los últimos 14 días."
+        }
+      }
     },
     "report": {
       "tabs": {

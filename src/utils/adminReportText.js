@@ -84,7 +84,8 @@ export const adminReportToMarkdown = (r) => {
     '',
     '## Announcement emails',
     r.announcements.length
-      ? table(['Date', 'Subject', 'Recipients', 'Sent', 'Failed', 'Opted out'], r.announcements.map((e) => [e.date, e.subject, e.recipients, e.sent, e.failed, e.optedOut]))
+      ? table(['Date', 'Subject', 'Audience', 'Recipients', 'Sent', 'Failed', 'Opted out'],
+        r.announcements.map((e) => [e.date, e.subject, [e.audience, ...(e.filters || [])].join(' '), e.recipients, e.sent, e.failed, e.optedOut]))
       : 'None sent.',
     '',
   ].join('\n');

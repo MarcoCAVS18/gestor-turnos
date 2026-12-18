@@ -330,7 +330,7 @@ const Admin = () => {
       {r && tab === 'comms' && (
         <div className="grid items-start gap-4 xl:grid-cols-2">
           <div className="space-y-4">
-            <AnnouncementComposer />
+            <AnnouncementComposer countryOptions={r.users.byCountry.map((c) => c.key)} />
             <AdminPanel title={t('admin.report.emails.title')}>
               <AnnouncementLog items={r.announcements} />
             </AdminPanel>

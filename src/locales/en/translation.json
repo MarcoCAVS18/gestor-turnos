@@ -2430,7 +2430,7 @@
       "actionError": "Something went wrong. Please try again."
     },
     "announce": {
-      "title": "Email all users",
+      "title": "Announcement emails",
       "note": "Sent with Resend from noreply@orary.app. Every email has an unsubscribe button and users can turn it off in Settings → Notifications.",
       "loadTemplate": "Load a template…",
       "fallback": "Leave this language empty to send the English version to these users.",
@@ -2450,7 +2450,32 @@
       "confirmSend": "Send to {{count}}",
       "testSent": "{{count}} test email(s) sent to {{email}}.",
       "sent": "Sent to {{sent}} of {{total}} users. Failed: {{failed}}. Unsubscribed and skipped: {{optedOut}}.",
-      "byLanguage": "By language: EN {{en}} · ES {{es}} · FR {{fr}} · not set {{unknown}} (gets English)"
+      "byLanguage": "By language: EN {{en}} · ES {{es}} · FR {{fr}} · not set {{unknown}} (gets English)",
+      "sendSegment": "Send to this segment…",
+      "segment": {
+        "title": "Who gets it",
+        "countries": "Country",
+        "languages": "App language",
+        "anyIfEmpty": "(none selected = any)",
+        "noFilters": "no filters",
+        "summary": "Segment: {{audience}} · {{filters}}",
+        "audiences": {
+          "all": "Everyone",
+          "noShift": "Never logged a shift",
+          "lapsed": "Stopped logging",
+          "active": "Logging now",
+          "visa": "Visa tracker",
+          "new": "New (14 days)"
+        },
+        "hints": {
+          "all": "Every user with an email who hasn't unsubscribed.",
+          "noShift": "Signed up but never logged a shift. Good for a nudge to create their first job.",
+          "lapsed": "Logged shifts before, none in the last 30 days.",
+          "active": "Logged at least one shift in the last 30 days.",
+          "visa": "Has a job marked as eligible for the visa days.",
+          "new": "Signed up in the last 14 days."
+        }
+      }
     },
     "report": {
       "tabs": {

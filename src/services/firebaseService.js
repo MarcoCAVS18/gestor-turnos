@@ -837,9 +837,10 @@ export const setUserPremiumStatus = async (targetUserId, grant) => {
 
 // Product announcement email (adminSendAnnouncement Cloud Function, Resend).
 // mode: 'test' (to the admin only) | 'count' (recipients, nothing sent) | 'send'.
-export const sendAdminAnnouncement = async (mode, content) => {
+// segment: { audience, countries, languages } (see functions/announcementSegments.js).
+export const sendAdminAnnouncement = async (mode, content, segment) => {
   const fn = httpsCallable(functions, 'adminSendAnnouncement');
-  const result = await fn({ mode, content });
+  const result = await fn({ mode, content, segment });
   return result.data;
 };
 

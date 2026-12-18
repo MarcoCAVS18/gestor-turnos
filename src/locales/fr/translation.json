@@ -2430,7 +2430,7 @@
       "actionError": "Une erreur est survenue. Veuillez réessayer."
     },
     "announce": {
-      "title": "E-mail à tous les utilisateurs",
+      "title": "E-mails d'annonce",
       "note": "Envoyé avec Resend depuis noreply@orary.app. Chaque e-mail contient un bouton de désabonnement, et les utilisateurs peuvent le désactiver dans Paramètres → Notifications.",
       "loadTemplate": "Charger un modèle…",
       "fallback": "Laissez cette langue vide pour envoyer la version anglaise à ces utilisateurs.",
@@ -2450,7 +2450,32 @@
       "confirmSend": "Envoyer à {{count}}",
       "testSent": "{{count}} e-mail(s) de test envoyé(s) à {{email}}.",
       "sent": "Envoyé à {{sent}} utilisateurs sur {{total}}. Échecs : {{failed}}. Désabonnés ignorés : {{optedOut}}.",
-      "byLanguage": "Par langue : EN {{en}} · ES {{es}} · FR {{fr}} · non défini {{unknown}} (reçoit l’anglais)"
+      "byLanguage": "Par langue : EN {{en}} · ES {{es}} · FR {{fr}} · non défini {{unknown}} (reçoit l’anglais)",
+      "sendSegment": "Envoyer à ce segment…",
+      "segment": {
+        "title": "Destinataires",
+        "countries": "Pays",
+        "languages": "Langue de l'app",
+        "anyIfEmpty": "(aucun choisi = tous)",
+        "noFilters": "sans filtre",
+        "summary": "Segment : {{audience}} · {{filters}}",
+        "audiences": {
+          "all": "Tout le monde",
+          "noShift": "Aucun service saisi",
+          "lapsed": "Ont arrêté de saisir",
+          "active": "Saisissent en ce moment",
+          "visa": "Suivi du visa",
+          "new": "Nouveaux (14 jours)"
+        },
+        "hints": {
+          "all": "Tous les utilisateurs avec un e-mail qui ne se sont pas désinscrits.",
+          "noShift": "Inscrits mais n'ont jamais saisi de service. Idéal pour les pousser à créer leur premier emploi.",
+          "lapsed": "Ont saisi des services avant, aucun ces 30 derniers jours.",
+          "active": "Ont saisi au moins un service ces 30 derniers jours.",
+          "visa": "Ont un emploi marqué comme éligible aux jours de visa.",
+          "new": "Inscrits ces 14 derniers jours."
+        }
+      }
     },
     "report": {
       "tabs": {

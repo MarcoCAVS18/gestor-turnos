@@ -278,6 +278,8 @@ function buildAdminReport(data) {
     .map((a) => ({
       date: toMs(a.createdAt) ? isoDay(toMs(a.createdAt)) : null,
       subject: a.subject || '',
+      audience: a.segment?.audience || 'all',
+      filters: [...(a.segment?.countries || []), ...(a.segment?.languages || [])],
       recipients: a.recipients ?? null,
       sent: a.sent ?? null,
       failed: a.failed ?? null,

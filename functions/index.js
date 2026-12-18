@@ -12,6 +12,7 @@ const emailService = require('./emailService');
 const announcements = require('./announcements');
 const { buildAdminReport } = require('./adminReport');
 const { adminDenial } = require('./adminGuard');
+const segments = require('./announcementSegments');
 const {
   idOf,
   getExpiryMillis,
@@ -1022,11 +1023,13 @@ exports.adminModerateFeedback = functions.https.onCall(async (data, context) => 
 
 /**
  * adminSendAnnouncement
- * Product news email to every user from /admin, through Resend batches.
- * data: { mode: 'test' | 'count' | 'send', content: { en, es?, fr? } }
+ * Product news email from /admin, through Resend batches.
+ * data: { mode: 'test' | 'count' | 'send', content: { en, es?, fr? }, segment? }
+ *   segment → who gets it (announcementSegments.js): audience + optional
+ *             countries/languages; default everyone
  *   test  → one email per language to the admin's own address
- *   count → how many users would get it (no email sent)
- *   send  → everyone with an email who hasn't opted out
+ *   count → how many users the segment reaches, plus every audience's size
+ *   send  → everyone in the segment with an email who hasn't opted out
  *           (settings.emailAnnouncements === false), logged in `announcements`
  * Each user gets their language (settings.language), falling back to English.
  * Needs UNSUBSCRIBE_SECRET in functions/.env (signs the unsubscribe links).
@@ -1038,34 +1041,73 @@ const listUnsubscribeHeaders = (url) => ({
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function getAnnouncementRecipients() {
-  const [snapshot, authUsers] = await Promise.all([
+/** Firestore Timestamp | Date | ISO string → ms (or null). */
+const toMillis = (v) => {
+  if (!v) return null;
+  if (typeof v.toMillis === 'function') return v.toMillis();
+  const t = new Date(v).getTime();
+  return Number.isNaN(t) ? null : t;
+};
+
+async function getAnnouncementRecipients(segment) {
+  const [usersSnap, authUsers, shiftsSnap, worksSnap] = await Promise.all([
     db.collection('users')
-      .select('displayName', 'settings.language', 'settings.emailAnnouncements')
+      .select('displayName', 'createdAt', 'settings.language', 'settings.emailAnnouncements', 'settings.holidayCountry')
       .get(),
     listAllAuthUsers(),
+    db.collection('shifts').select('userId', 'createdAt').get(),
+    db.collection('works').select('userId', 'australia88Eligible').get(),
   ]);
   // The address comes from Firebase Auth, never from the user doc: the doc is
   // client-writable, so a user could point it at someone else's inbox.
-  const authEmail = new Map(authUsers.map((a) => [a.uid, a.email]));
-  const seen = new Set();
-  const recipients = [];
-  let optedOut = 0;
-  snapshot.forEach((d) => {
-    const u = d.data();
-    const email = String(authEmail.get(d.id) || '').trim().toLowerCase();
-    if (!email || !email.includes('@') || seen.has(email)) return;
-    if (u.settings?.emailAnnouncements === false) { optedOut += 1; return; }
-    seen.add(email);
-    recipients.push({ uid: d.id, email, displayName: u.displayName || '', language: u.settings?.language });
+  const authById = new Map(authUsers.map((a) => [a.uid, a]));
+  const shiftStats = new Map();
+  shiftsSnap.forEach((d) => {
+    const { userId, createdAt } = d.data();
+    if (!userId) return;
+    const st = shiftStats.get(userId) || { count: 0, last: null };
+    st.count += 1;
+    const ms = toMillis(createdAt);
+    if (ms !== null && (st.last === null || ms > st.last)) st.last = ms;
+    shiftStats.set(userId, st);
   });
+  const visaUsers = new Set();
+  worksSnap.forEach((d) => { const w = d.data(); if (w.userId && w.australia88Eligible) visaUsers.add(w.userId); });
+
+  const now = Date.now();
+  const seen = new Set();
+  const reachable = []; // { recipient, facts } for everyone with an address who didn't opt out
+  let optedOut = 0;
+  usersSnap.forEach((d) => {
+    const u = d.data();
+    const auth = authById.get(d.id);
+    const email = String(auth?.email || '').trim().toLowerCase();
+    if (!email || !email.includes('@') || seen.has(email)) return;
+    const facts = {
+      shiftCount: shiftStats.get(d.id)?.count || 0,
+      lastShiftAt: shiftStats.get(d.id)?.last ?? null,
+      signupAt: toMillis(u.createdAt) ?? toMillis(auth?.createdAt),
+      hasVisaJob: visaUsers.has(d.id),
+      country: u.settings?.holidayCountry || null,
+      language: u.settings?.language ? String(u.settings.language).slice(0, 2) : null,
+    };
+    if (u.settings?.emailAnnouncements === false) {
+      if (segments.matchesSegment(facts, segment, now)) optedOut += 1;
+      return;
+    }
+    seen.add(email);
+    reachable.push({ recipient: { uid: d.id, email, displayName: u.displayName || '', language: u.settings?.language }, facts });
+  });
+
+  const recipients = reachable.filter((r) => segments.matchesSegment(r.facts, segment, now)).map((r) => r.recipient);
   // Which version each recipient will get (no stored language = English).
   const byLanguage = { en: 0, es: 0, fr: 0, unknown: 0 };
   recipients.forEach((r) => {
     if (!r.language) byLanguage.unknown += 1;
     else byLanguage[announcements.pickLang(r.language)] += 1;
   });
-  return { recipients, optedOut, byLanguage };
+  const audiences = segments.audienceCounts(reachable.map((r) => r.facts), segment, now);
+  return { recipients, optedOut, byLanguage, audiences };
 }
 
 exports.adminSendAnnouncement = functions
@@ -1086,6 +1128,9 @@ exports.adminSendAnnouncement = functions
     const checked = announcements.validateContent(data?.content);
     if (!checked.ok) throw new functions.https.HttpsError('invalid-argument', checked.error);
     const { content } = checked;
+    const seg = segments.validateSegment(data?.segment);
+    if (!seg.ok) throw new functions.https.HttpsError('invalid-argument', seg.error);
+    const { segment } = seg;
 
     const [max, windowMs] = mode === 'send' ? [2, 60 * 60 * 1000] : [20, 10 * 60 * 1000];
     if (!(await checkRateLimit(adminUid, `adminSendAnnouncement_${mode}`, max, windowMs))) {
@@ -1120,8 +1165,8 @@ exports.adminSendAnnouncement = functions
       return { mode, sent: emails.length, to: email };
     }
 
-    const { recipients, optedOut, byLanguage } = await getAnnouncementRecipients();
-    if (mode === 'count') return { mode, recipients: recipients.length, optedOut, byLanguage };
+    const { recipients, optedOut, byLanguage, audiences } = await getAnnouncementRecipients(segment);
+    if (mode === 'count') return { mode, recipients: recipients.length, optedOut, byLanguage, audiences, segment };
 
     const logRef = db.collection('announcements').doc();
     const BATCH_SIZE = 100;
@@ -1148,6 +1193,7 @@ exports.adminSendAnnouncement = functions
       subject: content.en.subject,
       languages: Object.keys(content),
       ctaUrl: content.en.ctaUrl || null,
+      segment,
       recipients: recipients.length,
       sent,
       failed,
@@ -1156,7 +1202,7 @@ exports.adminSendAnnouncement = functions
     });
 
     console.log(`adminSendAnnouncement: admin ${adminUid} sent "${content.en.subject}" to ${sent}/${recipients.length} (${failed} failed)`);
-    await logAdminAction(context, 'announcement.send', logRef.id, { subject: content.en.subject, recipients: recipients.length, sent, failed });
+    await logAdminAction(context, 'announcement.send', logRef.id, { subject: content.en.subject, segment, recipients: recipients.length, sent, failed });
     return { mode, recipients: recipients.length, sent, failed, optedOut };
   });
 

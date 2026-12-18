@@ -1,8 +1,9 @@
 // src/components/admin/AnnouncementComposer/index.jsx
-// /admin: write a product announcement in en/es/fr and email it to every user
-// through the adminSendAnnouncement Cloud Function (Resend). Flow:
-//   1. write (or load a template)   2. send a test to yourself
-//   3. "Send to everyone" asks how many users will get it   4. confirm
+// /admin: write a product announcement in en/es/fr and email it to a segment
+// of users (or everyone) through the adminSendAnnouncement Cloud Function
+// (Resend). Flow:
+//   1. write (or load a template) and pick the segment   2. send a test to yourself
+//   3. "Send…" asks the server how many users the segment reaches   4. confirm
 // Each user gets their own language (settings.language); English is required
 // and empty es/fr fall back to it server-side.
 
@@ -12,6 +13,9 @@ import { Mail, Send, FlaskConical, FileText } from 'lucide-react';
 import logger from '../../../utils/logger';
 import { sendAdminAnnouncement } from '../../../services/firebaseService';
 import { ANNOUNCEMENT_TEMPLATES, EMPTY_ANNOUNCEMENT } from '../../../data/announcementTemplates';
+import AnnouncementSegmentPicker from '../AnnouncementSegmentPicker';
+
+const ALL_USERS = { audience: 'all', countries: [], languages: [] };
 
 const LANGS = ['en', 'es', 'fr'];
 const FIELDS = [
@@ -27,9 +31,11 @@ const inputClass =
 
 const btn = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors disabled:opacity-40';
 
-const AnnouncementComposer = () => {
+const AnnouncementComposer = ({ countryOptions = [] }) => {
   const { t } = useTranslation();
   const [content, setContent] = useState(EMPTY_ANNOUNCEMENT);
+  const [segment, setSegment] = useState(ALL_USERS);
+  const [audienceCounts, setAudienceCounts] = useState(null); // sizes from the last count
   const [lang, setLang] = useState('en');
   const [busy, setBusy] = useState(null); // 'test' | 'count' | 'send'
   const [pendingCount, setPendingCount] = useState(null); // set = waiting for confirmation
@@ -37,6 +43,14 @@ const AnnouncementComposer = () => {
 
   const setField = (key, value) => {
     setContent((prev) => ({ ...prev, [lang]: { ...prev[lang], [key]: value } }));
+    setPendingCount(null);
+  };
+
+  const changeSegment = (next) => {
+    // Same country/language filters → the audience sizes from the last count still hold.
+    const sameFilters = next.countries.join() === segment.countries.join() && next.languages.join() === segment.languages.join();
+    if (!sameFilters) setAudienceCounts(null);
+    setSegment(next);
     setPendingCount(null);
   };
 
@@ -51,11 +65,12 @@ const AnnouncementComposer = () => {
     setBusy(mode);
     setResult(null);
     try {
-      const data = await sendAdminAnnouncement(mode, content);
+      const data = await sendAdminAnnouncement(mode, content, segment);
       if (mode === 'test') {
         setResult({ ok: true, text: t('admin.announce.testSent', { count: data.sent, email: data.to }) });
       } else if (mode === 'count') {
         setPendingCount(data);
+        setAudienceCounts(data.audiences || null);
       } else {
         setPendingCount(null);
         setResult({
@@ -153,6 +168,8 @@ const AnnouncementComposer = () => {
         </div>
         <p className="text-[11px] text-gray-400 dark:text-gray-500">{t('admin.announce.formatHint')}</p>
 
+        <AnnouncementSegmentPicker value={segment} onChange={changeSegment} countryOptions={countryOptions} counts={audienceCounts} />
+
         {result && (
           <div
             className={`p-3 rounded-xl text-sm ${
@@ -169,6 +186,12 @@ const AnnouncementComposer = () => {
           <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 flex flex-col sm:flex-row sm:items-center gap-3">
             <p className="flex-1 text-sm text-amber-800 dark:text-amber-200">
               {t('admin.announce.confirm', { count: pendingCount.recipients, optedOut: pendingCount.optedOut })}
+              <span className="block mt-1 text-xs font-semibold">
+                {t('admin.announce.segment.summary', {
+                  audience: t(`admin.announce.segment.audiences.${segment.audience}`),
+                  filters: [...segment.countries, ...segment.languages].join(', ') || t('admin.announce.segment.noFilters'),
+                })}
+              </span>
               {pendingCount.byLanguage && (
                 <span className="block mt-1 text-xs opacity-80">
                   {t('admin.announce.byLanguage', pendingCount.byLanguage)}
@@ -213,7 +236,9 @@ const AnnouncementComposer = () => {
               className={`${btn} bg-pink-600 text-white hover:bg-pink-700`}
             >
               <Send size={13} />
-              {t('admin.announce.sendAll')}
+              {segment.audience === 'all' && !segment.countries.length && !segment.languages.length
+                ? t('admin.announce.sendAll')
+                : t('admin.announce.sendSegment')}
             </button>
           </div>
         )}
