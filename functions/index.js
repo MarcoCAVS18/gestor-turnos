@@ -466,8 +466,7 @@ exports.createSubscription = functions.https.onRequest((req, res) => {
         await lockRef.delete();
       }
     } catch (error) {
-      // Ensure lock is released on error
-      try { await db.collection('subscription_locks').doc(userId).delete(); } catch {}
+      // The lock is released by the inner finally (only once it was taken).
       console.error('Error creating subscription:', error);
       res.status(500).json({
         error: error.message || 'Failed to create subscription',
