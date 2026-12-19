@@ -49,10 +49,13 @@ const functions = getFunctions(app, 'us-central1');
 // the `dev` npm script). Web only — native devices can't reach the host's
 // localhost. See firebase.json "emulators" and `npm run dev` / `npm run seed`.
 if (process.env.REACT_APP_USE_EMULATOR === 'true' && !Capacitor.isNativePlatform()) {
-  connectFirestoreEmulator(db, '127.0.0.1', 8080);
-  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
-  connectStorageEmulator(storage, '127.0.0.1', 9199);
-  connectFunctionsEmulator(functions, '127.0.0.1', 5001);
+  // Ports default to firebase.json; overridable to run a second, isolated
+  // emulator set (e.g. for screenshots) without touching the usual one.
+  const port = (name, fallback) => Number(process.env[`REACT_APP_EMULATOR_${name}_PORT`]) || fallback;
+  connectFirestoreEmulator(db, '127.0.0.1', port('FIRESTORE', 8080));
+  connectAuthEmulator(auth, `http://127.0.0.1:${port('AUTH', 9099)}`, { disableWarnings: true });
+  connectStorageEmulator(storage, '127.0.0.1', port('STORAGE', 9199));
+  connectFunctionsEmulator(functions, '127.0.0.1', port('FUNCTIONS', 5001));
   // eslint-disable-next-line no-console
   console.info('%c[firebase] Using local emulators (Auth · Firestore · Storage · Functions)', 'color:#6366F1;font-weight:bold');
 }
