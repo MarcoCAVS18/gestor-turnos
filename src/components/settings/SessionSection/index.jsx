@@ -12,6 +12,7 @@ import { isBiometricAvailable } from '../../../services/biometricService';
 import SettingsRow from '../SettingsRow';
 import PremiumModal from '../../modals/premium/PremiumModal';
 import logger from '../../../utils/logger';
+import DataExportSection from '../DataExportSection';
 
 const SessionSection = () => {
   const { t } = useTranslation();
@@ -45,6 +46,7 @@ const SessionSection = () => {
         title={isPremium ? t('settings.session.managePremium') : t('settings.session.upgradePremium')}
         onClick={() => (isPremium ? navigate('/premium') : setIsPremiumModalOpen(true))}
       />
+      <DataExportSection />
       <SettingsRow icon={FileText} title={t('settings.session.terms')} onClick={fromSettings('/terms')} />
       <SettingsRow icon={Shield} title={t('settings.session.privacy')} onClick={fromSettings('/privacy')} />
       <SettingsRow icon={LogOut} title={t('settings.session.logout')} onClick={handleLogout} />

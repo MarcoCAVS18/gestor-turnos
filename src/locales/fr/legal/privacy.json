@@ -287,7 +287,7 @@
             "<strong>Consulter ou modifier vos données :</strong> depuis les Paramètres.",
             "<strong>Effacer vos données :</strong> utilisez « Tout effacer » pour supprimer tous vos emplois et services tout en conservant votre compte.",
             "<strong>Supprimer le compte :</strong> utilisez « Supprimer le compte » pour supprimer définitivement votre compte et toutes vos données.",
-            "<strong>Exporter vos données :</strong> exportez votre historique de services et de gains en PDF ou Excel depuis l’application (Premium). Une copie complète de vos données dans un format lisible par machine est gratuite sur simple demande par e-mail, quel que soit votre abonnement.",
+            "<strong>Exporter vos données :</strong> téléchargez gratuitement toutes vos données (JSON) ou vos services (CSV) depuis Paramètres → Compte → Télécharger mes données. Les rapports PDF et Excel avec totaux et graphiques font partie d’Orary Premium.",
             "<strong>Révoquer l’autorisation de localisation :</strong> refusez ou révoquez l’accès à la localisation dans les paramètres de votre navigateur à tout moment."
           ]
         },

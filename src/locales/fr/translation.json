@@ -1017,6 +1017,25 @@
       "visaYear": "Année de visa",
       "subclassHint": "Quels emplois comptent pour vos jours",
       "ruleHint": "Jours nécessaires pour le 2e visa"
+    },
+    "dataExport": {
+      "title": "Télécharger mes données",
+      "description": "Tout ce que vous avez dans Orary, gratuitement",
+      "intro": "Vos données vous appartiennent. Téléchargez-en une copie quand vous voulez, quel que soit votre abonnement.",
+      "json": {
+        "title": "Toutes mes données (JSON)",
+        "description": "Compte, paramètres, emplois, services, fiches de paie, sessions du Mode Live et votre avis. Lisible par machine, pour une sauvegarde ou pour passer à une autre application.",
+        "button": "Télécharger le JSON"
+      },
+      "csv": {
+        "title": "Mes services (CSV)",
+        "description": "Chaque service avec son emploi, prêt à ouvrir dans Excel, Google Sheets ou Numbers.",
+        "button": "Télécharger le CSV"
+      },
+      "preparing": "Préparation…",
+      "done": "C’est fait. Vérifiez vos téléchargements.",
+      "error": "Le téléchargement a échoué. Réessayez.",
+      "note": "Les rapports PDF et Excel avec totaux et graphiques restent sur le tableau de bord, dans « Exporter le rapport » (Premium)."
     }
   },
   "shifts": {

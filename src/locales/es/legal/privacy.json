@@ -287,7 +287,7 @@
             "<strong>Ver o editar datos:</strong> accede a tus datos y modifícalos desde Ajustes.",
             "<strong>Borrar datos:</strong> usa \"Borrarlo todo\" para eliminar todos tus trabajos y turnos sin perder tu cuenta.",
             "<strong>Eliminar la cuenta:</strong> usa \"Eliminar cuenta\" para borrar de forma permanente tu cuenta y todos sus datos.",
-            "<strong>Exportar datos:</strong> exporta tu historial de turnos y ganancias a PDF o Excel desde la app (Premium). Una copia completa de tus datos en formato legible por máquina es gratis si la pides por email, tengas el plan que tengas.",
+            "<strong>Exportar datos:</strong> descarga gratis todos tus datos (JSON) o tus turnos (CSV) desde Ajustes → Cuenta → Descargar mis datos. Los reportes PDF y Excel con totales y gráficos son parte de Orary Premium.",
             "<strong>Revocar el permiso de ubicación:</strong> niega o revoca el acceso a la ubicación desde los ajustes de tu navegador en cualquier momento."
           ]
         },

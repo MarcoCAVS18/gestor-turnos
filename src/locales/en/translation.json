@@ -1058,6 +1058,25 @@
       "visaYear": "Visa year",
       "subclassHint": "Which jobs count for your days",
       "ruleHint": "Days needed for the 2nd visa"
+    },
+    "dataExport": {
+      "title": "Download my data",
+      "description": "Everything you have in Orary, free",
+      "intro": "Your data is yours. Download a copy whenever you want, on any plan.",
+      "json": {
+        "title": "All my data (JSON)",
+        "description": "Account, settings, jobs, shifts, payslips, Live Mode sessions and your review. Machine-readable, for a backup or to move to another app.",
+        "button": "Download JSON"
+      },
+      "csv": {
+        "title": "My shifts (CSV)",
+        "description": "Every shift with its job, ready to open in Excel, Google Sheets or Numbers.",
+        "button": "Download CSV"
+      },
+      "preparing": "Preparing…",
+      "done": "Done. Check your downloads.",
+      "error": "The download failed. Try again.",
+      "note": "PDF and Excel reports with totals and charts are still on the Dashboard, in “Export Report” (Premium)."
     }
   },
   "shifts": {

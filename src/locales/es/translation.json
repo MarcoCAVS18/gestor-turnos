@@ -1017,6 +1017,25 @@
       "visaYear": "Año de visa",
       "subclassHint": "Qué trabajos cuentan para tus días",
       "ruleHint": "Días necesarios para la 2.ª visa"
+    },
+    "dataExport": {
+      "title": "Descargar mis datos",
+      "description": "Todo lo que tenés en Orary, gratis",
+      "intro": "Tus datos son tuyos. Descargá una copia cuando quieras, con cualquier plan.",
+      "json": {
+        "title": "Todos mis datos (JSON)",
+        "description": "Cuenta, ajustes, trabajos, turnos, payslips, sesiones de Modo Live y tu reseña. Legible por máquina, para respaldo o para pasarlo a otra app.",
+        "button": "Descargar JSON"
+      },
+      "csv": {
+        "title": "Mis turnos (CSV)",
+        "description": "Cada turno con su trabajo, listo para abrir en Excel, Google Sheets o Numbers.",
+        "button": "Descargar CSV"
+      },
+      "preparing": "Preparando…",
+      "done": "Listo. Revisá tus descargas.",
+      "error": "No se pudo descargar. Probá de nuevo.",
+      "note": "Los reportes PDF y Excel con totales y gráficos siguen en el Dashboard, en “Exportar reporte” (Premium)."
     }
   },
   "shifts": {

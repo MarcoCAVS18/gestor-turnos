@@ -287,7 +287,7 @@
             "<strong>View/Edit Data:</strong> Access and modify your data through Settings.",
             "<strong>Clear Data:</strong> Use \"Clear Everything\" to erase all work and shift data while keeping your account.",
             "<strong>Delete Account:</strong> Use \"Delete Account\" to permanently remove your account and all data.",
-            "<strong>Export Data:</strong> Export your shift and earnings history to PDF or Excel from the app (Premium). A full copy of your data in a machine-readable format is free on request by email, whatever your plan.",
+            "<strong>Export Data:</strong> Download all your data (JSON) or your shifts (CSV) for free from Settings → Account → Download my data. PDF and Excel reports with totals and charts are part of Orary Premium.",
             "<strong>Revoke Location Permission:</strong> Deny or revoke location access in your browser settings at any time."
           ]
         },
