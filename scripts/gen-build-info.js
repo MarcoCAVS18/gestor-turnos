@@ -11,7 +11,6 @@
 // scripts in package.json). Safe to commit the generated file; it is rewritten
 // on every build.
 
-const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -25,21 +24,7 @@ const LEGAL_FILES = {
 };
 
 // ISO date (YYYY-MM-DD); the legal pages format it in the reader's language
-const formatDate = (date) => date.toISOString().slice(0, 10);
-
-function lastCommitDate(files) {
-  try {
-    const paths = files.map((f) => `"${f}"`).join(' ');
-    const iso = execSync(`git log -1 --format=%cI -- ${paths}`, {
-      cwd: ROOT,
-      encoding: 'utf8',
-    }).trim();
-    return iso ? formatDate(new Date(iso)) : formatDate(new Date());
-  } catch {
-    // No git history available (shallow clone, etc.) — fall back to today.
-    return formatDate(new Date());
-  }
-}
+const { lastCommitDate } = require('./git-dates');
 
 const legalDates = {};
 for (const [key, files] of Object.entries(LEGAL_FILES)) {
