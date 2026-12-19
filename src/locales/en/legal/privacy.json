@@ -3,8 +3,21 @@
   "seoDescription": "Read Orary's Privacy Policy. Learn how we collect, use, store, and protect your data in our shift management and earnings tracking application.",
   "badge": "Legal · Privacy",
   "title": "Privacy Policy",
-  "intro": "At <strong>Orary</strong>, we take your privacy seriously. This Privacy Policy explains how we collect, use, store, and protect your information when you use our shift management application. By using Orary, you consent to the data practices described in this policy.",
+  "intro": "At <strong>Orary</strong>, we take your privacy seriously. This Privacy Policy explains how we collect, use, store, and protect your information when you use our shift management application. It also explains the legal basis for each use and the rights you have over your data.",
   "sections": [
+    {
+      "title": "Who is responsible for your data",
+      "blocks": [
+        "Orary is run by <strong>Marco Piermatei</strong>, an individual based in Strömstad, Sweden. He is the data controller for the personal data described in this policy, under the EU General Data Protection Regulation (GDPR).",
+        {
+          "ul": [
+            "<strong>Contact:</strong> [[mailto:support@orary.app]]",
+            "<strong>Postal area:</strong> Strömstad, Sweden. A full postal address is available on request."
+          ]
+        },
+        "Orary does not have a data protection officer, as it is not required at its size. Write to the address above for anything about your data."
+      ]
+    },
     {
       "callout": "collect",
       "title": "1. Information We Collect",
@@ -17,7 +30,8 @@
           "ul": [
             "<strong>Authentication Data:</strong> Email address, display name, and profile photo (when using Google Sign-In or email registration).",
             "<strong>Account Preferences:</strong> Language settings, theme preferences, notification settings, and other customization options.",
-            "<strong>Profile Information:</strong> Any additional information you choose to provide in your profile."
+            "<strong>Profile Information:</strong> Any additional information you choose to provide in your profile.",
+            "<strong>Messages and reviews:</strong> What you write to us through Support or in a review, together with your email address, so we can reply."
           ]
         },
         {
@@ -137,19 +151,21 @@
       ]
     },
     {
-      "title": "3. How We Use Your Information",
+      "title": "3. How We Use Your Information and Why We Are Allowed To",
       "blocks": [
-        "We use the data we collect to:",
+        "Under the GDPR every use of personal data needs a legal basis. These are ours:",
         {
           "ul": [
-            "<strong>Provide Core Services:</strong> Enable shift tracking, earnings calculations, statistics visualization, and data synchronization.",
-            "<strong>Sync Across Devices:</strong> Keep your data synchronized securely across all your devices.",
-            "<strong>Process Payments:</strong> Manage Premium subscriptions and billing through Stripe.",
-            "<strong>Improve the Application:</strong> Analyze usage patterns to fix bugs, optimize performance, and develop new features.",
-            "<strong>Communicate with You:</strong> Send important updates about your account, security alerts, and service changes.",
-            "<strong>Provide Support:</strong> Respond to your questions and resolve technical issues."
+            "<strong>Providing Orary (performance of a contract):</strong> Your account, shift tracking, earnings and visa calculations, statistics, syncing across devices, payslip reading, calendar feed and Premium subscriptions.",
+            "<strong>Account and service emails (performance of a contract):</strong> Email verification, password reset, security alerts and replies to your support requests.",
+            "<strong>Security and abuse prevention (legitimate interest):</strong> Rate limits, App Check (Google reCAPTCHA) to block automated abuse, and error logs to fix bugs.",
+            "<strong>Product announcements by email (legitimate interest, with opt-out):</strong> Occasional emails about new features or changes that affect you, such as visa rules. Every email has an unsubscribe link and you can also turn them off in Settings.",
+            "<strong>Analytics (consent):</strong> Google Analytics, only if you accept analytics cookies. You can withdraw consent at any time.",
+            "<strong>Location (consent):</strong> Only when you allow it in your browser or device, to detect your country.",
+            "<strong>Billing records (legal obligation):</strong> Records of payments kept as long as tax and accounting law requires."
           ]
-        }
+        },
+        "Orary does not make decisions about you based solely on automated processing that have legal or similarly significant effects. Visa day counts and earnings are estimates for your own use."
       ]
     },
     {
@@ -197,6 +213,9 @@
             "<strong>Firebase (Google):</strong> Authentication, database storage, and hosting.",
             "<strong>Stripe:</strong> Payment processing for Premium subscriptions.",
             "<strong>BigDataCloud:</strong> Anonymous reverse geocoding for country detection from device location (no API key, no personal data transmitted).",
+            "<strong>Resend:</strong> Sending account emails and announcements (your email address and name).",
+            "<strong>Google reCAPTCHA / App Check:</strong> Checking that requests come from the real Orary app and not from bots.",
+            "<strong>Frankfurter:</strong> Currency exchange rates. No personal data is sent.",
             "<strong>Google Analytics:</strong> Aggregate usage statistics, only if you accept analytics cookies."
           ]
         },
@@ -242,7 +261,7 @@
     {
       "callout": "rights",
       "title": "7. Your Privacy Rights",
-      "lead": "You have full control over your personal data. Here are your rights under GDPR, CCPA, the Australian Privacy Act and other privacy regulations.",
+      "lead": "You have full control over your personal data. Here are your rights under the GDPR, the Australian Privacy Act and other privacy laws.",
       "blocks": [
         {
           "h3": "7.1 Your Rights Include"
@@ -255,7 +274,8 @@
             "<strong>Right to Data Portability:</strong> Export your data in a machine-readable format.",
             "<strong>Right to Restrict Processing:</strong> Limit how we use your data.",
             "<strong>Right to Object:</strong> Object to certain types of data processing.",
-            "<strong>Right to Withdraw Consent:</strong> Withdraw consent for optional data processing at any time."
+            "<strong>Right to Withdraw Consent:</strong> Withdraw consent for optional data processing at any time.",
+            "<strong>Right to Complain:</strong> Lodge a complaint with a data protection authority. In Sweden that is the Swedish Authority for Privacy Protection, IMY ([[https://www.imy.se|imy.se]]). If you live elsewhere in the EU or EEA you can also contact your local authority."
           ]
         },
         {
@@ -267,11 +287,11 @@
             "<strong>View/Edit Data:</strong> Access and modify your data through Settings.",
             "<strong>Clear Data:</strong> Use \"Clear Everything\" to erase all work and shift data while keeping your account.",
             "<strong>Delete Account:</strong> Use \"Delete Account\" to permanently remove your account and all data.",
-            "<strong>Export Data:</strong> Export your complete shift and earnings history to PDF or Excel directly from the app (available with Orary Premium).",
+            "<strong>Export Data:</strong> Export your shift and earnings history to PDF or Excel from the app (Premium). A full copy of your data in a machine-readable format is free on request by email, whatever your plan.",
             "<strong>Revoke Location Permission:</strong> Deny or revoke location access in your browser settings at any time."
           ]
         },
-        "You can also contact us at [[mailto:privacy@orary.app]] for any privacy-related requests."
+        "You can also contact us at [[mailto:support@orary.app]] for any privacy request. We reply within one month and do not charge for it."
       ]
     },
     {
@@ -296,7 +316,8 @@
     {
       "title": "10. International Data Transfers",
       "blocks": [
-        "Your information may be transferred to and processed in countries other than your own. These countries may have different data protection laws. When we transfer your information, we ensure appropriate safeguards are in place to protect your data, including standard contractual clauses approved by relevant authorities."
+        "Orary's service providers (Google Firebase, Stripe, Resend and Google Analytics) may process your data outside the EU or EEA, mainly in the United States.",
+        "These transfers rely on the EU-US Data Privacy Framework where the provider is certified, and on the European Commission's Standard Contractual Clauses otherwise. You can ask us for more information about these safeguards."
       ]
     },
     {
@@ -308,15 +329,14 @@
     {
       "title": "12. Contact Us",
       "blocks": [
-        "If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:",
+        "If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, contact the data controller, Marco Piermatei (Strömstad, Sweden):",
         {
           "ul": [
-            "<strong>Email:</strong> [[mailto:privacy@orary.app]]",
-            "<strong>Support:</strong> [[mailto:support@orary.app]]"
+            "<strong>Email:</strong> [[mailto:support@orary.app]]"
           ]
         },
         {
-          "small": "We aim to respond to all privacy inquiries within 30 days."
+          "small": "We reply to privacy requests within one month, as the GDPR requires."
         }
       ]
     }

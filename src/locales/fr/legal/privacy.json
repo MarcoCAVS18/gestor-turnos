@@ -3,8 +3,21 @@
   "seoDescription": "Lisez la Politique de confidentialité d’Orary. Découvrez comment nous collectons, utilisons, stockons et protégeons vos données dans notre application de gestion des services et de suivi des revenus.",
   "badge": "Légal · Confidentialité",
   "title": "Politique de confidentialité",
-  "intro": "Chez <strong>Orary</strong>, nous prenons votre vie privée au sérieux. Cette Politique de confidentialité explique comment nous collectons, utilisons, stockons et protégeons vos informations lorsque vous utilisez notre application de gestion des services. En utilisant Orary, vous acceptez les pratiques décrites dans cette politique.",
+  "intro": "Chez <strong>Orary</strong>, nous prenons votre vie privée au sérieux. Cette Politique de confidentialité explique comment nous collectons, utilisons, stockons et protégeons vos informations lorsque vous utilisez notre application de gestion des services. Elle précise aussi la base légale de chaque utilisation et les droits dont vous disposez sur vos données.",
   "sections": [
+    {
+      "title": "Responsable de vos données",
+      "blocks": [
+        "Orary est exploité par <strong>Marco Piermatei</strong>, personne physique établie à Strömstad, en Suède. Il est le responsable du traitement des données personnelles décrites dans cette politique, au sens du Règlement général sur la protection des données (RGPD).",
+        {
+          "ul": [
+            "<strong>Contact :</strong> [[mailto:support@orary.app]]",
+            "<strong>Localisation :</strong> Strömstad, Suède. L’adresse postale complète est disponible sur demande."
+          ]
+        },
+        "Orary n’a pas de délégué à la protection des données, ce n’est pas obligatoire à sa taille. Pour toute question sur vos données, écrivez à l’adresse ci-dessus."
+      ]
+    },
     {
       "callout": "collect",
       "title": "1. Informations que nous collectons",
@@ -17,7 +30,8 @@
           "ul": [
             "<strong>Données d’authentification :</strong> adresse e-mail, nom affiché et photo de profil (connexion avec Google ou inscription par e-mail).",
             "<strong>Préférences du compte :</strong> langue, thème, notifications et autres options de personnalisation.",
-            "<strong>Informations du profil :</strong> toute information supplémentaire que vous choisissez d’ajouter à votre profil."
+            "<strong>Informations du profil :</strong> toute information supplémentaire que vous choisissez d’ajouter à votre profil.",
+            "<strong>Messages et avis :</strong> ce que vous nous écrivez via le Support ou dans un avis, avec votre adresse e-mail, pour pouvoir vous répondre."
           ]
         },
         {
@@ -137,19 +151,21 @@
       ]
     },
     {
-      "title": "3. Comment nous utilisons vos informations",
+      "title": "3. Comment nous utilisons vos informations et sur quelle base légale",
       "blocks": [
-        "Nous utilisons les données collectées pour :",
+        "Selon le RGPD, chaque utilisation de données personnelles nécessite une base légale. Voici les nôtres :",
         {
           "ul": [
-            "<strong>Fournir le service :</strong> suivi des services, calcul des revenus, statistiques et synchronisation des données.",
-            "<strong>Synchroniser vos appareils :</strong> garder vos données synchronisées de manière sécurisée sur tous vos appareils.",
-            "<strong>Traiter les paiements :</strong> gérer les abonnements Premium et la facturation via Stripe.",
-            "<strong>Améliorer l’application :</strong> analyser l’utilisation pour corriger des bugs, améliorer les performances et développer de nouvelles fonctions.",
-            "<strong>Communiquer avec vous :</strong> vous envoyer des informations importantes sur votre compte, des alertes de sécurité et les changements du service.",
-            "<strong>Vous assister :</strong> répondre à vos questions et résoudre les problèmes techniques."
+            "<strong>Fournir Orary (exécution d’un contrat) :</strong> Votre compte, le suivi des services, le calcul des gains et des jours de visa, les statistiques, la synchronisation entre appareils, la lecture des fiches de paie, le flux de calendrier et les abonnements Premium.",
+            "<strong>E-mails de compte et de service (exécution d’un contrat) :</strong> Vérification de l’e-mail, réinitialisation du mot de passe, alertes de sécurité et réponses à vos demandes d’assistance.",
+            "<strong>Sécurité et prévention des abus (intérêt légitime) :</strong> Limites d’utilisation, App Check (Google reCAPTCHA) pour bloquer les abus automatisés et journaux d’erreurs pour corriger les bugs.",
+            "<strong>Annonces produit par e-mail (intérêt légitime, avec désinscription) :</strong> E-mails occasionnels sur les nouvelles fonctionnalités ou les changements qui vous concernent, comme les règles de visa. Chaque e-mail contient un lien de désinscription et vous pouvez aussi les désactiver dans les Paramètres.",
+            "<strong>Analyse d’audience (consentement) :</strong> Google Analytics, uniquement si vous acceptez les cookies d’analyse. Vous pouvez retirer votre consentement à tout moment.",
+            "<strong>Localisation (consentement) :</strong> Uniquement si vous l’autorisez dans votre navigateur ou appareil, pour détecter votre pays.",
+            "<strong>Données de facturation (obligation légale) :</strong> Historique des paiements conservé aussi longtemps que l’exige la loi fiscale et comptable."
           ]
-        }
+        },
+        "Orary ne prend aucune décision vous concernant fondée exclusivement sur un traitement automatisé produisant des effets juridiques ou similaires. Le décompte des jours de visa et les gains sont des estimations pour votre usage personnel."
       ]
     },
     {
@@ -197,6 +213,9 @@
             "<strong>Firebase (Google) :</strong> authentification, base de données et hébergement.",
             "<strong>Stripe :</strong> traitement des paiements des abonnements Premium.",
             "<strong>BigDataCloud :</strong> géocodage inverse anonyme pour détecter votre pays à partir de la localisation de l’appareil (sans clé d’API ni données personnelles).",
+            "<strong>Resend :</strong> envoi des e-mails de compte et des annonces (votre adresse e-mail et votre nom).",
+            "<strong>Google reCAPTCHA / App Check :</strong> vérifier que les requêtes proviennent de la vraie application Orary et non de robots.",
+            "<strong>Frankfurter :</strong> taux de change. Aucune donnée personnelle n’est envoyée.",
             "<strong>Google Analytics :</strong> statistiques d’utilisation agrégées, uniquement si vous acceptez les cookies d’analyse."
           ]
         },
@@ -242,7 +261,7 @@
     {
       "callout": "rights",
       "title": "7. Vos droits en matière de vie privée",
-      "lead": "Vous gardez le contrôle total de vos données personnelles. Voici vos droits au titre du RGPD, du CCPA, du Privacy Act australien et d’autres réglementations.",
+      "lead": "Vous gardez le contrôle total de vos données personnelles. Voici vos droits selon le RGPD, la loi australienne sur la protection de la vie privée et d’autres lois.",
       "blocks": [
         {
           "h3": "7.1 Vos droits comprennent"
@@ -255,7 +274,8 @@
             "<strong>Droit à la portabilité :</strong> exporter vos données dans un format lisible par machine.",
             "<strong>Droit à la limitation du traitement :</strong> restreindre l’utilisation de vos données.",
             "<strong>Droit d’opposition :</strong> vous opposer à certains types de traitement.",
-            "<strong>Droit de retirer votre consentement :</strong> retirer à tout moment votre consentement aux traitements facultatifs."
+            "<strong>Droit de retirer votre consentement :</strong> retirer à tout moment votre consentement aux traitements facultatifs.",
+            "<strong>Droit de réclamation :</strong> introduire une réclamation auprès d’une autorité de protection des données. En Suède, il s’agit de l’Autorité suédoise de protection de la vie privée, IMY ([[https://www.imy.se|imy.se]]). Si vous résidez ailleurs dans l’UE ou l’EEE, vous pouvez aussi saisir l’autorité de votre pays (en France, la CNIL)."
           ]
         },
         {
@@ -267,11 +287,11 @@
             "<strong>Consulter ou modifier vos données :</strong> depuis les Paramètres.",
             "<strong>Effacer vos données :</strong> utilisez « Tout effacer » pour supprimer tous vos emplois et services tout en conservant votre compte.",
             "<strong>Supprimer le compte :</strong> utilisez « Supprimer le compte » pour supprimer définitivement votre compte et toutes vos données.",
-            "<strong>Exporter vos données :</strong> exportez tout votre historique de services et de revenus en PDF ou Excel depuis l’application (disponible avec Orary Premium).",
+            "<strong>Exporter vos données :</strong> exportez votre historique de services et de gains en PDF ou Excel depuis l’application (Premium). Une copie complète de vos données dans un format lisible par machine est gratuite sur simple demande par e-mail, quel que soit votre abonnement.",
             "<strong>Révoquer l’autorisation de localisation :</strong> refusez ou révoquez l’accès à la localisation dans les paramètres de votre navigateur à tout moment."
           ]
         },
-        "Vous pouvez aussi nous écrire à [[mailto:privacy@orary.app]] pour toute demande liée à la vie privée."
+        "Vous pouvez aussi nous écrire à [[mailto:support@orary.app]] pour toute demande liée à la vie privée. Nous répondons sous un mois, gratuitement."
       ]
     },
     {
@@ -296,7 +316,8 @@
     {
       "title": "10. Transferts internationaux de données",
       "blocks": [
-        "Vos informations peuvent être transférées et traitées dans des pays autres que le vôtre, dont les lois sur la protection des données peuvent être différentes. Lorsque nous transférons vos informations, nous mettons en place des garanties appropriées pour les protéger, notamment des clauses contractuelles types approuvées par les autorités compétentes."
+        "Les prestataires d’Orary (Google Firebase, Stripe, Resend et Google Analytics) peuvent traiter vos données hors de l’UE ou de l’EEE, principalement aux États-Unis.",
+        "Ces transferts reposent sur le Cadre de protection des données UE-États-Unis lorsque le prestataire est certifié, et sinon sur les clauses contractuelles types de la Commission européenne. Vous pouvez nous demander plus d’informations sur ces garanties."
       ]
     },
     {
@@ -308,15 +329,14 @@
     {
       "title": "12. Nous contacter",
       "blocks": [
-        "Pour toute question, préoccupation ou demande concernant cette Politique de confidentialité ou nos pratiques en matière de données, contactez-nous :",
+        "Pour toute question, préoccupation ou demande concernant cette Politique de confidentialité ou nos pratiques, contactez le responsable du traitement, Marco Piermatei (Strömstad, Suède) :",
         {
           "ul": [
-            "<strong>E-mail :</strong> [[mailto:privacy@orary.app]]",
-            "<strong>Support :</strong> [[mailto:support@orary.app]]"
+            "<strong>E-mail :</strong> [[mailto:support@orary.app]]"
           ]
         },
         {
-          "small": "Nous nous efforçons de répondre à toutes les demandes liées à la vie privée sous 30 jours."
+          "small": "Nous répondons aux demandes liées à la vie privée sous un mois, comme l’exige le RGPD."
         }
       ]
     }
