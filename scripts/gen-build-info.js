@@ -2,7 +2,8 @@
 //
 // Generates src/generated/buildInfo.json — the single source of truth for
 // build-time metadata consumed by the app:
-//   - version:    read from package.json (bump there, propagates everywhere)
+//   - version:    major.minor from package.json + one patch per commit
+//                 (see scripts/app-version.js)
 //   - legalDates: last git commit date of each legal page, so the "Last updated"
 //                 label reflects when the legal content actually changed.
 //
@@ -15,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const pkg = require(path.join(ROOT, 'package.json'));
+const { appVersion } = require('./app-version');
 
 // The page component and its translated text, in every language
 const LEGAL_FILES = {
@@ -45,7 +46,7 @@ for (const [key, files] of Object.entries(LEGAL_FILES)) {
   legalDates[key] = lastCommitDate(files);
 }
 
-const buildInfo = { version: pkg.version, legalDates };
+const buildInfo = { version: appVersion().version, legalDates };
 
 const dest = path.join(ROOT, 'src', 'generated', 'buildInfo.json');
 fs.mkdirSync(path.dirname(dest), { recursive: true });
