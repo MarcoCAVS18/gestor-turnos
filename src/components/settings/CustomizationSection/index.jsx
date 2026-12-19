@@ -8,15 +8,7 @@ import { useApp } from '../../../contexts/AppContext';
 import { usePremium, PREMIUM_COLORS } from '../../../contexts/PremiumContext';
 import SettingsRow from '../SettingsRow';
 import SegmentedControl from '../../ui/SegmentedControl';
-
-const COLORS = [
-  { name: 'Pink', value: '#EC4899' },
-  { name: 'Indigo', value: '#6366F1' },
-  { name: 'Red', value: '#EF4444' },
-  { name: 'Green', value: '#10B981' },
-  { name: 'Purple', value: '#8B5CF6' },
-  { name: 'Blue', value: '#3B82F6' }
-];
+import { ACCENT_COLORS } from '../../../constants/colors';
 
 const LANGUAGES = [
   { value: 'en', label: 'English' },
@@ -85,7 +77,7 @@ const CustomizationSection = () => {
         )}
       >
         <div className="flex gap-2.5" role="radiogroup" aria-label={t('settings.rows.accentColor')}>
-          {COLORS.map((color) => {
+          {ACCENT_COLORS.map((color) => {
             const selected = primaryColor === color.value;
             return (
               <button

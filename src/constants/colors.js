@@ -13,6 +13,9 @@ export const PREDEFINED_COLORS = [
   { name: 'Lime', value: '#84CC16', category: 'success' }
 ];
 
+// The accent colours offered in Settings → Appearance (and shown on the landing)
+export const ACCENT_COLORS = PREDEFINED_COLORS.slice(0, 6);
+
 export const TURN_TYPE_COLORS = {
   'day': '#F59E0B',
   'afternoon': '#F97316',

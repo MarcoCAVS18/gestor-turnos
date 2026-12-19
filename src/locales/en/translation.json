@@ -821,7 +821,162 @@
     "legalAgreement": "By using Orary you agree to our",
     "privacyPolicy": "Privacy Policy",
     "and": "and",
-    "termsOfService": "Terms of Service"
+    "termsOfService": "Terms of Service",
+    "scrollHint": "See how it works",
+    "problems": {
+      "title": "What Orary sorts out",
+      "subtitle": "Works in any country. In Australia it also counts your days for the visa.",
+      "jobs": {
+        "title": "Three jobs, one total",
+        "text": "Log each shift under its job, with its own rate and weekend and public holiday penalties. Orary adds up the week for you.",
+        "total": "This week",
+        "example": "Example"
+      },
+      "payslip": {
+        "title": "Your payslip against your hours",
+        "text": "Upload your payslip and Orary compares it with the shifts you logged. If you were paid for fewer hours, you see it straight away and have something to show your boss.",
+        "paid": "On the payslip",
+        "logged": "In your shifts",
+        "missing": "{{hours}} h missing"
+      },
+      "visa": {
+        "title": "Your days for a second visa",
+        "text": "Counts specified work days the way Australia asks for them (88 or 120) and tells you when you get there at your current pace.",
+        "progress": "{{done}} of {{goal}} days",
+        "left": "{{left}} to go",
+        "eta": "Around {{date}}",
+        "more": "How the days are counted",
+        "cardTitle": "88-day visa",
+        "cardLabel": "Specified work days"
+      }
+    },
+    "calculator": {
+      "title": "Work out one shift",
+      "subtitle": "No account needed. This is how Orary works out every shift you log.",
+      "rate": "Hourly rate",
+      "hours": "Hours",
+      "day": "Day",
+      "days": {
+        "weekday": "Mon to Fri",
+        "saturday": "Saturday",
+        "sunday": "Sunday",
+        "holiday": "Public holiday"
+      },
+      "result": "For this shift",
+      "breakdown": "{{hours}} h × {{rate}} × {{mult}}",
+      "note": "The penalty rates are a typical Australian example (hospitality, casual). In Orary you set the ones for your job, in any country."
+    },
+    "story": {
+      "title": "Why Orary exists",
+      "body": [
+        "Orary started with a problem of my own. In Australia I had several jobs at once. I had built other web apps and tried Excel templates, but none of them really worked for me, and I always gave up on the spreadsheets after a few weeks.",
+        "Whenever I had to confirm my hours with an employer, everything stayed up in the air and nothing got sorted. So I built the app I needed. It helped me there, and it still helps me now in Sweden.",
+        "It is a small project, my everyday hobby. I make it so it helps anyone who works shifts. I wish nobody needed two jobs, but until then, at least the numbers should be clear."
+      ],
+      "signature": "Marco, who makes Orary"
+    },
+    "vsSheet": {
+      "title": "Orary or a spreadsheet",
+      "sheet": "Spreadsheet",
+      "orary": "Orary",
+      "rows": [
+        [
+          "Over time",
+          "More formulas, more tabs, more complicated",
+          "Easier every day"
+        ],
+        [
+          "Weekend and public holiday rates",
+          "Formulas by hand",
+          "Automatic"
+        ],
+        [
+          "Several jobs",
+          "Tabs that break",
+          "Each with its own rate"
+        ],
+        [
+          "Checking your payslip",
+          "By eye",
+          "Side by side"
+        ],
+        [
+          "Days for the visa",
+          "Counting on a calendar",
+          "Counted for you"
+        ],
+        [
+          "On your phone",
+          "Fiddly",
+          "An app, offline too"
+        ],
+        [
+          "Price",
+          "Free",
+          "Free (optional Premium)",
+          "tie"
+        ]
+      ]
+    },
+    "blog": {
+      "title": "Worth a read",
+      "all": "All articles",
+      "posts": [
+        {
+          "slug": "working-holiday-visa-ballot-second-third-year",
+          "title": "Second and Third Working Holiday Visas in 2027: 120 Days, Registration and the Ballot"
+        },
+        {
+          "slug": "track-88-days-working-holiday-visa",
+          "title": "How to Track Your 88 Days for the Australian Working Holiday Visa"
+        },
+        {
+          "slug": "how-to-calculate-your-pay",
+          "title": "How to Calculate Your Pay: hourly, overtime & penalty rates"
+        },
+        {
+          "slug": "track-delivery-earnings-multiple-apps",
+          "title": "How to Track Delivery Earnings Across Uber Eats, DoorDash & Menulog"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Quick questions",
+      "all": "More questions",
+      "items": [
+        [
+          "Is it free?",
+          "Yes. Logging shifts, working out your pay, checking your payslips and counting your visa days is free. Premium (A$2.99 a month) adds unlimited Live Mode, PDF and Excel reports, advanced statistics and dark mode."
+        ],
+        [
+          "Does it work outside Australia?",
+          "Yes. You set your country, currency and public holidays. The visa day counter only shows up if you are in Australia."
+        ],
+        [
+          "Is my data mine?",
+          "Yes. From Settings you can download all of it whenever you like, for free, and delete your account with all its data."
+        ],
+        [
+          "Does it work offline?",
+          "Yes. You can log shifts without a connection and they sync when you are back online."
+        ]
+      ]
+    },
+    "finalCta": {
+      "title": "Try it with your next shift",
+      "text": "Creating an account takes a minute."
+    },
+    "makeItYours": {
+      "title": "And yes, you can make it yours",
+      "text": "Because everyone has their own style. Pick your colour, switch to dark mode and stay tuned: more ways to make it yours are on the way.",
+      "pickColor": "Tap a colour",
+      "theme": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "darkNote": "Dark mode comes with Premium.",
+      "soon": "More coming",
+      "goal": "8.5 h left for your 40 h goal"
+    }
   },
   "settings": {
     "title": "Settings",

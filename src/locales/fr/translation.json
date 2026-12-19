@@ -451,7 +451,162 @@
     "legalAgreement": "En utilisant Orary, vous acceptez notre",
     "privacyPolicy": "Politique de confidentialité",
     "and": "et",
-    "termsOfService": "Conditions d'utilisation"
+    "termsOfService": "Conditions d'utilisation",
+    "scrollHint": "Voir comment ça marche",
+    "problems": {
+      "title": "Ce qu’Orary règle pour toi",
+      "subtitle": "Ça marche dans n’importe quel pays. En Australie, il compte aussi tes jours pour le visa.",
+      "jobs": {
+        "title": "Trois emplois, un seul total",
+        "text": "Tu enregistres chaque service dans son emploi, avec son taux et ses majorations du week-end et des jours fériés. Orary additionne la semaine pour toi.",
+        "total": "Cette semaine",
+        "example": "Exemple"
+      },
+      "payslip": {
+        "title": "Ta fiche de paie face à tes heures",
+        "text": "Tu importes ta fiche de paie et Orary la compare aux services que tu as enregistrés. S’il manque des heures, tu le vois tout de suite et tu as de quoi en parler à ton employeur.",
+        "paid": "Sur la fiche de paie",
+        "logged": "Dans tes services",
+        "missing": "Il manque {{hours}} h"
+      },
+      "visa": {
+        "title": "Tes jours pour le deuxième visa",
+        "text": "Il compte les jours de travail spécifique comme l’Australie les demande (88 ou 120) et te dit quand tu y arrives à ce rythme.",
+        "progress": "{{done}} jours sur {{goal}}",
+        "left": "Encore {{left}}",
+        "eta": "Vers le {{date}}",
+        "more": "Comment les jours sont comptés",
+        "cardTitle": "Visa 88 jours",
+        "cardLabel": "Jours de travail spécifique"
+      }
+    },
+    "calculator": {
+      "title": "Calcule un service",
+      "subtitle": "Sans compte. C’est comme ça qu’Orary calcule chaque service que tu enregistres.",
+      "rate": "Taux horaire",
+      "hours": "Heures",
+      "day": "Jour",
+      "days": {
+        "weekday": "Lundi à vendredi",
+        "saturday": "Samedi",
+        "sunday": "Dimanche",
+        "holiday": "Jour férié"
+      },
+      "result": "Pour ce service",
+      "breakdown": "{{hours}} h × {{rate}} × {{mult}}",
+      "note": "Les majorations sont un exemple courant en Australie (restauration, casual). Dans Orary, tu mets celles de ton emploi, dans n’importe quel pays."
+    },
+    "story": {
+      "title": "Pourquoi Orary existe",
+      "body": [
+        "Orary est né d’un problème à moi. En Australie, j’avais plusieurs emplois en même temps. J’avais déjà créé d’autres applis web et essayé des modèles Excel, mais aucun ne me convenait vraiment, et j’abandonnais les tableurs au bout de quelques semaines.",
+        "Quand je devais confirmer mes heures à un employeur, tout restait flou et rien ne se réglait. Alors j’ai fait l’appli dont j’avais besoin. Elle m’a aidé là-bas, et elle m’aide encore aujourd’hui en Suède.",
+        "C’est un petit projet, mon hobby de tous les jours. Je le fais pour qu’il serve à tous ceux qui travaillent en horaires décalés. J’aimerais que personne n’ait besoin de deux emplois, mais en attendant, que les comptes soient au moins clairs."
+      ],
+      "signature": "Marco, qui fait Orary"
+    },
+    "vsSheet": {
+      "title": "Orary ou un tableur",
+      "sheet": "Tableur",
+      "orary": "Orary",
+      "rows": [
+        [
+          "Avec le temps",
+          "Plus de formules, plus d’onglets, plus compliqué",
+          "Plus simple chaque jour"
+        ],
+        [
+          "Majorations week-end et jours fériés",
+          "Formules à la main",
+          "Automatiques"
+        ],
+        [
+          "Plusieurs emplois",
+          "Des onglets qui cassent",
+          "Chacun avec son taux"
+        ],
+        [
+          "Vérifier la fiche de paie",
+          "À l’œil",
+          "Côte à côte"
+        ],
+        [
+          "Jours pour le visa",
+          "Compter sur un calendrier",
+          "Comptés pour toi"
+        ],
+        [
+          "Sur le téléphone",
+          "Pas pratique",
+          "Une appli, même hors ligne"
+        ],
+        [
+          "Prix",
+          "Gratuit",
+          "Gratuit (Premium en option)",
+          "tie"
+        ]
+      ]
+    },
+    "blog": {
+      "title": "À lire",
+      "all": "Tous les articles",
+      "posts": [
+        {
+          "slug": "working-holiday-visa-ballot-second-third-year",
+          "title": "Deuxième et troisième visas Working Holiday en 2027 : 120 jours, inscription et tirage au sort"
+        },
+        {
+          "slug": "track-88-days-working-holiday-visa",
+          "title": "Comment compter tes 88 jours pour le Working Holiday Visa australien"
+        },
+        {
+          "slug": "how-to-calculate-your-pay",
+          "title": "Comment calculer ta paie : taux horaire, heures sup et majorations"
+        },
+        {
+          "slug": "track-delivery-earnings-multiple-apps",
+          "title": "Comment suivre tes revenus de livraison entre Uber Eats, DoorDash et Menulog"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions rapides",
+      "all": "Plus de questions",
+      "items": [
+        [
+          "C’est gratuit ?",
+          "Oui. Enregistrer tes services, calculer ta paie, vérifier tes fiches de paie et compter tes jours de visa, c’est gratuit. Premium (2,99 A$ par mois) ajoute le Mode Live illimité, les rapports PDF et Excel, des statistiques avancées et le mode sombre."
+        ],
+        [
+          "Ça marche hors d’Australie ?",
+          "Oui. Tu choisis ton pays, ta devise et tes jours fériés. Le compteur de jours de visa n’apparaît que si tu es en Australie."
+        ],
+        [
+          "Mes données m’appartiennent ?",
+          "Oui. Depuis les Paramètres, tu peux tout télécharger quand tu veux, gratuitement, et supprimer ton compte avec toutes ses données."
+        ],
+        [
+          "Ça marche sans internet ?",
+          "Oui. Tu peux enregistrer des services hors ligne, ils se synchronisent quand tu retrouves du réseau."
+        ]
+      ]
+    },
+    "finalCta": {
+      "title": "Essaie-le avec ton prochain service",
+      "text": "Créer un compte prend une minute."
+    },
+    "makeItYours": {
+      "title": "Et oui, tu peux le faire à ta façon",
+      "text": "Parce que chacun a son style. Choisis ta couleur, passe en mode sombre et reste à l’affût : d’autres façons de le personnaliser arrivent.",
+      "pickColor": "Touche une couleur",
+      "theme": "Thème",
+      "light": "Clair",
+      "dark": "Sombre",
+      "darkNote": "Le mode sombre est inclus dans Premium.",
+      "soon": "D’autres arrivent",
+      "goal": "Encore 8,5 h pour ton objectif de 40 h"
+    }
   },
   "integrations": {
     "title": "Intégrations",

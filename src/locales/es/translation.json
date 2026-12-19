@@ -436,7 +436,7 @@
   "landing": {
     "brandName": "Orary",
     "tagline": "Sabé exactamente cuánto ganaste",
-    "description": "Hecho para laburantes casuales, de delivery y Working Holiday. Cargá un turno y mirá tu sueldo real — y contá tus días para la segunda visa.",
+    "description": "Hecho para laburantes casuales, de delivery y Working Holiday. Cargá un turno, mirá tu sueldo real y contá tus días para la segunda visa.",
     "features": {
       "trackShifts": "Registro de turnos",
       "analytics": "Calculadora de ganancias",
@@ -446,12 +446,167 @@
     },
     "getStartedFree": "Comenzar Gratis",
     "signIn": "Iniciar sesión",
-    "alreadyHaveAccount": "¿ya tienes cuenta?",
-    "freeWorldwide": "Gratis · No se requiere tarjeta de crédito",
-    "legalAgreement": "Al usar Orary aceptas nuestra",
+    "alreadyHaveAccount": "¿ya tenés cuenta?",
+    "freeWorldwide": "Gratis · Sin tarjeta de crédito",
+    "legalAgreement": "Al usar Orary aceptás nuestra",
     "privacyPolicy": "Política de Privacidad",
     "and": "y",
-    "termsOfService": "Términos de Servicio"
+    "termsOfService": "Términos de Servicio",
+    "scrollHint": "Mirá cómo funciona",
+    "problems": {
+      "title": "Lo que Orary resuelve",
+      "subtitle": "Sirve en cualquier país. Si estás en Australia, además te cuenta los días para la visa.",
+      "jobs": {
+        "title": "Tres trabajos, una sola cuenta",
+        "text": "Cargás cada turno en su trabajo, con su tarifa y sus recargos de fin de semana y feriados. Orary te suma la semana sola.",
+        "total": "Esta semana",
+        "example": "Ejemplo"
+      },
+      "payslip": {
+        "title": "Tu payslip contra tus horas",
+        "text": "Subís el payslip y Orary lo compara con los turnos que cargaste. Si te pagaron horas de menos, lo ves al toque y tenés con qué ir a hablar.",
+        "paid": "Según el payslip",
+        "logged": "Según tus turnos",
+        "missing": "Faltan {{hours}} h"
+      },
+      "visa": {
+        "title": "Tus días para la segunda visa",
+        "text": "Cuenta los días de trabajo específico como los pide Australia (88 o 120) y te dice cuándo llegás si seguís a este ritmo.",
+        "progress": "{{done}} de {{goal}} días",
+        "left": "Te faltan {{left}}",
+        "eta": "Llegás aprox. el {{date}}",
+        "more": "Cómo cuenta los días",
+        "cardTitle": "Visa 88 días",
+        "cardLabel": "Días de trabajo específico"
+      }
+    },
+    "calculator": {
+      "title": "Hacé la cuenta de un turno",
+      "subtitle": "Sin cuenta y sin vueltas. Así calcula Orary cada turno que cargás.",
+      "rate": "Tarifa por hora",
+      "hours": "Horas",
+      "day": "Día",
+      "days": {
+        "weekday": "Lunes a viernes",
+        "saturday": "Sábado",
+        "sunday": "Domingo",
+        "holiday": "Feriado"
+      },
+      "result": "Por este turno",
+      "breakdown": "{{hours}} h × {{rate}} × {{mult}}",
+      "note": "Los recargos son un ejemplo típico de Australia (hostelería, casual). En Orary ponés los de tu trabajo, en cualquier país."
+    },
+    "story": {
+      "title": "Por qué existe Orary",
+      "body": [
+        "Orary nació de un problema mío. En Australia tenía varios trabajos a la vez. Antes había armado otras apps web y probado planillas de Excel, pero ninguna me terminaba de servir y las planillas las abandonaba a las pocas semanas.",
+        "Cuando tenía que confirmarle a un empleador las horas que había trabajado, todo quedaba en el aire y nada se solucionaba. Así que me hice la app que necesitaba. Me sirvió allá y hoy me sigue sirviendo en Suecia.",
+        "Es un proyecto chico, mi hobby de todos los días. Lo hago para que le sirva a cualquiera que trabaje por turnos. Ojalá nadie tuviera que tener dos trabajos, pero mientras tanto, que por lo menos las cuentas estén claras."
+      ],
+      "signature": "Marco, el que hace Orary"
+    },
+    "vsSheet": {
+      "title": "Orary o una planilla",
+      "sheet": "Planilla",
+      "orary": "Orary",
+      "rows": [
+        [
+          "Con el tiempo",
+          "Más fórmulas, más pestañas, más complicada",
+          "Cada día más fácil"
+        ],
+        [
+          "Recargos de fin de semana y feriados",
+          "Fórmulas a mano",
+          "Automáticos"
+        ],
+        [
+          "Varios trabajos",
+          "Pestañas que se rompen",
+          "Cada uno con su tarifa"
+        ],
+        [
+          "Comparar con el payslip",
+          "A ojo",
+          "Lado a lado"
+        ],
+        [
+          "Días para la visa",
+          "Contar en el calendario",
+          "Se cuentan solos"
+        ],
+        [
+          "En el celular",
+          "Incómodo",
+          "App, también sin conexión"
+        ],
+        [
+          "Precio",
+          "Gratis",
+          "Gratis (Premium opcional)",
+          "tie"
+        ]
+      ]
+    },
+    "blog": {
+      "title": "Para leer",
+      "all": "Todos los artículos",
+      "posts": [
+        {
+          "slug": "working-holiday-visa-ballot-second-third-year",
+          "title": "Segunda y tercera Working Holiday Visa en 2027: 120 días, registro y sorteo"
+        },
+        {
+          "slug": "track-88-days-working-holiday-visa",
+          "title": "Cómo contar tus 88 días de la Working Holiday Visa de Australia"
+        },
+        {
+          "slug": "how-to-calculate-your-pay",
+          "title": "Cómo calcular tu sueldo: tarifa por hora, horas extra y recargos"
+        },
+        {
+          "slug": "track-delivery-earnings-multiple-apps",
+          "title": "Cómo registrar tus ganancias de delivery entre Uber Eats, DoorDash y Menulog"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Preguntas rápidas",
+      "all": "Más preguntas",
+      "items": [
+        [
+          "¿Es gratis?",
+          "Sí. Cargar turnos, calcular lo que ganaste, comparar tus payslips y contar tus días de visa es gratis. Premium (A$2,99 por mes) suma Modo Live sin límite, reportes en PDF y Excel, estadísticas avanzadas y modo oscuro."
+        ],
+        [
+          "¿Sirve fuera de Australia?",
+          "Sí. Ponés tu país, tu moneda y tus feriados. El contador de días de visa aparece solo si estás en Australia."
+        ],
+        [
+          "¿Mis datos son míos?",
+          "Sí. Desde Ajustes podés descargar todo cuando quieras, gratis, y borrar tu cuenta con todos sus datos."
+        ],
+        [
+          "¿Funciona sin internet?",
+          "Sí. Podés cargar turnos sin conexión y se sincronizan cuando volvés a tener señal."
+        ]
+      ]
+    },
+    "finalCta": {
+      "title": "Probalo con tu próximo turno",
+      "text": "Te lleva un minuto crear la cuenta."
+    },
+    "makeItYours": {
+      "title": "Y sí, también lo podés hacer a tu manera",
+      "text": "Porque cada uno tiene su onda. Elegí tu color, pasate al modo oscuro y quedate atento, que se vienen más formas de dejarlo a tu gusto.",
+      "pickColor": "Tocá un color",
+      "theme": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "darkNote": "El modo oscuro viene con Premium.",
+      "soon": "Se vienen más",
+      "goal": "Te faltan 8,5 h para tu meta de 40 h"
+    }
   },
   "integrations": {
     "title": "Integraciones",

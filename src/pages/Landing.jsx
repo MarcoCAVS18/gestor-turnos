@@ -1,6 +1,8 @@
 // src/pages/Landing.jsx
 // Public landing page at orary.app/
-// Full-screen on mobile (no scroll needed). Pre-rendered for SEO.
+// First screen: the brand video with the sign-up card (fits a phone screen).
+// Below it, the sections in components/landing on a light background, so the
+// video never sits behind text. Pre-rendered for SEO.
 
 import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -8,9 +10,11 @@ import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { useAuth } from '../contexts/AuthContext';
 import { motion } from 'framer-motion';
-import { TrendingUp, Zap, ArrowRight } from 'lucide-react';
+import { TrendingUp, Zap, ArrowRight, ChevronDown } from 'lucide-react';
 import New from '../components/ui/New';
 import BrandVideoBackground from '../components/ui/BrandVideoBackground';
+import LandingSections from '../components/landing';
+import { toBlogLang } from '../utils/blog';
 
 const PINK = '#db2777'; // pink-600: 4.6:1 contrast ratio with white (WCAG AA)
 
@@ -79,6 +83,17 @@ const Landing = ({ lang }) => {
 
   const meta = SEO_META[lang] || SEO_META.en;
   const { currentUser, loading } = useAuth();
+  // Language of this page's links (blog articles): the URL's, else the app's
+  const pageLang = lang || toBlogLang(i18n.resolvedLanguage);
+
+  // "See how it works": glide down instead of jumping (unless reduced motion)
+  const scrollToHow = (e) => {
+    const target = document.getElementById('how');
+    if (!target) return;
+    e.preventDefault();
+    const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  };
   const navigate = useNavigate();
   // Just the three real differentiators — earnings calculator, live timer and
   // the 88-day visa tracker (the moat). The full feature list stays in the
@@ -117,7 +132,7 @@ const Landing = ({ lang }) => {
   }
 
   return (
-    <div className="fixed inset-0">
+    <div className="min-h-screen bg-slate-50">
       <Helmet>
         <html lang={lang || 'en'} />
         <title>{meta.title}</title>
@@ -148,155 +163,155 @@ const Landing = ({ lang }) => {
         <script type="application/ld+json">{buildJsonLd(lang || 'en')}</script>
       </Helmet>
 
-      <BrandVideoBackground dim="strong" />
-
-      {/* Content — vertically centered, fits mobile viewport */}
-      <main className="fixed inset-0 z-20 flex flex-col items-center justify-center px-4 py-4 overflow-y-auto">
-
-        {/* ── Logo & branding ── */}
-        <motion.header
-          className="flex flex-col items-center mb-4 flex-shrink-0"
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="bg-white rounded-full p-3 shadow-md mb-2">
-            <img
-              src="/assets/SVG/logo.svg"
-              alt="Orary app logo"
-              className="h-10 w-10 md:h-12 md:w-12"
-              fetchPriority="high"
-            />
-          </div>
-          <h1 className="text-2xl md:text-3xl font-bold text-white mb-0.5">
-            {t('landing.brandName')}
-          </h1>
-          <p className="text-sm md:text-base text-white/80 text-center font-medium">
-            {t('landing.tagline')}
-          </p>
-          {/* SEO description — visible and indexed, compact on mobile */}
-          <p className="text-xs text-white/70 text-center mt-1 max-w-xs leading-snug">
-            {t('landing.description')}
-          </p>
-        </motion.header>
-
-        {/* ── Feature pills ── */}
-        <motion.section
-          aria-label="Features"
-          className="flex flex-col items-center gap-1.5 mb-4 flex-shrink-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.4 }}
-        >
-          <h2 className="sr-only">
-            Orary features: shift tracking, earnings calculator, live timer, delivery worker support, Australian Working Holiday Visa 88-day tracker
-          </h2>
-
-          {/* Top row */}
-          <div className="flex flex-wrap justify-center gap-1.5">
-            {topFeatures.map((f) => (
-              <div
-                key={f.label}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium text-white/90"
-                style={{ backgroundColor: `${f.color}20`, borderColor: `${f.color}40` }}
-              >
-                <f.icon size={11} style={{ color: f.color }} />
-                {f.label}
+      <main>
+        {/* ── First screen: video + sign-up ── */}
+        <section className="relative min-h-[100svh] overflow-hidden flex flex-col items-center justify-center px-4 pt-6 pb-16">
+          <BrandVideoBackground dim="strong" />
+          <div className="relative z-20 flex flex-col items-center w-full">
+            {/* ── Logo & branding ── */}
+            <motion.header
+              className="flex flex-col items-center mb-4 flex-shrink-0"
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="bg-white rounded-full p-3 shadow-md mb-2">
+                <img
+                  src="/assets/SVG/logo.svg"
+                  alt="Orary app logo"
+                  className="h-10 w-10 md:h-12 md:w-12"
+                  fetchPriority="high"
+                />
               </div>
-            ))}
-          </div>
+              <h1 className="text-2xl md:text-3xl font-bold text-white mb-0.5">
+                {t('landing.brandName')}
+              </h1>
+              <p className="text-sm md:text-base text-white/80 text-center font-medium">
+                {t('landing.tagline')}
+              </p>
+              {/* SEO description — visible and indexed, compact on mobile */}
+              <p className="text-xs text-white/70 text-center mt-1 max-w-xs leading-snug">
+                {t('landing.description')}
+              </p>
+            </motion.header>
 
-          {/* Bottom row */}
-          <div className="flex flex-wrap justify-center gap-1.5">
-            {bottomFeatures.map((f) => {
-              const inner = (
-                <div
-                  className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium text-white/90"
-                  style={{ backgroundColor: `${f.color}20`, borderColor: `${f.color}40` }}
-                >
-                  {f.isEmoji
-                    ? <f.icon />
-                    : <f.icon size={11} style={{ color: f.color }} />
-                  }
-                  {f.label}
-                  {f.isNew && (
-                    <div className="absolute -top-1.5 -right-5 transform rotate-12 translate-x-0.5">
-                      <New size="xs" animated={false}>NEW</New>
+            {/* ── Feature pills ── */}
+            <motion.section
+              aria-label="Features"
+              className="flex flex-col items-center gap-1.5 mb-4 flex-shrink-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+            >
+
+              {/* Top row */}
+              <div className="flex flex-wrap justify-center gap-1.5">
+                {topFeatures.map((f) => (
+                  <div
+                    key={f.label}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium text-white/90"
+                    style={{ backgroundColor: `${f.color}20`, borderColor: `${f.color}40` }}
+                  >
+                    <f.icon size={11} style={{ color: f.color }} />
+                    {f.label}
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom row */}
+              <div className="flex flex-wrap justify-center gap-1.5">
+                {bottomFeatures.map((f) => {
+                  const inner = (
+                    <div
+                      className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium text-white/90"
+                      style={{ backgroundColor: `${f.color}20`, borderColor: `${f.color}40` }}
+                    >
+                      {f.isEmoji
+                        ? <f.icon />
+                        : <f.icon size={11} style={{ color: f.color }} />
+                      }
+                      {f.label}
+                      {f.isNew && (
+                        <div className="absolute -top-1.5 -right-5 transform rotate-12 translate-x-0.5">
+                          <New size="xs" animated={false}>NEW</New>
+                        </div>
+                      )}
                     </div>
-                  )}
+                  );
+
+                  return f.linkTo ? (
+                    <Link key={f.label} to={f.linkTo} className="hover:opacity-80 transition-opacity">
+                      {inner}
+                    </Link>
+                  ) : (
+                    <div key={f.label}>{inner}</div>
+                  );
+                })}
+              </div>
+            </motion.section>
+
+            {/* ── CTA card ── */}
+            <motion.div
+              className="bg-white rounded-xl p-4 md:p-5 w-full max-w-sm shadow-2xl flex-shrink-0"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.45 }}
+            >
+              <Link
+                to="/register"
+                className="flex items-center justify-center gap-2 w-full font-semibold text-white py-2.5 rounded-lg text-sm mb-2.5 transition-opacity hover:opacity-90"
+                style={{ backgroundColor: PINK }}
+              >
+                {t('landing.getStartedFree')} <ArrowRight size={15} />
+              </Link>
+
+              <div className="relative my-2.5">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-gray-200" />
                 </div>
-              );
+                <div className="relative flex justify-center">
+                  <span className="bg-white px-3 text-gray-400 text-xs">
+                    {t('landing.alreadyHaveAccount')}
+                  </span>
+                </div>
+              </div>
 
-              return f.linkTo ? (
-                <Link key={f.label} to={f.linkTo} className="hover:opacity-80 transition-opacity">
-                  {inner}
-                </Link>
-              ) : (
-                <div key={f.label}>{inner}</div>
-              );
-            })}
-          </div>
-        </motion.section>
+              <Link
+                to="/login"
+                className="block w-full text-center font-medium text-gray-700 py-2.5 rounded-lg text-sm border border-gray-200 hover:bg-gray-50 transition-colors"
+              >
+                {t('landing.signIn')}
+              </Link>
 
-        {/* ── CTA card ── */}
-        <motion.div
-          className="bg-white rounded-xl p-4 md:p-5 w-full max-w-sm shadow-2xl flex-shrink-0"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.45 }}
-        >
-          <Link
-            to="/register"
-            className="flex items-center justify-center gap-2 w-full font-semibold text-white py-2.5 rounded-lg text-sm mb-2.5 transition-opacity hover:opacity-90"
-            style={{ backgroundColor: PINK }}
-          >
-            {t('landing.getStartedFree')} <ArrowRight size={15} />
-          </Link>
+              <p className="text-xs text-center text-gray-500 mt-3">
+                {t('landing.freeWorldwide')}
+              </p>
+            </motion.div>
 
-          <div className="relative my-2.5">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200" />
-            </div>
-            <div className="relative flex justify-center">
-              <span className="bg-white px-3 text-gray-400 text-xs">
-                {t('landing.alreadyHaveAccount')}
-              </span>
-            </div>
+            {/* ── Legal line ── */}
+            <p className="mt-3 text-white/75 text-xs leading-relaxed text-center">
+              {t('landing.legalAgreement')}{' '}
+              <Link to="/privacy" className="text-white/80 underline hover:text-white">
+                {t('landing.privacyPolicy')}
+              </Link>
+              {' '}{t('landing.and')}{' '}
+              <Link to="/terms" className="text-white/80 underline hover:text-white">
+                {t('landing.termsOfService')}
+              </Link>
+            </p>
           </div>
 
-          <Link
-            to="/login"
-            className="block w-full text-center font-medium text-gray-700 py-2.5 rounded-lg text-sm border border-gray-200 hover:bg-gray-50 transition-colors"
+          <a
+            href="#how"
+            onClick={scrollToHow}
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-0.5 text-xs text-white/70 hover:text-white transition-colors"
           >
-            {t('landing.signIn')}
-          </Link>
+            {t('landing.scrollHint')}
+            <ChevronDown size={18} className="animate-bounce" />
+          </a>
+        </section>
 
-          <p className="text-xs text-center text-gray-500 mt-3">
-            {t('landing.freeWorldwide')}
-          </p>
-        </motion.div>
-
-        {/* ── Legal footer ── */}
-        <footer className="mt-3 flex-shrink-0 text-center space-y-1.5">
-          <p className="text-white/75 text-xs leading-relaxed">
-            {t('landing.legalAgreement')}{' '}
-            <Link to="/privacy" className="text-white/80 underline hover:text-white">
-              {t('landing.privacyPolicy')}
-            </Link>
-            {' '}{t('landing.and')}{' '}
-            <Link to="/terms" className="text-white/80 underline hover:text-white">
-              {t('landing.termsOfService')}
-            </Link>
-          </p>
-          <p className="text-white/60 text-xs">
-            <Link to="/australia-88" className="hover:text-white/90 transition-colors">88-day visa tracker</Link>
-            <span className="mx-2 opacity-50">·</span>
-            <Link to="/blog" className="hover:text-white/90 transition-colors">Blogary</Link>
-            <span className="mx-2 opacity-50">·</span>
-            <Link to="/faq" className="hover:text-white/90 transition-colors">FAQ</Link>
-          </p>
-        </footer>
-
+        <LandingSections lang={pageLang} />
       </main>
     </div>
   );
