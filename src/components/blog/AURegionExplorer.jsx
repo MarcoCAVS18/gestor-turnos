@@ -102,19 +102,20 @@ const T = {
 };
 
 const STATUS_STYLE = {
-  all: { dot: 'bg-emerald-500', text: 'text-emerald-700', icon: Check },
-  regional: { dot: 'bg-amber-500', text: 'text-amber-700', icon: MapPin },
-  none: { dot: 'bg-rose-500', text: 'text-rose-700', icon: X },
+  all: { dot: 'bg-pink-500', text: 'text-pink-700', icon: Check },
+  regional: { dot: 'bg-slate-500', text: 'text-slate-600', icon: MapPin },
+  none: { dot: 'bg-slate-300', text: 'text-slate-400', icon: X },
 };
 
-const AURegionExplorer = ({ lang = 'en' }) => {
+// `bare` drops the card frame and title, for pages that already give it one.
+const AURegionExplorer = ({ lang = 'en', bare = false }) => {
   const t = T[lang] || T.en;
   const [sub, setSub] = useState('417');
 
   const statusLabel = { all: t.statusAll, regional: t.statusRegional, none: t.statusNone };
 
   return (
-    <div className="my-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+    <div className={bare ? '' : 'my-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm'}>
       <h3 className="text-base font-bold text-slate-800">{t.title}</h3>
       <p className="text-sm text-slate-500 mt-1 leading-relaxed">{t.subtitle}</p>
 

@@ -2337,19 +2337,61 @@
   },
   "australia88Page": {
     "hero": {
-      "badge": "Working Holiday Visa — Australia",
-      "title": "Track your 88 — now 120 — days. Secure your second year.",
-      "subtitle": "The regional work requirement for a second Australian Working Holiday Visa (subclass 417 & 462) — 88 days, 120 from 1 March 2027 — is complex to track manually. Orary calculates it automatically from your real hours.",
-      "cta": "Track for free",
-      "ctaSecondary": "How it works"
+      "badge": "Working Holiday Visa · Australia",
+      "title": "Your 88 days, now 120. Counted right.",
+      "subtitle": "For a second Working Holiday visa (417 or 462) you need days of specified work in regional Australia. Counting them by hand is where most people get it wrong. Here you have the rules in plain words, a calculator to try them, and an app that counts them for you from your real shifts.",
+      "cta": "Track my days for free",
+      "ctaSecondary": "Try the calculator",
+      "facts": [
+        [
+          "120",
+          "days for a second visa from 1 March 2027"
+        ],
+        [
+          "88",
+          "still enough if you finish them and lodge by 28 February 2027"
+        ],
+        [
+          "179",
+          "days (6 months) on your second visa for a third"
+        ]
+      ],
+      "preview": {
+        "title": "Second visa",
+        "label": "Specified work days",
+        "progress": "{{done}} of {{goal}} days",
+        "left": "{{left}} to go",
+        "eta": "Around {{date}}",
+        "week": "This week"
+      }
+    },
+    "toc": {
+      "title": "On this page",
+      "what": "What the days are",
+      "counting": "How they are counted",
+      "calculator": "Calculator",
+      "eligible": "What work counts",
+      "evidence": "Proof to keep",
+      "mistakes": "Common mistakes",
+      "orary": "How Orary counts them",
+      "faq": "Questions",
+      "guides": "Guides"
     },
     "what": {
-      "title": "What are the 88 (now 120) days?",
+      "title": "What the days are",
       "body1": "For a second-year Working Holiday visa you need specified work done on your first visa: 88 days until 28 February 2027, and 120 days from 1 March 2027 (88 still work if you finish them and lodge by 28 February 2027). For a third year you need 6 months (179 days) done on your second visa. They're two separate counts: days from year one don't carry over.",
       "body2": "The detail most people miss: you need as many normal work days as a full-time worker in your industry would do in that period. A full-time week counts all 7 days, weekend included. Part-time or casual work only counts the days you actually worked."
     },
+    "rules2027": {
+      "title": "What changes in 2027",
+      "item1": "From 1 March 2027 a second visa needs 120 days of specified work instead of 88. It applies to both 417 and 462.",
+      "item2": "Finish your 88 days and lodge by 28 February 2027 and the old rule still applies.",
+      "item3": "Second and third visas now need registration and an invitation. Registration opened on 1 December 2026 and invitations go out in monthly rounds.",
+      "item4": "Days worked before 1 March 2027 count toward the 120. The third visa stays at 6 months (179 days). UK passport holders are exempt.",
+      "link": "Read the full guide"
+    },
     "formula": {
-      "title": "How visa days are calculated",
+      "title": "How they are counted",
       "subtitle": "Home Affairs counts calendar days, not shifts: you need as many normal work days as a full-time worker in your role would do in the period. Orary applies it to each Monday–Sunday week:",
       "rule1": "Each day you work counts as one normal day at most, however long it was or however many employers you worked for. A shorter day counts in proportion to a normal day (7.6 h by default).",
       "rule2": "Normal days become calendar days, weekend included: with a 5-day full-time week, each one is worth 7 ÷ 5 = 1.4. A full-time week counts all 7.",
@@ -2385,44 +2427,146 @@
       "daysPlaceholder": "e.g. 5",
       "legacyNote": "You have {{days}}+ days: you can still apply under the old rule if you lodge by 28 February 2027."
     },
-    "milestones": {
-      "title": "The two milestones",
-      "year2Title": "Year 2 extension",
-      "year2Days": "120 days",
-      "year2Desc": "Complete 120 visa-accredited days of regional work during your first WHV year to apply for a second 12-month visa (88 if you lodge by 28 February 2027).",
-      "year3Title": "Year 3 extension",
-      "year3Days": "179 days",
-      "year3Desc": "6 months of specified work done on your second visa. It's a new count, your first-year days don't add to it.",
-      "note": "Regional and specified work categories are defined by the Australian Department of Home Affairs. Always verify current requirements at the official immi.homeaffairs.gov.au website."
+    "eligible": {
+      "title": "What work counts",
+      "subtitle": "Two things have to qualify at the same time: the kind of work and the place. Get one of them wrong and those days are worth zero.",
+      "industriesTitle": "Industries that count",
+      "industries": [
+        "Plant and animal cultivation: picking, harvesting, pruning, packing on the farm, dairy, general farm work.",
+        "Fishing and pearling.",
+        "Tree farming and felling.",
+        "Mining.",
+        "Construction.",
+        "Bushfire, flood and other natural disaster recovery.",
+        "Tourism and hospitality, but only in northern, remote or very remote areas."
+      ],
+      "notTitle": "What usually doesn't",
+      "notText": "Hospitality or retail in a big city, office work, au pair jobs, and unpaid work in exchange for a bed.",
+      "more": "Specified work and postcodes, in detail"
     },
-    "howOrary": {
-      "title": "How Orary tracks it automatically",
-      "step1Title": "Log your shifts",
-      "step1Desc": "Record start and end time for each shift. Orary calculates the exact hours worked.",
-      "step2Title": "Weeks grouped automatically",
-      "step2Desc": "Orary groups shifts into Monday–Sunday weeks and counts each one with these rules, using your paid hours.",
-      "step3Title": "Cumulative visa days",
-      "step3Desc": "Your total visa-accredited days update in real time. You always know exactly where you stand.",
-      "step4Title": "Milestone tracking",
-      "step4Desc": "Your dashboard shows how close you are to 120 days (88 if you lodge by 28 February 2027) for a second year, or 179 days for a third. No counting by hand."
+    "evidence": {
+      "title": "Keep the proof as you go",
+      "subtitle": "Home Affairs doesn't take your word for it. Your days only count if you can prove them, and it's much easier to collect the proof while you're still in the job.",
+      "items": [
+        "Payslips for every week of specified work.",
+        "Form 1263, signed by each employer.",
+        "Bank statements showing the wages coming in.",
+        "The employer's ABN and business details.",
+        "Your own record of dates, hours and place."
+      ],
+      "cashTitle": "Careful with cash in hand",
+      "cashText": "No payslips, no proof. Days paid in cash with no paperwork are the ones most often rejected. If a job won't give you evidence, it isn't worth your days.",
+      "more": "The full evidence checklist"
+    },
+    "mistakes": {
+      "title": "Where people get it wrong",
+      "items": [
+        [
+          "Counting shifts instead of days",
+          "A full-time week counts all 7 days, weekend included. And a long shift is never two days. Both mistakes are common, in opposite directions."
+        ],
+        [
+          "Letting light weeks pile up",
+          "Part-time weeks only count the days you worked. A run of short weeks can quietly add months."
+        ],
+        [
+          "Checking the postcode too late",
+          "Check the postcode and the industry before you start, not after 40 days of work."
+        ],
+        [
+          "Leaving the paperwork for the end",
+          "Ask for Form 1263 before you leave the job, while the employer still remembers you."
+        ]
+      ]
+    },
+    "orary": {
+      "title": "How Orary counts them for you",
+      "subtitle": "You log your shifts like with any job. Orary does the visa math in the background, and it's free.",
+      "weeks": {
+        "title": "Every week, counted on its own",
+        "text": "Shifts are grouped Monday to Sunday and counted with the rules above. Each dot is a visa day."
+      },
+      "postcode": {
+        "title": "It checks the job before you count on it",
+        "text": "Add the postcode and the industry and Orary tells you if that job counts for a 417, a 462 or both.",
+        "detail": "4870 · Plant and animal cultivation",
+        "result": "Counts for 417 and 462"
+      },
+      "finish": {
+        "title": "It tells you when you'll get there",
+        "text": "From your roster and your recent pace, Orary estimates the day you reach the goal and what this week still needs to count as full time.",
+        "label": "Goal reached around",
+        "week": "This week: 2 more days to count all 7"
+      }
+    },
+    "faq": {
+      "title": "Questions",
+      "items": [
+        [
+          "Is this calculator official?",
+          "No. It follows the Home Affairs rules for specified work, but only Home Affairs decides your case. Check immi.homeaffairs.gov.au before you lodge."
+        ],
+        [
+          "Do days with different employers add up?",
+          "Yes, as long as each job is specified work in an eligible area. One calendar day still counts once, even if you worked for two employers that day."
+        ],
+        [
+          "Do my first-year days count toward the third visa?",
+          "No. The third visa needs 6 months (179 days) done on your second visa. It's a new count."
+        ],
+        [
+          "Is it different on a 462?",
+          "The counting is the same. What changes is where the work has to be: several industries only count in Northern Australia. Use the 417 or 462 switch above to see yours."
+        ],
+        [
+          "Is Orary free?",
+          "Yes. Logging shifts and counting your visa days is free. Premium adds extras like unlimited Live Mode, PDF and Excel reports and advanced stats."
+        ]
+      ]
+    },
+    "guides": {
+      "title": "Go deeper",
+      "posts": [
+        [
+          "working-holiday-visa-ballot-second-third-year",
+          "Second and Third Working Holiday Visas in 2027: 120 Days, Registration and the Ballot"
+        ],
+        [
+          "working-holiday-visa-days-calculator",
+          "How Visa Days Are Calculated: counting your days week by week"
+        ],
+        [
+          "specified-work-eligible-postcodes-australia",
+          "Specified Work & Eligible Postcodes for Your Second-Year Visa (417 & 462)"
+        ],
+        [
+          "subclass-417-vs-462-working-holiday",
+          "Subclass 417 vs 462 Working Holiday: Which One Are You, and What Changes"
+        ],
+        [
+          "working-holiday-visa-evidence-payslips",
+          "Evidence You Need for Your Second-Year Visa (Payslips & Form 1263)"
+        ],
+        [
+          "working-holiday-visa-mistakes",
+          "6 Mistakes That Ruin Your Second-Year Working Holiday Visa"
+        ],
+        [
+          "second-third-working-holiday-visa-application-guide",
+          "How to Apply for Your Second or Third Working Holiday Visa: Step by Step"
+        ]
+      ]
     },
     "cta": {
-      "title": "Stop counting manually.",
-      "subtitle": "Orary calculates your visa-day progress automatically. Free, no credit card required.",
-      "button": "Get started free"
+      "title": "Stop counting on your fingers.",
+      "subtitle": "Log your shifts and Orary counts your visa days. Free, no card needed."
+    },
+    "asideCta": {
+      "title": "Let Orary count them",
+      "text": "Free, from your real shifts."
     },
     "footer": {
-      "disclaimer": "This page is for informational purposes only. Visa conditions change — always verify requirements with the Australian Department of Home Affairs.",
-      "terms": "Terms",
-      "privacy": "Privacy"
-    },
-    "rules2027": {
-      "title": "What changes in 2027",
-      "item1": "From 1 March 2027 a second visa needs 120 days of specified work instead of 88. It applies to both 417 and 462.",
-      "item2": "Finish your 88 days and lodge by 28 February 2027 and the old rule still applies.",
-      "item3": "Second and third visas now need registration and an invitation. Registration opened on 1 December 2026 and invitations go out in monthly rounds.",
-      "item4": "Days worked before 1 March 2027 count toward the 120. The third visa stays at 6 months (179 days). UK passport holders are exempt.",
-      "link": "Read the full guide"
+      "disclaimer": "This page is for informational purposes only. Visa conditions change — always verify requirements with the Australian Department of Home Affairs."
     }
   },
   "payslip": {

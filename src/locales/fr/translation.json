@@ -2313,24 +2313,66 @@
   },
   "australia88Page": {
     "hero": {
-      "badge": "Visa Holiday-Travail — Australie",
-      "title": "Suivez vos 88 — désormais 120 — jours. Sécurisez votre deuxième année.",
-      "subtitle": "L'exigence de travail régional pour un deuxième Visa Holiday-Travail australien (sous-classe 417 et 462) — 88 jours, 120 à partir du 1er mars 2027 — est complexe à calculer manuellement. Orary le fait automatiquement depuis vos heures réelles.",
-      "cta": "Commencer gratuitement",
-      "ctaSecondary": "Comment ça marche"
+      "badge": "Working Holiday Visa · Australie",
+      "title": "Tes 88 jours, désormais 120. Bien comptés.",
+      "subtitle": "Pour un deuxième visa Working Holiday (417 ou 462), il te faut des jours de travail spécifié dans l'Australie régionale. Les compter à la main, c'est là que presque tout le monde se trompe. Ici, tu as les règles en clair, un calculateur pour les essayer et une appli qui les compte pour toi à partir de tes vrais horaires.",
+      "cta": "Compter mes jours gratuitement",
+      "ctaSecondary": "Essayer le calculateur",
+      "facts": [
+        [
+          "120",
+          "jours pour un deuxième visa à partir du 1er mars 2027"
+        ],
+        [
+          "88",
+          "suffisent encore si tu les finis et déposes avant le 28 février 2027 inclus"
+        ],
+        [
+          "179",
+          "jours (6 mois) avec le deuxième visa pour un troisième"
+        ]
+      ],
+      "preview": {
+        "title": "Deuxième visa",
+        "label": "Jours de travail spécifié",
+        "progress": "{{done}} sur {{goal}} jours",
+        "left": "Encore {{left}}",
+        "eta": "Vers le {{date}}",
+        "week": "Cette semaine"
+      }
+    },
+    "toc": {
+      "title": "Sur cette page",
+      "what": "Ce que sont les jours",
+      "counting": "Comment ils se comptent",
+      "calculator": "Calculateur",
+      "eligible": "Quel travail compte",
+      "evidence": "Preuves à garder",
+      "mistakes": "Erreurs fréquentes",
+      "orary": "Comment Orary les compte",
+      "faq": "Questions",
+      "guides": "Guides"
     },
     "what": {
-      "title": "Que sont les 88 (désormais 120) jours ?",
-      "body1": "Pour un visa Working Holiday de deuxième année, il faut du travail spécifié effectué avec votre premier visa : 88 jours jusqu'au 28 février 2027, et 120 jours à partir du 1er mars 2027 (88 suffisent encore si vous les terminez et déposez votre demande avant le 28 février 2027 inclus). Pour une troisième année, 6 mois (179 jours) effectués avec le deuxième. Ce sont deux comptes séparés : les jours de la première année ne sont pas reportés.",
-      "body2": "Le détail que la plupart ignorent : il faut autant de journées normales qu’un salarié à temps plein de votre secteur en ferait sur cette période. Une semaine à temps plein compte les 7 jours, week-end compris. Le travail à temps partiel ou occasionnel ne compte que les jours réellement travaillés."
+      "title": "Ce que sont les jours",
+      "body1": "Pour un deuxième visa Working Holiday, il te faut du travail spécifié effectué avec ton premier visa : 88 jours jusqu'au 28 février 2027, et 120 jours à partir du 1er mars 2027 (88 suffisent encore si tu les termines et déposes ta demande avant le 28 février 2027 inclus). Pour un troisième, 6 mois (179 jours) effectués avec le deuxième. Ce sont deux comptes séparés : les jours de la première année ne sont pas reportés.",
+      "body2": "Le détail que la plupart ignorent : il te faut autant de journées normales qu’une personne à temps plein dans ton secteur en ferait sur cette période. Une semaine à temps plein compte les 7 jours, week-end compris. Le travail à temps partiel ou occasionnel ne compte que les jours réellement travaillés."
+    },
+    "rules2027": {
+      "title": "Ce qui change en 2027",
+      "item1": "À partir du 1er mars 2027, un deuxième visa demande 120 jours de travail spécifié au lieu de 88. Cela concerne le 417 comme le 462.",
+      "item2": "Si tu termines tes 88 jours et déposes avant le 28 février 2027 inclus, l'ancienne règle s'applique encore.",
+      "item3": "Les deuxième et troisième visas demandent désormais une inscription et une invitation. L'inscription est ouverte depuis le 1er décembre 2026 et les invitations sont envoyées chaque mois.",
+      "item4": "Les jours travaillés avant le 1er mars 2027 comptent pour les 120. Le troisième visa reste à 6 mois (179 jours). Les détenteurs d’un passeport britannique sont exemptés.",
+      "link": "Lire le guide complet"
     },
     "formula": {
-      "title": "Comment les jours de visa sont calculés",
-      "subtitle": "Home Affairs compte des jours calendaires, pas des shifts : il faut autant de journées normales qu’une personne à temps plein à votre poste sur la période. Orary l’applique à chaque semaine du lundi au dimanche :",
+      "title": "Comment ils se comptent",
+      "subtitle": "Home Affairs compte des jours calendaires, pas des services : il te faut autant de journées normales qu’une personne à temps plein à ton poste sur la période. Orary l’applique à chaque semaine du lundi au dimanche :",
       "rule1": "Chaque jour travaillé compte au plus une journée normale, quelle que soit sa durée ou le nombre d’employeurs. Une journée plus courte compte au prorata d’une journée normale (7,6 h par défaut).",
       "rule2": "Les journées deviennent des jours calendaires, week-end compris : avec une semaine de 5 jours à temps plein, chacune vaut 7 ÷ 5 = 1,4. Une semaine à temps plein compte les 7.",
-      "rule3": "Une semaine ne compte jamais plus de 7. Si le temps plein à votre poste compte moins de jours (trois shifts de 12 heures, par exemple), réglez-le sur l’emploi et chaque jour vaut plus.",
-      "col1": "Votre semaine",
+      "rule3": "Une semaine ne compte jamais plus de 7. Si le temps plein à ton poste compte moins de jours (trois services de 12 heures, par exemple), règle-le sur le job et chaque jour vaut plus.",
+      "col1": "Ta semaine",
       "col2": "Jours de visa",
       "ex1Week": "5 jours de 8 h (40 h)",
       "ex1Days": "7 jours",
@@ -2340,11 +2382,11 @@
       "ex3Days": "1,4 jour",
       "ex4Week": "3 jours de 4 h",
       "ex4Days": "2,2 jours",
-      "note": "Les jours fériés et congés maladie payés comptent ; les jours non payés, y compris ceux perdus à cause de la météo, non. Réglez les jours à temps plein et la journée normale de votre poste sur l’emploi dans Orary. Ces règles viennent des pages « specified work » de Home Affairs : vérifiez votre situation sur immi.homeaffairs.gov.au."
+      "note": "Les jours fériés et congés maladie payés comptent ; les jours non payés, y compris ceux perdus à cause de la météo, non. Règle les jours à temps plein et la journée normale de ton poste sur le job dans Orary. Ces règles viennent des pages « specified work » de Home Affairs : vérifie ta situation sur immi.homeaffairs.gov.au."
     },
     "demo": {
-      "title": "Essayez la calculatrice",
-      "subtitle": "Saisissez les jours travaillés et le total d’heures de chaque semaine pour voir combien de jours de visa vous gagnez. Ajoutez des semaines pour suivre votre progression.",
+      "title": "Essaie le calculateur",
+      "subtitle": "Saisis les jours travaillés et le total d’heures de chaque semaine pour voir combien de jours de visa tu gagnes. Ajoute des semaines pour suivre ta progression.",
       "weekLabel": "Semaine",
       "hoursLabel": "Heures travaillées cette semaine",
       "addWeek": "Ajouter une semaine",
@@ -2359,46 +2401,144 @@
       "visaDaysPlural": "jours de visa",
       "daysLabel": "Jours travaillés cette semaine",
       "daysPlaceholder": "ex. 5",
-      "legacyNote": "Vous avez {{days}} jours ou plus : vous pouvez encore déposer selon l'ancienne règle jusqu'au 28 février 2027."
+      "legacyNote": "Tu as {{days}} jours ou plus : tu peux encore déposer selon l'ancienne règle jusqu'au 28 février 2027."
     },
-    "milestones": {
-      "title": "Les deux paliers",
-      "year2Title": "Extension année 2",
-      "year2Days": "120 jours",
-      "year2Desc": "Complétez 120 jours de travail régional accrédités durant votre première année WHV pour demander un second visa de 12 mois (88 si vous déposez avant le 28 février 2027 inclus).",
-      "year3Title": "Extension année 3",
-      "year3Days": "179 jours",
-      "year3Desc": "6 mois de travail spécifié effectués avec votre deuxième visa. C'est un nouveau compte, vos jours de première année ne s'y ajoutent pas.",
-      "note": "Les catégories de travail régional et spécifié sont définies par le Département australien de l'Intérieur. Vérifiez toujours les exigences actuelles sur immi.homeaffairs.gov.au."
+    "eligible": {
+      "title": "Quel travail compte",
+      "subtitle": "Deux choses doivent être remplies en même temps : le type de travail et le lieu. Si l'une manque, ces jours ne valent rien.",
+      "industriesTitle": "Secteurs qui comptent",
+      "industries": [
+        "Culture de plantes et élevage d'animaux : cueillette, récolte, taille, emballage à la ferme, laiterie, travail agricole général.",
+        "Pêche et perliculture.",
+        "Sylviculture et abattage.",
+        "Mines.",
+        "Construction.",
+        "Reconstruction après les feux de brousse, les inondations et d'autres catastrophes naturelles.",
+        "Tourisme et hôtellerie, mais seulement dans les zones du nord, isolées ou très isolées."
+      ],
+      "notTitle": "Ce qui ne compte généralement pas",
+      "notText": "L'hôtellerie ou la vente dans une grande ville, le travail de bureau, le travail au pair, et le travail non payé en échange d'un logement.",
+      "more": "Travail spécifié et codes postaux, en détail"
     },
-    "howOrary": {
-      "title": "Comment Orary le suit automatiquement",
-      "step1Title": "Enregistrez vos quarts",
-      "step1Desc": "Saisissez l'heure de début et de fin de chaque quart. Orary calcule les heures exactes travaillées.",
-      "step2Title": "Semaines regroupées automatiquement",
-      "step2Desc": "Orary regroupe les services en semaines du lundi au dimanche et compte chacune avec ces règles, à partir de vos heures payées.",
-      "step3Title": "Jours de visa cumulés",
-      "step3Desc": "Votre total de jours accrédités se met à jour en temps réel. Vous savez toujours exactement où vous en êtes.",
-      "step4Title": "Suivi des paliers",
-      "step4Desc": "Votre tableau de bord montre où vous en êtes vers 120 jours (88 si vous déposez avant le 28 février 2027 inclus) pour une deuxième année, ou 179 jours pour une troisième. Plus besoin de compter à la main."
+    "evidence": {
+      "title": "Garde les preuves au fur et à mesure",
+      "subtitle": "Home Affairs ne te croit pas sur parole. Tes jours ne comptent que si tu peux les prouver, et c'est bien plus simple de réunir les preuves pendant que tu es encore dans le job.",
+      "items": [
+        "Les fiches de paie de chaque semaine de travail spécifié.",
+        "Le Form 1263, signé par chaque employeur.",
+        "Les relevés bancaires où l'on voit le salaire arriver.",
+        "L'ABN et les coordonnées de l'entreprise.",
+        "Ton propre relevé des dates, des heures et du lieu."
+      ],
+      "cashTitle": "Attention au paiement au noir",
+      "cashText": "Pas de fiche de paie, pas de preuve. Les jours payés en espèces sans papiers sont ceux qui sont le plus souvent refusés. Si un job ne te donne pas de preuves, il ne vaut pas tes jours.",
+      "more": "La checklist complète des preuves"
+    },
+    "mistakes": {
+      "title": "Là où on se trompe",
+      "items": [
+        [
+          "Compter des services au lieu de jours",
+          "Une semaine à temps plein compte les 7 jours, week-end compris. Et une longue journée ne fait jamais deux jours. Les deux erreurs sont fréquentes, dans des sens opposés."
+        ],
+        [
+          "Laisser les petites semaines s’accumuler",
+          "Les semaines à temps partiel ne comptent que les jours travaillés. Une série de semaines courtes peut ajouter des mois sans que tu t'en rendes compte."
+        ],
+        [
+          "Vérifier le code postal trop tard",
+          "Vérifie le code postal et le secteur avant de commencer, pas après 40 jours de travail."
+        ],
+        [
+          "Garder les papiers pour la fin",
+          "Demande le Form 1263 avant de quitter le job, tant que l'employeur se souvient encore de toi."
+        ]
+      ]
+    },
+    "orary": {
+      "title": "Comment Orary les compte pour toi",
+      "subtitle": "Tu enregistres tes services comme pour n'importe quel job. Orary fait le calcul du visa en arrière-plan, et c'est gratuit.",
+      "weeks": {
+        "title": "Chaque semaine, comptée à part",
+        "text": "Les services sont regroupés du lundi au dimanche et comptés avec les règles ci-dessus. Chaque point est un jour de visa."
+      },
+      "postcode": {
+        "title": "Il vérifie le job avant que tu comptes dessus",
+        "text": "Ajoute le code postal et le secteur, et Orary te dit si ce job compte pour un 417, un 462 ou les deux.",
+        "detail": "4870 · Culture de plantes et élevage d'animaux",
+        "result": "Compte pour 417 et 462"
+      },
+      "finish": {
+        "title": "Il te dit quand tu y arrives",
+        "text": "À partir de ton planning et de ton rythme récent, Orary estime le jour où tu atteins l'objectif et ce qu'il manque cette semaine pour compter comme temps plein.",
+        "label": "Objectif atteint vers le",
+        "week": "Cette semaine : encore 2 jours pour compter les 7"
+      }
+    },
+    "faq": {
+      "title": "Questions",
+      "items": [
+        [
+          "Ce calculateur est-il officiel ?",
+          "Non. Il suit les règles de Home Affairs pour le travail spécifié, mais seul Home Affairs décide de ton dossier. Vérifie sur immi.homeaffairs.gov.au avant de déposer."
+        ],
+        [
+          "Les jours chez différents employeurs s'additionnent-ils ?",
+          "Oui, tant que chaque job est du travail spécifié dans une zone éligible. Un jour du calendrier ne compte quand même qu'une fois, même si tu as travaillé pour deux employeurs ce jour-là."
+        ],
+        [
+          "Les jours de la première année comptent-ils pour le troisième visa ?",
+          "Non. Le troisième visa demande 6 mois (179 jours) effectués avec le deuxième. C'est un nouveau compte."
+        ],
+        [
+          "Est-ce différent avec un 462 ?",
+          "Le calcul est le même. Ce qui change, c'est où le travail doit avoir lieu : plusieurs secteurs ne comptent que dans le nord de l'Australie. Utilise le sélecteur 417 ou 462 plus haut pour voir le tien."
+        ],
+        [
+          "Orary est-il gratuit ?",
+          "Oui. Enregistrer tes services et compter tes jours de visa est gratuit. Premium ajoute des extras comme le Mode Live illimité, les rapports PDF et Excel et les statistiques avancées."
+        ]
+      ]
+    },
+    "guides": {
+      "title": "Pour aller plus loin",
+      "posts": [
+        [
+          "working-holiday-visa-ballot-second-third-year",
+          "Deuxième et troisième visas Working Holiday en 2027 : 120 jours, inscription et tirage au sort"
+        ],
+        [
+          "working-holiday-visa-days-calculator",
+          "Comment les jours de visa sont calculés, semaine par semaine"
+        ],
+        [
+          "specified-work-eligible-postcodes-australia",
+          "Travail spécifié et codes postaux éligibles (417 et 462)"
+        ],
+        [
+          "subclass-417-vs-462-working-holiday",
+          "Sous-classe 417 vs 462 Working Holiday : laquelle es-tu, et ce qui change"
+        ],
+        [
+          "working-holiday-visa-evidence-payslips",
+          "Les preuves nécessaires pour ta deuxième année de visa (fiches de paie et Form 1263)"
+        ],
+        [
+          "second-third-working-holiday-visa-application-guide",
+          "Comment demander ton deuxième ou troisième visa Working Holiday : étape par étape"
+        ]
+      ]
     },
     "cta": {
-      "title": "Arrêtez de compter manuellement.",
-      "subtitle": "Orary calcule automatiquement votre progression en jours de visa. Gratuit, sans carte de crédit.",
-      "button": "Commencer gratuitement"
+      "title": "Arrête de compter sur tes doigts.",
+      "subtitle": "Enregistre tes services et Orary compte tes jours de visa. Gratuit, sans carte."
+    },
+    "asideCta": {
+      "title": "Laisse Orary les compter",
+      "text": "Gratuit, à partir de tes vrais horaires."
     },
     "footer": {
-      "disclaimer": "Cette page est fournie à titre informatif uniquement. Les conditions de visa évoluent — vérifiez toujours les exigences auprès du Département australien de l'Intérieur.",
-      "terms": "Conditions",
-      "privacy": "Confidentialité"
-    },
-    "rules2027": {
-      "title": "Ce qui change en 2027",
-      "item1": "À partir du 1er mars 2027, un deuxième visa demande 120 jours de travail spécifié au lieu de 88. Cela concerne le 417 comme le 462.",
-      "item2": "Si vous terminez vos 88 jours et déposez avant le 28 février 2027 inclus, l'ancienne règle s'applique encore.",
-      "item3": "Les deuxième et troisième visas demandent désormais une inscription et une invitation. L'inscription est ouverte depuis le 1er décembre 2026 et les invitations sont envoyées chaque mois.",
-      "item4": "Les jours travaillés avant le 1er mars 2027 comptent pour les 120. Le troisième visa reste à 6 mois (179 jours). Les détenteurs d’un passeport britannique sont exemptés.",
-      "link": "Lire le guide complet"
+      "disclaimer": "Cette page est fournie à titre informatif uniquement. Les conditions de visa évoluent : vérifie toujours les exigences auprès du Département australien de l'Intérieur (Home Affairs)."
     }
   },
   "filters": {

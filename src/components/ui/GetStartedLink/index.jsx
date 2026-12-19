@@ -8,14 +8,14 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../../../contexts/AuthContext';
 
-const GetStartedLink = ({ children, iconSize = 14, className = '', style }) => {
+const GetStartedLink = ({ children, iconSize = 14, withIcon = true, className = '', style }) => {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
 
   return (
     <Link to={currentUser ? '/dashboard' : '/register'} className={className} style={style}>
       {currentUser ? t('common.openApp') : children}
-      <ArrowRight size={iconSize} />
+      {withIcon && <ArrowRight size={iconSize} />}
     </Link>
   );
 };

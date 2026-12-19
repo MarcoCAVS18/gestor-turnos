@@ -11,9 +11,8 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import TableOfContents from '../../components/ui/TableOfContents';
-
-const GRADIENT = 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)';
+import PublicTopBar, { PUBLIC_GRADIENT as GRADIENT } from '../../components/layout/PublicTopBar';
+import TocLayout from '../../components/layout/TocLayout';
 
 const FOOTER_LINKS = [
   { to: '/faq',          key: 'faq' },
@@ -44,22 +43,15 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [],
         <link rel="canonical" href={seo.canonical} />
       </Helmet>
 
-      {/* ── Top bar ──────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-10 border-b border-white/10" style={{ background: GRADIENT }}>
-        <div className="flex items-center justify-between px-5 xl:px-10 py-3.5 max-w-screen-xl mx-auto">
-          <Link to="/" className="flex items-center gap-2.5">
-            <img src="/assets/SVG/logo-white.svg" alt="Orary" className="w-7 h-7" />
-            <span className="text-white font-bold text-base">Orary</span>
-          </Link>
-          <Link
-            to={backTo}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-          >
-            <ArrowLeft size={14} />
-            {backLabel}
-          </Link>
-        </div>
-      </div>
+      <PublicTopBar>
+        <Link
+          to={backTo}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+        >
+          <ArrowLeft size={14} />
+          {backLabel}
+        </Link>
+      </PublicTopBar>
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <div style={{ background: GRADIENT }} className="px-5 xl:px-10 pt-12 pb-28 relative overflow-hidden">
@@ -90,7 +82,7 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [],
 
       {/* ── Content card (overlaps hero) ─────────────────────────────────── */}
       <div className="px-5 xl:px-10 max-w-screen-xl mx-auto">
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-14">
+        <TocLayout toc={toc} title={t('legal.onThisPage')} asideClassName="lg:-mt-20">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -106,16 +98,7 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [],
               {children}
             </div>
           </motion.div>
-
-          {/* ── Index (desktop): sticky beside the text ───────────────────── */}
-          {toc.length > 1 && (
-          <aside className="hidden lg:block lg:sticky lg:top-20 lg:-mt-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-4">
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
-              <TableOfContents items={toc} title={t('legal.onThisPage')} />
-            </div>
-          </aside>
-          )}
-        </div>
+        </TocLayout>
 
         {/* ── Footer links ───────────────────────────────────────────────── */}
         <div className="mt-8 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400 dark:text-slate-600">
