@@ -4,6 +4,7 @@
 import {
   doc,
   getDoc,
+  getDocFromCache,
   setDoc,
   updateDoc,
   collection,
@@ -90,6 +91,49 @@ const createIncrementalSubscription = (query, stateSetter, errorCallback, sortCo
 // USER & SETTINGS
 // ============================================================================
 
+// Settings a user starts with; stored values are merged on top.
+const defaultUserSettings = (detectedLanguage = 'en') => ({
+  primaryColor: '#EC4899',
+  language: detectedLanguage,
+  defaultDiscount: 15,
+  taxesPerWork: {},
+  weeklyHoursGoal: null,
+  deliveryEnabled: false,
+  smokoEnabled: false,
+  smokoMinutes: 30,
+  dailyReminderEnabled: false,
+  dailyReminderTime: '19:00',
+  themeMode: 'light', // 'light' or 'dark' (dark is premium only)
+  shiftRanges: {
+    dayStart: 6,
+    dayEnd: 14,
+    afternoonStart: 14,
+    afternoonEnd: 20,
+    nightStart: 20,
+  },
+  holidayCountry: null,
+  holidayRegion: null,
+  useAutoHolidays: false,
+  australia88VisaYear: 1,
+  australia88ManualDays: 0,
+  australia88Year2StartDate: null,
+  australia88SecondVisaRule: 'new',
+  emailAnnouncements: true,
+  australia88Subclass: null,
+  currencyCode: null,
+});
+
+// Settings from the device's Firestore cache, without waiting for the network.
+// null if the user document was never cached here (first sign-in on this device).
+export const getCachedUserSettings = async (uid, detectedLanguage = 'en') => {
+  try {
+    const snap = await getDocFromCache(getUserDocRef(uid));
+    return snap.exists() ? { ...defaultUserSettings(detectedLanguage), ...(snap.data().settings || {}) } : null;
+  } catch {
+    return null;
+  }
+};
+
 // detectedLanguage: the browser language i18next picked (en/es/fr). Saved as
 // settings.language when the user doc has none, so the app and announcement
 // emails use the user's real language instead of defaulting to English.
@@ -99,36 +143,7 @@ export const ensureUserDocument = async (user, detectedLanguage = 'en') => {
   const userDocRef = getUserDocRef(user.uid);
   const userDocSnapshot = await getDoc(userDocRef);
 
-  const defaultSettings = {
-    primaryColor: '#EC4899',
-    language: detectedLanguage,
-    defaultDiscount: 15,
-    taxesPerWork: {},
-    weeklyHoursGoal: null,
-    deliveryEnabled: false,
-    smokoEnabled: false,
-    smokoMinutes: 30,
-    dailyReminderEnabled: false,
-    dailyReminderTime: '19:00',
-    themeMode: 'light', // 'light' or 'dark' (dark is premium only)
-    shiftRanges: {
-      dayStart: 6,
-      dayEnd: 14,
-      afternoonStart: 14,
-      afternoonEnd: 20,
-      nightStart: 20,
-    },
-    holidayCountry: null,
-    holidayRegion: null,
-    useAutoHolidays: false,
-    australia88VisaYear: 1,
-    australia88ManualDays: 0,
-    australia88Year2StartDate: null,
-    australia88SecondVisaRule: 'new',
-    emailAnnouncements: true,
-    australia88Subclass: null,
-    currencyCode: null,
-  };
+  const defaultSettings = defaultUserSettings(detectedLanguage);
 
   if (userDocSnapshot.exists()) {
     const userData = userDocSnapshot.data();

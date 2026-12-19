@@ -58,6 +58,16 @@
       @font-face{font-family:'Poppins';src:url('/assets/fonts/poppins/Poppins-Bold.woff2') format('woff2'),url('/assets/fonts/poppins/Poppins-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
     </style>
 
+    <!-- Boot splash: public/boot.js adds one of these classes on app pages so the
+         pre-rendered landing never flashes before React (plain background, so the
+         first logo seen is the splash animation); React removes it. -->
+    <style>
+      .orary-booting,.orary-booting body{background:#f3f4f6}
+      .orary-booting-native,.orary-booting-native body{background:#111827}
+      .orary-booting #root,.orary-booting-native #root{visibility:hidden}
+    </style>
+    <script src="/boot.js"></script>
+
     <!-- Structured Data — single linked graph (Organization -> WebSite -> WebApplication)
          instead of three disconnected nodes, so Google resolves "Orary" as one
          corroborated entity (drives the site name shown in results instead of

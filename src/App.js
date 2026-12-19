@@ -21,6 +21,7 @@ import NativeSplash from './components/native/NativeSplash';
 import Header from './components/layout/Header';
 import Navigation from './components/layout/Navigation';
 import { usePremium } from './contexts/PremiumContext';
+import { hasSessionHint, endBootSplash } from './utils/sessionHint';
 
 // Landing — eager: it's the first page PageSpeed and most visitors see
 import Landing from './pages/Landing';
@@ -52,7 +53,11 @@ const PremiumModal    = lazy(() => import('./components/modals/premium/PremiumMo
 const LiveModeForgottenModal = lazy(() => import('./components/modals/liveMode/LiveModeForgottenModal'));
 
 // Protected pages
-const Dashboard       = lazy(() => import('./pages/Dashboard'));
+const loadDashboard   = () => import('./pages/Dashboard');
+const Dashboard       = lazy(loadDashboard);
+// Returning users land on the dashboard: fetch its chunk while Firebase is
+// still restoring the session, instead of after.
+if (hasSessionHint()) loadDashboard();
 const Works           = lazy(() => import('./pages/Works'));
 const Shifts          = lazy(() => import('./pages/Shifts'));
 const StatisticsWeekly   = lazy(() => import('./pages/StatisticsWeekly'));
@@ -163,6 +168,9 @@ function AppLayout() {
 
 // Main App
 function App() {
+  // App mounts once auth is known; the splash from public/boot.js ends here.
+  useEffect(endBootSplash, []);
+
   return (
     <>
       <NativeSplash />

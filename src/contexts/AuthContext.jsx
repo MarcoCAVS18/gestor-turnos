@@ -22,6 +22,7 @@ import { hasProfanity } from '../utils/profanityFilter';
 import logger from '../utils/logger';
 import i18n from '../i18n';
 import { toSupportedLanguage } from '../utils/language';
+import { setSessionHint } from '../utils/sessionHint';
 
 // Settings for a new user doc. language = what i18next detected (browser or
 // the language picked on the landing), so emails go out in it from day one.
@@ -473,6 +474,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      setSessionHint(!!user);
       setCurrentUser(user);
       loadProfilePhoto(user);
       // Read the `admin` custom claim (set server-side via Admin SDK) to gate

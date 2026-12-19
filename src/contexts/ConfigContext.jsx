@@ -74,55 +74,68 @@ export const ConfigProvider = ({ children }) => {
   // ISO 4217 code chosen in Settings; null = the currency of holidayCountry
   const [currencyCode, setCurrencyCode] = useState(null);
 
-  // Load initial user configuration from Firebase
+  // Load the user's configuration. The device's Firestore cache answers first
+  // (no network, so returning users get the app right away); the server copy
+  // follows and replaces it. A first sign-in on a device waits for the server.
   useEffect(() => {
+    if (!currentUser) {
+      setLoading(false);
+      return undefined;
+    }
+    let cancelled = false;
+
+    const applySettings = (settings) => {
+      if (cancelled || !settings) return;
+      setPrimaryColor(settings.primaryColor);
+      const lang = toSupportedLanguage(settings.language);
+      setLanguage(lang);
+      if (i18n.language !== lang) i18n.changeLanguage(lang);
+      setDefaultDiscount(settings.defaultDiscount);
+      setTaxesPerWork(settings.taxesPerWork || {});
+      setWeeklyHoursGoal(settings.weeklyHoursGoal);
+      setDeliveryEnabled(settings.deliveryEnabled);
+      setSmokoEnabled(settings.smokoEnabled || false);
+      setSmokoMinutes(settings.smokoMinutes || 30);
+      setDailyReminderEnabled(settings.dailyReminderEnabled || false);
+      setDailyReminderTime(settings.dailyReminderTime || '19:00');
+      setDeliveryPlatforms(settings.deliveryPlatforms?.length > 0 ? settings.deliveryPlatforms : DELIVERY_PLATFORMS_AUSTRALIA);
+      setDefaultDeliveryPlatform(settings.defaultDeliveryPlatform || null);
+      // Firebase wins over localStorage so that theme syncs across devices.
+      // localStorage is kept as fallback for users whose themeMode was not yet persisted.
+      const cachedTheme = getCachedValue('orary_themeMode', null);
+      setThemeMode(settings.themeMode ?? cachedTheme ?? 'light');
+      if (settings.shiftRanges) setShiftRanges(settings.shiftRanges);
+      setHolidayCountry(settings.holidayCountry || null);
+      setHolidayRegion(settings.holidayRegion || null);
+      setUseAutoHolidays(settings.useAutoHolidays || false);
+      setAustralia88VisaYear(settings.australia88VisaYear ?? 1);
+      setAustralia88ManualDays(settings.australia88ManualDays ?? 0);
+      setAustralia88Year2StartDate(settings.australia88Year2StartDate ?? null);
+      setAustralia88SecondVisaRule(settings.australia88SecondVisaRule ?? 'new');
+      setEmailAnnouncements(settings.emailAnnouncements !== false);
+      setAustralia88Subclass(settings.australia88Subclass ?? null);
+      setCurrencyCode(settings.currencyCode ?? null);
+    };
+
     const loadConfig = async () => {
-      if (currentUser) {
-        try {
-          setLoading(true);
-          const settings = await firebaseService.ensureUserDocument(currentUser, toSupportedLanguage(i18n.language));
-          if (settings) {
-            setPrimaryColor(settings.primaryColor);
-            const lang = toSupportedLanguage(settings.language);
-            setLanguage(lang);
-            i18n.changeLanguage(lang);
-            setDefaultDiscount(settings.defaultDiscount);
-            setTaxesPerWork(settings.taxesPerWork || {});
-            setWeeklyHoursGoal(settings.weeklyHoursGoal);
-            setDeliveryEnabled(settings.deliveryEnabled);
-            setSmokoEnabled(settings.smokoEnabled || false);
-            setSmokoMinutes(settings.smokoMinutes || 30);
-            setDailyReminderEnabled(settings.dailyReminderEnabled || false);
-            setDailyReminderTime(settings.dailyReminderTime || '19:00');
-            setDeliveryPlatforms(settings.deliveryPlatforms?.length > 0 ? settings.deliveryPlatforms : DELIVERY_PLATFORMS_AUSTRALIA);
-            setDefaultDeliveryPlatform(settings.defaultDeliveryPlatform || null);
-            // Firebase wins over localStorage so that theme syncs across devices.
-            // localStorage is kept as fallback for users whose themeMode was not yet persisted.
-            const cachedTheme = getCachedValue('orary_themeMode', null);
-            setThemeMode(settings.themeMode ?? cachedTheme ?? 'light');
-            if (settings.shiftRanges) setShiftRanges(settings.shiftRanges);
-            setHolidayCountry(settings.holidayCountry || null);
-            setHolidayRegion(settings.holidayRegion || null);
-            setUseAutoHolidays(settings.useAutoHolidays || false);
-            setAustralia88VisaYear(settings.australia88VisaYear ?? 1);
-            setAustralia88ManualDays(settings.australia88ManualDays ?? 0);
-            setAustralia88Year2StartDate(settings.australia88Year2StartDate ?? null);
-            setAustralia88SecondVisaRule(settings.australia88SecondVisaRule ?? 'new');
-            setEmailAnnouncements(settings.emailAnnouncements !== false);
-            setAustralia88Subclass(settings.australia88Subclass ?? null);
-            setCurrencyCode(settings.currencyCode ?? null);
-          }
-        } catch (err) {
-          logger.error("Error loading user configuration:", err);
-          setError("Error loading configuration: " + err.message);
-        } finally {
-          setLoading(false);
-        }
-      } else {
+      const detected = toSupportedLanguage(i18n.language);
+      setLoading(true);
+      const cached = await firebaseService.getCachedUserSettings(currentUser.uid, detected);
+      if (cached && !cancelled) {
+        applySettings(cached);
         setLoading(false);
+      }
+      try {
+        applySettings(await firebaseService.ensureUserDocument(currentUser, detected));
+      } catch (err) {
+        logger.error("Error loading user configuration:", err);
+        if (!cancelled && !cached) setError("Error loading configuration: " + err.message);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
     loadConfig();
+    return () => { cancelled = true; };
   }, [currentUser]);
 
   // Cache primaryColor, themeMode, and language in localStorage to prevent flash on reload
