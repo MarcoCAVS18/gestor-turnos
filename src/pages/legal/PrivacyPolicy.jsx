@@ -13,6 +13,7 @@ const PrivacyPolicy = () => {
       badge={{ label: doc.badge, bg: 'rgba(99,102,241,0.2)', text: '#a5b4fc' }}
       title={doc.title}
       lastUpdated={buildInfo.legalDates.privacy}
+      toc={doc.toc}
       currentPath="/privacy"
     >
       <LegalContent doc="privacy" />

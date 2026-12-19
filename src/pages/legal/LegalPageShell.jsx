@@ -1,7 +1,8 @@
 // src/pages/legal/LegalPageShell.jsx
 // Shared chrome for the public legal pages (Terms, Privacy).
 // Matches the FAQ / Australia-88 aesthetic — dark gradient hero, badge pill,
-// sticky top bar, floating content card — while keeping dark-mode support in
+// sticky top bar, floating content card with a sticky index beside it on
+// desktop (full screen width) — while keeping dark-mode support in
 // the body so the pages stay legible when opened from in-app Settings.
 
 import { useTranslation } from 'react-i18next';
@@ -10,6 +11,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import TableOfContents from '../../components/ui/TableOfContents';
 
 const GRADIENT = 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)';
 
@@ -26,7 +28,7 @@ const formatLegalDate = (iso, lng) => {
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(lng, { day: 'numeric', month: 'long', year: 'numeric' });
 };
 
-const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, children }) => {
+const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [], children }) => {
   const { t, i18n } = useTranslation();
   const lng = i18n.resolvedLanguage || i18n.language || 'en';
   const { currentUser } = useAuth();
@@ -68,7 +70,7 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, children 
               'radial-gradient(ellipse at 28% 40%, rgba(236,72,153,0.18) 0%, transparent 60%), radial-gradient(ellipse at 78% 30%, rgba(99,102,241,0.18) 0%, transparent 60%)',
           }}
         />
-        <div className="max-w-3xl mx-auto relative">
+        <div className="max-w-screen-xl mx-auto relative">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -87,22 +89,33 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, children 
       </div>
 
       {/* ── Content card (overlaps hero) ─────────────────────────────────── */}
-      <div className="px-5 xl:px-10 max-w-3xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0.05 }}
-          className="-mt-20 relative bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-9"
-        >
-          {!lng.startsWith('en') && (
-            <p className="mb-6 text-sm text-slate-500 dark:text-slate-400 border-l-2 border-slate-200 dark:border-slate-700 pl-3">
-              {t('legal.translationNote')}
-            </p>
+      <div className="px-5 xl:px-10 max-w-screen-xl mx-auto">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-14">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.05 }}
+            className="-mt-20 relative bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-9"
+          >
+            {!lng.startsWith('en') && (
+              <p className="mb-6 text-sm text-slate-500 dark:text-slate-400 border-l-2 border-slate-200 dark:border-slate-700 pl-3">
+                {t('legal.translationNote')}
+              </p>
+            )}
+            <div className="prose prose-lg text-gray-700 dark:text-gray-300 dark:prose-invert max-w-none">
+              {children}
+            </div>
+          </motion.div>
+
+          {/* ── Index (desktop): sticky beside the text ───────────────────── */}
+          {toc.length > 1 && (
+          <aside className="hidden lg:block lg:sticky lg:top-20 lg:-mt-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-4">
+            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+              <TableOfContents items={toc} title={t('legal.onThisPage')} />
+            </div>
+          </aside>
           )}
-          <div className="prose prose-lg text-gray-700 dark:text-gray-300 dark:prose-invert max-w-none">
-            {children}
-          </div>
-        </motion.div>
+        </div>
 
         {/* ── Footer links ───────────────────────────────────────────────── */}
         <div className="mt-8 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400 dark:text-slate-600">

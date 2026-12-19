@@ -15,7 +15,7 @@
 // [[mailto:a@b.c]] and [[https://url|label]]. No HTML is injected; the markup is
 // parsed into React elements.
 
-import { Fragment } from 'react';
+import { Fragment, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Database, MapPin, CreditCard, Lock, Globe, Cookie, Shield, Bell } from 'lucide-react';
 import i18n from '../../i18n';
@@ -97,10 +97,13 @@ const Block = ({ block, first }) => {
   return null;
 };
 
-const Section = ({ section }) => {
+// Anchor id for a section; also used by the page's table of contents
+export const legalSectionId = (i) => `section-${i + 1}`;
+
+const Section = ({ section, id }) => {
   const callout = CALLOUTS[section.callout];
   return (
-    <section>
+    <section id={id} className="scroll-mt-24">
       {callout ? (
         <div className={`border rounded-xl p-4 mt-8 not-prose ${callout.box}`}>
           <div className="flex items-start gap-3">
@@ -119,10 +122,16 @@ const Section = ({ section }) => {
   );
 };
 
-// Hook for the page chrome (SEO, badge, title) of a legal document
+// Hook for the page chrome (SEO, badge, title, table of contents) of a legal document
 export const useLegalDoc = (doc) => {
   const { t } = useTranslation('legal');
+  const sections = t(`${doc}.sections`, { returnObjects: true });
+  const toc = useMemo(
+    () => (Array.isArray(sections) ? sections.map((s, i) => ({ id: legalSectionId(i), label: s.title })) : []),
+    [sections]
+  );
   return {
+    toc,
     seoTitle: t(`${doc}.seoTitle`),
     seoDescription: t(`${doc}.seoDescription`),
     badge: t(`${doc}.badge`),
@@ -136,7 +145,7 @@ const LegalContent = ({ doc }) => {
   return (
     <>
       <p><RichText text={t(`${doc}.intro`)} /></p>
-      {Array.isArray(sections) && sections.map((section, i) => <Section key={i} section={section} />)}
+      {Array.isArray(sections) && sections.map((section, i) => <Section key={i} id={legalSectionId(i)} section={section} />)}
     </>
   );
 };

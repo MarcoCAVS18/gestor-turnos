@@ -13,6 +13,7 @@ const TermsOfService = () => {
       badge={{ label: doc.badge, bg: 'rgba(236,72,153,0.2)', text: '#f9a8d4' }}
       title={doc.title}
       lastUpdated={buildInfo.legalDates.terms}
+      toc={doc.toc}
       currentPath="/terms"
     >
       <LegalContent doc="terms" />
