@@ -13,9 +13,9 @@ import TocLayout from '../components/layout/TocLayout';
 import GetStartedLink from '../components/ui/GetStartedLink';
 import LandingFinalCta from '../components/landing/LandingFinalCta';
 import { PINK } from '../components/landing/landingFormat';
-import LangSwitcher from '../components/australia88Page/LangSwitcher';
+import LangSwitcher from '../components/ui/LangSwitcher';
 import VisaHero from '../components/australia88Page/VisaHero';
-import VisaSection from '../components/australia88Page/VisaSection';
+import PublicSection from '../components/layout/PublicSection';
 import VisaWhat from '../components/australia88Page/VisaWhat';
 import VisaCounting from '../components/australia88Page/VisaCounting';
 import VisaCalculator from '../components/australia88Page/VisaCalculator';
@@ -25,7 +25,8 @@ import VisaMistakes from '../components/australia88Page/VisaMistakes';
 import VisaInOrary from '../components/australia88Page/VisaInOrary';
 import VisaFaq from '../components/australia88Page/VisaFaq';
 import VisaGuides from '../components/australia88Page/VisaGuides';
-import { HOWTO_JSON_LD, faqJsonLd } from '../components/australia88Page/visaJsonLd';
+import { HOWTO_JSON_LD } from '../components/australia88Page/visaJsonLd';
+import { faqJsonLd } from '../utils/faqJsonLd';
 import { toBlogLang } from '../utils/blog';
 
 const PATH = '/australia-88';
@@ -35,9 +36,9 @@ const TITLE = '88 & 120 Day Tracker Australia — Working Holiday Visa | Orary';
 const Calculator = ({ id }) => {
   const { t } = useTranslation();
   return (
-    <VisaSection id={id} title={t('australia88Page.demo.title')} subtitle={t('australia88Page.demo.subtitle')}>
+    <PublicSection id={id} title={t('australia88Page.demo.title')} subtitle={t('australia88Page.demo.subtitle')}>
       <VisaCalculator />
-    </VisaSection>
+    </PublicSection>
   );
 };
 

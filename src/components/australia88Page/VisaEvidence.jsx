@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import VisaSection from './VisaSection';
+import PublicSection from '../layout/PublicSection';
 import GuideLink from './GuideLink';
 
 const VisaEvidence = ({ id, lang }) => {
@@ -13,7 +13,7 @@ const VisaEvidence = ({ id, lang }) => {
   const [done, setDone] = useState({});
 
   return (
-    <VisaSection id={id} title={t('australia88Page.evidence.title')} subtitle={t('australia88Page.evidence.subtitle')}>
+    <PublicSection id={id} title={t('australia88Page.evidence.title')} subtitle={t('australia88Page.evidence.subtitle')}>
       <ul className="divide-y divide-slate-100 border-y border-slate-100">
         {Array.isArray(items) && items.map((item) => (
           <li key={item}>
@@ -34,7 +34,7 @@ const VisaEvidence = ({ id, lang }) => {
         <p className="mt-1 text-sm text-slate-600 leading-relaxed">{t('australia88Page.evidence.cashText')}</p>
       </div>
       <GuideLink lang={lang} slug="working-holiday-visa-evidence-payslips">{t('australia88Page.evidence.more')}</GuideLink>
-    </VisaSection>
+    </PublicSection>
   );
 };
 

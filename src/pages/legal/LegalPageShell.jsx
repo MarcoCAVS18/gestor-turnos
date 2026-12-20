@@ -11,7 +11,8 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import PublicTopBar, { PUBLIC_GRADIENT as GRADIENT } from '../../components/layout/PublicTopBar';
+import PublicTopBar from '../../components/layout/PublicTopBar';
+import PublicHero from '../../components/layout/PublicHero';
 import TocLayout from '../../components/layout/TocLayout';
 
 const FOOTER_LINKS = [
@@ -53,32 +54,14 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [],
         </Link>
       </PublicTopBar>
 
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <div style={{ background: GRADIENT }} className="px-5 xl:px-10 pt-12 pb-28 relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse at 28% 40%, rgba(236,72,153,0.18) 0%, transparent 60%), radial-gradient(ellipse at 78% 30%, rgba(99,102,241,0.18) 0%, transparent 60%)',
-          }}
-        />
-        <div className="max-w-screen-xl mx-auto relative">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <span
-              className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4 tracking-wide uppercase"
-              style={{ backgroundColor: badge.bg, color: badge.text }}
-            >
-              {badge.label}
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white">{title}</h1>
-            <p className="text-slate-400 text-sm mt-3">{t('legal.lastUpdated', { date: formatLegalDate(lastUpdated, lng) })}</p>
-          </motion.div>
-        </div>
-      </div>
+      <PublicHero
+        badge={badge.label}
+        badgeStyle={{ backgroundColor: badge.bg, color: badge.text }}
+        title={title}
+        className="pt-12 pb-28"
+      >
+        <p className="text-slate-400 text-sm mt-3">{t('legal.lastUpdated', { date: formatLegalDate(lastUpdated, lng) })}</p>
+      </PublicHero>
 
       {/* ── Content card (overlaps hero) ─────────────────────────────────── */}
       <div className="px-5 xl:px-10 max-w-screen-xl mx-auto">

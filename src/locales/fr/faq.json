@@ -1,0 +1,159 @@
+{
+  "seoTitle": "FAQ — Orary et les 88 jours du Working Holiday Visa australien",
+  "seoDescription": "Réponses sur Orary : services, paie et impôts, fiches de paie, et l'exigence de 88 (désormais 120) jours de travail spécifié du Working Holiday Visa australien (417 et 462).",
+  "badge": "Aide",
+  "title": "Questions sur Orary",
+  "subtitle": "Comment marche l'appli, ce qui est gratuit et comment se comptent les jours du Working Holiday. Si ta question n'y est pas, écris-nous à support@orary.app.",
+  "onThisPage": "Sur cette page",
+  "groups": [
+    {
+      "id": "start",
+      "title": "Pour commencer",
+      "items": [
+        [
+          "Qu'est-ce qu'Orary ?",
+          "Une appli pour enregistrer tes services et voir combien tu as gagné, sur tous tes jobs. Elle calcule ta paie à partir de tes heures et de tes taux, garde tes fiches de paie à côté de tes services et, si tu es en Working Holiday en Australie, compte tes jours de travail spécifié. Elle marche sur le web, iPhone et Android, dans n'importe quel pays."
+        ],
+        [
+          "Orary est-il gratuit ?",
+          "Oui. Les services, les jobs, les revenus, les fiches de paie, le mode livraison et le compteur de jours de visa sont gratuits, tout comme le téléchargement de toutes tes données. Premium ajoute le Mode Live illimité (le plan gratuit a 5 sessions par mois), le thème sombre, les statistiques avancées, les rapports PDF et Excel et le support prioritaire. Avec 15 jours d'essai gratuit."
+        ],
+        [
+          "C'est pour qui ?",
+          "Pour toute personne payée à l'heure ou au service : hôtellerie-restauration, vente, construction, ménage, entrepôts, santé, livreurs et chauffeurs, et surtout celles et ceux qui ont plus d'un job. Orary a commencé avec les Working Holiday en Australie, mais marche dans n'importe quel pays : jours fériés et devise suivent le pays choisi."
+        ],
+        [
+          "Ça marche sur iPhone et Android ?",
+          "Oui. Utilise-le sur orary.app ou installe l'appli iOS (iPhone et iPad) ou Android. C'est le même compte partout, et les applis ajoutent les notifications et les raccourcis sur l'écran d'accueil."
+        ],
+        [
+          "Ça marche sans réseau ?",
+          "Oui. Une fois Orary ouvert avec une connexion, il s'ouvre aussi sans, sur les applis et sur le web. Les services et jobs ajoutés ou modifiés hors ligne sont enregistrés sur ton appareil et se synchronisent quand tu retrouves du réseau. La première connexion, les paiements et l'envoi de fiches de paie demandent une connexion."
+        ]
+      ]
+    },
+    {
+      "id": "pay",
+      "title": "Paie, impôts et fiches de paie",
+      "items": [
+        [
+          "Comment ma paie est-elle calculée ?",
+          "Chaque job a son taux horaire, et tu peux mettre des taux différents pour les services de jour, d'après-midi et de nuit, le samedi, le dimanche et les jours fériés. Tu indiques l'heure de début et de fin du service (et la pause non payée), et Orary calcule les heures et le brut. Les totaux s'additionnent par jour, semaine et mois, sur tous tes jobs."
+        ],
+        [
+          "Puis-je mettre un taux d'impôt différent par job ?",
+          "Oui. Dans Réglages, rubrique Paiement et impôts, mets un pourcentage par défaut pour tous les services ou donne à chaque job le sien. Si tu envoies une fiche de paie, Orary compare l'impôt qu'elle montre avec celui que tu as réglé et te propose de le mettre à jour en un geste quand ils ne correspondent pas."
+        ],
+        [
+          "Comment marchent les fiches de paie ?",
+          "Envoie le PDF (ou saisis-la à la main) dans Fiches de paie. Orary lit le brut, l'impôt et la période, compare cette période jour par jour avec tes services enregistrés et te dit s'il manque des jours ou si les heures ne collent pas. Tu peux compléter les jours manquants en un clic. La vue Calculs montre le résumé de chaque fiche et la projection de l'année fiscale."
+        ],
+        [
+          "Orary estime-t-il mon impôt sur le revenu et mon remboursement ?",
+          "Oui, à partir de tes fiches de paie, avec les barèmes officiels de l'Australie (ATO), de la Nouvelle-Zélande (IRD), du Royaume-Uni (HMRC) et de l'Irlande (Revenue). Ça couvre seulement l'impôt sur le revenu, pas les prélèvements comme Medicare, ACC, National Insurance, USC ou PRSI : vérifie auprès de ton administration fiscale avant de déclarer."
+        ],
+        [
+          "Calcule-t-il la déduction kilométrique des livreurs ?",
+          "Oui. Indique les kilomètres de chaque session de livraison et Orary estime la déduction avec les taux officiels au kilomètre de l'Australie, de la Nouvelle-Zélande, du Royaume-Uni, du Canada, des États-Unis et de l'Irlande. Ils sont indicatifs : vérifie les taux en vigueur auprès de ton administration fiscale."
+        ]
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Utiliser l'appli",
+      "items": [
+        [
+          "C'est quoi le Mode Live ?",
+          "Un chrono pour le service que tu fais maintenant. Tu appuies sur démarrer et tu vois les heures et l'argent monter ; tu appuies sur arrêter et le service est enregistré. Pratique quand tu ne sais pas à quelle heure tu finis. Le plan gratuit inclut 5 sessions par mois ; Premium n'a pas de limite."
+        ],
+        [
+          "Ça marche pour la livraison et les plateformes ?",
+          "Oui. Le mode livraison est pensé pour Uber Eats, DoorDash, Deliveroo, Menulog, Rappi et les autres : tu enregistres chaque session avec tes gains et tes kilomètres, et tu compares ce que chaque plateforme te paie vraiment à l'heure."
+        ],
+        [
+          "Quels résumés propose Orary ?",
+          "Dans Statistiques : tes heures par mois face à ton objectif, un résumé hebdomadaire avec graphiques et comparaisons et, avec Premium, un résumé mensuel avec comparaison d'un mois sur l'autre et la tendance sur six mois."
+        ],
+        [
+          "Où sont Fiches de paie, Statistiques et Réglages sur mobile ?",
+          "Dans l'onglet Plus de la barre du bas. Sur ordinateur, tout est dans le menu latéral."
+        ],
+        [
+          "Orary envoie-t-il des rappels ?",
+          "Sur les applis iOS et Android, si tu veux : un rappel quotidien pour enregistrer tes services à l'heure de ton choix, une alerte avant chaque service prévu et des alertes quand tu approches de l'objectif de ton visa. Tu actives ou désactives chacun dans Réglages."
+        ],
+        [
+          "Que se passe-t-il si j'archive un job ?",
+          "Il disparaît de la liste quand tu ajoutes un service, mais rien n'est supprimé : ses services comptent toujours dans tes statistiques, rapports et jours de visa, et tu peux le restaurer depuis Jobs → Archivés. Supprimer un job, en revanche, supprime aussi ses services."
+        ],
+        [
+          "Puis-je récupérer mes données ?",
+          "Oui, avec tous les plans. Réglages → Compte → Télécharger mes données te donne tout en JSON, ou tes services en CSV lisible dans Excel. Premium crée aussi des rapports PDF et Excel avec le détail par mois et des graphiques, utiles pour les impôts. Tu peux aussi importer des services depuis un tableur : Réglages → Compte → Importer des services."
+        ]
+      ]
+    },
+    {
+      "id": "visa",
+      "title": "Working Holiday en Australie",
+      "items": [
+        [
+          "C'est quoi la règle des 88 jours ?",
+          "Les titulaires d'un Working Holiday (sous-classe 417 ou 462) doivent faire du travail spécifié dans une zone éligible pendant leur premier visa pour demander le deuxième : 88 jours s'ils déposent avant le 28 février 2027 inclus, 120 jours à partir du 1er mars 2027. Le troisième visa est un compte à part : 6 mois (179 jours) effectués avec le deuxième. Les jours de la première année ne sont pas reportés, et les passeports britanniques sont exemptés."
+        ],
+        [
+          "Jours calendaires ou jours travaillés ?",
+          "Un peu des deux. Home Affairs compte des jours calendaires, pas des services : il te faut autant de journées normales qu'une personne à temps plein à ton poste sur cette période. Avec une semaine à temps plein de 5 jours, chaque journée normale vaut 7 ÷ 5 = 1,4 jour calendaire, week-end compris, et une semaine à temps plein compte les 7. Une longue journée ne compte jamais double."
+        ],
+        [
+          "Combien d'heures par semaine faut-il ?",
+          "Il n'y a pas de tableau officiel d'heures par semaine. Chaque jour travaillé compte au plus une journée normale, au prorata de la journée normale de ton poste (7,6 h par défaut), et avec une semaine à temps plein de 5 jours chacune vaut 1,4 jour calendaire, jusqu'à 7 par semaine. Quatre jours de 9 heures font 5,6 jours de visa ; trois jours de 4 heures, environ 2,2. Si le temps plein à ton poste compte moins de jours (trois services de 12 heures, par exemple), règle-le sur le job dans Orary."
+        ],
+        [
+          "Qu'est-ce qui compte comme travail spécifié ?",
+          "La culture de plantes et l'élevage (cueillette, récolte, taille, travail agricole), la pêche et la perliculture, la sylviculture et l'abattage, les mines, la construction, et la reconstruction après les feux de brousse, les inondations et d'autres catastrophes naturelles. Le tourisme et l'hôtellerie ne comptent que dans les zones du nord, isolées ou très isolées. Vérifie la liste en vigueur sur immi.homeaffairs.gov.au."
+        ],
+        [
+          "Quels États et régions comptent ?",
+          "Avec un 417 : tout le Territoire du Nord, l'Australie-Méridionale et la Tasmanie, plus le Queensland régional (hors Grand Brisbane), l'Australie-Occidentale régionale (hors Perth), la Nouvelle-Galles du Sud régionale (hors Sydney, Newcastle et Wollongong) et le Victoria régional (hors Melbourne). Avec un 462, les zones sont différentes et plusieurs secteurs ne comptent que dans le nord de l'Australie. Home Affairs publie les codes postaux exacts, et Orary les vérifie pour chaque job."
+        ],
+        [
+          "Puis-je additionner les jours de plusieurs employeurs ?",
+          "Oui, tant que chaque job est du travail spécifié dans une zone éligible. Un jour du calendrier ne compte quand même qu'une fois, même si tu as travaillé pour deux employeurs ce jour-là. Garde toutes tes fiches de paie et le Form 1263 signé par chaque employeur."
+        ],
+        [
+          "Sous-classe 417 ou 462 : quelle différence ?",
+          "C'est ton passeport qui décide. Le 417 concerne le Royaume-Uni, l'Irlande, le Canada, la France, l'Allemagne, l'Italie, les Pays-Bas, la Corée du Sud, le Japon et d'autres ; le 462 les États-Unis, la Chine, l'Inde, le Vietnam, la Thaïlande, l'Argentine, le Chili, l'Espagne et d'autres. Les deux demandent les mêmes jours, mais le 462 compte le travail dans d'autres zones et ajoute des conditions d'études et d'anglais."
+        ],
+        [
+          "Combien de jours pour une troisième année ?",
+          "6 mois de travail spécifié, que Home Affairs compte comme 179 jours, effectués avec ton deuxième visa. C'est un nouveau compte : les jours de la première année ne s'y ajoutent pas. Les règles de calcul sont les mêmes."
+        ],
+        [
+          "Y a-t-il un tirage au sort pour les deuxième et troisième visas ?",
+          "Oui. L'inscription est ouverte depuis le 1er décembre 2026. À partir du 1er mars 2027, il faut s'inscrire, être tiré au sort et recevoir une invitation avant de déposer, puis on a 12 mois pour le faire. Jusqu'au 28 février 2027, tu peux encore déposer directement si tes jours sont faits. Les passeports britanniques sont exemptés. Tous les détails sont dans notre guide 2027 sur le blog."
+        ],
+        [
+          "Y a-t-il un minimum pour gagner des jours de visa ?",
+          "Pas de minimum par semaine. Chaque jour de travail spécifié compte au prorata d'une journée normale : une journée de 3,8 heures est une demi-journée, environ 0,7 jour de visa. Le temps libre ne compte pas : les jours non payés, y compris ceux perdus à cause de la météo, n'ajoutent rien. Les jours fériés payés et les congés maladie payés comptent."
+        ],
+        [
+          "Orary compte-t-il mes jours tout seul ?",
+          "Oui. Il regroupe tes services en semaines du lundi au dimanche, compte chacune avec ces règles à partir de tes heures payées et les additionne. Seuls les services déjà effectués comptent, pas ceux prévus. Ton tableau de bord montre où tu en es vers 120 jours (88 si tu déposes avant le 28 février 2027) ou, avec le deuxième visa, vers 179."
+        ],
+        [
+          "Le travail occasionnel ou à temps partiel compte-t-il ?",
+          "Oui, tant que c'est du travail spécifié dans une zone éligible. Quatre jours de 5 heures font environ 3,7 jours de visa cette semaine-là (4 × 5 ÷ 7,6 × 1,4). Ça compte, ça prend juste plus de temps."
+        ],
+        [
+          "Et si mon visa expire avant la fin de mes jours ?",
+          "Tu ne peux alors pas demander le deuxième visa grâce au travail spécifié. D'autres visas peuvent exister selon ta situation. C'est pour ça qu'il vaut mieux compter dès ton premier service."
+        ]
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Prêt à arrêter de compter à la main ?",
+    "text": "Enregistre tes services et Orary fait les calculs : paie, fiches de paie et jours de visa. Gratuit, sans carte."
+  },
+  "disclaimer": "Les informations sur les visas et les impôts sont indicatives. Vérifie toujours ta situation auprès des sources officielles (immi.homeaffairs.gov.au et ton administration fiscale)."
+}

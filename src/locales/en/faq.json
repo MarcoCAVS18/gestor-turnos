@@ -1,0 +1,159 @@
+{
+  "seoTitle": "FAQ — Orary Shift Tracker & Australia 88-Day Working Holiday Visa",
+  "seoDescription": "Answers about Orary shift tracking, pay and tax, payslips, and the Australian Working Holiday Visa 88 (now 120) day specified work requirement for subclass 417 and 462.",
+  "badge": "Help",
+  "title": "Questions about Orary",
+  "subtitle": "How the app works, what's free, and how the Working Holiday days are counted. If yours isn't here, write to support@orary.app.",
+  "onThisPage": "On this page",
+  "groups": [
+    {
+      "id": "start",
+      "title": "Getting started",
+      "items": [
+        [
+          "What is Orary?",
+          "An app to log your shifts and see what you've earned, across all your jobs. It works out your pay from your hours and rates, keeps your payslips next to your shifts and, if you're on a Working Holiday visa in Australia, counts your specified work days. It works on the web, iPhone and Android, in any country."
+        ],
+        [
+          "Is Orary free?",
+          "Yes. Shifts, jobs, earnings, payslips, delivery mode and the visa day tracker are free, and so is downloading all your data. Premium adds unlimited Live Mode (the free plan has 5 sessions a month), dark theme, advanced statistics, PDF and Excel reports and priority support. It comes with a 15-day free trial."
+        ],
+        [
+          "Who is it for?",
+          "Anyone paid by the hour or by the shift: hospitality, retail, construction, cleaning, warehouses, healthcare, delivery riders and drivers, and especially anyone with more than one job. It started with Working Holiday makers in Australia, but it works in any country: public holidays and currency follow the country you choose."
+        ],
+        [
+          "Does it work on iPhone and Android?",
+          "Yes. Use it at orary.app or install the app for iOS (iPhone and iPad) or Android. It's the same account everywhere, and the apps add notifications and home screen shortcuts."
+        ],
+        [
+          "Does it work without signal?",
+          "Yes. Once you've opened Orary with a connection, it opens without one too, on the apps and on the web. Shifts and jobs you add or edit offline are saved on your device and sync when you're back online. Signing in for the first time, payments and payslip uploads still need a connection."
+        ]
+      ]
+    },
+    {
+      "id": "pay",
+      "title": "Pay, tax and payslips",
+      "items": [
+        [
+          "How is my pay calculated?",
+          "Each job has its own hourly rate, and you can set different rates for day, afternoon and night shifts, Saturdays, Sundays and public holidays. You log when the shift started and ended (and the unpaid break), and Orary works out the hours and the gross pay. Totals add up by day, week and month, across all your jobs."
+        ],
+        [
+          "Can I set a different tax rate for each job?",
+          "Yes. In Settings, under Payment and tax, set a default percentage for every shift or give any job its own. If you upload a payslip, Orary compares the tax it shows with the one you set and offers to update it with one tap when they don't match."
+        ],
+        [
+          "How do payslips work?",
+          "Upload the PDF (or add it by hand) under Payslips. Orary reads the gross pay, the tax and the pay period, compares the period day by day with your logged shifts and tells you if days are missing or the hours don't match. You can fill the missing days in one click. The Calculations view shows each payslip's summary and the projection for the tax year."
+        ],
+        [
+          "Can Orary estimate my income tax and refund?",
+          "Yes, from your payslips, using the official brackets for Australia (ATO), New Zealand (IRD), the United Kingdom (HMRC) and Ireland (Revenue). It covers income tax only, not levies like Medicare, ACC, National Insurance, USC or PRSI, so confirm with your tax office before you file."
+        ],
+        [
+          "Does Orary calculate mileage deductions for delivery work?",
+          "Yes. Log the kilometres of each delivery session and Orary estimates the deduction with the official per-kilometre rates for Australia, New Zealand, the United Kingdom, Canada, the United States and Ireland. The rates are indicative: confirm the current ones with your tax office."
+        ]
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Using the app",
+      "items": [
+        [
+          "What is Live Mode?",
+          "A timer for the shift you're doing right now. Tap start when you begin and you see the hours and the money going up; tap stop and the shift is saved. Handy when you don't know what time you'll finish. The free plan includes 5 sessions a month; Premium has no limit."
+        ],
+        [
+          "Does Orary support delivery and gig work?",
+          "Yes. Delivery mode is built for Uber Eats, DoorDash, Deliveroo, Menulog, Rappi and the like: log each session with its earnings and kilometres, and compare what each platform really pays you per hour."
+        ],
+        [
+          "What summaries does Orary have?",
+          "Under Statistics: your hours per month against your goal, a weekly summary with charts and comparisons, and, with Premium, a monthly summary with month-over-month comparison and a six-month trend."
+        ],
+        [
+          "Where are Payslips, Statistics and Settings on mobile?",
+          "In the More tab of the bottom bar. On desktop they're all in the side menu."
+        ],
+        [
+          "Does Orary send reminders?",
+          "On the iOS and Android apps, if you want: a daily reminder to log your shifts at the time you choose, a heads-up before each rostered shift, and alerts as you get close to your visa goal. You turn each one on or off in Settings."
+        ],
+        [
+          "What happens when I archive a job?",
+          "It disappears from the list you pick from when adding a shift, but nothing is deleted: its shifts still count in your statistics, reports and visa days, and you can restore it from Jobs → Archived. Deleting a job, instead, deletes its shifts too."
+        ],
+        [
+          "Can I take my data with me?",
+          "Yes, on every plan. Settings → Account → Download my data gives you everything as JSON, or your shifts as a CSV that opens in Excel. Premium also makes PDF and Excel reports with monthly breakdowns and charts, handy at tax time. You can also bring shifts in from a spreadsheet: Settings → Account → Import shifts."
+        ]
+      ]
+    },
+    {
+      "id": "visa",
+      "title": "Working Holiday in Australia",
+      "items": [
+        [
+          "What is the 88-day rule?",
+          "Working Holiday visa holders (subclass 417 and 462) need specified work in an eligible area during their first visa to apply for a second one: 88 days if they lodge by 28 February 2027, 120 days from 1 March 2027. A third visa is a separate count: 6 months (179 days) done on the second visa. First-year days don't carry over, and UK passport holders are exempt."
+        ],
+        [
+          "Are the days calendar days or working days?",
+          "A bit of both. Home Affairs counts calendar days, not shifts: you need as many normal work days as a full-time worker in your role would do in that period. With a 5-day full-time week, each normal day you work is worth 7 ÷ 5 = 1.4 calendar days, weekend included, and a full-time week counts all 7. A long day never counts as two."
+        ],
+        [
+          "How many hours a week do I need?",
+          "There's no official hours-per-week table. Each day you work counts as one normal day at most, in proportion to a normal day for your role (7.6 h by default), and with a 5-day full-time week each one is worth 1.4 calendar days, up to 7 a week. Four 9-hour days are 5.6 visa days; three 4-hour days are about 2.2. If full-time in your role is fewer days (three 12-hour shifts, say), set it on the job in Orary."
+        ],
+        [
+          "What counts as specified work?",
+          "Plant and animal cultivation (picking, harvesting, pruning, farm work), fishing and pearling, tree farming and felling, mining, construction, and bushfire, flood and natural disaster recovery. Tourism and hospitality count only in northern, remote or very remote areas. Check the current list at immi.homeaffairs.gov.au."
+        ],
+        [
+          "Which states and regions count?",
+          "On a 417: all of the Northern Territory, South Australia and Tasmania, plus regional Queensland (not Greater Brisbane), regional Western Australia (not Perth), regional New South Wales (not Sydney, Newcastle or Wollongong) and regional Victoria (not Melbourne). On a 462 the areas are different and several industries only count in Northern Australia. Home Affairs publishes the exact postcodes, and Orary checks them for each job."
+        ],
+        [
+          "Can I add up days from different employers?",
+          "Yes, as long as each job is specified work in an eligible area. One calendar day still counts once, even if you worked for two employers that day. Keep every payslip and the Form 1263 signed by each employer."
+        ],
+        [
+          "Subclass 417 or 462: what's the difference?",
+          "Your passport decides. The 417 is for the UK, Ireland, Canada, France, Germany, Italy, the Netherlands, South Korea, Japan and others; the 462 for the USA, China, India, Vietnam, Thailand, Argentina, Chile, Spain and others. Both need the same days, but the 462 counts work in different areas and adds education and English requirements."
+        ],
+        [
+          "How many days do I need for a third year?",
+          "6 months of specified work, which Home Affairs counts as 179 days, done on your second visa. It's a new count: your first-year days don't add to it. The counting rules are the same."
+        ],
+        [
+          "Is there a ballot for second and third visas?",
+          "Yes. Registration opened on 1 December 2026. From 1 March 2027 you have to register, be picked at random and get an invitation before applying, and then you have 12 months to lodge. Until 28 February 2027 you can still apply directly if your days are done. UK passport holders are exempt. The details are in our 2027 guide on the blog."
+        ],
+        [
+          "Is there a minimum to earn any visa days?",
+          "No weekly minimum. Every day of specified work counts in proportion to a normal day: a 3.8-hour day is half a normal day, about 0.7 visa days. Time off doesn't count: unpaid days, including days lost to bad weather, add nothing. Paid public holidays and paid sick leave do count."
+        ],
+        [
+          "Does Orary track my days automatically?",
+          "Yes. It groups your shifts into Monday–Sunday weeks, counts each one with these rules using your paid hours, and adds them up. Only shifts you've already worked count, not rostered ones. Your dashboard shows how close you are to 120 days (88 if you lodge by 28 February 2027) or, on your second visa, to 179."
+        ],
+        [
+          "Does casual or part-time work count?",
+          "Yes, as long as it's specified work in an eligible area. Four 5-hour days are about 3.7 visa days that week (4 × 5 ÷ 7.6 × 1.4). It counts, it just takes longer."
+        ],
+        [
+          "What if my visa expires before I finish the days?",
+          "Then you can't apply for the second visa based on specified work. Other visas may be an option depending on your case. That's why it pays to track from your very first shift."
+        ]
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Ready to stop counting by hand?",
+    "text": "Log your shifts and Orary does the maths: pay, payslips and visa days. Free, no card needed."
+  },
+  "disclaimer": "Visa and tax information is general guidance only. Always check your case with the official sources (immi.homeaffairs.gov.au and your tax office)."
+}

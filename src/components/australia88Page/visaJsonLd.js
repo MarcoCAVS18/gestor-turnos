@@ -1,6 +1,6 @@
 // src/components/australia88Page/visaJsonLd.js
-// Structured data for the 88-day page: a HowTo (English, it's what Google
-// indexes) and a FAQPage built from the questions shown on the page.
+// HowTo structured data for the 88-day page (English, it's what Google
+// indexes). Its FAQPage comes from utils/faqJsonLd.
 
 export const HOWTO_JSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
@@ -42,15 +42,4 @@ export const HOWTO_JSON_LD = JSON.stringify({
       position: 5,
     },
   ],
-});
-
-/** FAQPage from [question, answer] pairs. */
-export const faqJsonLd = (items = []) => JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: items.map(([q, a]) => ({
-    '@type': 'Question',
-    name: q,
-    acceptedAnswer: { '@type': 'Answer', text: a },
-  })),
 });

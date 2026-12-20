@@ -4,8 +4,8 @@
 
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
 import LandingSection from './LandingSection';
+import FaqList from '../ui/FaqList';
 import { PINK } from './landingFormat';
 import { blogPath } from '../../utils/blog';
 
@@ -35,16 +35,8 @@ const LandingReadAndAsk = ({ lang }) => {
 
         <div>
           <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{t('landing.faq.title')}</h2>
-          <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
-            {Array.isArray(questions) && questions.map(([q, a]) => (
-              <details key={q} className="group py-3.5">
-                <summary className="flex cursor-pointer list-none items-center gap-3 font-medium text-slate-800 [&::-webkit-details-marker]:hidden">
-                  <span className="flex-1">{q}</span>
-                  <ChevronDown size={16} className="flex-shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{a}</p>
-              </details>
-            ))}
+          <div className="mt-6">
+            <FaqList items={questions} />
           </div>
           <Link to="/faq" className="mt-4 inline-block text-sm font-medium underline underline-offset-4 decoration-1 hover:decoration-2" style={{ color: PINK }}>
             {t('landing.faq.all')}

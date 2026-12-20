@@ -3,7 +3,7 @@
 // region explorer shared with the postcodes article.
 
 import { useTranslation } from 'react-i18next';
-import VisaSection from './VisaSection';
+import PublicSection from '../layout/PublicSection';
 import GuideLink from './GuideLink';
 import AURegionExplorer from '../blog/AURegionExplorer';
 
@@ -12,7 +12,7 @@ const VisaEligible = ({ id, lang }) => {
   const industries = t('australia88Page.eligible.industries', { returnObjects: true });
 
   return (
-    <VisaSection id={id} title={t('australia88Page.eligible.title')} subtitle={t('australia88Page.eligible.subtitle')}>
+    <PublicSection id={id} title={t('australia88Page.eligible.title')} subtitle={t('australia88Page.eligible.subtitle')}>
       <div className="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div>
           <h3 className="font-semibold text-slate-900">{t('australia88Page.eligible.industriesTitle')}</h3>
@@ -31,7 +31,7 @@ const VisaEligible = ({ id, lang }) => {
       </div>
 
       <GuideLink lang={lang} slug="specified-work-eligible-postcodes-australia">{t('australia88Page.eligible.more')}</GuideLink>
-    </VisaSection>
+    </PublicSection>
   );
 };
 

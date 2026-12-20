@@ -2,7 +2,7 @@
 // The counting rules (same method as australia88Service) and four worked weeks.
 
 import { useTranslation } from 'react-i18next';
-import VisaSection from './VisaSection';
+import PublicSection from '../layout/PublicSection';
 import { PINK } from '../landing/landingFormat';
 
 const RULE_KEYS = ['rule1', 'rule2', 'rule3'];
@@ -11,7 +11,7 @@ const EXAMPLE_KEYS = ['ex1', 'ex2', 'ex3', 'ex4'];
 const VisaCounting = ({ id }) => {
   const { t } = useTranslation();
   return (
-    <VisaSection id={id} title={t('australia88Page.formula.title')} subtitle={t('australia88Page.formula.subtitle')}>
+    <PublicSection id={id} title={t('australia88Page.formula.title')} subtitle={t('australia88Page.formula.subtitle')}>
       <ul className="space-y-2.5 list-disc pl-5 marker:text-pink-500 text-slate-700 leading-relaxed">
         {RULE_KEYS.map((key) => <li key={key}>{t(`australia88Page.formula.${key}`)}</li>)}
       </ul>
@@ -38,7 +38,7 @@ const VisaCounting = ({ id }) => {
       </table>
 
       <p className="mt-4 text-xs text-slate-500 leading-relaxed">{t('australia88Page.formula.note')}</p>
-    </VisaSection>
+    </PublicSection>
   );
 };
 

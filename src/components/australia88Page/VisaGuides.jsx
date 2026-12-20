@@ -4,7 +4,7 @@
 
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import VisaSection from './VisaSection';
+import PublicSection from '../layout/PublicSection';
 import { blogPath } from '../../utils/blog';
 
 const VisaGuides = ({ id, lang }) => {
@@ -12,7 +12,7 @@ const VisaGuides = ({ id, lang }) => {
   const posts = t('australia88Page.guides.posts', { returnObjects: true });
 
   return (
-    <VisaSection id={id} title={t('australia88Page.guides.title')}>
+    <PublicSection id={id} title={t('australia88Page.guides.title')}>
       <ul className="divide-y divide-slate-200 border-y border-slate-200">
         {Array.isArray(posts) && posts.map(([slug, title]) => (
           <li key={slug}>
@@ -22,7 +22,7 @@ const VisaGuides = ({ id, lang }) => {
           </li>
         ))}
       </ul>
-    </VisaSection>
+    </PublicSection>
   );
 };
 

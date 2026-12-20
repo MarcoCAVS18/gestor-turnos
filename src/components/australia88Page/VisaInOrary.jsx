@@ -4,7 +4,7 @@
 
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, MapPin, Flag, CheckCircle } from 'lucide-react';
-import VisaSection from './VisaSection';
+import PublicSection from '../layout/PublicSection';
 import StatTile from '../ui/StatTile';
 import ProgressBar from '../ui/ProgressBar';
 import VisaDots from '../australia88/VisaDots';
@@ -27,7 +27,7 @@ const VisaInOrary = ({ id, lang }) => {
   const eta = new Date(Date.now() + 52 * 86400000);
 
   return (
-    <VisaSection id={id} title={k('title')} subtitle={k('subtitle')}>
+    <PublicSection id={id} title={k('title')} subtitle={k('subtitle')}>
       <div className="grid gap-8 md:grid-cols-3 md:gap-5">
         <Feature
           title={k('weeks.title')}
@@ -73,7 +73,7 @@ const VisaInOrary = ({ id, lang }) => {
           )}
         />
       </div>
-    </VisaSection>
+    </PublicSection>
   );
 };
 

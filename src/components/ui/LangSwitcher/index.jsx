@@ -1,6 +1,6 @@
-// src/components/australia88Page/LangSwitcher.jsx
-// EN / ES / FR pills for the dark top bar. The page keeps one URL, so it only
-// switches the app language.
+// src/components/ui/LangSwitcher/index.jsx
+// EN / ES / FR pills for the dark top bar of the public pages that keep one
+// URL for every language (88 days, FAQ): it only switches the app language.
 
 import { useTranslation } from 'react-i18next';
 
