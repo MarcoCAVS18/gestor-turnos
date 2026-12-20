@@ -5,12 +5,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Crown, X, Check, ArrowRight, Zap, BarChart3, Clock, Shield } from 'lucide-react';
+import { Crown, X, Check, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Flex from '../../../ui/Flex';
 import Button from '../../../ui/Button';
 import { useIsMobile } from '../../../../hooks/useIsMobile';
 import { PREMIUM_COLORS } from '../../../../contexts/PremiumContext';
+import { PREMIUM_BENEFIT_KEYS } from '../../../premium/constants';
 
 // Circular reflection animation styles
 const reflectionStyles = `
@@ -24,7 +25,6 @@ const reflectionStyles = `
   }
 `;
 
-const BENEFIT_ICONS = [Clock, BarChart3, Zap, Shield];
 
 const PremiumModal = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
@@ -38,12 +38,7 @@ const PremiumModal = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const benefits = [
-    { key: 'unlimitedLive' },
-    { key: 'advancedStats' },
-    { key: 'prioritySupport' },
-    { key: 'dataExport' },
-  ];
+  const benefits = PREMIUM_BENEFIT_KEYS;
 
   return (
     <AnimatePresence>
@@ -160,7 +155,7 @@ const PremiumModal = ({ isOpen, onClose }) => {
             <div className="px-6 pb-6 space-y-4">
               <div className="space-y-3">
                 {benefits.map((benefit, index) => {
-                  const Icon = BENEFIT_ICONS[index];
+                  const Icon = benefit.icon;
                   return (
                     <motion.div
                       key={benefit.key}

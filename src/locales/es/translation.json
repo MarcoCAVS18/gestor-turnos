@@ -199,8 +199,8 @@
     "badge": "Premium",
     "unlockAll": "Desbloquear todas las funciones",
     "upgrade": "Mejorar plan",
-    "unlockFeatures": "Desbloquea acceso ilimitado a todas las funciones",
-    "manageSubscription": "Gestiona tu suscripción",
+    "unlockFeatures": "Desbloqueá el acceso ilimitado a todas las funciones",
+    "manageSubscription": "Gestioná tu suscripción",
     "account": "Cuenta",
     "profile": "Perfil",
     "freePlan": "Free",
@@ -210,7 +210,7 @@
     "months": "{{count}} meses",
     "paymentDetails": "Detalles de Pago",
     "updatePayment": "Actualizar Pago",
-    "changePayment": "Cambia tu tarjeta o método de pago",
+    "changePayment": "Cambiá tu tarjeta o método de pago",
     "viewInvoices": "Ver Facturas",
     "downloadReceipts": "Descargar recibos y facturas",
     "opening": "Abriendo...",
@@ -220,7 +220,7 @@
     "keepAccess": "Mantendrás acceso hasta <strong>{{date}}</strong>. Después de eso, tu plan volverá a Free.",
     "confirm": "Confirmar",
     "cancelSubscription": "Cancelar suscripción",
-    "subtitle": "Desbloquea acceso ilimitado a todas las funciones",
+    "subtitle": "Desbloqueá el acceso ilimitado a todas las funciones",
     "hero": {
       "freeTrial": "15 días de prueba gratis",
       "unlockPremium": "Desbloquear Premium",
@@ -231,8 +231,8 @@
     "celebration": {
       "trialStarted": "¡Prueba iniciada!",
       "yourePremium": "¡Eres Premium!",
-      "trialDescription": "Disfruta 15 días de acceso Premium completo, completamente gratis.",
-      "premiumDescription": "Disfruta acceso ilimitado a todas las funciones",
+      "trialDescription": "Disfrutá 15 días de Premium completo, gratis.",
+      "premiumDescription": "Disfrutá el acceso ilimitado a todas las funciones",
       "cardCharged": "Tarjeta cargada el",
       "redirecting": "Redirigiendo..."
     },
@@ -268,7 +268,7 @@
       "testMode": "Modo de prueba",
       "testModeDateCvc": "Fecha: 12/34 | CVC: 123",
       "testModeDesc": "Usa datos de prueba para probar el pago",
-      "trialNotice": "No se realizará ningún cargo durante 15 días. Después del período de prueba, se cobrará {{price}}/mes a <strong>{{email}}</strong>. Cancela en cualquier momento.",
+      "trialNotice": "No se realizará ningún cargo durante 15 días. Después del período de prueba, se cobrará {{price}}/mes a <strong>{{email}}</strong>. Cancelá cuando quieras.",
       "unexpectedError": "Error inesperado",
       "addAddress": "Agregar dirección completa (opcional)"
     },
@@ -281,18 +281,18 @@
       "viewInvoice": "Ver factura"
     },
     "benefits": {
-      "unlimitedLive": "Live Ilimitado",
-      "advancedStats": "Estadísticas Avanzadas",
-      "prioritySupport": "Soporte Prioritario",
-      "dataExport": "Exportación de Datos",
-      "unlimitedLiveDesc": "Registra turnos ilimitados en tiempo real",
-      "advancedStatsDesc": "Análisis detallados e insights",
-      "prioritySupportDesc": "Obtén ayuda más rápido con soporte prioritario",
-      "dataExportDesc": "Exporta tus datos en cualquier momento"
+      "proReport": "Reporte",
+      "proReportDesc": "PDF, Excel e imagen de cualquier período, con tus payslips revisados",
+      "unlimitedLive": "Modo Live ilimitado",
+      "unlimitedLiveDesc": "Marcá la entrada y la salida de cada turno en tiempo real",
+      "advancedStats": "Estadísticas avanzadas",
+      "advancedStatsDesc": "Estadísticas mensuales y delivery hora por hora",
+      "prioritySupport": "Soporte prioritario",
+      "prioritySupportDesc": "Tus consultas se responden primero"
     },
     "modal": {
-      "title": "Desbloquea la Experiencia Completa",
-      "subtitle": "Comienza tu <strong>prueba gratuita de 15 días</strong> — sin cargo hasta que termine la prueba.",
+      "title": "Desbloqueá la experiencia completa",
+      "subtitle": "Empezá tu <strong>prueba gratuita de 15 días</strong>: no se cobra nada hasta que termine.",
       "ctaButton": "Vamos"
     },
     "weekNavigator": {

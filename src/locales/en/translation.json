@@ -281,14 +281,14 @@
       "viewInvoice": "View invoice"
     },
     "benefits": {
-      "unlimitedLive": "Unlimited Live",
-      "advancedStats": "Advanced Statistics",
-      "prioritySupport": "Priority Support",
-      "dataExport": "Data Export",
-      "unlimitedLiveDesc": "Track unlimited shifts in real-time",
-      "advancedStatsDesc": "Detailed analytics and insights",
-      "prioritySupportDesc": "Get help faster with priority support",
-      "dataExportDesc": "Export your data anytime"
+      "proReport": "Report",
+      "proReportDesc": "PDF, Excel and image for any period, with your payslips checked",
+      "unlimitedLive": "Unlimited Live Mode",
+      "unlimitedLiveDesc": "Clock in and out of every shift in real time",
+      "advancedStats": "Advanced stats",
+      "advancedStatsDesc": "Monthly stats and delivery hour by hour",
+      "prioritySupport": "Priority support",
+      "prioritySupportDesc": "Your questions answered first"
     },
     "modal": {
       "title": "Unlock the Full Experience",

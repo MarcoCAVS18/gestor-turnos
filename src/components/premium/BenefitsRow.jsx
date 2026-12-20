@@ -2,13 +2,11 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Clock, BarChart3, Zap, Shield } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PREMIUM_COLORS } from '../../contexts/PremiumContext';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import { PREMIUM_BENEFIT_KEYS } from './constants';
-
-const BENEFIT_ICONS = [Clock, BarChart3, Zap, Shield];
 
 const BenefitsRow = ({ isPremium = true }) => {
   const { t } = useTranslation();
@@ -17,7 +15,7 @@ const BenefitsRow = ({ isPremium = true }) => {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
       {PREMIUM_BENEFIT_KEYS.map((benefit, index) => {
-        const Icon = BENEFIT_ICONS[index];
+        const Icon = benefit.icon;
         return (
           <motion.div
             key={benefit.key}

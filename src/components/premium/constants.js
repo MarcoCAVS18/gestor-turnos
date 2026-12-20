@@ -1,13 +1,15 @@
 // src/components/premium/constants.js
 
-import { Clock, BarChart3, Zap, Shield } from 'lucide-react';
+import { FileText, Clock, BarChart3, Zap } from 'lucide-react';
 
 // Note: Titles and descriptions are now handled via i18n in components
+// What Premium adds. Downloading and importing your data and the visa record
+// are free on every plan, so they are not listed here.
 export const PREMIUM_BENEFIT_KEYS = [
+  { icon: FileText, key: 'proReport' },
   { icon: Clock, key: 'unlimitedLive' },
   { icon: BarChart3, key: 'advancedStats' },
   { icon: Zap, key: 'prioritySupport' },
-  { icon: Shield, key: 'dataExport' },
 ];
 
 // Card Element styles (shared for all card elements)

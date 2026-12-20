@@ -281,14 +281,14 @@
       "viewInvoice": "Voir la facture"
     },
     "benefits": {
-      "unlimitedLive": "Live Illimité",
-      "advancedStats": "Statistiques Avancées",
-      "prioritySupport": "Support Prioritaire",
-      "dataExport": "Exportation de Données",
-      "unlimitedLiveDesc": "Suivez des quarts illimités en temps réel",
-      "advancedStatsDesc": "Analyses détaillées et insights",
-      "prioritySupportDesc": "Obtenez de l'aide plus rapidement",
-      "dataExportDesc": "Exportez vos données à tout moment"
+      "proReport": "Rapport",
+      "proReportDesc": "PDF, Excel et image pour toute période, avec vos fiches de paie vérifiées",
+      "unlimitedLive": "Mode Live illimité",
+      "unlimitedLiveDesc": "Pointez l'arrivée et le départ de chaque service en temps réel",
+      "advancedStats": "Statistiques avancées",
+      "advancedStatsDesc": "Statistiques mensuelles et livraison heure par heure",
+      "prioritySupport": "Support prioritaire",
+      "prioritySupportDesc": "Vos questions traitées en premier"
     },
     "modal": {
       "title": "Débloquez l'Expérience Complète",
