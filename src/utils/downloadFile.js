@@ -2,7 +2,7 @@
 // Save a generated file: browser download on the web, the share sheet on
 // iOS/Android (a WebView can't download through a link).
 
-import { isNativePlatform, nativeSave } from '../services/export/utils/nativeSave';
+import { isNativePlatform, nativeSave } from '../services/native/nativeSave';
 
 export const downloadFile = async (blob, filename) => {
   if (isNativePlatform()) {

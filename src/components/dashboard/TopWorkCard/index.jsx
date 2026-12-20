@@ -8,19 +8,19 @@ import { formatCurrency } from '../../../utils/currency';
 import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
 
-const TopWorkCard = memo(({ mostProfitableWork }) => {
+const TopWorkCard = memo(({ mostProfitableWork, className = '' }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
 
   // Empty state
   if (!mostProfitableWork) {
     return (
-      <Card>
+      <Card className={`${className} flex flex-col`}>
         <h3 className="text-lg font-semibold mb-4 flex items-center">
           <Award size={20} style={{ color: colors.primary }} className="mr-2" />
           {t('dashboard.topWork.title')}
         </h3>
-        <Flex variant="center" className="py-4">
+        <Flex variant="center" className="py-4 flex-grow">
           <div className="text-center text-gray-400">
             <Award size={32} className="mx-auto mb-2 opacity-50" />
             <p className="text-sm">{t('dashboard.common.noDataYet')}</p>
@@ -31,14 +31,14 @@ const TopWorkCard = memo(({ mostProfitableWork }) => {
   }
 
   return (
-    <Card>
+    <Card className={`${className} flex flex-col`}>
       <h3 className="text-lg font-semibold mb-4 flex items-center">
         <Award size={20} style={{ color: colors.primary }} className="mr-2" />
         {t('dashboard.topWork.title')}
       </h3>
       {/* Always a single row: the name truncates so a long work name never
           wraps and pushes the earnings figure below it. */}
-      <div className="flex flex-row items-center justify-between gap-3">
+      <div className="flex flex-row items-center justify-between gap-3 flex-grow">
         <div className="flex items-center min-w-0 flex-1">
           <div
             className="w-4 h-4 rounded-full mr-3 flex-shrink-0"

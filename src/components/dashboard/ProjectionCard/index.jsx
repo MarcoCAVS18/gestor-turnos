@@ -10,7 +10,7 @@ import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
 import { Link } from 'react-router-dom';
 
-const ProjectionCard = memo(({ monthlyProjection, projectedHours, className }) => {
+const ProjectionCard = memo(({ monthlyProjection, projectedHours, className = '' }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const { calculateMonthlyStats } = useApp();

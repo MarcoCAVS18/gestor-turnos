@@ -66,12 +66,14 @@ const loadImage = (url) => new Promise((resolve, reject) => {
 });
 
 /**
- * @param {React.ReactElement} storyElement - a story component (renders <svg>)
- * @returns {Promise<Blob>} image/png, STORY_SIZE
+ * Draws an SVG element (with the story fonts) to an image.
+ * @param {React.ReactElement} element - renders <svg>
+ * @param {{ width: number, height: number, type?: 'image/png'|'image/jpeg', quality?: number }} o
+ * @returns {Promise<Blob>}
  */
-export const renderStoryToPng = async (storyElement) => {
+export const renderSvgToImage = async (element, { width, height, type = 'image/png', quality = 0.92 }) => {
   const [markup, fontCss] = await Promise.all([
-    Promise.resolve(renderToStaticMarkup(storyElement)),
+    Promise.resolve(renderToStaticMarkup(element)),
     getEmbeddedFontCss(),
   ]);
   // Swap the preview's URL-based faces for the embedded ones
@@ -82,16 +84,27 @@ export const renderStoryToPng = async (storyElement) => {
     const img = await loadImage(url);
     if (img.decode) await img.decode().catch(() => {});
     const canvas = document.createElement('canvas');
-    canvas.width = STORY_SIZE.width;
-    canvas.height = STORY_SIZE.height;
-    canvas.getContext('2d').drawImage(img, 0, 0, STORY_SIZE.width, STORY_SIZE.height);
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (type === 'image/jpeg') { // JPEG has no transparency
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, width, height);
+    }
+    ctx.drawImage(img, 0, 0, width, height);
     return await new Promise((resolve, reject) =>
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('canvas toBlob failed'))), 'image/png')
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('canvas toBlob failed'))), type, quality)
     );
   } catch (err) {
-    logger.error('renderStoryToPng failed', err);
+    logger.error('renderSvgToImage failed', err);
     throw err;
   } finally {
     URL.revokeObjectURL(url);
   }
 };
+
+/**
+ * @param {React.ReactElement} storyElement - a story component (renders <svg>)
+ * @returns {Promise<Blob>} image/png, STORY_SIZE
+ */
+export const renderStoryToPng = (storyElement) => renderSvgToImage(storyElement, STORY_SIZE);

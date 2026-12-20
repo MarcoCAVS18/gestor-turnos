@@ -18,7 +18,7 @@ import { getDefaultProfilePhoto } from '../../../services/profilePhotoService';
 import { VISA_STORIES } from '../visaStories';
 import { renderStoryToPng } from '../../../services/share/storyImage';
 import { shareImage, downloadImage } from '../../../services/share/shareImage';
-import { isNativePlatform } from '../../../services/export/utils/nativeSave';
+import { isNativePlatform } from '../../../services/native/nativeSave';
 import logger from '../../../utils/logger';
 
 const PREVIEW_W = 216; // 1080 / 5

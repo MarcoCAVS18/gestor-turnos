@@ -1,6 +1,6 @@
 // src/pages/Dashboard.jsx
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LayoutDashboard, LayoutGrid } from 'lucide-react';
@@ -10,8 +10,6 @@ import { useTranslation } from 'react-i18next';
 import PageHeader from '../components/layout/PageHeader';
 import { useDashboardStats } from '../hooks/useDashboardStats';
 import { useApp } from '../contexts/AppContext';
-import { useAuth } from '../contexts/AuthContext';
-import { exportReport, preloadExportResources } from '../services/export';
 import Loader from '../components/other/Loader';
 import TotalEarnedCard from '../components/dashboard/TotalEarnedCard';
 import QuickStatsGrid from '../components/dashboard/QuickStatsGrid';
@@ -34,7 +32,6 @@ import WelcomeFlow from '../components/onboarding/WelcomeFlow';
 import Flex from '../components/ui/Flex';
 import { useLiveModeLauncher } from '../hooks/useLiveModeLauncher';
 import { useLiveMode } from '../hooks/useLiveMode';
-import logger from '../utils/logger';
 import Australia88Ticker from '../components/australia88/Australia88Ticker';
 
 const REVIEW_CARD_DISMISSED_KEY = 'orary_review_card_dismissed';
@@ -42,8 +39,7 @@ const REVIEW_CARD_MIN_SHIFTS = 10;
 
 const Dashboard = () => {
   const { t } = useTranslation();
-  const { loading, calculatePayment, shiftRanges, settings, isPremium, premium } = useApp();
-  const { currentUser } = useAuth();
+  const { loading, calculatePayment } = useApp();
   const stats = useDashboardStats();
   const { openLiveMode: handleOpenLiveMode, showActiveLiveMode: handleShowActiveLiveMode, liveModeModals } = useLiveModeLauncher();
 
@@ -57,43 +53,6 @@ const Dashboard = () => {
   const dismissSuggestion = () => {
     setShowSuggestion(false);
     try { localStorage.setItem(REVIEW_CARD_DISMISSED_KEY, '1'); } catch { /* private mode */ }
-  };
-
-  // Preload export resources when component mounts
-  useEffect(() => {
-    preloadExportResources().catch(err => {
-      logger.warn('Could not preload export resources:', err);
-    });
-  }, []);
-
-  const handleExport = async (format) => {
-    try {
-      // Prepare export options
-      const exportOptions = {
-        shiftRanges,
-        userSettings: settings,
-        deliveryShifts: stats.allShifts?.filter(s => s.type === 'delivery') || [],
-        deliveryWorks: stats.allWorks?.filter(w => w.type === 'delivery') || [],
-        userInfo: {
-          name: currentUser?.displayName || currentUser?.email || 'User',
-          isPremium,
-          premiumSince: premium?.subscription?.startDate || null
-        }
-      };
-
-      // Export using new professional system
-      await exportReport(
-        format,
-        stats,
-        stats.allShifts || [],
-        stats.allWorks || [],
-        calculatePayment,
-        exportOptions
-      );
-    } catch (error) {
-      logger.error('Export error:', error);
-      // Export error - silently handled in UI
-    }
   };
 
   if (loading) {
@@ -189,12 +148,17 @@ const Dashboard = () => {
               <QuickStatsGrid stats={stats} allShifts={stats.allShifts} allWorks={stats.allWorks} className="h-full" />
             </div>
             <TotalEarnedCard totalEarned={stats.totalEarned} className="h-full" />
-            <ProjectionCard
-              monthlyProjection={stats.monthlyProjection}
-              projectedHours={stats.monthlyHoursProjection}
-            />
-            <TopWorkCard mostProfitableWork={stats.mostProfitableWork} />
-            <ExportReportCard onExport={handleExport} />
+            {/* The report takes two columns; projection and top job stack
+                beside it and stretch to its height */}
+            <ExportReportCard className="lg:col-span-2 h-full" />
+            <div className="flex flex-col gap-4 lg:gap-6">
+              <ProjectionCard
+                className="flex-1"
+                monthlyProjection={stats.monthlyProjection}
+                projectedHours={stats.monthlyHoursProjection}
+              />
+              <TopWorkCard className="flex-1" mostProfitableWork={stats.mostProfitableWork} />
+            </div>
             <NovedadesCard className="lg:col-span-3" />
           </div>
         </CollapsibleSection>

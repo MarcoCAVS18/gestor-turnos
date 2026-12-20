@@ -1,4 +1,4 @@
-// src/services/export/utils/nativeSave.js
+// src/services/native/nativeSave.js
 //
 // Handles file saving on native iOS/Android via Capacitor.
 // On web this module is never called — the exporters use browser download as usual.
@@ -6,8 +6,8 @@
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
-import i18n from '../../../i18n';
-import logger from '../../../utils/logger';
+import i18n from '../../i18n';
+import logger from '../../utils/logger';
 
 /**
  * Converts a Blob to a base64 string (data part only, no prefix).
@@ -49,7 +49,7 @@ export const nativeSave = async (blob, filename) => {
     await Share.share({
       title: filename,
       url: result.uri,
-      dialogTitle: i18n.t('reports.shareDialogTitle')
+      dialogTitle: i18n.t('report.shareDialogTitle')
     });
   } catch (error) {
     logger.error('nativeSave failed:', error);

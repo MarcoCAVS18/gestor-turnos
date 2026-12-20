@@ -5,7 +5,7 @@
 //   otherwise  → download
 // Reusable for any generated image, not only the visa stories.
 
-import { isNativePlatform, nativeSave } from '../export/utils/nativeSave';
+import { isNativePlatform, nativeSave } from '../native/nativeSave';
 import logger from '../../utils/logger';
 
 const download = (blob, filename) => {
