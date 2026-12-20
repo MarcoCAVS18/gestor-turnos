@@ -1852,12 +1852,15 @@
         "disaster": "zones déclarées après catastrophes naturelles"
       },
       "source": "Tables de codes postaux de Home Affairs, vérifiées le {{date}}. Confirmez sur immi.homeaffairs.gov.au.",
-      "warningTitle_one": "{{count}} emploi pourrait ne pas compter pour votre visa",
-      "warningTitle_other": "{{count}} emplois pourraient ne pas compter pour votre visa",
-      "warningText": "Selon le code postal et le type de travail, {{jobs}} ne correspond pas aux tables de Home Affairs. Ses jours restent dans votre total : vérifiez avant de compter dessus.",
-      "missingText_one": "Ajoutez le code postal et le type de travail à {{jobs}} pour que Orary vérifie qu’il compte.",
-      "missingText_other": "Ajoutez le code postal et le type de travail à {{jobs}} pour que Orary vérifie qu’ils comptent.",
-      "reviewJobs": "Revoir les emplois"
+      "warningTitle_one": "{{count}} emploi ne compte pas pour votre visa",
+      "warningTitle_other": "{{count}} emplois ne comptent pas pour votre visa",
+      "warningText": "Selon le code postal et le type de travail, {{jobs}} ne correspond pas aux tables de Home Affairs : ses jours sont exclus de votre total. Si les informations sont fausses, corrigez-les dans l’emploi.",
+      "missingText_one": "Les jours de {{jobs}} ne sont pas encore comptés : ajoutez le code postal et le type de travail pour que Orary le vérifie.",
+      "missingText_other": "Les jours de {{jobs}} ne sont pas encore comptés : ajoutez le code postal et le type de travail pour que Orary les vérifie.",
+      "reviewJobs": "Revoir les emplois",
+      "subclassText_one": "{{jobs}} ne compte que pour l’un des deux visas (417 ou 462). Choisissez le vôtre pour que ses jours soient comptés.",
+      "subclassText_other": "{{jobs}} ne comptent que pour l’un des deux visas (417 ou 462). Choisissez le vôtre pour que leurs jours soient comptés.",
+      "chooseSubclass": "Choisir mon visa"
     },
     "employer": {
       "businessNameLabel": "Raison sociale de l'employeur (facultatif)",
@@ -1879,9 +1882,10 @@
       "error": "Le PDF n'a pas pu être créé. Réessayez.",
       "editJobs": "Complétez-les dans Travaux",
       "warnings": {
+        "notCounting": "Exclus du relevé : selon le code postal et le type de travail, ils ne comptent pas comme travail spécifié : {{employers}}.",
+        "missingLocation": "Exclus jusqu'à ce que vous ajoutiez le code postal et le type de travail : {{employers}}.",
+        "noSubclass": "Exclus jusqu'à ce que vous choisissiez votre visa (417 ou 462) dans les Réglages, car ils ne comptent que pour l'un des deux : {{employers}}.",
         "missingAbn": "Sans ABN : {{employers}}.",
-        "missingLocation": "Sans code postal ou secteur : {{employers}}.",
-        "notCounting": "Ne comptent pas comme travail spécifié selon le code postal et le secteur : {{employers}}.",
         "noPayslip": "Aucune fiche de paie pour : {{employers}}.",
         "manualDays": "Il inclut {{days}} jours saisis à la main, sans services pour les justifier."
       }

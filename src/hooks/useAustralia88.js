@@ -16,6 +16,7 @@ import {
   YEAR2_TARGET_DAYS,
 } from '../services/australia88Service';
 import { toLocalDateKey } from '../utils/time';
+import { getCountingVisaWorks } from '../data/specifiedWorkPostcodes';
 
 /**
  * Provides all Australia 88-day visa tracking data to UI components.
@@ -23,6 +24,7 @@ import { toLocalDateKey } from '../utils/time';
  * @returns {{
  *   isAustraliaMode: boolean,        // holidayCountry === 'AU'
  *   hasEligibleWorks: boolean,       // At least one work with australia88Eligible === true
+ *   countingWorks: object[],         // Jobs whose days count: marked AND verified as specified work
  *   totalVisaDays: number,           // Total visa days accumulated across all time
  *   currentWeekVisaDays: number,     // Visa days earned in the current Mon–Sun week
  *   year1Target: 88 | 120,           // days needed for a 2nd visa (see getYear1TargetDays)
@@ -40,7 +42,7 @@ import { toLocalDateKey } from '../utils/time';
 export const useAustralia88 = () => {
   const {
     holidayCountry, australia88VisaYear, australia88ManualDays, australia88Year2StartDate,
-    australia88SecondVisaRule,
+    australia88SecondVisaRule, australia88Subclass,
   } = useConfigContext();
   const { works, shifts } = useDataContext();
   // Paid hours per shift (see useVisaShiftHours)
@@ -57,13 +59,21 @@ export const useAustralia88 = () => {
     [works]
   );
 
+  // Only jobs verified as specified work count: marked for the 88 AND with a
+  // postcode + industry that qualify for the user's subclass (F-3). Marked
+  // jobs that fail or can't be checked are flagged by SpecifiedWorkWarning.
+  const countingWorks = useMemo(
+    () => getCountingVisaWorks(works, australia88Subclass),
+    [works, australia88Subclass]
+  );
+
   // Full calculation — memoized, only reruns when shifts or works change
   const visaData = useMemo(() => {
     if (!hasEligibleWorks) {
       return { totalDays: 0, weeklyBreakdown: [] };
     }
-    return calculateTotalVisaDays(shifts, works, new Date(), getShiftHours);
-  }, [hasEligibleWorks, shifts, works, getShiftHours]);
+    return calculateTotalVisaDays(shifts, countingWorks, new Date(), getShiftHours);
+  }, [hasEligibleWorks, shifts, countingWorks, getShiftHours]);
 
   // Weekly data grouped into calendar months — for the /statistics/australia88 page
   const monthlyBreakdown = useMemo(
@@ -118,8 +128,8 @@ export const useAustralia88 = () => {
       const d = s.startDate || s.date;
       return d && d < australia88Year2StartDate;
     });
-    return calculateTotalVisaDays(preCutoverShifts, works, new Date(), getShiftHours).totalDays;
-  }, [hasEligibleWorks, hasCutover, australia88Year2StartDate, shifts, works, visaData.totalDays, getShiftHours]);
+    return calculateTotalVisaDays(preCutoverShifts, countingWorks, new Date(), getShiftHours).totalDays;
+  }, [hasEligibleWorks, hasCutover, australia88Year2StartDate, shifts, countingWorks, visaData.totalDays, getShiftHours]);
 
   const year2AppDays = useMemo(() => {
     if (!hasEligibleWorks || australia88VisaYear !== 2) return 0;
@@ -128,8 +138,8 @@ export const useAustralia88 = () => {
       const d = s.startDate || s.date;
       return d && d >= australia88Year2StartDate;
     });
-    return calculateTotalVisaDays(postCutoverShifts, works, new Date(), getShiftHours).totalDays;
-  }, [hasEligibleWorks, australia88VisaYear, hasCutover, australia88Year2StartDate, shifts, works, visaData.totalDays, getShiftHours]);
+    return calculateTotalVisaDays(postCutoverShifts, countingWorks, new Date(), getShiftHours).totalDays;
+  }, [hasEligibleWorks, australia88VisaYear, hasCutover, australia88Year2StartDate, shifts, countingWorks, visaData.totalDays, getShiftHours]);
 
   // manualDays is contextual to whichever year is currently declared (see
   // Settings copy: "days before Orary" for Year 1 or Year 2 respectively).
@@ -175,6 +185,7 @@ export const useAustralia88 = () => {
   return {
     isAustraliaMode,
     hasEligibleWorks,
+    countingWorks,
     totalVisaDays,
     currentWeekVisaDays,
     year1Target,

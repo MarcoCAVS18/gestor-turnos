@@ -1917,12 +1917,15 @@
         "disaster": "natural disaster declared areas"
       },
       "source": "Home Affairs postcode tables, checked {{date}}. Confirm on immi.homeaffairs.gov.au.",
-      "warningTitle_one": "{{count}} job may not count for your visa",
-      "warningTitle_other": "{{count}} jobs may not count for your visa",
-      "warningText": "By postcode and type of work, {{jobs}} doesn't match the Home Affairs tables. Its days still show in your total: check before relying on them.",
-      "missingText_one": "Add the postcode and type of work to {{jobs}} so Orary can check it counts.",
-      "missingText_other": "Add the postcode and type of work to {{jobs}} so Orary can check they count.",
-      "reviewJobs": "Review jobs"
+      "warningTitle_one": "{{count}} job doesn't count for your visa",
+      "warningTitle_other": "{{count}} jobs don't count for your visa",
+      "warningText": "By postcode and type of work, {{jobs}} doesn't match the Home Affairs tables, so its days are left out of your total. If the details are wrong, fix them in the job.",
+      "missingText_one": "{{jobs}}'s days aren't counted yet: add its postcode and type of work so Orary can check it.",
+      "missingText_other": "The days of {{jobs}} aren't counted yet: add their postcode and type of work so Orary can check them.",
+      "reviewJobs": "Review jobs",
+      "subclassText_one": "{{jobs}} counts for only one of the two visas (417 or 462). Choose yours so its days are counted.",
+      "subclassText_other": "{{jobs}} count for only one of the two visas (417 or 462). Choose yours so their days are counted.",
+      "chooseSubclass": "Choose my visa"
     },
     "employer": {
       "businessNameLabel": "Employer's legal name (optional)",
@@ -1944,9 +1947,10 @@
       "error": "The PDF couldn't be created. Try again.",
       "editJobs": "Complete them in Jobs",
       "warnings": {
+        "notCounting": "Left out of the record, because by postcode and type of work they don't count as specified work: {{employers}}.",
+        "missingLocation": "Left out until you add the postcode and type of work: {{employers}}.",
+        "noSubclass": "Left out until you choose your visa (417 or 462) in Settings, because they count for only one of them: {{employers}}.",
         "missingAbn": "Without an ABN: {{employers}}.",
-        "missingLocation": "Without postcode or industry: {{employers}}.",
-        "notCounting": "Don't count as specified work by postcode and industry: {{employers}}.",
         "noPayslip": "No payslip uploaded for: {{employers}}.",
         "manualDays": "It includes {{days}} days you entered by hand, which have no shifts behind them."
       }

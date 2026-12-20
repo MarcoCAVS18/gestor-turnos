@@ -169,22 +169,44 @@ export const checkSpecifiedWork = ({ postcode, subclass, industry }) => {
 };
 
 /**
- * Eligible jobs that fail the check or can't be checked yet (F-3).
- * Without a subclass a job is flagged only when it fails for both 417 and 462.
- * @returns {{ notCounting: object[], missingData: object[] }}
+ * Specified work status of a job from its postcode and industry (F-3).
+ * With a subclass: 'yes' | 'no' | 'unknown' (missing data). Without one the job
+ * is checked for both 417 and 462: 'mixed' when it counts for only one.
+ * @returns {'yes'|'no'|'unknown'|'mixed'}
+ */
+export const getSpecifiedWorkStatus = (work, subclass = null) => {
+  const results = (subclass ? [subclass] : SUBCLASSES).map((sc) => checkSpecifiedWork({
+    postcode: work?.australia88Postcode, subclass: sc, industry: work?.australia88Industry,
+  }).eligible);
+  if (results.some((r) => r === null)) return 'unknown';
+  if (results.every((r) => r === true)) return 'yes';
+  if (results.every((r) => r === false)) return 'no';
+  return 'mixed';
+};
+
+/** A job whose days count for the visa: marked for the 88 and verified as specified work. */
+export const isCountingVisaWork = (work, subclass = null) => work?.type === 'regular'
+  && work.australia88Eligible === true && getSpecifiedWorkStatus(work, subclass) === 'yes';
+
+/** The jobs whose days count for the visa (tracker, projection and record). */
+export const getCountingVisaWorks = (works = [], subclass = null) => works.filter((w) => isCountingVisaWork(w, subclass));
+
+/**
+ * Marked jobs whose days don't count (F-3): they fail the check, can't be
+ * checked yet, or (without a subclass) count for only one of 417 and 462.
+ * @returns {{ notCounting: object[], missingData: object[], needsSubclass: object[] }}
  */
 export const getSpecifiedWorkIssues = (works = [], subclass = null) => {
-  const subclasses = subclass ? [subclass] : SUBCLASSES;
   const notCounting = [];
   const missingData = [];
+  const needsSubclass = [];
   works
     .filter((w) => w.type === 'regular' && w.australia88Eligible === true && w.active !== false)
     .forEach((work) => {
-      const results = subclasses.map((sc) => checkSpecifiedWork({
-        postcode: work.australia88Postcode, subclass: sc, industry: work.australia88Industry,
-      }));
-      if (results.some((r) => r.eligible === null)) missingData.push(work);
-      else if (results.every((r) => r.eligible === false)) notCounting.push(work);
+      const status = getSpecifiedWorkStatus(work, subclass);
+      if (status === 'unknown') missingData.push(work);
+      else if (status === 'no') notCounting.push(work);
+      else if (status === 'mixed') needsSubclass.push(work);
     });
-  return { notCounting, missingData };
+  return { notCounting, missingData, needsSubclass };
 };

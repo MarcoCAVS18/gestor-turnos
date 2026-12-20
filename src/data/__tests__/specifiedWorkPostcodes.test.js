@@ -1,4 +1,4 @@
-import { getPostcodeAreas, checkSpecifiedWork, parsePostcode, getSpecifiedWorkIssues } from '../specifiedWorkPostcodes';
+import { getPostcodeAreas, checkSpecifiedWork, parsePostcode, getSpecifiedWorkIssues, getSpecifiedWorkStatus, getCountingVisaWorks } from '../specifiedWorkPostcodes';
 
 describe('specified work postcodes (Home Affairs tables, 2026-12-14)', () => {
   test('parses 4-digit postcodes only', () => {
@@ -65,5 +65,34 @@ describe('getSpecifiedWorkIssues (visa stats warning)', () => {
   test('without a subclass, only flags what fails for both', () => {
     const r = getSpecifiedWorkIssues(works, null);
     expect(r.notCounting.map((w) => w.id)).toEqual(['sydneyCafe']);
+  });
+});
+
+describe('getSpecifiedWorkStatus (what goes in the visa record)', () => {
+  const job = (postcode, industry) => ({ australia88Postcode: postcode, australia88Industry: industry });
+
+  it('says yes, no or unknown for the subclass', () => {
+    expect(getSpecifiedWorkStatus(job('4870', 'plantAnimal'), '417')).toBe('yes');
+    expect(getSpecifiedWorkStatus(job('2000', 'tourism'), '417')).toBe('no');
+    expect(getSpecifiedWorkStatus(job('', 'plantAnimal'), '417')).toBe('unknown');
+    expect(getSpecifiedWorkStatus(job('4870', null), '417')).toBe('unknown');
+  });
+
+  it('without a subclass needs the same answer for 417 and 462', () => {
+    expect(getSpecifiedWorkStatus(job('4870', 'plantAnimal'))).toBe('yes');
+    expect(getSpecifiedWorkStatus(job('2000', 'tourism'))).toBe('no');
+  });
+});
+
+describe('getCountingVisaWorks (what the tracker counts)', () => {
+  it('keeps only marked regular jobs that pass the check', () => {
+    const works = [
+      { id: 'farm', type: 'regular', australia88Eligible: true, australia88Postcode: '4870', australia88Industry: 'plantAnimal' },
+      { id: 'bar', type: 'regular', australia88Eligible: true, australia88Postcode: '2000', australia88Industry: 'tourism' },
+      { id: 'shed', type: 'regular', australia88Eligible: true },
+      { id: 'office', type: 'regular', australia88Eligible: false, australia88Postcode: '4870', australia88Industry: 'plantAnimal' },
+      { id: 'uber', type: 'delivery', australia88Eligible: true, australia88Postcode: '4870', australia88Industry: 'plantAnimal' },
+    ];
+    expect(getCountingVisaWorks(works, '417').map((w) => w.id)).toEqual(['farm']);
   });
 });

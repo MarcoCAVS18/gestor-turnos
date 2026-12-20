@@ -627,6 +627,8 @@ export const addPayslip = async (userUid, payslipData) => {
     hours: Number(payslipData.hours) || 0,
     gross: Number(payslipData.gross) || 0,
     tax: Number(payslipData.tax) || 0,
+    // Read from the PDF; links the payslip to a job (visa record, report)
+    employer: payslipData.employer || null,
     source: payslipData.source || 'manual',
     fileName: payslipData.fileName || null,
     parseStatus: payslipData.parseStatus || null,

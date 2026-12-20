@@ -1,6 +1,7 @@
 // src/components/australia88/Australia88VisaRecord/index.jsx
 // F-2 card on the visa page: download the specified work record (PDF, in
-// English) and see first what it's still missing (ABN, postcode, payslips).
+// English) and see first what it's still missing (ABN, postcode, payslips)
+// and which jobs stay out of it.
 
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -46,7 +47,7 @@ const Australia88VisaRecord = () => {
           {dossier.warnings.map((w) => (
             <li key={w.code}>{k(`warnings.${w.code}`, { employers: w.employers?.join(', '), days: w.days })}</li>
           ))}
-          {dossier.warnings.some((w) => ['missingAbn', 'missingLocation'].includes(w.code)) && (
+          {dossier.warnings.some((w) => ['notCounting', 'missingLocation', 'missingAbn'].includes(w.code)) && (
             <li>
               <Link to="/works" className="font-semibold" style={{ color: colors.primary }}>{k('editJobs')}</Link>
             </li>

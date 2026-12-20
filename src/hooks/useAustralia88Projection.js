@@ -16,16 +16,16 @@ import { projectVisaProgress, YEAR2_TARGET_DAYS } from '../services/australia88S
  *   null when the tracker is off (no eligible job).
  */
 export const useAustralia88Projection = () => {
-  const { works, shifts } = useDataContext();
+  const { shifts } = useDataContext();
   const getShiftHours = useVisaShiftHours();
-  const { hasEligibleWorks, totalVisaDays, year2Active, year2Days, australia88Year2StartDate, year1Target } = useAustralia88();
+  const { hasEligibleWorks, countingWorks, totalVisaDays, year2Active, year2Days, australia88Year2StartDate, year1Target } = useAustralia88();
 
   return useMemo(() => {
     if (!hasEligibleWorks) return null;
     const year = year2Active ? 2 : 1;
     const projection = projectVisaProgress({
       shifts,
-      works,
+      works: countingWorks,
       getShiftHours,
       currentDays: year === 2 ? year2Days : Math.min(totalVisaDays, year1Target),
       target: year === 2 ? YEAR2_TARGET_DAYS : year1Target,
@@ -33,7 +33,7 @@ export const useAustralia88Projection = () => {
       sinceDate: year === 2 ? australia88Year2StartDate || null : null,
     });
     return projection && { ...projection, year };
-  }, [hasEligibleWorks, shifts, works, getShiftHours, totalVisaDays, year2Active, year2Days, australia88Year2StartDate, year1Target]);
+  }, [hasEligibleWorks, shifts, countingWorks, getShiftHours, totalVisaDays, year2Active, year2Days, australia88Year2StartDate, year1Target]);
 };
 
 export default useAustralia88Projection;

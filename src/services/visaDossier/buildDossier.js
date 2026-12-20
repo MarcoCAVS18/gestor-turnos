@@ -1,15 +1,16 @@
 // src/services/visaDossier/buildDossier.js
 // F-2: the data of the visa record PDF, from the user's own shifts. One visa
 // year at a time (year 1 → second visa, year 2 → third), counted with the
-// same rules as the tracker (calculateTotalVisaDays). Pure: no Firebase.
+// same rules as the tracker (calculateTotalVisaDays). Only jobs verified as
+// specified work (postcode + industry for the subclass) go in: delivery, jobs
+// not marked for the 88 and jobs that fail or can't be checked are left out,
+// and the card says which. Pure: no Firebase.
 
 import { calculateTotalVisaDays, roundVisaDays, getMondayOfWeek } from '../australia88Service';
-import { checkSpecifiedWork, SUBCLASSES } from '../../data/specifiedWorkPostcodes';
+import { checkSpecifiedWork, getSpecifiedWorkStatus, isCountingVisaWork, SUBCLASSES } from '../../data/specifiedWorkPostcodes';
 import { isShiftCompleted } from '../../utils/shiftUtils';
 import { toLocalDateKey } from '../../utils/time';
-
-const normalize = (text) => String(text ?? '').toLowerCase().normalize('NFD')
-  .replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+import { matchPayslipWork } from '../../utils/payslipMatch';
 
 const shiftDate = (s) => s.startDate || s.date;
 
@@ -39,13 +40,21 @@ export const buildVisaDossier = ({
     if (!year2StartDate) return year === 1;
     return year === 1 ? date < year2StartDate : date >= year2StartDate;
   };
-  const yearShifts = shifts.filter((s) => inYear(shiftDate(s)));
-  const { totalDays: appDays, weeklyBreakdown } = calculateTotalVisaDays(yearShifts, works, now, getShiftHours);
+  const yearShifts = shifts.filter((s) => s.type === 'regular' && inYear(shiftDate(s)) && isShiftCompleted(s, now));
 
-  const eligible = new Map(works.filter((w) => w.type === 'regular' && w.australia88Eligible).map((w) => [w.id, w]));
+  // Jobs marked for the 88 days, split by the specified work check
+  const visaWorks = works.filter((w) => w.type === 'regular' && w.australia88Eligible === true);
+  const status = new Map(visaWorks.map((w) => [w.id, getSpecifiedWorkStatus(w, subclass)]));
+  const eligible = new Map(visaWorks.filter((w) => isCountingVisaWork(w, subclass)).map((w) => [w.id, w]));
+  const { totalDays: appDays, weeklyBreakdown } = calculateTotalVisaDays(yearShifts, [...eligible.values()], now, getShiftHours);
+
   const counted = yearShifts
-    .filter((s) => s.type === 'regular' && eligible.has(s.workId) && isShiftCompleted(s, now) && shiftDate(s))
+    .filter((s) => eligible.has(s.workId))
     .sort((a, b) => shiftDate(a).localeCompare(shiftDate(b)));
+  // Marked jobs with shifts this year that stay out of the record
+  const leftOut = (codes) => visaWorks
+    .filter((w) => codes.includes(status.get(w.id)) && yearShifts.some((s) => s.workId === w.id))
+    .map((w) => w.name);
 
   // Employers: one row per job with counted shifts
   const byWork = new Map();
@@ -102,17 +111,14 @@ export const buildVisaDossier = ({
   const firstDate = counted[0] ? shiftDate(counted[0]) : null;
   const lastDate = counted.length ? shiftDate(counted[counted.length - 1]) : null;
 
-  // Payslips whose period overlaps the record, matched to a job by name
-  const names = new Map();
-  employers.forEach((e) => {
-    names.set(normalize(e.name), e.workId);
-    if (e.businessName) names.set(normalize(e.businessName), e.workId);
-  });
+  // Payslips whose period overlaps the record, matched to a job by employer
+  // name or, without one, by the only job worked in the pay period
+  const employerWorks = employers.map((e) => eligible.get(e.workId));
   const recordPayslips = firstDate ? payslips
     .filter((p) => p.periodStart && p.periodEnd && p.periodEnd >= firstDate && p.periodStart <= lastDate)
     .map((p) => ({
       employer: p.employer || '',
-      workId: names.get(normalize(p.employer)) || null,
+      workId: matchPayslipWork(p, employerWorks, counted),
       periodStart: p.periodStart,
       periodEnd: p.periodEnd,
       hours: Number(p.hours) || 0,
@@ -124,9 +130,10 @@ export const buildVisaDossier = ({
   const warnings = [];
   const missing = (pick) => employers.filter(pick).map((e) => e.name);
   const add = (code, list) => { if (list.length) warnings.push({ code, employers: list }); };
+  add('notCounting', leftOut(['no']));
+  add('missingLocation', leftOut(['unknown']));
+  add('noSubclass', leftOut(['mixed']));
   add('missingAbn', missing((e) => !e.abn));
-  add('missingLocation', missing((e) => !e.postcode || !e.industry));
-  add('notCounting', missing((e) => e.check.every((c) => c.result === 'no')));
   add('noPayslip', missing((e) => !withPayslip.has(e.workId)));
   if (manualDays > 0) warnings.push({ code: 'manualDays', days: manualDays });
 

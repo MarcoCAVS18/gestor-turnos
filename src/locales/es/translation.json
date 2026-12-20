@@ -1852,12 +1852,15 @@
         "disaster": "zonas declaradas por desastres naturales"
       },
       "source": "Tablas de postcodes de Home Affairs, revisadas el {{date}}. Confirmá en immi.homeaffairs.gov.au.",
-      "warningTitle_one": "{{count}} trabajo puede no contar para tu visa",
-      "warningTitle_other": "{{count}} trabajos pueden no contar para tu visa",
-      "warningText": "Por postcode y tipo de trabajo, {{jobs}} no coincide con las tablas de Home Affairs. Sus días siguen en tu total: revisalo antes de contar con ellos.",
-      "missingText_one": "Agregá el postcode y el tipo de trabajo a {{jobs}} para que Orary verifique que cuenta.",
-      "missingText_other": "Agregá el postcode y el tipo de trabajo a {{jobs}} para que Orary verifique que cuentan.",
-      "reviewJobs": "Revisar trabajos"
+      "warningTitle_one": "{{count}} trabajo no cuenta para tu visa",
+      "warningTitle_other": "{{count}} trabajos no cuentan para tu visa",
+      "warningText": "Por postcode y tipo de trabajo, {{jobs}} no coincide con las tablas de Home Affairs, así que sus días quedan afuera de tu total. Si los datos están mal, corregilos en el trabajo.",
+      "missingText_one": "Los días de {{jobs}} todavía no se cuentan: agregá el postcode y el tipo de trabajo para que Orary lo verifique.",
+      "missingText_other": "Los días de {{jobs}} todavía no se cuentan: agregá el postcode y el tipo de trabajo para que Orary los verifique.",
+      "reviewJobs": "Revisar trabajos",
+      "subclassText_one": "{{jobs}} cuenta solo para una de las dos visas (417 o 462). Elegí la tuya para que se cuenten sus días.",
+      "subclassText_other": "{{jobs}} cuentan solo para una de las dos visas (417 o 462). Elegí la tuya para que se cuenten sus días.",
+      "chooseSubclass": "Elegir mi visa"
     },
     "employer": {
       "businessNameLabel": "Razón social del empleador (opcional)",
@@ -1879,9 +1882,10 @@
       "error": "No se pudo crear el PDF. Probá de nuevo.",
       "editJobs": "Completalos en Trabajos",
       "warnings": {
+        "notCounting": "Quedan afuera del registro porque, por postcode y tipo de trabajo, no cuentan como trabajo especificado: {{employers}}.",
+        "missingLocation": "Quedan afuera hasta que agregues el postcode y el tipo de trabajo: {{employers}}.",
+        "noSubclass": "Quedan afuera hasta que elijas tu visa (417 o 462) en Ajustes, porque cuentan solo para una de las dos: {{employers}}.",
         "missingAbn": "Sin ABN: {{employers}}.",
-        "missingLocation": "Sin código postal o industria: {{employers}}.",
-        "notCounting": "No cuentan como trabajo especificado por código postal e industria: {{employers}}.",
         "noPayslip": "Sin payslip cargado: {{employers}}.",
         "manualDays": "Incluye {{days}} días que cargaste a mano, sin turnos que los respalden."
       }

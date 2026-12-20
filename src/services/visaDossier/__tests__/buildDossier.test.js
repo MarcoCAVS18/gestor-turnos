@@ -9,8 +9,10 @@ const shift = (workId, date, startTime = '08:00', endTime = '16:00') => ({ type:
 
 const works = [
   { id: 'farm', type: 'regular', name: 'Sunrise Farm', australia88Eligible: true, australia88Postcode: '4870', australia88Industry: 'plantAnimal', australia88Abn: '51824753556', australia88BusinessName: 'Sunrise Farms Pty Ltd' },
-  { id: 'pack', type: 'regular', name: 'Packing shed', australia88Eligible: true },
+  { id: 'pack', type: 'regular', name: 'Packing shed', australia88Eligible: true }, // no postcode yet
+  { id: 'bar', type: 'regular', name: 'City bar', australia88Eligible: true, australia88Postcode: '2000', australia88Industry: 'tourism' },
   { id: 'cafe', type: 'regular', name: 'City café', australia88Eligible: false },
+  { id: 'uber', type: 'delivery', name: 'Uber Eats', australia88Eligible: true },
 ];
 const now = new Date('2026-12-20T12:00:00');
 
@@ -22,6 +24,8 @@ describe('buildVisaDossier', () => {
     shift('pack', '2026-11-07', '08:00', '12:00'),
     shift('farm', '2026-11-10'),
     shift('cafe', '2026-11-11'),
+    shift('bar', '2026-11-12'),
+    { type: 'delivery', workId: 'uber', startDate: '2026-11-03', startTime: '18:00', endTime: '22:00' },
     shift('farm', '2027-01-05'), // future: rostered, not worked
   ];
   const payslips = [
@@ -38,28 +42,23 @@ describe('buildVisaDossier', () => {
     expect(dossier.lastDate).toBe('2026-11-10');
   });
 
-  it('lists each employer with its details and check', () => {
-    expect(dossier.employers.map((e) => [e.name, e.daysWorked, e.hours])).toEqual([
-      ['Sunrise Farm', 6, 48],
-      ['Packing shed', 1, 4],
-    ]);
+  it('includes only jobs verified as specified work', () => {
+    expect(dossier.employers.map((e) => [e.name, e.daysWorked, e.hours])).toEqual([['Sunrise Farm', 6, 48]]);
     expect(dossier.employers[0]).toMatchObject({ abn: '51824753556', postcode: '4870', check: [{ subclass: '417', result: 'yes' }] });
-    expect(dossier.employers[1].check).toEqual([{ subclass: '417', result: 'unknown' }]);
   });
 
   it('gives a week by week table with a running total', () => {
     expect(dossier.weeks).toEqual([
-      expect.objectContaining({ weekStart: '2026-11-02', weekEnd: '2026-11-08', employers: ['Sunrise Farms Pty Ltd', 'Packing shed'], visaDays: 7, runningTotal: 7 }),
+      expect.objectContaining({ weekStart: '2026-11-02', weekEnd: '2026-11-08', employers: ['Sunrise Farms Pty Ltd'], visaDays: 7, runningTotal: 7 }),
       expect.objectContaining({ weekStart: '2026-11-09', employers: ['Sunrise Farms Pty Ltd'], visaDays: 1.4, runningTotal: 8.4 }),
     ]);
   });
 
-  it('keeps only overlapping payslips, matched by name, and warns about gaps', () => {
+  it('keeps only overlapping payslips, matched by name, and says what was left out', () => {
     expect(dossier.payslips).toEqual([expect.objectContaining({ employer: 'Sunrise Farms Pty Ltd', workId: 'farm' })]);
     expect(dossier.warnings).toEqual([
-      { code: 'missingAbn', employers: ['Packing shed'] },
+      { code: 'notCounting', employers: ['City bar'] },
       { code: 'missingLocation', employers: ['Packing shed'] },
-      { code: 'noPayslip', employers: ['Packing shed'] },
       { code: 'manualDays', days: 3 },
     ]);
   });
