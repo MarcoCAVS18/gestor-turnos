@@ -5,7 +5,7 @@ const { TextEncoder, TextDecoder } = require('util');
 global.TextEncoder = TextEncoder;
 global.TextDecoder = TextDecoder;
 const { buildVisaDossier } = require('../buildDossier');
-const { renderVisaDossierPdf } = require('../dossierPdf');
+const { createVisaDossierPdf } = require('../dossierPdf');
 
 const hours = () => 8;
 const works = [
@@ -25,8 +25,7 @@ it('renders a multi-page PDF', async () => {
     shifts, works, payslips: [{ employer: 'Sunrise Farms Pty Ltd', periodStart: '2026-07-06', periodEnd: '2026-07-12', hours: 40, gross: 1240.5 }],
     year: 1, goal: 120, manualDays: 2, subclass: '417', getShiftHours: hours, now: new Date('2026-12-20T12:00:00'),
   });
-  // eslint-disable-next-line testing-library/render-result-naming-convention -- jsPDF renderer, not a React render
-  const blob = renderVisaDossierPdf(dossier, { holderName: 'Sam Rivera' });
+  const blob = createVisaDossierPdf(dossier, { holderName: 'Sam Rivera' });
   expect(blob.size).toBeGreaterThan(5000);
   if (process.env.DOSSIER_OUT) {
     const fs = require('fs');

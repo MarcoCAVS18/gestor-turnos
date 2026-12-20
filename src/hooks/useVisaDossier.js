@@ -43,8 +43,8 @@ export const useVisaDossier = () => {
     if (status.state === 'working') return;
     setStatus({ state: 'working' });
     try {
-      const { renderVisaDossierPdf } = await import('../services/visaDossier/dossierPdf');
-      const blob = renderVisaDossierPdf(dossier, { holderName: currentUser?.displayName || '' });
+      const { createVisaDossierPdf } = await import('../services/visaDossier/dossierPdf');
+      const blob = createVisaDossierPdf(dossier, { holderName: currentUser?.displayName || '' });
       await downloadFile(blob, `orary-visa-record-year${year}-${dossier.generatedAt}.pdf`);
       setStatus({ state: 'done' });
     } catch (error) {
