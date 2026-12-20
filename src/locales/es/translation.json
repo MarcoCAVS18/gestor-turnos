@@ -1191,6 +1191,63 @@
       "done": "Listo. Revisá tus descargas.",
       "error": "No se pudo descargar. Probá de nuevo.",
       "note": "Los reportes PDF y Excel con totales y gráficos siguen en el Dashboard, en “Exportar reporte” (Premium)."
+    },
+    "shiftImport": {
+      "title": "Importar turnos",
+      "description": "Desde una planilla (CSV), gratis",
+      "intro": "Traé los turnos que ya tenés en Excel, Google Sheets u otra app. Orary lee el archivo, vos revisás qué columna es cada cosa y no se guarda nada hasta que confirmás.",
+      "fileTitle": "Tu planilla en CSV",
+      "fileHint": "En Excel: Archivo → Guardar como → CSV. En Google Sheets: Archivo → Descargar → CSV. También sirve el CSV de \"Descargar mis datos\" de Orary.",
+      "choose": "Elegir archivo",
+      "another": "Elegir otro archivo",
+      "rows_one": "{{count}} fila",
+      "rows_other": "{{count}} filas",
+      "truncated": "Solo se van a leer las primeras {{max}} filas. Dividí el archivo para importar el resto.",
+      "columnsTitle": "Qué columna es cada cosa",
+      "none": "—",
+      "column": "Columna {{n}}",
+      "fields": {
+        "date": "Fecha",
+        "startTime": "Hora de inicio",
+        "endTime": "Hora de fin",
+        "breakMinutes": "Descanso sin pago",
+        "job": "Trabajo",
+        "notes": "Notas"
+      },
+      "dateFormat": "Las fechas son así",
+      "breakHint": "Descanso: 30 o 0:30 son minutos, 0,5 son horas. Sin columna de descanso, se aplica el descanso habitual de cada trabajo.",
+      "jobForAll": "Trabajo para todos estos turnos",
+      "pickJob": "Elegí un trabajo",
+      "unknownJobs": "Trabajos que Orary no tiene",
+      "unknownJobsHint": "Elegí a cuál de tus trabajos corresponde cada uno, o salteá esas filas.",
+      "skip": "Saltear estas filas",
+      "missing": "Elegí las columnas de fecha, inicio y fin para ver qué se va a importar.",
+      "ready_one": "{{count}} turno listo para importar",
+      "ready_other": "{{count}} turnos listos para importar",
+      "skipped": {
+        "date_one": "{{count}} fila sin una fecha que Orary pueda leer",
+        "date_other": "{{count}} filas sin una fecha que Orary pueda leer",
+        "time_one": "{{count}} fila sin inicio y fin válidos",
+        "time_other": "{{count}} filas sin inicio y fin válidos",
+        "job_one": "{{count}} fila salteada (trabajo)",
+        "job_other": "{{count}} filas salteadas (trabajo)"
+      },
+      "duplicates_one": "{{count}} turno ya está en Orary, no se va a repetir",
+      "duplicates_other": "{{count}} turnos ya están en Orary, no se van a repetir",
+      "import_one": "Importar {{count}} turno",
+      "import_other": "Importar {{count}} turnos",
+      "importing": "Importando…",
+      "cancel": "Cancelar",
+      "done_one": "{{count}} turno importado. Lo vas a encontrar en Turnos.",
+      "done_other": "{{count}} turnos importados. Los vas a encontrar en Turnos.",
+      "noJobs": "Primero creá un trabajo, así los turnos importados tienen dónde ir.",
+      "createJob": "Crear un trabajo",
+      "errors": {
+        "tooBig": "El archivo pesa más de 5 MB.",
+        "empty": "El archivo no tiene filas para importar. Fijate que la primera fila tenga los nombres de las columnas.",
+        "read": "No se pudo leer el archivo. Fijate que sea un CSV.",
+        "save": "No se pudieron guardar los turnos. Revisá tu conexión y probá de nuevo."
+      }
     }
   },
   "shifts": {
@@ -1302,7 +1359,8 @@
         "sunday": "Domingo"
       }
     },
-    "limitReached": "Solo se cargan tus últimos {{count}} turnos. Los anteriores se conservan, pero no se incluyen en los totales en este dispositivo."
+    "limitReached": "Solo se cargan tus últimos {{count}} turnos. Los anteriores se conservan, pero no se incluyen en los totales en este dispositivo.",
+    "createdWithImport": "Importado desde una planilla"
   },
   "works": {
     "title": "Trabajos",

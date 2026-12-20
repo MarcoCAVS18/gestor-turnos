@@ -13,6 +13,7 @@ import SettingsRow from '../SettingsRow';
 import PremiumModal from '../../modals/premium/PremiumModal';
 import logger from '../../../utils/logger';
 import DataExportSection from '../DataExportSection';
+import ShiftImportSection from '../ShiftImportSection';
 
 const SessionSection = () => {
   const { t } = useTranslation();
@@ -47,6 +48,7 @@ const SessionSection = () => {
         onClick={() => (isPremium ? navigate('/premium') : setIsPremiumModalOpen(true))}
       />
       <DataExportSection />
+      <ShiftImportSection />
       <SettingsRow icon={FileText} title={t('settings.session.terms')} onClick={fromSettings('/terms')} />
       <SettingsRow icon={Shield} title={t('settings.session.privacy')} onClick={fromSettings('/privacy')} />
       <SettingsRow icon={LogOut} title={t('settings.session.logout')} onClick={handleLogout} />

@@ -1232,6 +1232,63 @@
       "done": "Done. Check your downloads.",
       "error": "The download failed. Try again.",
       "note": "PDF and Excel reports with totals and charts are still on the Dashboard, in “Export Report” (Premium)."
+    },
+    "shiftImport": {
+      "title": "Import shifts",
+      "description": "From a spreadsheet (CSV), free",
+      "intro": "Bring the shifts you already have in Excel, Google Sheets or another app. Orary reads the file, you check which column is which, and nothing is saved until you confirm.",
+      "fileTitle": "Your spreadsheet as CSV",
+      "fileHint": "In Excel: File → Save as → CSV. In Google Sheets: File → Download → CSV. A CSV from Orary's \"Download my data\" works too.",
+      "choose": "Choose file",
+      "another": "Choose another file",
+      "rows_one": "{{count}} row",
+      "rows_other": "{{count}} rows",
+      "truncated": "Only the first {{max}} rows will be read. Split the file to import the rest.",
+      "columnsTitle": "Which column is which",
+      "none": "—",
+      "column": "Column {{n}}",
+      "fields": {
+        "date": "Date",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "breakMinutes": "Unpaid break",
+        "job": "Job",
+        "notes": "Notes"
+      },
+      "dateFormat": "Dates look like",
+      "breakHint": "Break: 30 or 0:30 is minutes, 0.5 is hours. Without a break column, each job's usual break applies.",
+      "jobForAll": "Job for all these shifts",
+      "pickJob": "Choose a job",
+      "unknownJobs": "Jobs Orary doesn't have",
+      "unknownJobsHint": "Pick which of your jobs each one is, or skip those rows.",
+      "skip": "Skip these rows",
+      "missing": "Choose the date, start and end columns to see what will be imported.",
+      "ready_one": "{{count}} shift ready to import",
+      "ready_other": "{{count}} shifts ready to import",
+      "skipped": {
+        "date_one": "{{count}} row without a date Orary can read",
+        "date_other": "{{count}} rows without a date Orary can read",
+        "time_one": "{{count}} row without a valid start and end",
+        "time_other": "{{count}} rows without a valid start and end",
+        "job_one": "{{count}} row skipped (job)",
+        "job_other": "{{count}} rows skipped (job)"
+      },
+      "duplicates_one": "{{count}} shift already in Orary, it won't be repeated",
+      "duplicates_other": "{{count}} shifts already in Orary, they won't be repeated",
+      "import_one": "Import {{count}} shift",
+      "import_other": "Import {{count}} shifts",
+      "importing": "Importing…",
+      "cancel": "Cancel",
+      "done_one": "{{count}} shift imported. You'll find it in Shifts.",
+      "done_other": "{{count}} shifts imported. You'll find them in Shifts.",
+      "noJobs": "Create a job first, so the imported shifts have somewhere to go.",
+      "createJob": "Create a job",
+      "errors": {
+        "tooBig": "The file is larger than 5 MB.",
+        "empty": "The file has no rows to import. Check that the first row has the column names.",
+        "read": "Couldn't read the file. Make sure it's a CSV.",
+        "save": "The shifts couldn't be saved. Check your connection and try again."
+      }
     }
   },
   "shifts": {
@@ -1343,7 +1400,8 @@
         "sunday": "Sunday"
       }
     },
-    "limitReached": "Only your latest {{count}} shifts are loaded. Older shifts are kept, but they are not included in totals on this device."
+    "limitReached": "Only your latest {{count}} shifts are loaded. Older shifts are kept, but they are not included in totals on this device.",
+    "createdWithImport": "Imported from a spreadsheet"
   },
   "filters": {
     "allWorks": "All works",

@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Edit, Edit2, Trash2, Clock, Briefcase, Bike, ChevronDown, DollarSign, CircleDotDashed, Repeat } from 'lucide-react';
+import { Edit, Edit2, Trash2, Clock, Briefcase, Bike, ChevronDown, DollarSign, CircleDotDashed, Repeat, FileUp } from 'lucide-react';
 import DeletedShiftCard from '../../shift/DeletedShiftCard';
 import { motion, AnimatePresence } from 'framer-motion';
 import Card from '../../../ui/Card';
@@ -124,6 +124,13 @@ const BaseShiftCard = ({
         icon: Repeat,
         color: 'bg-blue-500',
         label: t('shifts.createdWithBulk')
+      };
+    }
+    if (shift.createdWith === 'import') {
+      return {
+        icon: FileUp,
+        color: 'bg-slate-500',
+        label: t('shifts.createdWithImport')
       };
     }
     return null;

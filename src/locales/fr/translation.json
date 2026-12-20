@@ -1191,6 +1191,63 @@
       "done": "C’est fait. Vérifiez vos téléchargements.",
       "error": "Le téléchargement a échoué. Réessayez.",
       "note": "Les rapports PDF et Excel avec totaux et graphiques restent sur le tableau de bord, dans « Exporter le rapport » (Premium)."
+    },
+    "shiftImport": {
+      "title": "Importer des services",
+      "description": "Depuis un tableur (CSV), gratuit",
+      "intro": "Importez les services que vous avez déjà dans Excel, Google Sheets ou une autre application. Orary lit le fichier, vous vérifiez à quoi correspond chaque colonne, et rien n'est enregistré avant votre confirmation.",
+      "fileTitle": "Votre tableur en CSV",
+      "fileHint": "Dans Excel : Fichier → Enregistrer sous → CSV. Dans Google Sheets : Fichier → Télécharger → CSV. Le CSV de « Télécharger mes données » d'Orary fonctionne aussi.",
+      "choose": "Choisir un fichier",
+      "another": "Choisir un autre fichier",
+      "rows_one": "{{count}} ligne",
+      "rows_other": "{{count}} lignes",
+      "truncated": "Seules les {{max}} premières lignes seront lues. Divisez le fichier pour importer le reste.",
+      "columnsTitle": "À quoi correspond chaque colonne",
+      "none": "—",
+      "column": "Colonne {{n}}",
+      "fields": {
+        "date": "Date",
+        "startTime": "Heure de début",
+        "endTime": "Heure de fin",
+        "breakMinutes": "Pause non payée",
+        "job": "Emploi",
+        "notes": "Notes"
+      },
+      "dateFormat": "Format des dates",
+      "breakHint": "Pause : 30 ou 0:30 = minutes, 0,5 = heures. Sans colonne de pause, la pause habituelle de chaque emploi s'applique.",
+      "jobForAll": "Emploi pour tous ces services",
+      "pickJob": "Choisissez un emploi",
+      "unknownJobs": "Emplois qu'Orary ne connaît pas",
+      "unknownJobsHint": "Indiquez à quel emploi correspond chacun, ou ignorez ces lignes.",
+      "skip": "Ignorer ces lignes",
+      "missing": "Choisissez les colonnes de date, de début et de fin pour voir ce qui sera importé.",
+      "ready_one": "{{count}} service prêt à importer",
+      "ready_other": "{{count}} services prêts à importer",
+      "skipped": {
+        "date_one": "{{count}} ligne sans date lisible",
+        "date_other": "{{count}} lignes sans date lisible",
+        "time_one": "{{count}} ligne sans début et fin valides",
+        "time_other": "{{count}} lignes sans début et fin valides",
+        "job_one": "{{count}} ligne ignorée (emploi)",
+        "job_other": "{{count}} lignes ignorées (emploi)"
+      },
+      "duplicates_one": "{{count}} service déjà dans Orary, il ne sera pas dupliqué",
+      "duplicates_other": "{{count}} services déjà dans Orary, ils ne seront pas dupliqués",
+      "import_one": "Importer {{count}} service",
+      "import_other": "Importer {{count}} services",
+      "importing": "Importation…",
+      "cancel": "Annuler",
+      "done_one": "{{count}} service importé. Vous le trouverez dans Quarts.",
+      "done_other": "{{count}} services importés. Vous les trouverez dans Quarts.",
+      "noJobs": "Créez d'abord un emploi, pour que les services importés aient une destination.",
+      "createJob": "Créer un emploi",
+      "errors": {
+        "tooBig": "Le fichier dépasse 5 Mo.",
+        "empty": "Le fichier n'a aucune ligne à importer. Vérifiez que la première ligne contient les noms des colonnes.",
+        "read": "Impossible de lire le fichier. Vérifiez qu'il s'agit d'un CSV.",
+        "save": "Les services n'ont pas pu être enregistrés. Vérifiez votre connexion et réessayez."
+      }
     }
   },
   "shifts": {
@@ -1302,7 +1359,8 @@
         "sunday": "Dimanche"
       }
     },
-    "limitReached": "Seuls vos {{count}} derniers services sont chargés. Les plus anciens sont conservés, mais ne sont pas inclus dans les totaux sur cet appareil."
+    "limitReached": "Seuls vos {{count}} derniers services sont chargés. Les plus anciens sont conservés, mais ne sont pas inclus dans les totaux sur cet appareil.",
+    "createdWithImport": "Importé depuis un tableur"
   },
   "works": {
     "title": "Travaux",
