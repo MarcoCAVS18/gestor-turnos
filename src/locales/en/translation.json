@@ -1923,6 +1923,33 @@
       "missingText_one": "Add the postcode and type of work to {{jobs}} so Orary can check it counts.",
       "missingText_other": "Add the postcode and type of work to {{jobs}} so Orary can check they count.",
       "reviewJobs": "Review jobs"
+    },
+    "employer": {
+      "businessNameLabel": "Employer's legal name (optional)",
+      "businessNamePlaceholder": "As on your payslip",
+      "abnLabel": "Employer's ABN (optional)",
+      "invalidAbn": "That ABN isn't valid. It has 11 digits, check them on your payslip.",
+      "hint": "They go on your visa record (PDF) and on Form 1263. You'll find both on your payslip."
+    },
+    "record": {
+      "title": "Visa record (PDF)",
+      "text": "What your application needs about your days: each employer with ABN and postcode, week by week with the running total, and your payslips. In English, ready to attach.",
+      "yearLabel": "Visa year",
+      "year1": "For the second visa",
+      "year2": "For the third visa",
+      "download": "Download PDF",
+      "preparing": "Preparing…",
+      "summary": "{{days}} of {{goal}} days · {{weeks}} weeks",
+      "empty": "Nothing to put in it yet: log the shifts you've worked.",
+      "error": "The PDF couldn't be created. Try again.",
+      "editJobs": "Complete them in Jobs",
+      "warnings": {
+        "missingAbn": "Without an ABN: {{employers}}.",
+        "missingLocation": "Without postcode or industry: {{employers}}.",
+        "notCounting": "Don't count as specified work by postcode and industry: {{employers}}.",
+        "noPayslip": "No payslip uploaded for: {{employers}}.",
+        "manualDays": "It includes {{days}} days you entered by hand, which have no shifts behind them."
+      }
     }
   },
   "about": {

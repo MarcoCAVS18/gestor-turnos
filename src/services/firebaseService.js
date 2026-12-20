@@ -327,8 +327,10 @@ export const addJob = async (userUid, newJob, isDelivery = false) => {
       jobData.australia88Eligible = newJob.australia88Eligible;
     }
     // Optional per-job visa settings: thresholds (null = defaults), and the
-    // postcode + industry used for the specified-work check (F-3)
-    ['australia88FullTimeDays', 'australia88StandardDayHours', 'australia88Postcode', 'australia88Industry'].forEach((key) => {
+    // postcode + industry used for the specified-work check (F-3), and the
+    // employer's legal name and ABN for the visa record (F-2)
+    ['australia88FullTimeDays', 'australia88StandardDayHours', 'australia88Postcode', 'australia88Industry',
+      'australia88BusinessName', 'australia88Abn'].forEach((key) => {
       if (newJob[key] !== undefined) jobData[key] = newJob[key];
     });
   }

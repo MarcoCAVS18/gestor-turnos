@@ -20,6 +20,7 @@ import { formatCurrencyExact, parseDecimal } from '../../../../utils/currency';
 import { DEFAULT_FULL_TIME_DAYS, DEFAULT_STANDARD_DAY_HOURS, getWorkVisaThresholds } from '../../../../services/australia88Service';
 import SpecifiedWorkFields from '../../../australia88/SpecifiedWorkFields';
 import { normalizePostcode } from '../../../../data/specifiedWorkPostcodes';
+import { isValidAbn, normalizeAbn, formatAbn } from '../../../../utils/abn';
 
 const WorkForm = ({
   id,
@@ -46,6 +47,8 @@ const WorkForm = ({
     australia88StandardDayHours: '',
     australia88Postcode: '',
     australia88Industry: '',
+    australia88BusinessName: '',
+    australia88Abn: '',
     rates: {
       day: '',
       afternoon: '',
@@ -64,7 +67,8 @@ const WorkForm = ({
     'rates.night': [VALIDATION_RULES.required, VALIDATION_RULES.positiveNumber],
     'rates.saturday': [VALIDATION_RULES.required, VALIDATION_RULES.positiveNumber],
     'rates.sunday': [VALIDATION_RULES.required, VALIDATION_RULES.positiveNumber],
-    'rates.holidays': [VALIDATION_RULES.required, VALIDATION_RULES.positiveNumber]
+    'rates.holidays': [VALIDATION_RULES.required, VALIDATION_RULES.positiveNumber],
+    australia88Abn: [(value) => (value && value.trim() && !isValidAbn(value) ? t('australia88.employer.invalidAbn') : '')],
   };
 
   const { errors, validateForm, handleFieldChange } = useFormValidation(validationRules);
@@ -83,6 +87,8 @@ const WorkForm = ({
         australia88StandardDayHours: work.australia88StandardDayHours?.toString() || '',
         australia88Postcode: work.australia88Postcode || '',
         australia88Industry: work.australia88Industry || '',
+        australia88BusinessName: work.australia88BusinessName || '',
+        australia88Abn: work.australia88Abn ? formatAbn(work.australia88Abn) : '',
         rates: {
           day: work.rates?.day?.toString() || '',
           afternoon: work.rates?.afternoon?.toString() || '',
@@ -153,6 +159,8 @@ const WorkForm = ({
       australia88StandardDayHours: parseThreshold(formData.australia88StandardDayHours),
       australia88Postcode: normalizePostcode(formData.australia88Postcode),
       australia88Industry: formData.australia88Industry || null,
+      australia88BusinessName: formData.australia88BusinessName.trim() || null,
+      australia88Abn: normalizeAbn(formData.australia88Abn),
       baseRate: parseDecimal(formData.baseRate),
       rates: {
         day: parseDecimal(formData.rates.day),
@@ -306,6 +314,9 @@ const WorkForm = ({
               <SpecifiedWorkFields
                 postcode={formData.australia88Postcode}
                 industry={formData.australia88Industry}
+                businessName={formData.australia88BusinessName}
+                abn={formData.australia88Abn}
+                abnError={errors.australia88Abn}
                 onChange={handleInputChange}
               />
             </div>

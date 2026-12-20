@@ -1858,6 +1858,33 @@
       "missingText_one": "Agregá el postcode y el tipo de trabajo a {{jobs}} para que Orary verifique que cuenta.",
       "missingText_other": "Agregá el postcode y el tipo de trabajo a {{jobs}} para que Orary verifique que cuentan.",
       "reviewJobs": "Revisar trabajos"
+    },
+    "employer": {
+      "businessNameLabel": "Razón social del empleador (opcional)",
+      "businessNamePlaceholder": "Como figura en tu payslip",
+      "abnLabel": "ABN del empleador (opcional)",
+      "invalidAbn": "Ese ABN no es válido. Tiene 11 dígitos, revisalos en tu payslip.",
+      "hint": "Van en tu registro para la visa (PDF) y en el Form 1263. Los dos figuran en tu payslip."
+    },
+    "record": {
+      "title": "Registro para la visa (PDF)",
+      "text": "Lo que tu solicitud necesita sobre tus días: cada empleador con ABN y código postal, semana por semana con el total acumulado, y tus payslips. En inglés, listo para adjuntar.",
+      "yearLabel": "Año de visa",
+      "year1": "Para la segunda visa",
+      "year2": "Para la tercera visa",
+      "download": "Descargar PDF",
+      "preparing": "Preparando…",
+      "summary": "{{days}} de {{goal}} días · {{weeks}} semanas",
+      "empty": "Todavía no hay qué poner: cargá los turnos que trabajaste.",
+      "error": "No se pudo crear el PDF. Probá de nuevo.",
+      "editJobs": "Completalos en Trabajos",
+      "warnings": {
+        "missingAbn": "Sin ABN: {{employers}}.",
+        "missingLocation": "Sin código postal o industria: {{employers}}.",
+        "notCounting": "No cuentan como trabajo especificado por código postal e industria: {{employers}}.",
+        "noPayslip": "Sin payslip cargado: {{employers}}.",
+        "manualDays": "Incluye {{days}} días que cargaste a mano, sin turnos que los respalden."
+      }
     }
   },
   "about": {

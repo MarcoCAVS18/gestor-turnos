@@ -1858,6 +1858,33 @@
       "missingText_one": "Ajoutez le code postal et le type de travail à {{jobs}} pour que Orary vérifie qu’il compte.",
       "missingText_other": "Ajoutez le code postal et le type de travail à {{jobs}} pour que Orary vérifie qu’ils comptent.",
       "reviewJobs": "Revoir les emplois"
+    },
+    "employer": {
+      "businessNameLabel": "Raison sociale de l'employeur (facultatif)",
+      "businessNamePlaceholder": "Comme sur votre fiche de paie",
+      "abnLabel": "ABN de l'employeur (facultatif)",
+      "invalidAbn": "Cet ABN n'est pas valide. Il compte 11 chiffres, vérifiez-les sur votre fiche de paie.",
+      "hint": "Ils figurent sur votre relevé pour le visa (PDF) et sur le Form 1263. Vous trouverez les deux sur votre fiche de paie."
+    },
+    "record": {
+      "title": "Relevé pour le visa (PDF)",
+      "text": "Ce que votre demande doit montrer sur vos jours : chaque employeur avec ABN et code postal, semaine par semaine avec le total cumulé, et vos fiches de paie. En anglais, prêt à joindre.",
+      "yearLabel": "Année de visa",
+      "year1": "Pour le deuxième visa",
+      "year2": "Pour le troisième visa",
+      "download": "Télécharger le PDF",
+      "preparing": "Préparation…",
+      "summary": "{{days}} sur {{goal}} jours · {{weeks}} semaines",
+      "empty": "Rien à y mettre pour l'instant : enregistrez les services effectués.",
+      "error": "Le PDF n'a pas pu être créé. Réessayez.",
+      "editJobs": "Complétez-les dans Travaux",
+      "warnings": {
+        "missingAbn": "Sans ABN : {{employers}}.",
+        "missingLocation": "Sans code postal ou secteur : {{employers}}.",
+        "notCounting": "Ne comptent pas comme travail spécifié selon le code postal et le secteur : {{employers}}.",
+        "noPayslip": "Aucune fiche de paie pour : {{employers}}.",
+        "manualDays": "Il inclut {{days}} jours saisis à la main, sans services pour les justifier."
+      }
     }
   },
   "about": {
