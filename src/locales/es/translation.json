@@ -14,7 +14,7 @@
     "confirm": "Confirmar",
     "create": "Crear",
     "back": "Volver",
-    "backToSettings": "Volver a Configuraciones",
+    "backToSettings": "Volver a Ajustes",
     "close": "Cerrar",
     "locale": "es-ES",
     "yes": "Sí",
@@ -50,7 +50,7 @@
     "off": "OFF",
     "on": "ON",
     "perShift": "por turno",
-    "keepPlan": "Mantener Plan",
+    "keepPlan": "Mantener plan",
     "tip": "Consejo",
     "view": "Ver",
     "pausing": "Pausando...",
@@ -59,7 +59,7 @@
     "goBack": "Volver",
     "creating": "Creando...",
     "remove": "Eliminar",
-    "confirmDeletion": "Confirmar Eliminación",
+    "confirmDeletion": "Confirmar eliminación",
     "deleting": "Eliminando...",
     "minutes": "Minutos",
     "seconds": "Segundos",
@@ -67,7 +67,7 @@
     "km": "km",
     "saturday": "Sábado",
     "sunday": "Domingo",
-    "saveChanges": "Guardar Cambios",
+    "saveChanges": "Guardar cambios",
     "delivery": "Delivery",
     "liveMode": "Modo Live",
     "share": "Compartir",
@@ -208,13 +208,13 @@
     "lessThanMonth": "Menos de un mes",
     "oneMonth": "1 mes",
     "months": "{{count}} meses",
-    "paymentDetails": "Detalles de Pago",
-    "updatePayment": "Actualizar Pago",
+    "paymentDetails": "Detalles de pago",
+    "updatePayment": "Actualizar pago",
     "changePayment": "Cambiá tu tarjeta o método de pago",
-    "viewInvoices": "Ver Facturas",
+    "viewInvoices": "Ver facturas",
     "downloadReceipts": "Descargar recibos y facturas",
     "opening": "Abriendo...",
-    "openBillingPortal": "Abrir Portal de Facturación",
+    "openBillingPortal": "Abrir portal de facturación",
     "cancellationScheduled": "Cancelación programada",
     "accessContinues": "El acceso continúa hasta {{date}}",
     "keepAccess": "Mantendrás acceso hasta <strong>{{date}}</strong>. Después de eso, tu plan volverá a Free.",
@@ -237,7 +237,7 @@
       "redirecting": "Redirigiendo..."
     },
     "payment": {
-      "title": "Pago y Facturas",
+      "title": "Pago y facturas",
       "cardOnFile": "Tarjeta guardada",
       "defaultMethod": "Método de pago predeterminado",
       "totalInvested": "Total invertido en Premium",
@@ -273,7 +273,7 @@
       "addAddress": "Agregar dirección completa (opcional)"
     },
     "invoices": {
-      "title": "Facturas Recientes",
+      "title": "Facturas recientes",
       "noInvoices": "Aún no hay facturas",
       "noInvoicesDesc": "Tus facturas aparecerán aquí después de tu primer pago",
       "invoiceNumber": "Factura #{{number}}",
@@ -352,7 +352,7 @@
       "emailPlaceholder": "tu@email.com",
       "password": "Contraseña",
       "passwordPlaceholder": "Mínimo 6 caracteres",
-      "confirmPassword": "Confirmar Contraseña",
+      "confirmPassword": "Confirmar contraseña",
       "confirmPasswordPlaceholder": "Confirmá tu contraseña",
       "register": "Registrarse",
       "registerWithGoogle": "Registrarse con Google",
@@ -444,14 +444,14 @@
       "delivery": "Delivery y gig",
       "australia88": "Tracker visa 88/120 días"
     },
-    "getStartedFree": "Comenzar Gratis",
+    "getStartedFree": "Comenzar gratis",
     "signIn": "Iniciar sesión",
     "alreadyHaveAccount": "¿ya tenés cuenta?",
     "freeWorldwide": "Gratis · Sin tarjeta de crédito",
     "legalAgreement": "Al usar Orary aceptás nuestra",
-    "privacyPolicy": "Política de Privacidad",
+    "privacyPolicy": "Política de privacidad",
     "and": "y",
-    "termsOfService": "Términos de Servicio",
+    "termsOfService": "Términos de servicio",
     "scrollHint": "Mirá cómo funciona",
     "problems": {
       "title": "Lo que Orary resuelve",
@@ -611,7 +611,7 @@
   "integrations": {
     "title": "Integraciones",
     "subtitle": "Conectá servicios externos y configurá notificaciones",
-    "backToSettings": "Volver a Configuraciones",
+    "backToSettings": "Volver a Ajustes",
     "status": {
       "active": "Activo",
       "inactive": "Inactivo",
@@ -619,7 +619,7 @@
       "soon": "Pronto"
     },
     "notifications": {
-      "title": "Notificaciones del Navegador",
+      "title": "Notificaciones del navegador",
       "description": "Recibe notificaciones directamente en tu navegador cuando ocurran eventos importantes.",
       "enable": "Activar notificaciones",
       "enableNotifications": "Activar notificaciones",
@@ -632,7 +632,7 @@
       "enabledSuccessDesc": "Recibirás recordatorios de turnos"
     },
     "reminders": {
-      "title": "Recordatorios de Turnos",
+      "title": "Recordatorios de turnos",
       "description": "Recibe notificaciones antes de que comiencen tus turnos para no perderte ninguno.",
       "enable": "Activar recordatorios",
       "remindMe": "Recordarme",
@@ -645,7 +645,7 @@
       "scheduled_other": "{{count}} recordatorios programados"
     },
     "biometric": {
-      "title": "Inicio Biométrico",
+      "title": "Inicio biométrico",
       "description": "Usá Touch ID, Face ID o Windows Hello para desbloquear la app rápidamente cuando vuelvas.",
       "active": "Activo en este dispositivo",
       "activeOnDevice": "Activo en este dispositivo",
@@ -654,14 +654,14 @@
       "notSupported": "No compatible con este dispositivo o navegador."
     },
     "mobile": {
-      "title": "App Móvil",
+      "title": "App móvil",
       "description": "Recibe notificaciones push y gestiona tus turnos sobre la marcha con nuestra app móvil.",
       "platforms": "iOS y Android"
     },
     "calendar": {
-      "title": "Suscripción al Calendario",
+      "title": "Suscripción al calendario",
       "description": "Suscríbete a tus turnos en cualquier app de calendario — Google Calendar, Apple Calendar, Outlook y más. Se actualiza automáticamente cada pocas horas.",
-      "subscribe": "Suscribirse al Calendario",
+      "subscribe": "Suscribirse al calendario",
       "subscribeButton": "Suscribirse al calendario",
       "opening": "Abriendo...",
       "copyLink": "Copiar enlace (otras apps)",
@@ -684,7 +684,7 @@
       "androidTab": "Android",
       "share": "Compartir",
       "menu": "Menú",
-      "addToHome": "Añadir a la Pantalla de Inicio",
+      "addToHome": "Añadir a la pantalla de inicio",
       "ios": {
         "safariOnly": "<strong>Solo funciona en Safari.</strong> Si usas Chrome o Firefox en iPhone, abre esta página en Safari primero.",
         "step1": "Abrí esta página en <strong>Safari</strong>",
@@ -941,7 +941,7 @@
       "darkThemePremium": "Función Premium"
     },
     "goals": {
-      "title": "Metas Semanales",
+      "title": "Metas semanales",
       "week": "sem",
       "weekdays": "días laborables",
       "partTime": "Medio tiempo",
@@ -957,7 +957,7 @@
       "tipDescription": "Establece una meta realista para ver tu progreso semanal en la barra de progreso."
     },
     "deliveryPlatforms": {
-      "title": "Plataformas de Delivery",
+      "title": "Plataformas de delivery",
       "description": "Seleccioná tu plataforma por defecto o agregá personalizadas.",
       "platformName": "Nombre de plataforma",
       "default": "Por defecto",
@@ -1000,7 +1000,7 @@
       "emailNewsDesc": "Cambios importantes, como las reglas de la visa, y funciones nuevas. Pocos emails al año."
     },
     "smoko": {
-      "title": "Smoko (Descansos)",
+      "title": "Smoko (descansos)",
       "whatIsThis": "¿Qué es esto?",
       "description": "Configurá el tiempo de descanso no remunerado que se deducirá automáticamente de tus turnos.",
       "enableDeduction": "Activar deducción",
@@ -1009,30 +1009,30 @@
       "minutes": "min"
     },
     "preferences": {
-      "title": "Configuración de Pagos e Impuestos",
-      "taxLabel": "Impuestos / Deducciones (%)",
+      "title": "Configuración de pagos e impuestos",
+      "taxLabel": "Impuestos / deducciones (%)",
       "taxHelp": "¿Qué son estos impuestos?",
       "taxHelpBtn": "Ayuda",
       "taxDefault": "Valor por defecto para todos los trabajos sin impuesto específico.",
-      "perJobRates": "Impuestos por Trabajo",
+      "perJobRates": "Impuestos por trabajo",
       "hideRates": "Ocultar tasas por trabajo",
       "configureRates": "Configurar tasas por trabajo",
       "saveTax": "Guardar configuración fiscal",
       "taxPopover": {
         "description": "Este porcentaje representa la retención que la empresa deduce de tu pago bruto antes de depositarlo.",
         "taxes": "Impuestos (Tax)",
-        "socialSecurity": "Seguridad Social",
+        "socialSecurity": "Seguridad social",
         "otherDeductions": "Otras deducciones obligatorias",
         "note": "* El 15% es un valor común para contratos casuales, pero deberías verificar tu caso específico."
       }
     },
     "turnRange": {
-      "title": "Rangos de Turno",
+      "title": "Rangos de turno",
       "description": "Configurá los rangos horarios para la detección automática del tipo de turno. Los turnos existentes se actualizarán automáticamente.",
       "liveModeWarning": "El Modo en Vivo está activo — no se pueden guardar cambios durante una sesión activa.",
-      "dayShift": "Turno Diurno",
-      "afternoonShift": "Turno de Tarde",
-      "nightShift": "Turno Nocturno",
+      "dayShift": "Turno diurno",
+      "afternoonShift": "Turno de tarde",
+      "nightShift": "Turno nocturno",
       "startTime": "Hora de inicio",
       "endTime": "Hora de fin",
       "nightNote": "El turno nocturno se extiende hasta el inicio del turno diurno",
@@ -1049,7 +1049,7 @@
       "detectingLocation": "Detectando ubicación...",
       "useLocation": "Usar mi ubicación",
       "country": "País",
-      "stateProvince": "Estado / Provincia",
+      "stateProvince": "Estado / provincia",
       "locationDenied": "Acceso a ubicación denegado. Por favor permite la ubicación en la configuración del navegador e intenta de nuevo.",
       "locationUnavailable": "Ubicación no disponible. Por favor selecciona tu país manualmente.",
       "locationTimeout": "Tiempo de espera agotado. Por favor intenta de nuevo o selecciona manualmente.",
@@ -1057,7 +1057,7 @@
       "locationNotSupported": "Tu ubicación no pudo asociarse a un país compatible. Por favor selecciona manualmente."
     },
     "delivery": {
-      "title": "Trabajos de Delivery",
+      "title": "Trabajos de delivery",
       "disable": "Desactivar modo delivery",
       "enable": "Activar modo delivery",
       "subtitle": "Permite registrar trabajos de delivery con ganancias variables.",
@@ -1078,10 +1078,10 @@
     },
     "session": {
       "title": "Cuenta",
-      "terms": "Términos de Servicio",
-      "privacy": "Política de Privacidad",
-      "clearEverything": "Borrarlo Todo",
-      "deleteAccount": "Eliminar Cuenta",
+      "terms": "Términos de servicio",
+      "privacy": "Política de privacidad",
+      "clearEverything": "Borrarlo todo",
+      "deleteAccount": "Eliminar cuenta",
       "logout": "Cerrar sesión",
       "managePremium": "Gestionar Premium",
       "upgradePremium": "Mejorar a Premium",
@@ -1242,9 +1242,9 @@
   "shifts": {
     "title": "Turnos",
     "subtitle": "Gestioná y visualizá tus turnos",
-    "addShift": "Agregar Turno",
-    "editShift": "Editar Turno",
-    "deleteShift": "Eliminar Turno",
+    "addShift": "Agregar turno",
+    "editShift": "Editar turno",
+    "deleteShift": "Eliminar turno",
     "noShifts": "Aún no hay turnos",
     "date": "Fecha",
     "startTime": "Hora de inicio",
@@ -1263,12 +1263,12 @@
     "startTrackingDesc": "Comenzá a registrar tus horas de trabajo para ver tus ganancias y estadísticas.",
     "addManually": "Agregar manualmente",
     "enterShiftDetails": "Ingresá los detalles del turno como fecha, hora de inicio y fin",
-    "useLiveMode": "Usar Modo en Vivo",
+    "useLiveMode": "Usar modo en vivo",
     "liveModeDesc": "Iniciá un temporizador y registrá tu turno en tiempo real",
     "addFirstShift": "Agregá tu primer turno",
     "jobDeleted": "Trabajo eliminado",
-    "financialDetails": "Detalles Financieros",
-    "grossEarnings": "Ganancias Brutas",
+    "financialDetails": "Detalles financieros",
+    "grossEarnings": "Ganancias brutas",
     "tips": "Propinas",
     "expenses": "Gastos",
     "netEarnings": "Ganancias netas",
@@ -1290,7 +1290,7 @@
     "moreInfo": "Más información",
     "created": "Creado",
     "holiday": "Feriado",
-    "finishLiveShift": "¿Finalizar Turno en Vivo?",
+    "finishLiveShift": "¿Finalizar turno en vivo?",
     "finishShiftDesc": "Tu turno se guardará con estos detalles",
     "deductSmoko": "¿Descontar smoko?",
     "noBreaks": "Sin descansos registrados",
@@ -1299,9 +1299,9 @@
     "smokoWillDeduct": "Se descontarán {{minutes}} minutos por tiempo de descanso.",
     "schedule": "Horario",
     "createdWithLiveMode": "Creado con Modo Live",
-    "createdWithBulk": "Creado con Masivo",
-    "deliveryInfo": "Info de Delivery",
-    "additionalInfo": "Info Adicional",
+    "createdWithBulk": "Creado con masivo",
+    "deliveryInfo": "Info de delivery",
+    "additionalInfo": "Info adicional",
     "basePay": "Pago base",
     "nightBonus": "Bonus nocturno",
     "saturdayBonus": "Bonus sábado",
@@ -1355,11 +1355,11 @@
     "title": "Trabajos",
     "subtitle": "Gestioná tus diferentes trabajos o empleos.",
     "addWork": "Nuevo",
-    "editWork": "Editar Trabajo",
-    "deleteWork": "Eliminar Trabajo",
-    "newDeliveryWork": "Nuevo Trabajo de Delivery",
-    "editDeliveryWork": "Editar Trabajo de Delivery",
-    "createWork": "Crear Trabajo",
+    "editWork": "Editar trabajo",
+    "deleteWork": "Eliminar trabajo",
+    "newDeliveryWork": "Nuevo trabajo de delivery",
+    "editDeliveryWork": "Editar trabajo de delivery",
+    "createWork": "Crear trabajo",
     "noWorks": "Aún no hay trabajos",
     "name": "Nombre",
     "baseRate": "Tarifa base",
@@ -1370,8 +1370,8 @@
     "createToTrack": "Creá un trabajo para comenzar a registrar",
     "addAnotherJob": "Agregar otro trabajo",
     "trackMultiple": "Registrá múltiples trabajos",
-    "traditionalSection": "Trabajos Tradicionales",
-    "deliverySection": "Trabajos de Delivery",
+    "traditionalSection": "Trabajos tradicionales",
+    "deliverySection": "Trabajos de delivery",
     "addDeliveryPlatform": "Agregar plataforma de delivery",
     "trackDeliveries": "Registrá tus deliveries",
     "addAnotherPlatform": "Agregar otra plataforma",
@@ -1390,7 +1390,7 @@
     "hourlyFeature1": "Tarifas por tipo de turno (día, tarde, noche)",
     "hourlyFeature2": "Tarifas especiales de fin de semana",
     "hourlyFeature3": "Cálculo automático con descuentos",
-    "deliveryWork": "Delivery Work",
+    "deliveryWork": "Trabajo de delivery",
     "deliveryWorkDesc": "Para trabajos de delivery con ganancias variables por turno",
     "deliveryFeature1": "Registro de ganancias totales por turno",
     "deliveryFeature2": "Seguimiento de pedidos y kilómetros",
@@ -1419,11 +1419,11 @@
     "weekly": "Semanal",
     "monthly": "Mensual",
     "daily": "Diario",
-    "deliveryTitle": "Estadísticas de Delivery",
+    "deliveryTitle": "Estadísticas de delivery",
     "deliverySubtitle": "Analiza tus ganancias y eficiencia en delivery",
     "delivery": {
       "tab": "Delivery",
-      "title": "Estadísticas de Delivery",
+      "title": "Estadísticas de delivery",
       "subtitle": "Tus ganancias, KPIs y eficiencia de delivery por período",
       "empty": "Todavía no registraste turnos de delivery. Agregá uno para ver tus estadísticas acá.",
       "emptyPeriod": "No hay turnos de delivery en este período. Probá uno más largo.",
@@ -1443,8 +1443,8 @@
       "title": "Turno",
       "work": "Trabajo",
       "selectWork": "Seleccionar trabajo",
-      "traditionalWorks": "Trabajos Tradicionales",
-      "deliveryWorks": "Trabajos de Delivery",
+      "traditionalWorks": "Trabajos tradicionales",
+      "deliveryWorks": "Trabajos de delivery",
       "startDate": "Fecha de inicio",
       "endDate": "Fecha de fin",
       "startTime": "Hora de inicio",
@@ -1464,9 +1464,9 @@
         "sameAsStart": "La hora de fin no puede ser igual a la de inicio"
       },
       "bulk": {
-        "title": "Creación Múltiple de Turnos",
+        "title": "Creación múltiple de turnos",
         "enable": "Crear múltiples turnos",
-        "newFeatureTitle": "Creá Múltiples Turnos a la Vez",
+        "newFeatureTitle": "Creá múltiples turnos a la vez",
         "newFeatureDescription": "Ahorrá tiempo creando turnos para varios días en un solo paso. Seleccioná tu patrón en la siguiente pantalla.",
         "enableBulkCreation": "Activar creación Masivo",
         "selectDays": "Seleccioná los días de la semana",
@@ -1506,23 +1506,23 @@
       }
     },
     "work": {
-      "companyName": "Nombre de la Empresa",
-      "workColor": "Color del Trabajo",
+      "companyName": "Nombre de la empresa",
+      "workColor": "Color del trabajo",
       "customColor": "o elige un color personalizado",
       "baseHourlyRate": "Tarifa por hora base",
       "ratesByShiftType": "Tarifas por tipo de turno",
       "descriptionOptional": "Descripción (opcional)",
       "descriptionPlaceholder": "Detalles adicionales sobre este trabajo...",
       "name": "Nombre",
-      "namePlaceholder": "ej. Mi Trabajo",
-      "baseRate": "Tarifa Base",
+      "namePlaceholder": "ej. Mi trabajo",
+      "baseRate": "Tarifa base",
       "baseRatePlaceholder": "0.00",
       "differentTaxHint": "¿Este trabajo tiene una tasa de impuestos distinta a tus otros trabajos?",
       "differentTaxHintLink": "Configúrala por trabajo en Ajustes",
       "currency": "Moneda",
       "selectCurrency": "Seleccionar moneda",
       "rates": {
-        "title": "Tarifas Adicionales",
+        "title": "Tarifas adicionales",
         "night": "Nocturna",
         "saturday": "Sábado",
         "sunday": "Domingo",
@@ -1582,24 +1582,24 @@
   },
   "modals": {
     "bulkShift": {
-      "title": "Crear Múltiples Turnos",
+      "title": "Crear múltiples turnos",
       "subtitle": "Configurar patrón para: {{workName}}",
-      "repetitionPattern": "Patrón de Repetición",
+      "repetitionPattern": "Patrón de repetición",
       "weekly": "Semanal",
-      "specificDates": "Fechas Específicas",
-      "dateRange": "Rango de Fechas",
+      "specificDates": "Fechas específicas",
+      "dateRange": "Rango de fechas",
       "selectDay": "Seleccioná al menos un día para crear turnos",
       "addDates": "Agregá fechas para crear turnos",
       "selectDates": "Seleccioná fecha de inicio y fin",
       "createShifts_one": "Crear {{count}} Turno",
       "createShifts_other": "Crear {{count}} Turnos"
     },
-    "createMultipleShifts": "Crear Múltiples Turnos",
+    "createMultipleShifts": "Crear múltiples turnos",
     "configurePattern": "Configurar patrón para: {{workName}}",
-    "repetitionPattern": "Patrón de Repetición",
+    "repetitionPattern": "Patrón de repetición",
     "weekly": "Semanal",
-    "specificDates": "Fechas Específicas",
-    "dateRange": "Rango de Fechas",
+    "specificDates": "Fechas específicas",
+    "dateRange": "Rango de fechas",
     "selectAtLeastOneDay": "Seleccioná al menos un día para crear turnos",
     "addDates": "Agregá fechas para crear turnos",
     "selectStartEnd": "Seleccioná fecha de inicio y fin",
@@ -1607,25 +1607,25 @@
     "createShifts": "Crear {{count}} Turno",
     "createShifts_plural": "Crear {{count}} Turnos",
     "back": "Volver",
-    "deletePhotoTitle": "Eliminar Foto de Perfil",
+    "deletePhotoTitle": "Eliminar foto de perfil",
     "currentPhoto": "Foto actual",
     "defaultLogo": "Logo por defecto",
     "deletePhotoWarning": "Tu foto de perfil será eliminada permanentemente y reemplazada por el logo por defecto. Esto no se puede deshacer.",
     "deleting": "Eliminando...",
     "confirmDeletion": "Confirmar",
-    "clearAllData": "Borrar Todos los Datos",
+    "clearAllData": "Borrar todos los datos",
     "clearDataDesc": "Esto borrará todos tus <strong>trabajos</strong>, <strong>turnos</strong> y <strong>ajustes</strong>. Tus credenciales de cuenta permanecerán intactas.",
     "sessionWarning": "Tu sesión se cerrará después de borrar. Puedes iniciar sesión de nuevo con las mismas credenciales.",
     "premiumWarning": "Tu <strong>suscripción Premium</strong> será cancelada automáticamente.",
-    "deleteAccount": "Eliminar Cuenta",
+    "deleteAccount": "Eliminar cuenta",
     "deleteAccountDesc": "<strong class=\"text-red-600\">Esta acción es irreversible.</strong> Todos tus datos, incluyendo trabajos, turnos e información de cuenta serán eliminados permanentemente.",
     "googleConfirm": "Hacé clic en el botón de abajo para confirmar con tu <strong>cuenta de Google</strong>.",
     "enterPassword": "Ingresá tu contraseña para confirmar",
     "passwordPlaceholder": "Tu contraseña",
     "farewell": "¡Esperamos verte de nuevo! Puedes crear una nueva cuenta en cualquier momento.",
-    "clearData": "Borrar Datos",
+    "clearData": "Borrar datos",
     "clearing": "Borrando...",
-    "deleteAccountConfirm": "Eliminar Cuenta",
+    "deleteAccountConfirm": "Eliminar cuenta",
     "deletingAccount": "Eliminando...",
     "adminReauthTitle": "Confirmá tu identidad",
     "adminReauthDesc": "Por seguridad, confirmá que sos vos antes de entrar al panel de administración.",
@@ -1900,7 +1900,7 @@
     },
     "creator": {
       "name": "Marqui",
-      "role": "Creador y Desarrollador",
+      "role": "Creador y desarrollador",
       "p1": "Soy un desarrollador de Argentina, actualmente viviendo en Suecia. Construí Orary porque yo mismo lo necesitaba, y pensé que si me ayudaba a mí, podría ayudar a otros también.",
       "p2": "Siempre estoy trabajando en diferentes cosas, pero nunca dejo de esforzarme por crecer en este mundo. Seguiré moviéndome de lugar en lugar, y espero que lo mismo pase con Orary — siempre evolucionando, siempre llegando a nuevas personas.",
       "p3": "Si tenés alguna pregunta, idea, o solo querés saludar, no dudes en contactarme."
@@ -1911,8 +1911,8 @@
       "description": "Algunas de las características más complejas de Orary fueron construidas con la ayuda de Claude AI, un asistente que hizo posible abordar desafíos que habrían tomado mucho más tiempo resolver solo."
     },
     "feedback": {
-      "title": "Dejar Opinión",
-      "updateTitle": "Actualizar Tu Opinión",
+      "title": "Dejar opinión",
+      "updateTitle": "Actualizar tu opinión",
       "description": "Tu opinión nos ayuda a mejorar Orary. ¡Compartí lo que pensás!",
       "updateDescription": "Ya dejaste una reseña. ¿Quieres actualizarla?",
       "rateQuestion": "¿Cómo calificarías tu experiencia?",
@@ -1920,13 +1920,13 @@
       "profanityWarning": "Por favor mantén tu opinión respetuosa.",
       "publishAs": "Publicar como",
       "anonymous": "Anónimo",
-      "anonymousUser": "Usuario Anónimo",
+      "anonymousUser": "Usuario anónimo",
       "send": "Enviar",
       "update": "Actualizar",
       "sending": "Enviando...",
       "thankYou": "¡Gracias!",
       "thankYouDesc": "Tu opinión nos ayuda a crecer.",
-      "underReview": "En Revisión",
+      "underReview": "En revisión",
       "underReviewDesc": "Tu opinión está siendo revisada antes de su publicación.",
       "whatPeopleSay": "Lo que dice la gente",
       "yourReviewPending": "Tu reseña está pendiente de aprobación",
@@ -1966,7 +1966,7 @@
       "emptyDescription": "Los datos aparecerán aquí una vez registrados"
     },
     "weeklyComparison": {
-      "title": "Comparación Semanal",
+      "title": "Comparación semanal",
       "vsLastWeek": "vs semana anterior",
       "vsLastWeekRange": "vs semana pasada · {{range}}",
       "earnings": "Ganancias",
@@ -1982,7 +1982,7 @@
       "partialHint": "Mismos días de ambas semanas."
     },
     "dailyDistribution": {
-      "title": "Distribución Semanal",
+      "title": "Distribución semanal",
       "empty": "Sin datos de ganancias esta semana.",
       "activeDays": "días activos",
       "total": "Total:"
@@ -2000,7 +2000,7 @@
       "daysWorked": "Días trabajados"
     },
     "progressBar": {
-      "title": "Progreso Semanal",
+      "title": "Progreso semanal",
       "remaining": "Restante",
       "earnings": "Ganancias",
       "goal": "Meta",
@@ -2017,7 +2017,7 @@
       "worked": "Trabajadas"
     },
     "smokoCard": {
-      "title": "Config. de Descanso",
+      "title": "Config. de descanso",
       "status": "Estado",
       "time": "Tiempo",
       "week": "Semana",
@@ -2031,7 +2031,7 @@
       "earnings": "Ganancias",
       "hours": "Horas",
       "evolution": {
-        "title": "Evolución Semanal",
+        "title": "Evolución semanal",
         "subtitle": "Progreso de ganancias"
       },
       "works": {
@@ -2039,7 +2039,7 @@
         "subtitle": "Distribución de ganancias"
       },
       "daily": {
-        "title": "Horas Diarias",
+        "title": "Horas diarias",
         "subtitle": "Distribución semanal"
       }
     },
@@ -2076,7 +2076,7 @@
       "Sunday": "Domingo"
     },
     "deliverySummary": {
-      "title": "Resumen de Delivery",
+      "title": "Resumen de delivery",
       "totalEarnings": "Total ganado:",
       "totalShifts": "Total de turnos",
       "totalHours": "Total de horas",
@@ -2186,14 +2186,14 @@
       }
     },
     "monthlyProjection": {
-      "title": "Proyección Mensual",
+      "title": "Proyección mensual",
       "empty": "Sin datos de actividad reciente",
       "emptyDesc": "Registrá turnos para ver tu proyección mensual",
       "description": "Si mantienes este ritmo durante el mes",
       "hours": "horas"
     },
     "dailyBreakdown": {
-      "title": "Desglose Diario",
+      "title": "Desglose diario",
       "empty": "No hay turnos registrados esta semana",
       "emptyDesc": "Los turnos aparecerán aquí cuando agregues algunos"
     },
@@ -2279,28 +2279,28 @@
   },
   "authLayout": {
     "agreement": "Al usar Orary aceptás nuestra",
-    "privacyPolicy": "Política de Privacidad",
+    "privacyPolicy": "Política de privacidad",
     "and": "y",
-    "termsOfService": "Términos de Servicio"
+    "termsOfService": "Términos de servicio"
   },
   "notFound": {
-    "title": "Página No Encontrada",
+    "title": "Página no encontrada",
     "description": "¡Ups! La página que buscas no existe. Puede haber sido movida o eliminada.",
     "goHome": "Ir al Dashboard",
-    "goBack": "Volver Atrás",
+    "goBack": "Volver atrás",
     "support": "Si creés que esto es un error, por favor contactá con soporte."
   },
   "serverError": {
-    "title": "Algo Salió Mal",
+    "title": "Algo salió mal",
     "description": "Estamos experimentando dificultades técnicas. Por favor, intentalo de nuevo en un momento o contactá con soporte si el problema persiste.",
-    "refresh": "Actualizar Página",
+    "refresh": "Actualizar página",
     "goHome": "Ir al Dashboard",
     "support": "Código de error: 500 | Si este problema continúa, por favor contactá con soporte."
   },
   "sharedWork": {
-    "title": "Trabajo Compartido",
+    "title": "Trabajo compartido",
     "subtitle": "Detalles del trabajo compartido contigo.",
-    "signInTitle": "Iniciar Sesión",
+    "signInTitle": "Iniciar sesión",
     "signInDesc": "Necesitas iniciar sesión para agregar este trabajo a tu cuenta",
     "errorTitle": "Error",
     "goToWorks": "Ir a mis trabajos",
@@ -2309,11 +2309,11 @@
     "helpMessage": "Al agregar este trabajo, se copiará a tu cuenta con todas sus configuraciones."
   },
   "clearEverything": {
-    "title": "Borrarlo Todo",
+    "title": "Borrarlo todo",
     "subtitle": "Comenzar de cero manteniendo tu cuenta.",
     "intro": "Si querés comenzar de nuevo con <strong>Orary</strong> sin eliminar tu cuenta, podés borrar todos tus datos de trabajo y turnos manteniendo tus credenciales de inicio de sesión.",
     "whatWillBeDeleted": {
-      "title": "Qué Se Eliminará",
+      "title": "Qué se eliminará",
       "works": "Todos tus <strong>trabajos</strong> registrados (empleos y plataformas de delivery)",
       "shifts": "Todos tus <strong>turnos</strong> registrados y sus datos asociados",
       "earnings": "Todo tu <strong>historial de ganancias</strong> y estadísticas",
@@ -2321,20 +2321,20 @@
       "premium": "Tu <strong>suscripción Premium</strong> será cancelada"
     },
     "whatWillBePreserved": {
-      "title": "Qué Se Conservará",
+      "title": "Qué se conservará",
       "account": "Tu <strong>cuenta</strong> y credenciales de inicio de sesión",
       "profile": "Tu <strong>correo electrónico</strong> y <strong>nombre de perfil</strong>"
     },
-    "clearButton": "Borrar Todos los Datos",
+    "clearButton": "Borrar todos los datos",
     "successMessage": "Tus datos han sido borrados exitosamente. Por favor inicia sesión de nuevo para continuar.",
     "errorMessage": "Error al borrar los datos"
   },
   "deleteAccount": {
-    "title": "Eliminación de Cuenta",
+    "title": "Eliminación de cuenta",
     "subtitle": "Sentimos que te vayas.",
     "intro": "Si querés eliminar permanentemente tu cuenta de <strong>Orary</strong> y todos los datos asociados, podés hacerlo a continuación. Tené en cuenta que esta acción es <strong class=\"text-red-600 dark:text-red-400\">irreversible</strong>.",
     "whatWillBeDeleted": {
-      "title": "Qué Se Eliminará",
+      "title": "Qué se eliminará",
       "account": "Tu <strong>cuenta</strong> y credenciales de inicio de sesión",
       "works": "Todos tus <strong>trabajos</strong> registrados (empleos y plataformas de delivery)",
       "shifts": "Todos tus <strong>turnos</strong> registrados y sus datos asociados",
@@ -2343,10 +2343,10 @@
       "premium": "Tu <strong>suscripción Premium</strong> será cancelada"
     },
     "warning": {
-      "title": "Advertencia de Eliminación Permanente",
+      "title": "Advertencia de eliminación permanente",
       "description": "Esta acción <strong>no se puede deshacer</strong>. Una vez que elimines tu cuenta, todos tus datos se borrarán permanentemente de nuestros servidores y no podrán recuperarse bajo ninguna circunstancia."
     },
-    "deleteButton": "Eliminar Mi Cuenta",
+    "deleteButton": "Eliminar mi cuenta",
     "emailAlternative": {
       "title": "¿Prefieres solicitar la eliminación por correo?",
       "description": "Si lo preferís, también podés solicitar la eliminación de la cuenta enviando un correo a:",
@@ -2361,7 +2361,7 @@
       "generic": "Error al eliminar la cuenta. Intentalo de nuevo o contactá con soporte."
     },
     "success": {
-      "title": "Cuenta Eliminada",
+      "title": "Cuenta eliminada",
       "description": "Tu cuenta ha sido eliminada permanentemente.",
       "farewell": "Gracias por usar Orary. ¡Esperamos verte de nuevo!",
       "redirectMessage": "Tu cuenta ha sido eliminada exitosamente. ¡Esperamos verte de nuevo!"
@@ -2378,7 +2378,7 @@
     "support": "Soporte"
   },
   "support": {
-    "title": "Contactar Soporte",
+    "title": "Contactar soporte",
     "subtitle": "Te responderemos lo antes posible.",
     "premiumBadge": "Tu mensaje será atendido con prioridad.",
     "formTitle": "Enviar un mensaje",
@@ -2653,7 +2653,7 @@
   "payslip": {
     "editTitle": "Editar recibo",
     "newTitle": "Nuevo recibo",
-    "title": "Recibos y Registros",
+    "title": "Recibos y registros",
     "subtitle": "Detectá datos de tus recibos y cargá turnos pasados automáticamente",
     "upload": "Subir recibo en PDF",
     "uploadHint": "Vamos a intentar leer tu recibo automáticamente. Si no se puede, podés cargar los valores manualmente.",
