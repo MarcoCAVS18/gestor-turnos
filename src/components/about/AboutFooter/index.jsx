@@ -6,10 +6,12 @@ import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { Heart, Settings, BarChart3, Calendar, HeadphonesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useBlogLink } from '../../../hooks/useBlogLink';
 import buildInfo from '../../../generated/buildInfo.json';
 
 const AboutFooter = ({ colors }) => {
   const { t } = useTranslation();
+  const blogLink = useBlogLink();
   const navigate = useNavigate();
 
   const quickLinks = [
@@ -64,7 +66,7 @@ const AboutFooter = ({ colors }) => {
             {t('legal.footer.visa88')}
           </Link>
           <span className="mx-2">·</span>
-          <Link to="/blog" className="hover:opacity-80 transition-opacity">
+          <Link to={blogLink()} className="hover:opacity-80 transition-opacity">
             Blogary
           </Link>
           <span className="mx-2">·</span>

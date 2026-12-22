@@ -299,7 +299,7 @@ const BlogPost = ({ lang = 'en' }) => {
     [slug, lang]
   );
 
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <Navigate to={blogPath(lang)} replace />;
   // No translation for this language → send to the English version.
   if (lang !== 'en' && !post.translations?.[lang]) return <Navigate to={`/blog/${slug}`} replace />;
 

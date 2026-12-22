@@ -5,10 +5,12 @@
 // Calls window.loadGA() on acceptance to initialise Google Analytics.
 
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const CONSENT_KEY = 'orary_cookie_consent';
 
 const CookieConsent = () => {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -32,7 +34,7 @@ const CookieConsent = () => {
   return (
     <div
       role="dialog"
-      aria-label="Cookie consent"
+      aria-label={t('cookieConsent.label')}
       aria-live="polite"
       style={{
         position: 'fixed',
@@ -54,8 +56,8 @@ const CookieConsent = () => {
       }}
     >
       <p style={{ color: '#cbd5e1', fontSize: '0.8125rem', lineHeight: 1.5, flex: 1, minWidth: 200, margin: 0 }}>
-        We use cookies to improve your experience and analyse traffic.{' '}
-        <a href="/privacy" style={{ color: '#f472b6', textDecoration: 'underline' }}>Privacy Policy</a>
+        {t('cookieConsent.text')}{' '}
+        <a href="/privacy" style={{ color: '#f472b6', textDecoration: 'underline' }}>{t('cookieConsent.privacy')}</a>
       </p>
       <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
         <button
@@ -71,7 +73,7 @@ const CookieConsent = () => {
             fontWeight: 500,
           }}
         >
-          Decline
+          {t('cookieConsent.decline')}
         </button>
         <button
           onClick={accept}
@@ -86,7 +88,7 @@ const CookieConsent = () => {
             fontWeight: 600,
           }}
         >
-          Accept
+          {t('cookieConsent.accept')}
         </button>
       </div>
     </div>

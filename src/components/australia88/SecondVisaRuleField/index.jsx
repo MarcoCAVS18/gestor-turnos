@@ -15,16 +15,18 @@ import {
   SECOND_VISA_DAYS_LEGACY,
   isSecondVisaTransitionOpen,
 } from '../../../services/australia88Service';
-import { blogPath, toBlogLang, WHM_RULES_POST_SLUG } from '../../../utils/blog';
+import { WHM_RULES_POST_SLUG } from '../../../utils/blog';
+import { useBlogLink } from '../../../hooks/useBlogLink';
 import logger from '../../../utils/logger';
 
 const SecondVisaRuleField = ({ className = '' }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const blogLink = useBlogLink();
   const colors = useThemeColors();
   const { australia88SecondVisaRule, savePreferences } = useApp();
   const transitionOpen = isSecondVisaTransitionOpen();
   const rule = australia88SecondVisaRule || SECOND_VISA_RULES.NEW;
-  const guide = blogPath(toBlogLang(i18n.language), WHM_RULES_POST_SLUG);
+  const guide = blogLink(WHM_RULES_POST_SLUG);
 
   const choose = (value) => {
     if (value === rule) return;

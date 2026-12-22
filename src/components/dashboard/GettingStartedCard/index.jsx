@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { Briefcase, Timer, MapPin, Globe2, Check, ArrowRight, Rocket, X } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useBlogLink } from '../../../hooks/useBlogLink';
 import { useSpecifiedWorkIssues } from '../../../hooks/useSpecifiedWorkIssues';
 import { useApp } from '../../../contexts/AppContext';
 import Card from '../../ui/Card';
@@ -56,6 +57,7 @@ const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, c
   const { t } = useTranslation();
   const colors = useThemeColors();
   const navigate = useNavigate();
+  const blogLink = useBlogLink();
   const { holidayCountry } = useApp();
   const { missingData } = useSpecifiedWorkIssues();
 
@@ -117,7 +119,7 @@ const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, c
 
       <p className="text-xs text-gray-500 dark:text-gray-400 mt-4 text-center">
         {t('dashboard.projection.lostHelp')}{' '}
-        <Link to="/blog" className="font-medium hover:underline" style={{ color: colors.primary }}>
+        <Link to={blogLink()} className="font-medium hover:underline" style={{ color: colors.primary }}>
           {t('dashboard.projection.lostHelpLink')}
         </Link>
       </p>

@@ -3400,5 +3400,12 @@
       "unlock": "Unlock with Premium"
     },
     "shareDialogTitle": "Save or share the file"
+  },
+  "cookieConsent": {
+    "label": "Cookie consent",
+    "text": "We use cookies to improve your experience and analyse traffic.",
+    "privacy": "Privacy Policy",
+    "decline": "Decline",
+    "accept": "Accept"
   }
 }

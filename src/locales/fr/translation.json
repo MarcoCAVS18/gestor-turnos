@@ -3396,5 +3396,12 @@
       "unlock": "Débloquer avec Premium"
     },
     "shareDialogTitle": "Enregistrez ou partagez le fichier"
+  },
+  "cookieConsent": {
+    "label": "Consentement aux cookies",
+    "text": "Nous utilisons des cookies pour améliorer l'expérience et analyser le trafic.",
+    "privacy": "Politique de confidentialité",
+    "decline": "Refuser",
+    "accept": "Accepter"
   }
 }

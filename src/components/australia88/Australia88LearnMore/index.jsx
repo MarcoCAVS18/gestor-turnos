@@ -7,18 +7,19 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, FileCheck2, ChevronRight } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useBlogLink } from '../../../hooks/useBlogLink';
 import Card from '../../ui/Card';
 
 const LEARN_LINKS = [
   {
     icon: BookOpen,
-    to: '/blog/track-88-days-working-holiday-visa',
+    slug: 'track-88-days-working-holiday-visa',
     titleKey: 'australia88.stats.learnTrackTitle',
     descKey: 'australia88.stats.learnTrackDesc',
   },
   {
     icon: FileCheck2,
-    to: '/blog/second-third-working-holiday-visa-application-guide',
+    slug: 'second-third-working-holiday-visa-application-guide',
     titleKey: 'australia88.stats.learnApplyTitle',
     descKey: 'australia88.stats.learnApplyDesc',
   },
@@ -27,11 +28,12 @@ const LEARN_LINKS = [
 const Australia88LearnMore = () => {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const blogLink = useBlogLink();
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {LEARN_LINKS.map(({ icon: Icon, to, titleKey, descKey }) => (
-        <Link key={to} to={to}>
+      {LEARN_LINKS.map(({ icon: Icon, slug, titleKey, descKey }) => (
+        <Link key={slug} to={blogLink(slug)}>
           <Card className="flex items-start gap-3 h-full" variant="transparent" hover>
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
