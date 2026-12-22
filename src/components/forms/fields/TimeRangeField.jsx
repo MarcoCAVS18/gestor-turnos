@@ -12,12 +12,17 @@ import { calculateShiftHours } from '../../../utils/time';
 // The box is a div, not a <label> around the input: a wrapping label sends
 // every click back to the input, and Chrome then jumps from the minutes
 // segment back to the hours (Safari opens and closes the picker). Clicks on
-// the padding still focus the input.
+// the label or padding focus the input and open the picker, so an empty
+// field (which iOS draws with almost no height) is still easy to tap.
 const TimeBox = ({ id, label, value, onChange, error }) => {
   const colors = useThemeColors();
   const inputRef = useRef(null);
   const focusInput = (e) => {
-    if (e.target !== inputRef.current) inputRef.current?.focus();
+    const input = inputRef.current;
+    if (!input || e.target === input) return;
+    e.preventDefault();
+    input.focus();
+    try { input.showPicker?.(); } catch { /* not allowed here: focus is enough */ }
   };
 
   return (
@@ -35,7 +40,7 @@ const TimeBox = ({ id, label, value, onChange, error }) => {
         type="time"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="field-bare w-full bg-transparent border-0 p-0 shadow-none focus:ring-0 text-2xl font-semibold tabular-nums text-gray-900 dark:text-gray-100 outline-none"
+        className="field-bare block w-full min-h-[2.25rem] bg-transparent border-0 p-0 shadow-none focus:ring-0 text-2xl font-semibold tabular-nums text-gray-900 dark:text-gray-100 outline-none"
         aria-invalid={Boolean(error)}
         required
       />
