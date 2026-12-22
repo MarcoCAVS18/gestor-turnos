@@ -115,3 +115,18 @@ describe('quick add defaults (F-5)', () => {
     expect(getLastLoggedShift(legacy).startTime).toBe('08:00');
   });
 });
+
+describe('keepStartDayOnly', () => {
+  const { keepStartDayOnly } = require('../shiftUtils');
+  it('keeps an overnight shift only on its start day', () => {
+    const night = { id: 'n', startDate: '2026-12-21', startTime: '22:00', endTime: '06:00' };
+    const day = { id: 'd', startDate: '2026-12-22', startTime: '09:00', endTime: '17:00' };
+    const out = keepStartDayOnly({ '2026-12-21': [night], '2026-12-22': [night, day] });
+    expect(out['2026-12-21']).toEqual([night]);
+    expect(out['2026-12-22']).toEqual([day]);
+  });
+  it('drops dates left empty and accepts legacy date field', () => {
+    const night = { id: 'n', date: '2026-12-21', startTime: '22:00', endTime: '06:00' };
+    expect(keepStartDayOnly({ '2026-12-21': [night], '2026-12-22': [night] })).toEqual({ '2026-12-21': [night] });
+  });
+});

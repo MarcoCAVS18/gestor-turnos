@@ -177,3 +177,16 @@ export const getSuggestedShiftTimes = (shifts = [], workId) => {
   if (last.breakMinutes !== undefined) times.breakMinutes = last.breakMinutes;
   return times;
 };
+
+/**
+ * The calendar map lists an overnight shift on both days it touches. Lists and
+ * totals need it once, on the day it starts.
+ */
+export const keepStartDayOnly = (shiftsByDate = {}) => {
+  const out = {};
+  Object.entries(shiftsByDate || {}).forEach(([date, shifts]) => {
+    const own = (shifts || []).filter((s) => (s.startDate || s.date) === date);
+    if (own.length) out[date] = own;
+  });
+  return out;
+};
