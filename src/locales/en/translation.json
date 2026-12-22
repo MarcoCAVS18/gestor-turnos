@@ -1002,7 +1002,15 @@
           "Priority support"
         ]
       },
-      "footnote": "Priced in Australian dollars; your bank converts it to your currency."
+      "footnote": "Priced in Australian dollars; your bank converts it to your currency.",
+      "privacy": {
+        "title": "Your data is yours",
+        "items": [
+          "Payslips are read on your device: the PDF is never uploaded",
+          "Download all your data or delete your account anytime, for free",
+          "We don't sell your personal data"
+        ]
+      }
     }
   },
   "settings": {
@@ -2810,7 +2818,8 @@
       "title": "Drop payslip PDFs here",
       "subtitle": "or click to choose multiple files",
       "addMore": "Add more",
-      "manualHint": "Can't find the PDF? Add a payslip manually."
+      "manualHint": "Can't find the PDF? Add a payslip manually.",
+      "privacy": "The PDF is read on your device and never uploaded. We only keep the period, hours, gross, tax and employer."
     },
     "list": {
       "title": "Loaded payslips",

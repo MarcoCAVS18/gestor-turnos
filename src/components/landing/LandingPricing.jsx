@@ -4,7 +4,7 @@
 // Premium screen and checkout use.
 
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
+import { Check, Lock } from 'lucide-react';
 import LandingSection from './LandingSection';
 import GetStartedLink from '../ui/GetStartedLink';
 import { PINK } from './landingFormat';
@@ -25,6 +25,7 @@ const LandingPricing = ({ lang }) => {
   const { t } = useTranslation();
   const free = t('landing.pricing.free.items', { returnObjects: true });
   const premium = t('landing.pricing.premium.items', { returnObjects: true });
+  const privacy = t('landing.pricing.privacy.items', { returnObjects: true });
   const price = new Intl.NumberFormat(lang, { minimumFractionDigits: 2 }).format(AUD_PRICE);
 
   return (
@@ -46,6 +47,19 @@ const LandingPricing = ({ lang }) => {
           <p className="mt-1 text-sm text-slate-600">{t('landing.pricing.premium.note')}</p>
           {Array.isArray(premium) && <PlanList items={premium} color={PINK} />}
         </div>
+      </div>
+
+      {/* What happens with their data, payslips above all (MK-3) */}
+      <div className="mt-6 rounded-2xl border border-slate-200 p-5">
+        <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <Lock size={15} aria-hidden="true" />
+          {t('landing.pricing.privacy.title')}
+        </h3>
+        {Array.isArray(privacy) && (
+          <ul className="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-3">
+            {privacy.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        )}
       </div>
 
       <div className="mt-8 flex flex-col items-center gap-2 text-center">

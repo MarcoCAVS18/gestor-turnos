@@ -6,7 +6,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Upload } from 'lucide-react';
+import { Upload, Lock } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 
 const PayslipDropZone = ({ compact = false, onFiles, onClick }) => {
@@ -66,6 +66,10 @@ const PayslipDropZone = ({ compact = false, onFiles, onClick }) => {
       </p>
       <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
         {t('payslip.dropzone.subtitle')}
+      </p>
+      <p className="mt-6 mx-auto max-w-sm flex items-start justify-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+        <Lock size={13} className="flex-shrink-0 mt-0.5" aria-hidden="true" />
+        <span>{t('payslip.dropzone.privacy')}</span>
       </p>
     </div>
   );

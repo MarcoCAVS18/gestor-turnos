@@ -642,7 +642,15 @@
           "Support prioritaire"
         ]
       },
-      "footnote": "Prix en dollars australiens ; ta banque le convertit dans ta monnaie."
+      "footnote": "Prix en dollars australiens ; ta banque le convertit dans ta monnaie.",
+      "privacy": {
+        "title": "Tes données t'appartiennent",
+        "items": [
+          "Tes fiches de paie sont lues sur ton appareil : le PDF n'est jamais envoyé",
+          "Télécharge toutes tes données ou supprime ton compte quand tu veux, gratuitement",
+          "On ne vend pas tes données personnelles"
+        ]
+      }
     }
   },
   "integrations": {
@@ -2806,7 +2814,8 @@
       "title": "Déposez vos bulletins PDF ici",
       "subtitle": "ou cliquez pour choisir plusieurs fichiers",
       "addMore": "Ajouter",
-      "manualHint": "Pas de PDF ? Ajoutez un bulletin manuellement."
+      "manualHint": "Pas de PDF ? Ajoutez un bulletin manuellement.",
+      "privacy": "Le PDF est lu sur votre appareil et n'est jamais envoyé. Nous gardons seulement la période, les heures, le brut, l'impôt et l'employeur."
     },
     "list": {
       "title": "Bulletins chargés",

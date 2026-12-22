@@ -642,7 +642,15 @@
           "Soporte prioritario"
         ]
       },
-      "footnote": "El precio es en dólares australianos; tu banco lo convierte a tu moneda."
+      "footnote": "El precio es en dólares australianos; tu banco lo convierte a tu moneda.",
+      "privacy": {
+        "title": "Tus datos son tuyos",
+        "items": [
+          "Tus payslips se leen en tu dispositivo: el PDF no se sube a ningún servidor",
+          "Descargás todos tus datos o borrás tu cuenta cuando quieras, gratis",
+          "No vendemos tus datos personales"
+        ]
+      }
     }
   },
   "integrations": {
@@ -2806,7 +2814,8 @@
       "title": "Soltá tus recibos en PDF acá",
       "subtitle": "o hacé click para elegir varios archivos",
       "addMore": "Agregar más",
-      "manualHint": "¿No tenés el PDF? Cargá un recibo a mano."
+      "manualHint": "¿No tenés el PDF? Cargá un recibo a mano.",
+      "privacy": "El PDF se lee en tu dispositivo y no se sube. Guardamos solo el período, las horas, el bruto, el impuesto y el empleador."
     },
     "list": {
       "title": "Recibos cargados",
