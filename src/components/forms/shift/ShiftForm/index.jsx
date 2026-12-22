@@ -14,6 +14,7 @@ import JobPicker from '../../fields/JobPicker';
 import DateChipsField from '../../fields/DateChipsField';
 import SectionLabel from '../../fields/SectionLabel';
 import TimeRangeField from '../../fields/TimeRangeField';
+import OverlapNotice from '../../fields/OverlapNotice';
 import Disclosure from '../../../ui/Disclosure';
 import BulkShiftOptions from '../BulkShiftOptions';
 
@@ -313,6 +314,12 @@ const ShiftForm = ({
           onEndChange={(v) => handleInputChange('endTime', v)}
           startError={errors.startTime}
           endError={errors.endTime}
+        />
+        <OverlapNotice
+          startDate={formData.startDate}
+          startTime={formData.startTime}
+          endTime={formData.endTime}
+          ignoreId={shift?.id}
         />
       </FormSection>
 

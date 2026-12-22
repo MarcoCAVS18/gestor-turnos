@@ -11,6 +11,7 @@ import JobPicker from '../../fields/JobPicker';
 import DateChipsField from '../../fields/DateChipsField';
 import SectionLabel from '../../fields/SectionLabel';
 import TimeRangeField from '../../fields/TimeRangeField';
+import OverlapNotice from '../../fields/OverlapNotice';
 import MoneyInput from '../../fields/MoneyInput';
 import Disclosure from '../../../ui/Disclosure';
 
@@ -227,6 +228,12 @@ const DeliveryShiftForm = ({
           onEndChange={(v) => handleInputChange('endTime', v)}
           startError={errors.startTime}
           endError={errors.endTime}
+        />
+        <OverlapNotice
+          startDate={formData.startDate}
+          startTime={formData.startTime}
+          endTime={formData.endTime}
+          ignoreId={shift?.id}
         />
       </FormSection>
 

@@ -1642,7 +1642,8 @@
       "deliveryDetails": "Orders, km and fuel",
       "deliveryDetailsHint": "For your stats per order and per km",
       "orders": "Orders",
-      "fuel": "Fuel"
+      "fuel": "Fuel",
+      "overlap": "This overlaps another shift: {{job}}, {{start}}–{{end}}. You can still save it."
     }
   },
   "modals": {

@@ -130,3 +130,24 @@ describe('keepStartDayOnly', () => {
     expect(keepStartDayOnly({ '2026-12-21': [night], '2026-12-22': [night] })).toEqual({ '2026-12-21': [night] });
   });
 });
+
+describe('findOverlappingShift', () => {
+  const { findOverlappingShift } = require('../shiftUtils');
+  const saved = [
+    { id: 'a', workId: 'w1', startDate: '2026-12-21', startTime: '07:00', endTime: '15:30' },
+    { id: 'n', workId: 'w2', startDate: '2026-12-21', startTime: '22:00', endTime: '06:00' },
+  ];
+  it('finds a same-day overlap', () => {
+    expect(findOverlappingShift({ startDate: '2026-12-21', startTime: '15:00', endTime: '18:00' }, saved)?.id).toBe('a');
+  });
+  it('ignores touching ends and the shift being edited', () => {
+    expect(findOverlappingShift({ startDate: '2026-12-21', startTime: '15:30', endTime: '18:00' }, saved)).toBeNull();
+    expect(findOverlappingShift(saved[0], saved, 'a')).toBeNull();
+  });
+  it('catches overlap with an overnight shift on the next morning', () => {
+    expect(findOverlappingShift({ startDate: '2026-12-22', startTime: '05:00', endTime: '09:00' }, saved)?.id).toBe('n');
+  });
+  it('returns null while times are incomplete', () => {
+    expect(findOverlappingShift({ startDate: '2026-12-21', startTime: '', endTime: '' }, saved)).toBeNull();
+  });
+});

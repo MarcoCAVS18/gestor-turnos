@@ -1577,7 +1577,8 @@
       "deliveryDetails": "Commandes, km et carburant",
       "deliveryDetailsHint": "Pour vos statistiques par commande et par km",
       "orders": "Commandes",
-      "fuel": "Carburant"
+      "fuel": "Carburant",
+      "overlap": "Ce créneau chevauche un autre quart : {{job}}, {{start}}–{{end}}. Vous pouvez quand même l'enregistrer."
     }
   },
   "modals": {

@@ -190,3 +190,34 @@ export const keepStartDayOnly = (shiftsByDate = {}) => {
   });
   return out;
 };
+
+const toMinutes = (time) => {
+  const [h, m] = String(time).split(':').map(Number);
+  return h * 60 + (m || 0);
+};
+
+/** [start, end) in minutes since the epoch day of the shift, or null. */
+const shiftInterval = (shift) => {
+  const date = shift?.startDate || shift?.date;
+  if (!date || !shift.startTime || !shift.endTime) return null;
+  const [y, mo, d] = date.split('-').map(Number);
+  const day = Math.round(Date.UTC(y, mo - 1, d) / 86400000) * 1440;
+  const start = day + toMinutes(shift.startTime);
+  let end = day + toMinutes(shift.endTime);
+  if (end <= start) end += 1440; // overnight
+  return [start, end];
+};
+
+/**
+ * First saved shift whose time overlaps the candidate's (any job), ignoring
+ * the shift being edited. Touching ends (15:30 → 15:30) do not count.
+ */
+export const findOverlappingShift = (candidate, shifts = [], ignoreId) => {
+  const a = shiftInterval(candidate);
+  if (!a) return null;
+  return shifts.find((s) => {
+    if (!s || (ignoreId && s.id === ignoreId)) return false;
+    const b = shiftInterval(s);
+    return b && a[0] < b[1] && b[0] < a[1];
+  }) || null;
+};

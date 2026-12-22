@@ -1577,7 +1577,8 @@
       "deliveryDetails": "Pedidos, km y combustible",
       "deliveryDetailsHint": "Para tus estadísticas por pedido y por km",
       "orders": "Pedidos",
-      "fuel": "Combustible"
+      "fuel": "Combustible",
+      "overlap": "Se superpone con otro turno: {{job}}, {{start}}–{{end}}. Podés guardarlo igual."
     }
   },
   "modals": {
