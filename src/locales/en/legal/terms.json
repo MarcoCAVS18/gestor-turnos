@@ -54,7 +54,7 @@
         "Orary may request access to your device's location (via the browser Geolocation API) solely to enable relevant regional features, such as:",
         {
           "ul": [
-            "Auto-detecting your country to activate the Working Holiday Visa 88-day tracker (Australia) or configure public holiday calendars.",
+            "Auto-detecting your country to activate the Working Holiday Visa days tracker (Australia) or configure public holiday calendars.",
             "Setting your regional preferences within the app."
           ]
         },

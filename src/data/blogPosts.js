@@ -998,7 +998,7 @@ export const BLOG_POSTS = [
       },
       {
         type: 'p',
-        text: 'That gap is exactly why Orary exists: it’s **free and worker-side**, works across multiple employers, calculates earnings with your own rates (day/afternoon/night/weekend), handles delivery and gig income, and — uniquely — tracks your Australian Working Holiday Visa 88-day progress alongside everything else.',
+        text: 'That gap is exactly why Orary exists: it’s **free and worker-side**, works across multiple employers, calculates earnings with your own rates (day/afternoon/night/weekend), handles delivery and gig income, and — uniquely — tracks your Australian Working Holiday Visa 88/120-day progress alongside everything else.',
       },
       { type: 'h2', text: 'How to choose' },
       {
@@ -1007,7 +1007,7 @@ export const BLOG_POSTS = [
           'If you **manage a team** → Homebase, Deputy or When I Work.',
           'If you **drive gig in the US** → Gridwise or Para.',
           'If you **only need visa-day counting** → a basic visa tracker.',
-          'If you’re a **worker who wants shifts + real pay in one place** (and the 88 days if you’re on a WHV) → Orary.',
+          'If you’re a **worker who wants shifts + real pay in one place** (and the 88 or 120 visa days if you’re on a WHV) → Orary.',
         ],
       },
       {
@@ -2695,7 +2695,7 @@ export const BLOG_POSTS = [
     slug: 'working-holiday-visa-new-zealand-guide',
     title: 'Working Holiday Visa in New Zealand: countries, quotas and the 3-month extension',
     description:
-      "New Zealand's Working Holiday Visa works differently from Australia's 88-day rule — and your exact rules depend on your passport. Check your country's age limit, length and annual cap, then see who can extend and what it costs.",
+      "New Zealand's Working Holiday Visa works differently from Australia's 88/120-day rule — and your exact rules depend on your passport. Check your country's age limit, length and annual cap, then see who can extend and what it costs.",
     date: '2026-06-15',
     updated: '2026-12-14',
     readingTime: 10,
@@ -2704,7 +2704,7 @@ export const BLOG_POSTS = [
     content: [
       {
         type: 'p',
-        text: "If you've heard about Australia's 88 days, forget it for New Zealand — the rules here are different. There's no second-year work requirement in the same way. Instead, you get up to **12 months** (longer for a few nationalities), and a one-time **3-month extension** if you do the right seasonal work.",
+        text: "If you've heard about Australia's 88 (now 120) days, forget it for New Zealand — the rules here are different. There's no second-year work requirement in the same way. Instead, you get up to **12 months** (longer for a few nationalities), and a one-time **3-month extension** if you do the right seasonal work.",
       },
       {
         type: 'p',
@@ -2810,9 +2810,9 @@ export const BLOG_POSTS = [
       es: {
         title: 'Working Holiday Visa en Nueva Zelanda: países, cupos y la extensión de 3 meses',
         description:
-          'La Working Holiday Visa de Nueva Zelanda funciona distinto a la regla de los 88 días de Australia — y tus reglas exactas dependen de tu pasaporte. Mirá el límite de edad, la duración y el cupo anual de tu país, y quién puede extender y cuánto cuesta.',
+          'La Working Holiday Visa de Nueva Zelanda funciona distinto a la regla de los 88/120 días de Australia — y tus reglas exactas dependen de tu pasaporte. Mirá el límite de edad, la duración y el cupo anual de tu país, y quién puede extender y cuánto cuesta.',
         content: [
-          { type: 'p', text: 'Si escuchaste hablar de los 88 días de Australia, olvidate de eso para Nueva Zelanda — acá las reglas son distintas. No hay un requisito de trabajo para el segundo año de la misma forma. En cambio, tenés hasta **12 meses** (más para algunas nacionalidades), y una **extensión única de 3 meses** si hacés el trabajo estacional correcto.' },
+          { type: 'p', text: 'Si escuchaste hablar de los 88 (ahora 120) días de Australia, olvidate de eso para Nueva Zelanda — acá las reglas son distintas. No hay un requisito de trabajo para el segundo año de la misma forma. En cambio, tenés hasta **12 meses** (más para algunas nacionalidades), y una **extensión única de 3 meses** si hacés el trabajo estacional correcto.' },
           { type: 'p', text: 'Pero acá está la trampa que nadie te aclara: las reglas no son iguales para todos. Nueva Zelanda tiene acuerdos con **45 países**, y tu límite de edad, cuánto podés quedarte y si hay un cupo anual dependen de tu pasaporte. Empezá chequeando el tuyo.' },
           { type: 'h2', text: 'Chequeá tu país' },
           { type: 'p', text: 'Elegí tu nacionalidad abajo para ver tu límite de edad exacto, tu estadía máxima, y si tu esquema tiene un cupo anual que se puede agotar.' },
@@ -2861,9 +2861,9 @@ export const BLOG_POSTS = [
       fr: {
         title: 'Working Holiday Visa en Nouvelle-Zélande : pays, quotas et l’extension de 3 mois',
         description:
-          "Le Working Holiday Visa néo-zélandais fonctionne différemment de la règle des 88 jours en Australie — et tes règles exactes dépendent de ton passeport. Vois la limite d'âge, la durée et le quota annuel de ton pays, qui peut prolonger et combien ça coûte.",
+          "Le Working Holiday Visa néo-zélandais fonctionne différemment de la règle des 88/120 jours en Australie — et tes règles exactes dépendent de ton passeport. Vois la limite d'âge, la durée et le quota annuel de ton pays, qui peut prolonger et combien ça coûte.",
         content: [
-          { type: 'p', text: "Si tu as entendu parler des 88 jours en Australie, oublie ça pour la Nouvelle-Zélande — ici les règles sont différentes. Il n'y a pas d'obligation de travail pour une deuxième année de la même manière. À la place, tu obtiens jusqu'à **12 mois** (plus pour quelques nationalités), et une **extension unique de 3 mois** si tu fais le bon travail saisonnier." },
+          { type: 'p', text: "Si tu as entendu parler des 88 (désormais 120) jours en Australie, oublie ça pour la Nouvelle-Zélande — ici les règles sont différentes. Il n'y a pas d'obligation de travail pour une deuxième année de la même manière. À la place, tu obtiens jusqu'à **12 mois** (plus pour quelques nationalités), et une **extension unique de 3 mois** si tu fais le bon travail saisonnier." },
           { type: 'p', text: "Mais voici le piège que personne ne t'annonce : les règles ne sont pas les mêmes pour tout le monde. La Nouvelle-Zélande a des accords avec **45 pays**, et ta limite d'âge, la durée de séjour et l'existence d'un quota annuel dépendent de ton passeport. Commence par vérifier le tien." },
           { type: 'h2', text: 'Vérifie ton pays' },
           { type: 'p', text: "Choisis ta nationalité ci-dessous pour voir ta limite d'âge exacte, ton séjour maximum, et si ton programme a un quota annuel qui peut être épuisé." },
@@ -3473,7 +3473,7 @@ export const BLOG_POSTS = [
           ['On your phone', 'Painful', 'Built for it'],
           ['Weekly/monthly totals', 'You build them', 'Automatic'],
           ['Payslip cross-check', 'No', 'Yes'],
-          ['88-day visa tracking', 'No', 'Yes'],
+          ['88/120-day visa tracking', 'No', 'Yes'],
           ['Cost', 'Free', 'Free'],
         ],
       },

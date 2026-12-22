@@ -476,7 +476,7 @@
         "left": "Te faltan {{left}}",
         "eta": "Llegás aprox. el {{date}}",
         "more": "Cómo cuenta los días",
-        "cardTitle": "Visa 88 días",
+        "cardTitle": "Días de visa",
         "cardLabel": "Días de trabajo específico"
       }
     },
@@ -558,7 +558,7 @@
         },
         {
           "slug": "track-88-days-working-holiday-visa",
-          "title": "Cómo contar tus 88 días de la Working Holiday Visa de Australia"
+          "title": "Cómo contar tus 88 o 120 días de la Working Holiday Visa de Australia"
         },
         {
           "slug": "how-to-calculate-your-pay",
@@ -1097,7 +1097,6 @@
       "visaYear": "Año de visa",
       "year1": "Año 1",
       "year2": "Año 2",
-      "year1Complete": "Año 1 completado — 88 días",
       "manualDays": "Días antes de Orary",
       "manualDaysY1Title": "Días del Año 1 antes de Orary",
       "manualDaysDescY1": "Días trabajados en el Año 1 antes de registrar con Orary",
@@ -1677,7 +1676,6 @@
     "yearComplete": "¡Año {{year}} completo!",
     "yearGoal": "Año {{year}} · días · meta {{goal}}",
     "daysUnit": "d",
-    "formLabel": "Working Holiday Visa (88 días)",
     "qualifiesDescription": "Califica para extensión de Working Holiday Visa",
     "regionalWork": "Trabajo en áreas regionales o críticas de Australia",
     "standardDayHoursLabel": "Jornada normal (horas)",
@@ -1800,7 +1798,7 @@
       "newTitle": "Regla nueva",
       "newDesc": "Para solicitudes desde el 1 de marzo de 2027.",
       "legacyTitle": "Presento hasta el 28/2/2027",
-      "legacyDesc": "Si terminás 88 días y presentás hasta esa fecha, rige la regla vieja.",
+      "legacyDesc": "Si terminás 88 días y presentás hasta el 28 de febrero de 2027, rige la regla vieja.",
       "readGuide": "Qué cambió",
       "closedNote": "La segunda visa ahora pide {{days}} días de trabajo especificado."
     },
@@ -3161,7 +3159,7 @@
     "translationNote": "Esta es una traducción del original en inglés. Si hay alguna diferencia entre versiones, prevalece la versión en inglés.",
     "footer": {
       "faq": "Preguntas frecuentes",
-      "visa88": "Contador de 88 días",
+      "visa88": "Contador de días de visa",
       "terms": "Términos del servicio",
       "privacy": "Política de privacidad"
     },
@@ -3181,7 +3179,7 @@
       },
       "visa": {
         "title": "Días para la visa en Australia",
-        "desc": "Contá los 88 o 179 días para tu próxima Working Holiday"
+        "desc": "Contá tus días de trabajo especificado para la segunda o tercera visa"
       },
       "delivery": {
         "title": "Apps de delivery",
@@ -3203,7 +3201,7 @@
       "namePlaceholder": "ej. Café Luna",
       "rateHint": "Las tarifas de fin de semana, noche y feriado arrancan iguales. Las cambiás después si hace falta.",
       "visaTitle": "Cuenta para mi visa",
-      "visaDesc": "Specified work para los 88/179 días"
+      "visaDesc": "Cuenta para los días de tu segunda o tercera visa"
     },
     "delivery": {
       "title": "Tu app de delivery",

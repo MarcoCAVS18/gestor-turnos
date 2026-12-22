@@ -76,7 +76,7 @@
         "Si vous accordez l’autorisation de localisation, Orary utilise l’API de géolocalisation du navigateur pour déterminer votre pays. Cela sert exclusivement à :",
         {
           "ul": [
-            "<strong>Activer des fonctions régionales :</strong> activer automatiquement les fonctions adaptées à votre localisation, comme le suivi des 88 jours du visa Working Holiday pour les utilisateurs en Australie ou les calendriers de jours fériés de chaque pays.",
+            "<strong>Activer des fonctions régionales :</strong> activer automatiquement les fonctions adaptées à votre localisation, comme le suivi des jours du visa Working Holiday pour les utilisateurs en Australie ou les calendriers de jours fériés de chaque pays.",
             "<strong>Enregistrer votre préférence régionale :</strong> enregistrer le code pays détecté (par ex. <code>AU</code>) dans les paramètres de votre compte pour que les fonctions restent actives d’une session à l’autre."
           ]
         },

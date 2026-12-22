@@ -836,7 +836,7 @@
         "left": "{{left}} to go",
         "eta": "Around {{date}}",
         "more": "How the days are counted",
-        "cardTitle": "88-day visa",
+        "cardTitle": "Visa days",
         "cardLabel": "Specified work days"
       }
     },
@@ -918,7 +918,7 @@
         },
         {
           "slug": "track-88-days-working-holiday-visa",
-          "title": "How to Track Your 88 Days for the Australian Working Holiday Visa"
+          "title": "How to Track Your 88 or 120 Days for the Australian Working Holiday Visa"
         },
         {
           "slug": "how-to-calculate-your-pay",
@@ -1138,7 +1138,6 @@
       "visaYear": "Visa year",
       "year1": "Year 1",
       "year2": "Year 2",
-      "year1Complete": "Year 1 complete — 88 days",
       "manualDays": "Days before Orary",
       "manualDaysY1Title": "Year 1 days before Orary",
       "manualDaysDescY1": "Days you worked in Year 1 before tracking with Orary",
@@ -1742,7 +1741,6 @@
     "yearComplete": "Year {{year}} complete!",
     "yearGoal": "Year {{year}} · days · goal {{goal}}",
     "daysUnit": "d",
-    "formLabel": "Working Holiday Visa (88 days)",
     "qualifiesDescription": "Qualifies for Working Holiday Visa extension",
     "regionalWork": "Work in regional or critical areas of Australia",
     "standardDayHoursLabel": "Normal day (hours)",
@@ -1865,7 +1863,7 @@
       "newTitle": "New rule",
       "newDesc": "For applications from 1 March 2027.",
       "legacyTitle": "Applying by 28 Feb 2027",
-      "legacyDesc": "If you finish 88 days and lodge by then, the old rule applies.",
+      "legacyDesc": "If you finish 88 days and lodge by 28 February 2027, the old rule applies.",
       "readGuide": "What changed",
       "closedNote": "A second visa now needs {{days}} days of specified work."
     },
@@ -3165,7 +3163,7 @@
     "translationNote": "This is a translation of the English original. If the versions differ, the English version prevails.",
     "footer": {
       "faq": "FAQ",
-      "visa88": "88-day visa tracker",
+      "visa88": "Visa days tracker",
       "terms": "Terms of Service",
       "privacy": "Privacy Policy"
     },
@@ -3185,7 +3183,7 @@
       },
       "visa": {
         "title": "Visa days in Australia",
-        "desc": "Count the 88 or 179 days for your next Working Holiday visa"
+        "desc": "Count your specified work days for a second or third visa"
       },
       "delivery": {
         "title": "Delivery apps",
@@ -3207,7 +3205,7 @@
       "namePlaceholder": "e.g. Café Luna",
       "rateHint": "Weekend, night and holiday rates start the same. You can change them later.",
       "visaTitle": "Counts for my visa",
-      "visaDesc": "Specified work for the 88/179 days"
+      "visaDesc": "Counts toward your 2nd or 3rd visa days"
     },
     "delivery": {
       "title": "Your delivery app",

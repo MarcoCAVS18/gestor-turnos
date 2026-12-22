@@ -54,7 +54,7 @@
         "Orary peut demander l’accès à la localisation de votre appareil (via l’API de géolocalisation du navigateur) uniquement pour activer des fonctions régionales, par exemple :",
         {
           "ul": [
-            "Détecter automatiquement votre pays pour activer le suivi des 88 jours du visa Working Holiday (Australie) ou configurer les calendriers de jours fériés.",
+            "Détecter automatiquement votre pays pour activer le suivi des jours du visa Working Holiday (Australie) ou configurer les calendriers de jours fériés.",
             "Enregistrer vos préférences régionales dans l’application."
           ]
         },

@@ -1,6 +1,6 @@
 // src/components/onboarding/WelcomeFlow/PurposeStep.jsx
 // "What do you want Orary for?" — multi-select. Decides which questions come
-// next (the visa ones only for people chasing the 88/179 days). Picking the
+// next (the visa ones only for people counting days for a 2nd or 3rd visa). Picking the
 // visa also asks which one: the 2nd or the 3rd Working Holiday visa.
 
 import { useTranslation } from 'react-i18next';

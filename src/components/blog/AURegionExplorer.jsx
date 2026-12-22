@@ -59,7 +59,7 @@ const INDUSTRIES_462 = [
 const T = {
   en: {
     title: 'Eligible regions: subclass 417 vs 462',
-    subtitle: 'The two working holiday visas do not share the same rules. Switch between them to see where your 88 days actually count.',
+    subtitle: 'The two working holiday visas do not share the same rules. Switch between them to see where your specified-work days actually count.',
     is417: '417 · Working Holiday',
     is462: '462 · Work and Holiday',
     intro417: 'For the 417, specified work counts across regional Australia — some states in full, others everywhere outside the main cities.',
@@ -73,7 +73,7 @@ const T = {
   },
   es: {
     title: 'Regiones elegibles: subclase 417 vs 462',
-    subtitle: 'Las dos visas de working holiday no comparten las mismas reglas. Cambiá entre ellas para ver dónde cuentan de verdad tus 88 días.',
+    subtitle: 'Las dos visas de working holiday no comparten las mismas reglas. Cambiá entre ellas para ver dónde cuentan de verdad tus días de trabajo especificado.',
     is417: '417 · Working Holiday',
     is462: '462 · Work and Holiday',
     intro417: 'Para la 417, el trabajo especificado cuenta en toda la Australia regional — algunos estados completos, otros en todo lo que esté fuera de las ciudades principales.',
@@ -87,7 +87,7 @@ const T = {
   },
   fr: {
     title: 'Régions éligibles : sous-classe 417 vs 462',
-    subtitle: 'Les deux visas working holiday ne partagent pas les mêmes règles. Bascule entre les deux pour voir où tes 88 jours comptent vraiment.',
+    subtitle: 'Les deux visas working holiday ne partagent pas les mêmes règles. Bascule entre les deux pour voir où tes jours de travail spécifié comptent vraiment.',
     is417: '417 · Working Holiday',
     is462: '462 · Work and Holiday',
     intro417: "Pour le 417, le travail spécifié compte dans toute l'Australie régionale — certains États en entier, d'autres partout hors des grandes villes.",

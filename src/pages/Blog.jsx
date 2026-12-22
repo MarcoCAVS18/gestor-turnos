@@ -3,6 +3,7 @@
 
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { Search, X } from 'lucide-react';
 import GetStartedLink from '../components/ui/GetStartedLink';
@@ -25,7 +26,7 @@ const UI = {
     articles: (n) => `${n} ${n === 1 ? 'article' : 'articles'}`, clear: 'Clear filters',
     noResults: 'No articles match these filters.', latest: 'Latest', updated: 'Updated',
     seoTitle: 'Blog — Orary | Shift work, earnings & Working Holiday Visa guides',
-    seoDesc: 'Practical guides for shift workers, delivery riders and Working Holiday Visa backpackers: track your 88 days, calculate your real pay, and stay on top of your earnings.',
+    seoDesc: 'Practical guides for shift workers, delivery riders and Working Holiday Visa backpackers: track your 88 or 120 visa days, calculate your real pay, and stay on top of your earnings.',
   },
   es: {
     getStarted: 'Empezá gratis', min: 'min',
@@ -35,7 +36,7 @@ const UI = {
     articles: (n) => `${n} ${n === 1 ? 'artículo' : 'artículos'}`, clear: 'Limpiar filtros',
     noResults: 'Ningún artículo coincide con estos filtros.', latest: 'Lo último', updated: 'Actualizado',
     seoTitle: 'Blog — Orary | Turnos, ganancias y guías de Working Holiday Visa',
-    seoDesc: 'Guías prácticas para trabajadores por turnos, riders de delivery y backpackers con Working Holiday Visa: cómo contar tus 88 días, calcular tu sueldo real y controlar tus ganancias.',
+    seoDesc: 'Guías prácticas para trabajadores por turnos, riders de delivery y backpackers con Working Holiday Visa: cómo contar tus 88 o 120 días de visa, calcular tu sueldo real y controlar tus ganancias.',
   },
   fr: {
     getStarted: 'Commence gratuitement', min: 'min',
@@ -45,7 +46,7 @@ const UI = {
     articles: (n) => `${n} ${n === 1 ? 'article' : 'articles'}`, clear: 'Effacer les filtres',
     noResults: 'Aucun article ne correspond à ces filtres.', latest: 'À la une', updated: 'Mis à jour',
     seoTitle: 'Blog — Orary | Travail, revenus et guides Working Holiday Visa',
-    seoDesc: 'Guides pratiques pour les travailleurs en quarts, livreurs et backpackers en Working Holiday Visa : compter tes 88 jours, calculer ta vraie paie et suivre tes revenus.',
+    seoDesc: 'Guides pratiques pour les travailleurs en quarts, livreurs et backpackers en Working Holiday Visa : compter tes 88 ou 120 jours de visa, calculer ta vraie paie et suivre tes revenus.',
   },
 };
 
@@ -53,6 +54,9 @@ const lastChange = (p) => p.updated || p.date;
 
 const Blog = ({ lang = 'en' }) => {
   const ui = UI[lang] || UI.en;
+  // Footer links: the same labels as the other public pages, in the blog's language
+  const { i18n } = useTranslation();
+  const tl = i18n.getFixedT(lang);
   // Newest first; posts with the same date keep their order in the data file.
   const posts = useMemo(
     () => postsForLang(lang)
@@ -215,10 +219,10 @@ const Blog = ({ lang = 'en' }) => {
 
       <footer className="border-t border-slate-200 px-5 py-6 xl:px-10">
         <div className="mx-auto flex max-w-screen-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
-          <Link to="/australia-88" className="transition-colors hover:text-slate-600">88-day visa tracker</Link>
-          <Link to="/faq" className="transition-colors hover:text-slate-600">FAQ</Link>
-          <Link to="/terms" className="transition-colors hover:text-slate-600">Terms</Link>
-          <Link to="/privacy" className="transition-colors hover:text-slate-600">Privacy</Link>
+          <Link to="/australia-88" className="transition-colors hover:text-slate-600">{tl('legal.footer.visa88')}</Link>
+          <Link to="/faq" className="transition-colors hover:text-slate-600">{tl('legal.footer.faq')}</Link>
+          <Link to="/terms" className="transition-colors hover:text-slate-600">{tl('legal.footer.terms')}</Link>
+          <Link to="/privacy" className="transition-colors hover:text-slate-600">{tl('legal.footer.privacy')}</Link>
         </div>
       </footer>
     </div>

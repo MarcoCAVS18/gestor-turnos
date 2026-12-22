@@ -4,6 +4,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft, Check, X, ExternalLink } from 'lucide-react';
@@ -26,9 +27,9 @@ const BASE = 'https://orary.app';
 
 // Localized chrome strings (the article body comes from the post data).
 const UI = {
-  en: { updated: 'Updated', minRead: 'min read', keepReading: 'Keep reading', allArticles: '← All articles', onThisPage: 'On this page', tracker: '88-day visa tracker' },
-  es: { updated: 'Actualizado', minRead: 'min de lectura', keepReading: 'Seguí leyendo', allArticles: '← Todos los artículos', onThisPage: 'En este artículo', tracker: 'Tracker visa 88 días' },
-  fr: { updated: 'Mis à jour', minRead: 'min de lecture', keepReading: 'À lire ensuite', allArticles: '← Tous les articles', onThisPage: 'Dans cet article', tracker: 'Suivi visa 88 jours' },
+  en: { updated: 'Updated', minRead: 'min read', keepReading: 'Keep reading', allArticles: '← All articles', onThisPage: 'On this page' },
+  es: { updated: 'Actualizado', minRead: 'min de lectura', keepReading: 'Seguí leyendo', allArticles: '← Todos los artículos', onThisPage: 'En este artículo' },
+  fr: { updated: 'Mis à jour', minRead: 'min de lecture', keepReading: 'À lire ensuite', allArticles: '← Tous les articles', onThisPage: 'Dans cet article' },
 };
 
 // Notices for posts written before a rule change (post.rulesNotice). One place to
@@ -287,6 +288,9 @@ const Block = ({ block, lang }) => {
 
 const BlogPost = ({ lang = 'en' }) => {
   const { slug } = useParams();
+  // Footer links: the same labels as the other public pages, in the post's language
+  const { i18n } = useTranslation();
+  const tl = i18n.getFixedT(lang);
   const post = getPost(slug);
   const L = post ? getLocalizedPost(slug, lang) : null;
   // Section titles for the sidebar index (memoised by article, not by render).
@@ -427,8 +431,8 @@ const BlogPost = ({ lang = 'en' }) => {
 
         <div className="mt-8 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
           <Link to={blogPath(lang)} className="hover:text-slate-700 transition-colors">{ui.allArticles}</Link>
-          <Link to="/australia-88" className="hover:text-slate-700 transition-colors">{ui.tracker}</Link>
-          <Link to="/faq" className="hover:text-slate-700 transition-colors">FAQ</Link>
+          <Link to="/australia-88" className="hover:text-slate-700 transition-colors">{tl('legal.footer.visa88')}</Link>
+          <Link to="/faq" className="hover:text-slate-700 transition-colors">{tl('legal.footer.faq')}</Link>
         </div>
       </div>
     </div>

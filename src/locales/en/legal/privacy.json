@@ -76,7 +76,7 @@
         "When you grant location permission, Orary uses the browser Geolocation API to determine your country. This is used exclusively to:",
         {
           "ul": [
-            "<strong>Enable regional features:</strong> Automatically activate features relevant to your location, such as the Working Holiday Visa 88-day tracker for users in Australia or country-specific public holiday calendars.",
+            "<strong>Enable regional features:</strong> Automatically activate features relevant to your location, such as the Working Holiday Visa days tracker for users in Australia or country-specific public holiday calendars.",
             "<strong>Set your regional preference:</strong> Save your detected country code (e.g., <code>AU</code>) to your account settings so features remain enabled across sessions."
           ]
         },

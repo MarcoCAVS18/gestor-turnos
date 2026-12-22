@@ -61,7 +61,7 @@ const AboutFooter = ({ colors }) => {
         {/* Public SEO pages */}
         <p className="text-xs pt-1" style={{ color: colors.textSecondary, opacity: 0.4 }}>
           <Link to="/australia-88" className="hover:opacity-80 transition-opacity">
-            88-day visa tracker
+            {t('legal.footer.visa88')}
           </Link>
           <span className="mx-2">·</span>
           <Link to="/blog" className="hover:opacity-80 transition-opacity">
