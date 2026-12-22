@@ -1,11 +1,13 @@
 // src/components/forms/shift/DeliveryShiftForm/index.jsx
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import { vehicleNeedsFuel } from '../../../../utils/deliveryUtils';
 import { toLocalDateKey, calculateShiftHours } from '../../../../utils/time';
+import { getSuggestedShiftTimes } from '../../../../utils/shiftUtils';
+import { useApp } from '../../../../contexts/AppContext';
 import BaseForm, { FormSection, FormError, getInputClasses } from '../../base/BaseForm';
 import JobPicker from '../../fields/JobPicker';
 import DateChipsField from '../../fields/DateChipsField';
@@ -32,6 +34,10 @@ const DeliveryShiftForm = ({
 }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const { deliveryShifts = [] } = useApp();
+  const workIdRef = useRef(workId);
+  workIdRef.current = workId;
+  const suggestedRef = useRef(null);
 
   const [initialFormData, setInitialFormData] = useState(null);
   const [formData, setFormData] = useState({
@@ -92,11 +98,14 @@ const DeliveryShiftForm = ({
       const dateStr = initialDate instanceof Date
         ? toLocalDateKey(initialDate)
         : (initialDate || toLocalDateKey());
+      // Times of this job's last shift: most delivery runs repeat
+      const suggested = getSuggestedShiftTimes(deliveryShifts, workIdRef.current);
+      suggestedRef.current = suggested;
       initialData = {
-        workId: workId || '',
+        workId: workIdRef.current || '',
         startDate: dateStr,
-        startTime: '',
-        endTime: '',
+        startTime: suggested?.startTime || '',
+        endTime: suggested?.endTime || '',
         baseEarnings: '',
         tips: '',
         orderCount: '',
@@ -107,7 +116,27 @@ const DeliveryShiftForm = ({
     }
     setFormData(initialData);
     setInitialFormData(initialData);
-  }, [shift, workId, initialDate]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- shifts/workId read at open time only
+  }, [shift, initialDate]);
+
+  // Job changed on a new shift: switch it without wiping what was typed, and
+  // propose that job's last times unless the user already wrote their own.
+  useEffect(() => {
+    if (shift) return;
+    setFormData(prev => {
+      if ((workId || '') === prev.workId) return prev;
+      const previous = suggestedRef.current;
+      const untouched =
+        (!prev.startTime && !prev.endTime) ||
+        (previous && prev.startTime === previous.startTime && prev.endTime === previous.endTime);
+      const next = { ...prev, workId: workId || '' };
+      if (!untouched) return next;
+      const suggested = getSuggestedShiftTimes(deliveryShifts, workId);
+      suggestedRef.current = suggested;
+      return { ...next, startTime: suggested?.startTime || '', endTime: suggested?.endTime || '' };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- react to job changes only
+  }, [workId]);
 
   useEffect(() => {
     if (!showFuel && formData.fuelExpense) {
