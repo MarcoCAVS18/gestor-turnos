@@ -11,6 +11,7 @@ import PageHeader from '../components/layout/PageHeader';
 import { Briefcase, Plus, Truck, Lock, Crown, Radio, Archive, ChevronDown } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import WorkCard from '../components/cards/work/WorkCard';
+import { WORK_CARD_HEIGHT } from '../components/cards/base/BaseWorkCard';
 import DeliveryWorkCard from '../components/cards/work/DeliveryWorkCard';
 import WorkModal from '../components/modals/work/WorkModal';
 import DeleteAlert from '../components/alerts/DeleteAlert';
@@ -20,11 +21,11 @@ import { usePremium, PREMIUM_COLORS } from '../contexts/PremiumContext';
 // ?new=<value> → which form to open (null = let the user choose the kind).
 const NEW_WORK_LINKS = { work: 'traditional', delivery: 'delivery', any: null };
 
-// Empty state card component - matches BaseWorkCard height
+// Empty state card component - same height and hover as BaseWorkCard
 const EmptyWorkCard = ({ onClick, icon: Icon, title, subtitle, themeColor }) => (
   <button
     onClick={onClick}
-    className="w-full min-h-[140px] h-full border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-xl hover:border-gray-400 dark:hover:border-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-all flex flex-col items-center justify-center gap-3 group"
+    className={`w-full ${WORK_CARD_HEIGHT} motion-safe:hover:scale-[1.02] border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-xl hover:border-gray-400 dark:hover:border-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-all flex flex-col items-center justify-center gap-3 group`}
   >
     <div
       className="w-14 h-14 rounded-full flex items-center justify-center transition-colors"
@@ -40,11 +41,11 @@ const EmptyWorkCard = ({ onClick, icon: Icon, title, subtitle, themeColor }) => 
   </button>
 );
 
-// Premium locked card component - matches BaseWorkCard height
+// Premium locked card component - same height and hover as BaseWorkCard
 const PremiumLockedCard = ({ onClick, label, sublabel }) => (
   <button
     onClick={onClick}
-    className="w-full min-h-[140px] h-full border-2 border-dashed rounded-xl transition-all flex flex-col items-center justify-center gap-3 group relative overflow-hidden"
+    className={`w-full ${WORK_CARD_HEIGHT} motion-safe:hover:scale-[1.02] border-2 border-dashed rounded-xl transition-all flex flex-col items-center justify-center gap-3 group relative overflow-hidden`}
     style={{
       borderColor: `${PREMIUM_COLORS.gold}50`,
       backgroundColor: `${PREMIUM_COLORS.gold}05`
