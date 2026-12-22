@@ -54,7 +54,7 @@
     "prebuild": "npm run gen:build-info && npm run prepare:ocr",
     "build": "react-scripts build",
     "prerender": "node scripts/prerender.js",
-    "build:prod": "npm run gen:build-info && npm run prepare:ocr && GENERATE_SOURCEMAP=false react-scripts build && node scripts/sitemap-lastmod.js && node scripts/prerender.js",
+    "build:prod": "npm run gen:build-info && npm run prepare:ocr && GENERATE_SOURCEMAP=false react-scripts build && node scripts/copy-404.js && node scripts/sitemap-lastmod.js && node scripts/prerender.js",
     "test": "react-scripts test",
     "test:tz": "for tz in Australia/Sydney America/Argentina/Buenos_Aires UTC; do echo \"== TZ=$tz ==\"; TZ=$tz CI=true react-scripts test --watchAll=false || exit 1; done",
     "eject": "react-scripts eject",
@@ -65,7 +65,8 @@
     "set-admin": "node scripts/set-admin.js",
     "prepare:ocr": "node scripts/copy-ocr-assets.js",
     "native:version": "node scripts/sync-native-version.js",
-    "cap:sync": "npm run native:version && npx cap sync"
+    "cap:sync": "npm run native:version && npx cap sync",
+    "postbuild": "node scripts/copy-404.js"
   },
   "eslintConfig": {
     "extends": [
