@@ -17,7 +17,7 @@ import {
 } from '../services/native/liveActivityService';
 import logger from '../utils/logger';
 import { useTranslation } from 'react-i18next';
-import { isHoliday } from '../services/holidayService';
+import { isHoliday, useHolidaysVersion } from '../services/holidayService';
 import { formatCurrencyPrecise } from '../utils/currency';
 
 const LiveModeContext = createContext();
@@ -47,9 +47,12 @@ export const LiveModeProvider = ({ children }) => {
   const [isForgotten, setIsForgotten] = useState(false);
 
   // Public-holiday rate, same rule as calculatePayment (holiday beats weekend)
+  const holidaysVersion = useHolidaysVersion(Boolean(useAutoHolidays && holidayCountry));
   const isHolidayDate = useCallback(
     (date) => !!(useAutoHolidays && holidayCountry && isHoliday(date, holidayCountry, holidayRegion)),
-    [useAutoHolidays, holidayCountry, holidayRegion]
+    // holidaysVersion: recheck once date-holidays has loaded
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [useAutoHolidays, holidayCountry, holidayRegion, holidaysVersion]
   );
 
   // State

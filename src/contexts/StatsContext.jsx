@@ -7,6 +7,7 @@ import { useDeliveryContext } from './DeliveryContext';
 import { useConfigContext } from './ConfigContext';
 import * as calculationService from '../services/calculationService';
 import { addDaysToDateKey } from '../utils/time';
+import { useHolidaysVersion } from '../services/holidayService';
 
 const StatsContext = createContext();
 
@@ -33,6 +34,7 @@ export const StatsProvider = ({ children }) => {
     useAutoHolidays,
     loading: configLoading
   } = useConfigContext();
+  const holidaysVersion = useHolidaysVersion(Boolean(useAutoHolidays && holidayCountry));
 
   // State for week control
   const [weekOffset, setWeekOffset] = useState(0);
@@ -60,7 +62,9 @@ export const StatsProvider = ({ children }) => {
         useAutoHolidays
       }
     );
-  }, [allWork, shiftRanges, defaultDiscount, taxesPerWork, smokoEnabled, smokoMinutes, holidayCountry, holidayRegion, useAutoHolidays]);
+    // holidaysVersion: recompute once date-holidays has loaded
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allWork, shiftRanges, defaultDiscount, taxesPerWork, smokoEnabled, smokoMinutes, holidayCountry, holidayRegion, useAutoHolidays, holidaysVersion]);
 
   // Calculate weekly statistics for the current and previous week
   const currentData = useMemo(() => {

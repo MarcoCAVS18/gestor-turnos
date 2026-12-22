@@ -11,7 +11,7 @@ import Button from '../../ui/Button';
 import SegmentedControl from '../../ui/SegmentedControl';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useWelcomeFlow } from '../../../hooks/useWelcomeFlow';
-import { isCountrySupported } from '../../../services/holidayService';
+import { isCountrySupported, useHolidaysVersion } from '../../../services/holidayService';
 import { guessDeviceCountry } from '../../../utils/guessCountry';
 import { trackActivation } from '../../../utils/analytics';
 import PurposeStep from './PurposeStep';
@@ -51,7 +51,10 @@ const WelcomeFlow = () => {
   const canCreateWork = kind === 'delivery' ? isDeliveryDraftValid(deliveryDraft) : isWorkDraftValid(draft);
 
   // Device guess, computed once when the flow opens
-  const guessedCountry = useMemo(() => (isOpen ? guessDeviceCountry(isCountrySupported) : null), [isOpen]);
+  // The country list comes with date-holidays, loaded when the flow opens
+  const holidaysVersion = useHolidaysVersion(isOpen);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- holidaysVersion: guess again once loaded
+  const guessedCountry = useMemo(() => (isOpen ? guessDeviceCountry(isCountrySupported) : null), [isOpen, holidaysVersion]);
   useEffect(() => {
     if (guessedCountry && !locationTouched) setLocation({ country: guessedCountry, region: null });
   }, [guessedCountry, locationTouched]);

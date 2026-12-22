@@ -44,10 +44,14 @@ describe('symbol of a given currency', () => {
 });
 
 describe('coverage', () => {
-  it('every country with supported holidays has a currency', () => {
+  it('every country with supported holidays has a currency', async () => {
     // eslint-disable-next-line global-require
-    const { getAvailableCountries } = require('../../services/holidayService');
-    const missing = getAvailableCountries().map((c) => c.code).filter((code) => !getCurrencyForCountry(code));
+    const { getAvailableCountries, loadHolidays } = require('../../services/holidayService');
+    expect(getAvailableCountries()).toEqual([]); // loaded on demand, not with the app
+    await loadHolidays();
+    const countries = getAvailableCountries();
+    expect(countries.length).toBeGreaterThan(100);
+    const missing = countries.map((c) => c.code).filter((code) => !getCurrencyForCountry(code));
     expect(missing).toEqual([]);
   });
 });

@@ -13,6 +13,7 @@ import SettingsRow, { SettingsSelect } from '../SettingsRow';
 import {
   getAvailableCountries,
   getAvailableRegions,
+  useHolidaysVersion,
   detectUserLocation,
   isCountrySupported
 } from '../../../services/holidayService';
@@ -30,8 +31,11 @@ const HolidaySettingsSection = () => {
   const [detecting, setDetecting] = useState(false);
   const [locationError, setLocationError] = useState(null);
 
-  const countries = useMemo(() => getAvailableCountries(), []);
-  const regions = useMemo(() => (country ? getAvailableRegions(country) : []), [country]);
+  const holidaysVersion = useHolidaysVersion();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- holidaysVersion: lists fill in once loaded
+  const countries = useMemo(() => getAvailableCountries(), [holidaysVersion]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- same
+  const regions = useMemo(() => (country ? getAvailableRegions(country) : []), [country, holidaysVersion]);
 
   useEffect(() => {
     setCountry(holidayCountry || '');

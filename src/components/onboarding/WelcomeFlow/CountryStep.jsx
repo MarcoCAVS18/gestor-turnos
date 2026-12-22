@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { MapPin } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useIsMobile } from '../../../hooks/useIsMobile';
-import { getAvailableCountries, getAvailableRegions } from '../../../services/holidayService';
+import { getAvailableCountries, getAvailableRegions, useHolidaysVersion } from '../../../services/holidayService';
 import { getInputClasses } from '../../forms/base/BaseForm';
 
 const labelClass = 'block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1';
@@ -16,8 +16,11 @@ const CountryStep = ({ country, region, onChange }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const isMobile = useIsMobile();
-  const countries = useMemo(() => getAvailableCountries(), []);
-  const regions = useMemo(() => getAvailableRegions(country), [country]);
+  const holidaysVersion = useHolidaysVersion();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- holidaysVersion: lists fill in once loaded
+  const countries = useMemo(() => getAvailableCountries(), [holidaysVersion]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- same
+  const regions = useMemo(() => getAvailableRegions(country), [country, holidaysVersion]);
   const inputClass = getInputClasses(isMobile);
   const ringStyle = { '--tw-ring-color': colors.primary };
 

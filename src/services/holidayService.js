@@ -1,12 +1,57 @@
 // src/services/holidayService.js
 
-import Holidays from 'date-holidays';
+import { useEffect, useSyncExternalStore } from 'react';
 import logger from '../utils/logger';
 
 /**
  * Holiday Service
- * Handles automatic holiday detection based on user's country and region
+ * Handles automatic holiday detection based on user's country and region.
+ *
+ * date-holidays and what it pulls in (astronomia, moment, the rules of every
+ * country) weigh about 650 KB, so it is loaded on demand, not with the app.
+ * Until it arrives the functions answer "no holiday" / empty lists; anything
+ * that depends on them calls useHolidaysVersion() and recomputes once loaded.
  */
+
+let Holidays = null;
+let loading = null;
+let version = 0;
+const listeners = new Set();
+
+/** Loads date-holidays once; resolves when it is ready. */
+export const loadHolidays = () => {
+  if (!loading) {
+    loading = import('date-holidays')
+      .then((module) => {
+        Holidays = module.default;
+        version += 1;
+        listeners.forEach((notify) => notify());
+      })
+      .catch((error) => {
+        loading = null; // offline: try again next time
+        logger.error('Could not load holidays:', error);
+      });
+  }
+  return loading;
+};
+
+export const holidaysLoaded = () => Holidays !== null;
+
+const subscribe = (notify) => {
+  listeners.add(notify);
+  return () => listeners.delete(notify);
+};
+
+/**
+ * Starts loading the holidays when `needed`, and returns a number that changes
+ * once they are in: put it in the deps of whatever uses them.
+ */
+export const useHolidaysVersion = (needed = true) => {
+  useEffect(() => {
+    if (needed) loadHolidays();
+  }, [needed]);
+  return useSyncExternalStore(subscribe, () => version, () => 0);
+};
 
 // Cache for holiday instances to avoid recreating them
 const holidayCache = new Map();
@@ -18,6 +63,7 @@ const holidayCache = new Map();
  * @returns {Holidays} Holidays instance
  */
 function getHolidaysInstance(country, region = null) {
+  if (!Holidays) return null;
   const cacheKey = region ? `${country}-${region}` : country;
 
   if (!holidayCache.has(cacheKey)) {
@@ -40,6 +86,7 @@ export function isHoliday(date, country, region = null) {
 
   try {
     const hd = getHolidaysInstance(country, region);
+    if (!hd) return false;
     const dateObj = date instanceof Date ? date : new Date(date);
     const holidays = hd.isHoliday(dateObj);
 
@@ -62,6 +109,7 @@ export function getHolidayInfo(date, country, region = null) {
 
   try {
     const hd = getHolidaysInstance(country, region);
+    if (!hd) return null;
     const dateObj = date instanceof Date ? date : new Date(date);
     const holidays = hd.isHoliday(dateObj);
 
@@ -84,6 +132,7 @@ export function getHolidaysForYear(year, country, region = null) {
 
   try {
     const hd = getHolidaysInstance(country, region);
+    if (!hd) return [];
     const holidays = hd.getHolidays(year);
 
     return holidays || [];
@@ -98,6 +147,7 @@ export function getHolidaysForYear(year, country, region = null) {
  * @returns {Array} Array of country objects with code and name
  */
 export function getAvailableCountries() {
+  if (!Holidays) return [];
   const hd = new Holidays();
   const countries = hd.getCountries();
 
@@ -113,7 +163,7 @@ export function getAvailableCountries() {
  * @returns {Array} Array of region objects with code and name
  */
 export function getAvailableRegions(country) {
-  if (!country) return [];
+  if (!country || !Holidays) return [];
 
   try {
     const hd = new Holidays();
@@ -246,7 +296,7 @@ export async function detectUserLocation() {
  * @returns {boolean} True if country is supported
  */
 export function isCountrySupported(country) {
-  if (!country) return false;
+  if (!country || !Holidays) return false;
 
   try {
     const hd = new Holidays();
