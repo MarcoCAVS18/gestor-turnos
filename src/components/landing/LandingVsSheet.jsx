@@ -8,12 +8,14 @@ import { useTranslation } from 'react-i18next';
 import { Check, X } from 'lucide-react';
 import LandingSection from './LandingSection';
 import { PINK } from './landingFormat';
+import { AUD_PRICE } from '../../services/currencyService';
 
 const ORARY_TINT = '#fdf2f8'; // pink-50
 
-const LandingVsSheet = () => {
+const LandingVsSheet = ({ lang }) => {
   const { t } = useTranslation();
-  const rows = t('landing.vsSheet.rows', { returnObjects: true });
+  const price = new Intl.NumberFormat(lang, { minimumFractionDigits: 2 }).format(AUD_PRICE);
+  const rows = t('landing.vsSheet.rows', { returnObjects: true, price });
 
   return (
     <LandingSection id="vs-spreadsheet" title={t('landing.vsSheet.title')}>

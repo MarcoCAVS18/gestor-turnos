@@ -288,7 +288,11 @@
       "advancedStats": "Statistiques avancées",
       "advancedStatsDesc": "Statistiques mensuelles et livraison heure par heure",
       "prioritySupport": "Support prioritaire",
-      "prioritySupportDesc": "Vos questions traitées en premier"
+      "prioritySupportDesc": "Vos questions traitées en premier",
+      "multipleJobs": "Plusieurs emplois",
+      "multipleJobsDesc": "Plus d'un emploi à l'heure, chacun avec son tarif",
+      "darkMode": "Mode sombre",
+      "darkModeDesc": "Plus doux pour les yeux le soir"
     },
     "modal": {
       "title": "Débloquez l'Expérience Complète",
@@ -543,7 +547,7 @@
         [
           "Prix",
           "Gratuit",
-          "Gratuit (Premium en option)",
+          "Gratuit, Premium {{price}} A$/mois",
           "tie"
         ]
       ]
@@ -606,6 +610,39 @@
       "darkNote": "Le mode sombre est inclus dans Premium.",
       "soon": "D’autres arrivent",
       "goal": "Encore 8,5 h pour ton objectif de 40 h"
+    },
+    "pricing": {
+      "title": "Tarifs",
+      "subtitle": "Gratuit pour toujours, avec Premium si tu veux plus. Sans surprise.",
+      "free": {
+        "name": "Gratuit",
+        "price": "0 $",
+        "note": "Pour toujours, sans carte",
+        "items": [
+          "Services illimités pour un emploi à l'heure, et toutes tes apps de livraison",
+          "Majorations de week-end, de nuit et de jours fériés calculées toutes seules",
+          "Compteur de jours de visa et relevé en PDF",
+          "Tes fiches de paie comparées à tes services",
+          "Mode Live : 5 services par mois",
+          "Télécharger et importer tes données",
+          "Fonctionne aussi hors connexion"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "perMonth": "AUD par mois",
+        "note": "15 jours d'essai gratuit la première fois. Tu annules quand tu veux.",
+        "items": [
+          "Tout ce qu'offre le plan gratuit",
+          "Plusieurs emplois à l'heure, chacun avec son tarif",
+          "Mode Live illimité",
+          "Rapport en PDF, Excel et image pour n'importe quelle période",
+          "Statistiques mensuelles et livraison heure par heure",
+          "Mode sombre",
+          "Support prioritaire"
+        ]
+      },
+      "footnote": "Prix en dollars australiens ; ta banque le convertit dans ta monnaie."
     }
   },
   "integrations": {

@@ -56,7 +56,7 @@ const PremiumModal = ({ isOpen, onClose }) => {
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: 'spring', stiffness: 400, damping: 30 }}
           className={`
-            relative overflow-hidden w-full
+            relative overflow-x-hidden overflow-y-auto max-h-[calc(100dvh-2rem)] w-full
             ${isMobile ? 'max-w-none mx-2 rounded-2xl' : 'max-w-md rounded-2xl'}
           `}
           style={{

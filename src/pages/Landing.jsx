@@ -14,6 +14,7 @@ import { TrendingUp, Zap, ArrowRight, ChevronDown } from 'lucide-react';
 import New from '../components/ui/New';
 import BrandVideoBackground from '../components/ui/BrandVideoBackground';
 import LandingSections from '../components/landing';
+import { AUD_PRICE } from '../services/currencyService';
 import { toBlogLang } from '../utils/blog';
 
 const PINK = '#db2777'; // pink-600: 4.6:1 contrast ratio with white (WCAG AA)
@@ -53,12 +54,11 @@ const buildJsonLd = (lang) => JSON.stringify({
   url: SEO_META[lang].url,
   inLanguage: lang,
   description: SEO_META[lang].jsonLdDescription,
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-  },
+  offers: [
+    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'AUD', availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', name: 'Premium', price: String(AUD_PRICE), priceCurrency: 'AUD', availability: 'https://schema.org/InStock',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: String(AUD_PRICE), priceCurrency: 'AUD', billingDuration: 'P1M' } },
+  ],
   featureList: [
     'Shift tracking and scheduling',
     'Automatic earnings calculation',

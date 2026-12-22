@@ -288,7 +288,11 @@
       "advancedStats": "Estadísticas avanzadas",
       "advancedStatsDesc": "Estadísticas mensuales y delivery hora por hora",
       "prioritySupport": "Soporte prioritario",
-      "prioritySupportDesc": "Tus consultas se responden primero"
+      "prioritySupportDesc": "Tus consultas se responden primero",
+      "multipleJobs": "Varios trabajos",
+      "multipleJobsDesc": "Más de un trabajo por hora, cada uno con su tarifa",
+      "darkMode": "Modo oscuro",
+      "darkModeDesc": "Para usar la app de noche sin encandilarte"
     },
     "modal": {
       "title": "Desbloqueá la experiencia completa",
@@ -543,7 +547,7 @@
         [
           "Precio",
           "Gratis",
-          "Gratis (Premium opcional)",
+          "Gratis, Premium A${{price}}/mes",
           "tie"
         ]
       ]
@@ -606,6 +610,39 @@
       "darkNote": "El modo oscuro viene con Premium.",
       "soon": "Se vienen más",
       "goal": "Te faltan 8,5 h para tu meta de 40 h"
+    },
+    "pricing": {
+      "title": "Precios",
+      "subtitle": "Gratis para siempre, con Premium si querés más. Sin sorpresas.",
+      "free": {
+        "name": "Gratis",
+        "price": "$0",
+        "note": "Para siempre, sin tarjeta",
+        "items": [
+          "Turnos ilimitados en un trabajo por hora, y todas tus apps de delivery",
+          "Recargos de fin de semana, noche y feriados calculados solos",
+          "Contador de días de visa y registro en PDF",
+          "Tus payslips comparados con tus turnos",
+          "Modo Live: 5 turnos por mes",
+          "Descargar e importar tus datos",
+          "Funciona también sin conexión"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "perMonth": "AUD por mes",
+        "note": "15 días de prueba gratis la primera vez. Cancelás cuando quieras.",
+        "items": [
+          "Todo lo del plan gratis",
+          "Varios trabajos por hora, cada uno con su tarifa",
+          "Modo Live ilimitado",
+          "Reporte en PDF, Excel e imagen de cualquier período",
+          "Estadísticas mensuales y delivery hora por hora",
+          "Modo oscuro",
+          "Soporte prioritario"
+        ]
+      },
+      "footnote": "El precio es en dólares australianos; tu banco lo convierte a tu moneda."
     }
   },
   "integrations": {

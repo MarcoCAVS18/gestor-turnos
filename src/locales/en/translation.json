@@ -288,7 +288,11 @@
       "advancedStats": "Advanced stats",
       "advancedStatsDesc": "Monthly stats and delivery hour by hour",
       "prioritySupport": "Priority support",
-      "prioritySupportDesc": "Your questions answered first"
+      "prioritySupportDesc": "Your questions answered first",
+      "multipleJobs": "Several jobs",
+      "multipleJobsDesc": "More than one hourly job, each with its own rate",
+      "darkMode": "Dark mode",
+      "darkModeDesc": "Easy on the eyes at night"
     },
     "modal": {
       "title": "Unlock the Full Experience",
@@ -903,7 +907,7 @@
         [
           "Price",
           "Free",
-          "Free (optional Premium)",
+          "Free, Premium A${{price}}/month",
           "tie"
         ]
       ]
@@ -966,6 +970,39 @@
       "darkNote": "Dark mode comes with Premium.",
       "soon": "More coming",
       "goal": "8.5 h left for your 40 h goal"
+    },
+    "pricing": {
+      "title": "Pricing",
+      "subtitle": "Free forever, with Premium if you want more. No surprises.",
+      "free": {
+        "name": "Free",
+        "price": "$0",
+        "note": "Forever, no card needed",
+        "items": [
+          "Unlimited shifts for one hourly job, plus all your delivery apps",
+          "Weekend, night and holiday rates worked out for you",
+          "Visa day counter and PDF record",
+          "Your payslips checked against your shifts",
+          "Live Mode: 5 shifts a month",
+          "Download and import your data",
+          "Works offline too"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "perMonth": "AUD a month",
+        "note": "15-day free trial the first time. Cancel anytime.",
+        "items": [
+          "Everything in Free",
+          "Several hourly jobs, each with its own rate",
+          "Unlimited Live Mode",
+          "Report as PDF, Excel and image for any period",
+          "Monthly stats and delivery hour by hour",
+          "Dark mode",
+          "Priority support"
+        ]
+      },
+      "footnote": "Priced in Australian dollars; your bank converts it to your currency."
     }
   },
   "settings": {

@@ -1,14 +1,16 @@
 // src/components/premium/constants.js
 
-import { FileText, Clock, BarChart3, Zap } from 'lucide-react';
+import { FileText, Clock, BarChart3, Zap, Briefcase, Moon } from 'lucide-react';
 
 // Note: Titles and descriptions are now handled via i18n in components
 // What Premium adds. Downloading and importing your data and the visa record
 // are free on every plan, so they are not listed here.
 export const PREMIUM_BENEFIT_KEYS = [
+  { icon: Briefcase, key: 'multipleJobs' },
   { icon: FileText, key: 'proReport' },
   { icon: Clock, key: 'unlimitedLive' },
   { icon: BarChart3, key: 'advancedStats' },
+  { icon: Moon, key: 'darkMode' },
   { icon: Zap, key: 'prioritySupport' },
 ];
 
