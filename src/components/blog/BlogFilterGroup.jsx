@@ -19,6 +19,7 @@ const BlogFilterGroup = ({ label, options, value, allLabel, allCount, onChange }
   return (
     <div role="group" aria-label={label}>
       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</p>
+      <div className="relative">
       <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0">
         {items.map((it) => {
           const active = it.value === value;
@@ -43,6 +44,9 @@ const BlogFilterGroup = ({ label, options, value, allLabel, allCount, onChange }
             </button>
           );
         })}
+      </div>
+      {/* Fade at the right edge on mobile: there are more chips to swipe to */}
+      <div className="pointer-events-none absolute inset-y-0 -right-5 w-10 bg-gradient-to-l from-slate-50 lg:hidden" aria-hidden="true" />
       </div>
     </div>
   );

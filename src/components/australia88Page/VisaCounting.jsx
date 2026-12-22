@@ -3,7 +3,6 @@
 
 import { useTranslation } from 'react-i18next';
 import PublicSection from '../layout/PublicSection';
-import { PINK } from '../landing/landingFormat';
 
 const RULE_KEYS = ['rule1', 'rule2', 'rule3'];
 const EXAMPLE_KEYS = ['ex1', 'ex2', 'ex3', 'ex4'];
@@ -28,7 +27,7 @@ const VisaCounting = ({ id }) => {
             <tr key={key}>
               <td className="px-4 py-3.5 font-medium text-slate-700">{t(`australia88Page.formula.${key}Week`)}</td>
               <td className="px-4 py-3.5 text-right">
-                <span className="inline-block rounded-lg bg-pink-50 px-3 py-1 font-bold tabular-nums" style={{ color: PINK }}>
+                <span className="inline-block rounded-lg bg-pink-50 px-3 py-1 font-bold tabular-nums text-pink-700">
                   {t(`australia88Page.formula.${key}Days`)}
                 </span>
               </td>

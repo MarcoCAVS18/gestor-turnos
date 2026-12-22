@@ -12,7 +12,7 @@ import { BLOG_ACCENT, blogPath } from '../../utils/blog';
  * @param {React.ReactNode} children  Right-hand action (CTA or back link).
  */
 const BlogHeader = ({ lang, languages = [], children }) => (
-  <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
     <div className="mx-auto flex max-w-screen-xl items-center justify-between gap-3 px-5 py-3 xl:px-10">
       <Link to={blogPath(lang)} className="flex items-center gap-2" aria-label="Blogary">
         <img src="/assets/SVG/logo.svg" alt="" className="h-7 w-7" />

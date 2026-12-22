@@ -19,7 +19,9 @@ export const toBlogLang = (language) => {
 export const WHM_RULES_POST_SLUG = 'working-holiday-visa-ballot-second-third-year';
 
 // The one accent the blog uses (Orary pink). Articles no longer carry their own colour.
-export const BLOG_ACCENT = '#EC4899';
+// pink-600, like the landing: 4.6:1 on white, so it works as text and under
+// white text (pink-500 only reached 3.5:1).
+export const BLOG_ACCENT = '#DB2777';
 
 // Article topics, in the order the filters show them.
 export const BLOG_TOPICS = {

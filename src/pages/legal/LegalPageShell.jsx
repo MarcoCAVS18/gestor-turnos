@@ -60,7 +60,7 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [],
         title={title}
         className="pt-12 pb-28"
       >
-        <p className="text-slate-400 text-sm mt-3">{t('legal.lastUpdated', { date: formatLegalDate(lastUpdated, lng) })}</p>
+        <p className="text-slate-300 text-sm mt-3">{t('legal.lastUpdated', { date: formatLegalDate(lastUpdated, lng) })}</p>
       </PublicHero>
 
       {/* ── Content card (overlaps hero) ─────────────────────────────────── */}
@@ -84,7 +84,7 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [],
         </TocLayout>
 
         {/* ── Footer links ───────────────────────────────────────────────── */}
-        <div className="mt-8 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400 dark:text-slate-600">
+        <div className="mt-8 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
           {FOOTER_LINKS.filter((l) => l.to !== currentPath).map((l) => (
             <Link key={l.to} to={l.to} className="hover:text-pink-500 transition-colors">
               {t(`legal.footer.${l.key}`)}
