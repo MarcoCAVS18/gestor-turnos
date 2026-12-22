@@ -13,7 +13,7 @@
 // Use for headline numbers only, not for long lists.
 
 import React, { useEffect, useRef, useState } from 'react';
-import NumberFlow, { NumberFlowGroup, continuous as continuousPlugin } from '@number-flow/react';
+import NumberFlow, { NumberFlowGroup, continuous as continuousPlugin, useIsSupported } from '@number-flow/react';
 import { getCurrencyFormat, getCurrencyOptions } from '../../../utils/currency';
 
 // Currency formats are read at render time: they follow the user's currency
@@ -51,6 +51,9 @@ const AnimatedNumber = ({
 }) => {
   const previous = useRef(value);
   const [flash, setFlash] = useState(null);
+  // Browsers without the CSS NumberFlow needs (masks inside shadow DOM) can
+  // paint the digits as solid blocks: they get the plain formatted number.
+  const supported = useIsSupported();
 
   useEffect(() => {
     const prev = previous.current;
@@ -68,11 +71,22 @@ const AnimatedNumber = ({
     return <span className={className} style={style}>{value ?? ''}</span>;
   }
 
+  const locale = getCurrencyFormat().locale;
+  const options = typeof format === 'string' ? (CURRENCY_FORMATS[format]?.() || NUMBER_FORMATS[format]) : format;
+
+  if (!supported) {
+    return (
+      <span className={className} style={style}>
+        {`${prefix ?? ''}${new Intl.NumberFormat(locale, options).format(value)}${suffix ?? ''}`}
+      </span>
+    );
+  }
+
   return (
     <NumberFlow
       value={value}
-      locales={getCurrencyFormat().locale}
-      format={typeof format === 'string' ? (CURRENCY_FORMATS[format]?.() || NUMBER_FORMATS[format]) : format}
+      locales={locale}
+      format={options}
       prefix={prefix}
       suffix={suffix}
       plugins={continuous ? [continuousPlugin] : undefined}
@@ -97,6 +111,15 @@ const SEXAGESIMAL = { 1: { max: 5 } };
  */
 export const AnimatedClock = ({ time, className = '', showSeconds = true }) => {
   const { hours = 0, minutes = 0, seconds = 0 } = time || {};
+  const supported = useIsSupported();
+  if (!supported) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return (
+      <span className={`inline-flex items-baseline tabular-nums ${className}`}>
+        {pad(hours)}:{pad(minutes)}{showSeconds && `:${pad(seconds)}`}
+      </span>
+    );
+  }
   return (
     <span className={`inline-flex items-baseline tabular-nums ${className}`}>
       <NumberFlowGroup>

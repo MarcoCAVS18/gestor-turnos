@@ -95,7 +95,7 @@ const TodayCard = memo(({ nextShift, works = [], formatDate, hasWorks, onStartLi
         <div className="grid grid-cols-2 sm:flex gap-2">
           {hasWorks ? (
             <>
-              <ActionButton icon={Timer} onClick={onStartLive} solid color={colors.primary}>
+              <ActionButton icon={Timer} onClick={onStartLive} solid color={colors.primaryStrong}>
                 {t('dashboard.today.startLive')}
               </ActionButton>
               <ActionButton icon={Plus} onClick={onNewShift}>
@@ -103,7 +103,7 @@ const TodayCard = memo(({ nextShift, works = [], formatDate, hasWorks, onStartLi
               </ActionButton>
             </>
           ) : (
-            <ActionButton icon={Briefcase} onClick={onNewWork} solid color={colors.primary}>
+            <ActionButton icon={Briefcase} onClick={onNewWork} solid color={colors.primaryStrong}>
               {t('dashboard.quickActions.newWork')}
             </ActionButton>
           )}

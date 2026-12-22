@@ -72,3 +72,14 @@ describe('readable text on light pages', () => {
     expect(generateColorVariations(DEFAULT_THEME_COLOR).text).toBe(readableOnLight(DEFAULT_THEME_COLOR));
   });
 });
+
+describe('flowingGradient', () => {
+  const { flowingGradient, contrastRatio } = require('../colorUtils');
+  it('keeps every stop readable under white text', () => {
+    PREDEFINED_COLORS.map(({ value }) => value).concat([DEFAULT_THEME_COLOR]).forEach((c) => {
+      const hexes = flowingGradient(c).match(/#[0-9a-f]{6}/gi);
+      expect(hexes.length).toBeGreaterThan(0);
+      hexes.forEach((h) => expect(contrastRatio(h, '#ffffff')).toBeGreaterThanOrEqual(4.5));
+    });
+  });
+});

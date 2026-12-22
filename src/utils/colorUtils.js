@@ -226,11 +226,16 @@ export const hexToRgb = (hex) => {
    * Horizontal gradient that repeats seamlessly (it starts and ends on the same
    * colour), meant for the `.gradient-flow` class, which slides it left to right.
    * Pass it as `backgroundImage`, not `background`, so the class keeps its size.
+   * The cards using it carry white text, so every stop is kept at 4.5:1 against
+   * white (the light band of brandGradientStops sat at 2.2:1) and the sheen
+   * only darkens: a white sheen washed out the greeting in the top-left corner.
    * @param {string} baseColor - hex colour
    * @returns {string}
    */
   export const flowingGradient = (baseColor) => {
-    const sheen = 'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.14) 100%)';
-    const stops = brandGradientStops(baseColor).map((s) => `${s.color} ${s.offset * 100}%`).join(', ');
+    const sheen = 'linear-gradient(135deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.14) 100%)';
+    const stops = brandGradientStops(baseColor)
+      .map((s) => `${ensureContrast(s.color)} ${s.offset * 100}%`)
+      .join(', ');
     return `${sheen}, linear-gradient(90deg, ${stops})`;
   };
