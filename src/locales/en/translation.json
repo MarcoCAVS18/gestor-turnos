@@ -443,8 +443,7 @@
       "shiftsDays_other": "{{shifts}} shifts · {{days}} days worked",
       "empty": "No shifts logged this week yet.",
       "goalReached": "Goal of {{goal}}h reached",
-      "goalLeft": "{{left}}h left for your {{goal}}h goal",
-      "setGoal": "Set a weekly hours goal"
+      "goalLeft": "{{left}}h left for your {{goal}}h goal"
     },
     "common": {
       "noDataYet": "No data yet",
@@ -2087,7 +2086,8 @@
       "celebrationExceeded": "Exceeded your goal!",
       "celebrationAchieved": "Weekly goal achieved!",
       "overGoalMessage": "{{hours}}h worked — {{over}}h over your {{goal}}h goal",
-      "goalCompletedMessage": "You completed {{goal}} hours this week"
+      "goalCompletedMessage": "You completed {{goal}} hours this week",
+      "worked": "Worked"
     },
     "smokoCard": {
       "title": "Break Settings",
@@ -2311,6 +2311,10 @@
       "variableEarnings": "Variable earnings per delivery",
       "baseRate": "Base rate",
       "specialRates": "Special rates:"
+    },
+    "weeklyGoal": {
+      "none": "You don't have a weekly goal yet",
+      "set": "Set goal"
     }
   },
   "authLayout": {

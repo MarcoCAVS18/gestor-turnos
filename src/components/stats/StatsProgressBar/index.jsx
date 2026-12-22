@@ -8,14 +8,17 @@ import { formatCurrency } from '../../../utils/currency';
 import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
 import ProgressBar from '../../ui/ProgressBar';
+import SetWeeklyGoalLink from '../../shared/SetWeeklyGoalLink';
 
 const StatsProgressBar = ({ className = '', currentData, weeklyHoursGoal }) => {
   const { t } = useTranslation();
   const { hoursWorked, totalEarned } = currentData;
   const colors = useThemeColors();
 
-  const goalHours = weeklyHoursGoal || 40;
-  const percentage = goalHours > 0 ? (hoursWorked / goalHours) * 100 : 0;
+  // Without a goal the card shows what was worked and earned, and asks for one
+  const hasGoal = weeklyHoursGoal > 0;
+  const goalHours = hasGoal ? weeklyHoursGoal : 0;
+  const percentage = hasGoal ? (hoursWorked / goalHours) * 100 : 0;
   const limitedPercentage = Math.min(Math.max(percentage, 0), 100);
   const isGoalMet = percentage >= 100;
   const overHours = Math.max(0, hoursWorked - goalHours);
@@ -34,10 +37,42 @@ const StatsProgressBar = ({ className = '', currentData, weeklyHoursGoal }) => {
     return null;
   };
 
-  const milestone = getMilestoneLabel();
+  const milestone = hasGoal ? getMilestoneLabel() : null;
+
+  if (!hasGoal) {
+    return (
+      <Card className={`${className} flex flex-col`}>
+        <div className="flex-1 flex flex-col justify-between gap-4">
+          <h3 className="font-semibold text-gray-800 dark:text-white flex items-center">
+            <Target size={18} className="mr-2" style={{ color: colors.primary }} />
+            {t('stats.progressBar.title')}
+          </h3>
+
+          <div className="grid grid-cols-2 gap-4">
+            <Flex>
+              <Clock size={16} className="text-blue-500 mr-2 flex-shrink-0" />
+              <div>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{t('stats.progressBar.worked')}</p>
+                <p className="font-medium dark:text-white">{hoursWorked.toFixed(1)}h</p>
+              </div>
+            </Flex>
+            <Flex>
+              <DollarSign size={16} className="text-green-500 mr-2 flex-shrink-0" />
+              <div>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{t('stats.progressBar.earnings')}</p>
+                <p className="font-medium dark:text-white">{formatCurrency(totalEarned)}</p>
+              </div>
+            </Flex>
+          </div>
+
+          <SetWeeklyGoalLink />
+        </div>
+      </Card>
+    );
+  }
 
   return (
-    <Card className={`${className} ${!weeklyHoursGoal ? 'opacity-60' : ''} flex flex-col`}>
+    <Card className={`${className} flex flex-col`}>
       <div className="flex-1 flex flex-col justify-between gap-4">
         {/* Header */}
         <div className="flex items-center justify-between">

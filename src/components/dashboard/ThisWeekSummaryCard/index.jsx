@@ -4,8 +4,7 @@
 
 import { useState, useCallback, memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Calendar, Target, ChevronRight, Check } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Calendar, Target, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useApp } from '../../../contexts/AppContext';
@@ -14,6 +13,7 @@ import Card from '../../ui/Card';
 import ProgressBar from '../../ui/ProgressBar';
 import AnimatedNumber from '../../ui/AnimatedNumber';
 import StatTile from '../../ui/StatTile';
+import SetWeeklyGoalLink from '../../shared/SetWeeklyGoalLink';
 
 // Motivational phrases (tap to change), shown once the week is going well
 const MOTIVATIONAL_PHRASES = [
@@ -122,15 +122,7 @@ const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
             <ProgressBar value={progress} color={barColor} />
           </div>
         ) : (
-          <Link
-            to="/settings#goals"
-            className="flex items-center gap-2 rounded-xl px-3 py-2.5 border border-dashed text-sm transition-colors hover:bg-gray-50 dark:hover:bg-white/5"
-            style={{ borderColor: colors.transparent30 }}
-          >
-            <Target size={16} style={{ color: colors.primary }} className="flex-shrink-0" />
-            <span className="flex-1 text-gray-700 dark:text-gray-200">{t('dashboard.thisWeek.setGoal')}</span>
-            <ChevronRight size={16} className="text-gray-400" />
-          </Link>
+          <SetWeeklyGoalLink />
         )}
       </div>
     </Card>

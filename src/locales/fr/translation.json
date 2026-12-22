@@ -846,8 +846,7 @@
       "shiftsDays_other": "{{shifts}} quarts · {{days}} jours travaillés",
       "empty": "Aucun quart enregistré cette semaine.",
       "goalReached": "Objectif de {{goal}} h atteint",
-      "goalLeft": "Encore {{left}} h pour votre objectif de {{goal}} h",
-      "setGoal": "Fixez un objectif d'heures hebdomadaire"
+      "goalLeft": "Encore {{left}} h pour votre objectif de {{goal}} h"
     },
     "liveMode": {
       "title": "Mode Live",
@@ -2016,7 +2015,8 @@
       "celebrationExceeded": "Objectif dépassé !",
       "celebrationAchieved": "Objectif hebdomadaire atteint !",
       "overGoalMessage": "{{hours}}h travaillées — {{over}}h au-dessus de votre objectif de {{goal}}h",
-      "goalCompletedMessage": "Vous avez complété {{goal}} heures cette semaine"
+      "goalCompletedMessage": "Vous avez complété {{goal}} heures cette semaine",
+      "worked": "Travaillées"
     },
     "smokoCard": {
       "title": "Paramètres de pause",
@@ -2273,6 +2273,10 @@
       "variableEarnings": "Gains variables par livraison",
       "baseRate": "Taux de base",
       "specialRates": "Taux spéciaux :"
+    },
+    "weeklyGoal": {
+      "none": "Vous n'avez pas encore d'objectif hebdomadaire",
+      "set": "Définir un objectif"
     }
   },
   "authLayout": {

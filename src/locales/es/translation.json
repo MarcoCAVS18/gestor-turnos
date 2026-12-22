@@ -846,8 +846,7 @@
       "shiftsDays_other": "{{shifts}} turnos · {{days}} días trabajados",
       "empty": "Todavía no registraste turnos esta semana.",
       "goalReached": "Meta de {{goal}} h cumplida",
-      "goalLeft": "Faltan {{left}} h para tu meta de {{goal}} h",
-      "setGoal": "Ponte una meta de horas semanal"
+      "goalLeft": "Faltan {{left}} h para tu meta de {{goal}} h"
     },
     "liveMode": {
       "title": "Modo Live",
@@ -2011,12 +2010,13 @@
       "hourGoal": "h meta",
       "milestoneOverachiever": "¡Superestrella!",
       "milestoneGoal": "¡Meta alcanzada!",
-      "milestoneAlmost": "¡Casi llegas!",
+      "milestoneAlmost": "¡Casi llegás!",
       "celebrationIncredible": "¡Trabajo increíble!",
       "celebrationExceeded": "¡Superaste tu meta!",
       "celebrationAchieved": "¡Meta semanal lograda!",
       "overGoalMessage": "{{hours}}h trabajadas — {{over}}h sobre tu meta de {{goal}}h",
-      "goalCompletedMessage": "Completaste {{goal}} horas esta semana"
+      "goalCompletedMessage": "Completaste {{goal}} horas esta semana",
+      "worked": "Trabajadas"
     },
     "smokoCard": {
       "title": "Config. de Descanso",
@@ -2273,6 +2273,10 @@
       "variableEarnings": "Ganancias variables por entrega",
       "baseRate": "Tarifa base",
       "specialRates": "Tarifas especiales:"
+    },
+    "weeklyGoal": {
+      "none": "Todavía no tenés una meta semanal",
+      "set": "Definir meta"
     }
   },
   "authLayout": {
