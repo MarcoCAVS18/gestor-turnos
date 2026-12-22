@@ -8,6 +8,7 @@ import { confirmPasswordReset } from 'firebase/auth';
 import { auth } from '../../services/firebase';
 import Button from '../../components/ui/Button';
 import AuthLayout from '../../components/layout/AuthLayout';
+import AuthField, { authInputClass } from '../../components/auth/AuthField';
 import logger from '../../utils/logger';
 
 const ResetPassword = () => {
@@ -114,15 +115,14 @@ const ResetPassword = () => {
 
       {!success && (
         <form onSubmit={handleSubmit} className="space-y-3">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.resetPassword.newPassword')}</label>
+          <AuthField id="newPassword" label={t('auth.resetPassword.newPassword')}>
             <input
+              id="newPassword"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-offset-0 transition-colors ${
-                password && !passwordStrength.isValid ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={authInputClass(Boolean(password) && !passwordStrength.isValid)}
+              autoComplete="new-password"
               placeholder={t('auth.register.passwordPlaceholder')}
               required
             />
@@ -142,24 +142,24 @@ const ResetPassword = () => {
                 </p>
               </div>
             )}
-          </div>
+          </AuthField>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.resetPassword.confirmPassword')}</label>
+          <AuthField
+            id="confirmPassword"
+            label={t('auth.resetPassword.confirmPassword')}
+            error={confirmPassword && !passwordsMatch ? t('auth.errors.passwordsMismatch') : null}
+          >
             <input
+              id="confirmPassword"
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-offset-0 transition-colors ${
-                confirmPassword && !passwordsMatch ? 'border-red-500' : 'border-gray-300'
-              }`}
+              className={authInputClass(Boolean(confirmPassword) && !passwordsMatch)}
               placeholder={t('auth.register.confirmPasswordPlaceholder')}
+              autoComplete="new-password"
               required
             />
-            {confirmPassword && !passwordsMatch && (
-              <p className="mt-1 text-xs text-red-500">{t('auth.errors.passwordsMismatch')}</p>
-            )}
-          </div>
+          </AuthField>
 
           <Button
             type="submit"

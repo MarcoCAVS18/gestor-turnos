@@ -10,6 +10,13 @@ const AuthLayout = ({ children, title, subtitle }) => {
   return (
     <div className="fixed inset-0">
       <BrandVideoBackground />
+      {/* Darker in the middle, so the moving cards never show through the
+          title, the subtitle or the legal line; the edges stay lively */}
+      <div
+        className="fixed inset-0 z-10 pointer-events-none"
+        aria-hidden="true"
+        style={{ background: 'radial-gradient(ellipse 75% 65% at 50% 50%, rgba(24,6,22,0.82) 0%, rgba(24,6,22,0.55) 55%, rgba(24,6,22,0) 100%)' }}
+      />
 
       {/* Content */}
       <div className="fixed inset-0 z-20 flex flex-col items-center justify-center p-4 md:py-10 overflow-y-auto"
@@ -39,7 +46,7 @@ const AuthLayout = ({ children, title, subtitle }) => {
 
         {/* Legal footer */}
         <div className="mt-4 flex-shrink-0 text-center">
-          <p className="text-white/60 text-xs">
+          <p className="text-white/80 text-xs">
             <Trans
               i18nKey="auth.legal"
               components={{

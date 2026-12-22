@@ -7,6 +7,7 @@ import { Helmet } from 'react-helmet-async';
 import { useAuth } from '../../contexts/AuthContext';
 import Button from '../../components/ui/Button';
 import AuthLayout from '../../components/layout/AuthLayout';
+import AuthField, { authInputClass } from '../../components/auth/AuthField';
 import logger from '../../utils/logger';
 
 const ForgotPassword = () => {
@@ -61,17 +62,18 @@ const ForgotPassword = () => {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-3">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">{t('auth.forgotPassword.email')}</label>
+        <AuthField id="email" label={t('auth.forgotPassword.email')}>
           <input
+            id="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-offset-0 transition-colors"
+            className={authInputClass()}
             placeholder={t('auth.forgotPassword.emailPlaceholder')}
+            autoComplete="email"
             required
           />
-        </div>
+        </AuthField>
 
         <div className="flex items-center gap-3">
           <Button

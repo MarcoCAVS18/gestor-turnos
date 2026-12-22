@@ -10,6 +10,7 @@ import Button from '../../components/ui/Button';
 import AuthLayout from '../../components/layout/AuthLayout';
 import GoogleAuthButton from '../../components/auth/GoogleAuthButton';
 import AuthDivider from '../../components/auth/AuthDivider';
+import AuthField, { authInputClass } from '../../components/auth/AuthField';
 import PasswordInput from '../../components/auth/PasswordInput';
 
 const Register = () => {
@@ -144,50 +145,41 @@ const Register = () => {
       <AuthDivider label={t('auth.orWithEmail')} />
 
       <form onSubmit={handleSubmit} className="space-y-3 mb-4">
-        <div>
-          <label htmlFor="displayName" className="block text-sm font-medium text-gray-700 mb-1">
-            {t('auth.register.name')}
-          </label>
+        <AuthField
+          id="displayName"
+          label={t('auth.register.name')}
+          error={!nameValid && displayName ? t('auth.register.passwordRequirements.minLength') : null}
+        >
           <input
             id="displayName"
             type="text"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
-            className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-offset-0 transition-colors ${
-              !nameValid && displayName ? 'border-red-500' : 'border-gray-300'
-            }`}
+            className={authInputClass(!nameValid && Boolean(displayName))}
             placeholder={t('auth.register.namePlaceholder')}
+            autoComplete="name"
             required
           />
-          {!nameValid && displayName && (
-            <p className="mt-1 text-xs text-red-500">{t('auth.register.passwordRequirements.minLength')}</p>
-          )}
-        </div>
+        </AuthField>
 
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-            {t('auth.register.email')}
-          </label>
+        <AuthField
+          id="email"
+          label={t('auth.register.email')}
+          error={!emailValid && email ? t('auth.errors.invalidEmail') : null}
+        >
           <input
             id="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-offset-0 transition-colors ${
-              !emailValid && email ? 'border-red-500' : 'border-gray-300'
-            }`}
+            className={authInputClass(!emailValid && Boolean(email))}
             placeholder={t('auth.register.emailPlaceholder')}
+            autoComplete="email"
             required
           />
-          {!emailValid && email && (
-            <p className="mt-1 text-xs text-red-500">{t('auth.errors.invalidEmail')}</p>
-          )}
-        </div>
+        </AuthField>
 
-        <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-            {t('auth.register.password')}
-          </label>
+        <AuthField id="password" label={t('auth.register.password')}>
           <PasswordInput
             id="password"
             value={password}
@@ -215,7 +207,7 @@ const Register = () => {
               </p>
             </div>
           )}
-        </div>
+        </AuthField>
 
         <Button
           type="submit"

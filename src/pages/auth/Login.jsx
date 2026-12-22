@@ -4,14 +4,14 @@ import { Helmet } from 'react-helmet-async';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
-import { Mail, Lock, Fingerprint } from 'lucide-react';
+import { Fingerprint } from 'lucide-react';
 import { isBiometricAvailable, getStoredBiometricUid, verifyBiometric } from '../../services/biometricService';
 import Button from '../../components/ui/Button';
-import Input from '../../components/ui/Input';
 import AuthLayout from '../../components/layout/AuthLayout';
 import GoogleAuthButton from '../../components/auth/GoogleAuthButton';
 import AuthDivider from '../../components/auth/AuthDivider';
 import PasswordInput from '../../components/auth/PasswordInput';
+import AuthField, { authInputClass } from '../../components/auth/AuthField';
 import logger from '../../utils/logger';
 
 const Login = () => {
@@ -135,23 +135,20 @@ const Login = () => {
         <AuthDivider label={t('auth.orWithEmail')} />
 
         <form onSubmit={handleLogin}>
-          <div className="mb-3">
-            <Input
+          <AuthField id="email" label={t('auth.login.email')} className="mb-3">
+            <input
+              id="email"
               type="email"
-              label={t('auth.login.email')}
-              icon={Mail}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className={authInputClass()}
               placeholder={t('auth.login.emailPlaceholder')}
+              autoComplete="email"
               required
             />
-          </div>
+          </AuthField>
 
-          <div className="mb-1.5">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-              <Lock size={16} className="inline mr-2" />
-              {t('auth.login.password')}
-            </label>
+          <AuthField id="password" label={t('auth.login.password')} className="mb-1.5">
             <PasswordInput
               id="password"
               value={password}
@@ -160,7 +157,7 @@ const Login = () => {
               autoComplete="current-password"
               required
             />
-          </div>
+          </AuthField>
 
           <div className="mb-3 text-right">
             <button
