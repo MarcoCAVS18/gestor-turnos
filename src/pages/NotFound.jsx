@@ -1,7 +1,10 @@
 // src/pages/NotFound.jsx
+// Unknown routes. Hosting serves index.html for every path (status 200), so
+// the page tells search engines not to index it instead of a real 404.
 
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Home, ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -22,7 +25,11 @@ const NotFound = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center px-4 py-8 sm:py-12">
+      <Helmet>
+        <title>{`${t('notFound.title')} | Orary`}</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -30,11 +37,11 @@ const NotFound = () => {
         className="max-w-2xl w-full text-center"
       >
         {/* SVG Illustration */}
-        <div className="mb-8 flex justify-center">
+        <div className="mb-6 sm:mb-8 flex justify-center">
           <img
             src="/assets/SVG/404.svg"
-            alt="404 Not Found"
-            className="w-full max-w-md h-auto"
+            alt=""
+            className="w-full max-w-[220px] sm:max-w-md h-auto"
           />
         </div>
 
@@ -43,7 +50,7 @@ const NotFound = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white"
+          className="text-3xl md:text-5xl font-bold mb-3 sm:mb-4 text-gray-900 dark:text-white"
         >
           {t('notFound.title')}
         </motion.h1>
@@ -53,7 +60,7 @@ const NotFound = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-lg mx-auto"
+          className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 max-w-lg mx-auto"
         >
           {t('notFound.description')}
         </motion.p>
@@ -94,7 +101,7 @@ const NotFound = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className="mt-12 text-sm text-gray-500 dark:text-gray-500"
+          className="mt-8 sm:mt-12 text-sm text-gray-500 dark:text-gray-500"
         >
           {t('notFound.support')}
         </motion.p>

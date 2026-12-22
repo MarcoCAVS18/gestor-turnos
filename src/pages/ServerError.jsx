@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Home, RefreshCw } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +24,10 @@ const ServerError = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-950 flex items-center justify-center px-4 py-12">
+      <Helmet>
+        <title>{`${t('serverError.title')} | Orary`}</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -33,7 +38,7 @@ const ServerError = () => {
         <div className="mb-8 flex justify-center">
           <img
             src="/assets/SVG/error.svg"
-            alt="Server Error"
+            alt=""
             className="w-full max-w-md h-auto"
           />
         </div>
