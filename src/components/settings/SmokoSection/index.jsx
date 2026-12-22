@@ -86,7 +86,7 @@ const SmokoSection = () => {
             </div>
           </div>
           {enabled && minutes >= 5 && minutes <= 120 && (
-            <p className="flex items-center gap-2 p-3 rounded-xl text-sm" style={{ backgroundColor: colors.transparent5, color: colors.primary }}>
+            <p className="flex items-center gap-2 p-3 rounded-xl text-sm" style={{ backgroundColor: colors.transparent5, color: colors.primaryText }}>
               <Coffee size={15} className="flex-shrink-0" />
               {t('settings.rows.smokoExample', { shift: formatMinutes(EXAMPLE_SHIFT), paid: formatMinutes(EXAMPLE_SHIFT - minutes) })}
             </p>

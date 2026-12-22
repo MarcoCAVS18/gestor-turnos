@@ -35,7 +35,7 @@ const StorySection = ({ colors }) => {
         <p>{t('about.story.p4')}</p>
         <p>
           {t('about.story.p5')}{' '}
-          <span className="font-semibold" style={{ color: colors.primary }}>
+          <span className="font-semibold" style={{ color: colors.primaryText }}>
             {t('about.story.p5highlight')}
           </span>
         </p>

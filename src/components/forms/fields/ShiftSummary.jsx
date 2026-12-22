@@ -26,7 +26,7 @@ const ShiftSummary = ({ summary }) => {
         {t(summary.exact ? 'forms.fields.worked' : 'forms.fields.paid', { time: formatMinutes(summary.paidMinutes) })}
       </span>
       {summary.earnings > 0 && (
-        <span className="text-base font-bold tabular-nums" style={{ color: colors.primary }}>
+        <span className="text-base font-bold tabular-nums" style={{ color: colors.primaryText }}>
           {summary.exact ? '' : '≈ '}{formatCurrencyExact(summary.earnings)}
         </span>
       )}

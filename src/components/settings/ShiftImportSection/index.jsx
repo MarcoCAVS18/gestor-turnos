@@ -41,7 +41,7 @@ const ShiftImportDetail = () => {
     return (
       <div className={BOX}>
         <p className="text-sm text-gray-700 dark:text-gray-300">{k('noJobs')}</p>
-        <Link to="/works?new" className="mt-2 inline-block text-sm font-semibold" style={{ color: colors.primary }}>{k('createJob')}</Link>
+        <Link to="/works?new" className="mt-2 inline-block text-sm font-semibold" style={{ color: colors.primaryText }}>{k('createJob')}</Link>
       </div>
     );
   }
@@ -85,7 +85,7 @@ const ShiftImportDetail = () => {
         <p className="text-sm text-gray-700 dark:text-gray-300 min-w-0 truncate">
           <span className="font-medium">{file.name}</span> · {k('rows', { count: file.rows.length })}
         </p>
-        <button type="button" onClick={() => input.current?.click()} className="text-sm font-semibold" style={{ color: colors.primary }}>
+        <button type="button" onClick={() => input.current?.click()} className="text-sm font-semibold" style={{ color: colors.primaryText }}>
           {k('another')}
         </button>
       </div>

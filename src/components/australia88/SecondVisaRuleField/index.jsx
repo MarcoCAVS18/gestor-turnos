@@ -41,7 +41,7 @@ const SecondVisaRuleField = ({ className = '' }) => {
   ];
 
   const guideLink = (
-    <Link to={guide} className="inline-flex items-center gap-1 font-semibold" style={{ color: colors.primary }}>
+    <Link to={guide} className="inline-flex items-center gap-1 font-semibold" style={{ color: colors.primaryText }}>
       {t('australia88.rule.readGuide')}
       <ArrowRight size={12} />
     </Link>

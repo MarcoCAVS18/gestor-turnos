@@ -39,7 +39,7 @@ const MonthNavigator = ({ monthOffset = 0, onMonthChange, year, month }) => {
         disabled={disabled}
         aria-disabled={disabled}
         className={`p-2 rounded-full transition-colors ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
-        style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+        style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
       >
         {isNext ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
       </button>

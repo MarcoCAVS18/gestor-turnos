@@ -123,7 +123,7 @@ const Australia88StatsCard = ({ className = '' }) => {
                   onClick={() => setViewYear(y)}
                   className="px-2 py-0.5 text-[10px] font-semibold transition-colors"
                   style={viewYear === y
-                    ? { backgroundColor: colors.primary, color: '#fff' }
+                    ? { backgroundColor: colors.primaryStrong, color: '#fff' }
                     : { backgroundColor: 'transparent', color: colors.textSecondary }
                   }
                 >

@@ -67,7 +67,7 @@ const NovedadesCard = ({ className }) => {
               </h3>
               <span
                 className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full"
-                style={{ backgroundColor: `${colors.primary}15`, color: colors.primary }}
+                style={{ backgroundColor: `${colors.primary}15`, color: colors.primaryText }}
               >
                 {t('dashboard.updates.badge')}
               </span>
@@ -78,7 +78,7 @@ const NovedadesCard = ({ className }) => {
                 className="mb-3 rounded-xl p-3 border"
                 style={{ borderColor: `${colors.primary}40`, backgroundColor: `${colors.primary}0D` }}
               >
-                <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: colors.primary }}>
+                <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: colors.primaryText }}>
                   <AlertCircle size={12} />
                   {t('dashboard.updates.important')} · {formatDate(pinned.date)}
                 </p>
@@ -89,7 +89,7 @@ const NovedadesCard = ({ className }) => {
                     to={blogPath(toBlogLang(lang), pinned.blogSlug)}
                     onClick={(e) => e.stopPropagation()}
                     className="mt-2 inline-flex items-center gap-1 text-xs font-semibold"
-                    style={{ color: colors.primary }}
+                    style={{ color: colors.primaryText }}
                   >
                     {t('dashboard.updates.readMore')}
                     <ArrowRight size={12} />
@@ -122,7 +122,7 @@ const NovedadesCard = ({ className }) => {
 
             <div
               className="flex items-center justify-center gap-1 mt-3 pt-3 border-t border-gray-100 dark:border-slate-700 text-xs font-medium"
-              style={{ color: colors.primary }}
+              style={{ color: colors.primaryText }}
             >
               {t('dashboard.updates.seeUpcoming')}
               <ChevronRight size={13} />
@@ -167,7 +167,7 @@ const NovedadesCard = ({ className }) => {
 
             <div
               className="flex items-center justify-center gap-1 mt-3 pt-3 border-t border-gray-100 dark:border-slate-700 text-xs font-medium"
-              style={{ color: colors.primary }}
+              style={{ color: colors.primaryText }}
             >
               <ChevronLeft size={13} />
               {t('dashboard.updates.back')}

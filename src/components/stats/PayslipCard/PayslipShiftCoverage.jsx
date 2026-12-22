@@ -65,7 +65,7 @@ const PayslipShiftCoverage = ({ coverage, onAddMissing, className = '', bare = f
           type="button"
           onClick={() => setDetailOpen(true)}
           className="mt-2 inline-flex items-center gap-1 text-xs font-medium hover:underline"
-          style={{ color: colors.primary }}
+          style={{ color: colors.primaryText }}
         >
           {t('payslip.coverage.viewDetail')}
           <ChevronRight size={13} />
@@ -90,7 +90,7 @@ const PayslipShiftCoverage = ({ coverage, onAddMissing, className = '', bare = f
               <Link
                 to="/statistics/payslips"
                 className="inline-flex items-center justify-center gap-1.5 w-full text-xs font-medium py-2 rounded-lg border transition-colors"
-                style={{ borderColor: colors.primary, color: colors.primary }}
+                style={{ borderColor: colors.primary, color: colors.primaryText }}
               >
                 {t('payslip.coverage.goToDocuments')}
               </Link>

@@ -13,9 +13,9 @@ const NavQuickActions = memo(({ openNewShiftModal, openNewWorkModal, hasWorks, c
           <button
             onClick={openNewShiftModal}
             className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium transition-all hover:shadow-lg transform hover:scale-105 btn-primary text-white"
-            style={{ backgroundColor: colors.primary }}
+            style={{ backgroundColor: colors.primaryStrong }}
             onMouseEnter={(e) => { e.target.style.backgroundColor = colors.primaryDark; }}
-            onMouseLeave={(e) => { e.target.style.backgroundColor = colors.primary; }}
+            onMouseLeave={(e) => { e.target.style.backgroundColor = colors.primaryStrong; }}
           >
             <PlusCircle size={20} />
             <span>{t('nav.newShift')}</span>
@@ -29,7 +29,7 @@ const NavQuickActions = memo(({ openNewShiftModal, openNewWorkModal, hasWorks, c
               borderWidth: '2px',
               borderStyle: 'solid',
               borderColor: colors.primary,
-              color: colors.primary
+              color: colors.primaryText
             }}
             onMouseEnter={(e) => { e.target.style.backgroundColor = colors.transparent10; }}
             onMouseLeave={(e) => { e.target.style.backgroundColor = ''; }}

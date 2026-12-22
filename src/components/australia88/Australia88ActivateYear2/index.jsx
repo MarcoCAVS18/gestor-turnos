@@ -71,7 +71,7 @@ const Australia88ActivateYear2 = ({ className = '' }) => {
         type="button"
         onClick={() => setStep('confirm')}
         className={`inline-flex items-center gap-1 text-xs font-semibold hover:underline ${className}`}
-        style={{ color: colors.primary }}
+        style={{ color: colors.primaryText }}
       >
         {t('australia88.activateYear2')}
         <ArrowUpRight size={13} />
@@ -195,7 +195,7 @@ const Australia88ActivateYear2 = ({ className = '' }) => {
                       onClick={handleConfirm}
                       disabled={step === 'saving'}
                       className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-white disabled:opacity-60"
-                      style={{ backgroundColor: colors.primary }}
+                      style={{ backgroundColor: colors.primaryStrong }}
                     >
                       {step === 'saving' ? t('common.saving') : t('common.confirm')}
                     </button>

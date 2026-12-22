@@ -125,7 +125,7 @@ const StatisticsPayslipsCalculations = () => {
             <Link
               to="/statistics/payslips"
               className="inline-flex items-center gap-1 px-1 text-sm font-medium hover:underline"
-              style={{ color: colors.primary }}
+              style={{ color: colors.primaryText }}
             >
               {t('payslipCalc.manage')}
               <ChevronRight size={15} />

@@ -106,20 +106,20 @@ const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
   }, [navigate, hasWorks]);
 
   const getActiveTextStyle = useCallback((view) => (
-    mobileView === view ? { color: colors.primary } : { color: '#6B7280' }
-  ), [mobileView, colors.primary]);
+    mobileView === view ? { color: colors.primaryText } : { color: '#6B7280' }
+  ), [mobileView, colors.primaryText]);
 
   const getActiveDesktopStyle = useCallback((view) => {
     if (view === 'shifts' && !hasWorks) {
       return { backgroundColor: 'transparent', color: '#9CA3AF', cursor: 'not-allowed', opacity: 0.5 };
     }
     return currentView === view
-      ? { backgroundColor: colors.primary, color: 'white' }
+      ? { backgroundColor: colors.primaryStrong, color: 'white' }
       : { backgroundColor: 'transparent', color: '#6B7280' };
-  }, [currentView, colors.primary, hasWorks]);
+  }, [currentView, colors.primaryStrong, hasWorks]);
 
   const calendarButtonStyle = {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryStrong,
     borderColor: currentView === 'calendar' ? colors.primaryDark : 'white'
   };
 

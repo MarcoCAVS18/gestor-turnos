@@ -29,7 +29,7 @@ const SegmentedControl = ({ options, value, onChange, ariaLabel, fit = false, si
                 ? 'bg-white dark:bg-slate-700 shadow-sm'
                 : 'text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200'
             }`}
-            style={selected ? { color: colors.primary } : undefined}
+            style={selected ? { color: colors.primaryText } : undefined}
           >
             {opt.label}
           </button>

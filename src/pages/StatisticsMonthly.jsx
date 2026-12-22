@@ -37,7 +37,7 @@ const StatCard = ({ icon: Icon, label, value, colors, delay = 0 }) => (
   >
     <div
       className="w-9 h-9 rounded-lg flex items-center justify-center mb-2"
-      style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+      style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
     >
       <Icon size={18} />
     </div>

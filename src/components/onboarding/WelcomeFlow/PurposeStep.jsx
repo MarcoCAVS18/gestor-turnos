@@ -46,7 +46,7 @@ const PurposeStep = ({ value, onChange, visaYear, onVisaYearChange }) => {
           >
             <span
               className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+              style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
             >
               <Icon size={20} />
             </span>

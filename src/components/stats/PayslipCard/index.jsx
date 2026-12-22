@@ -651,7 +651,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs font-medium hover:underline transition-colors"
-            style={{ color: colors.primary }}
+            style={{ color: colors.primaryText }}
           >
             {t(`payslip.fy.link${country}`)}
             <ExternalLink size={12} />

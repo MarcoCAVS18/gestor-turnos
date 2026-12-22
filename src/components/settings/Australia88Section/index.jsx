@@ -25,8 +25,8 @@ const Stepper = ({ value, max, onChange, label }) => {
       <button type="button" onClick={() => onChange(Math.max(0, value - 1))} disabled={value <= 0} aria-label="-1" className={`${btn} border border-gray-200 dark:border-slate-700 text-gray-500`}>
         <Minus size={15} />
       </button>
-      <span className="w-10 text-center text-lg font-bold tabular-nums" style={{ color: colors.primary }}>{value}</span>
-      <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label="+1" className={`${btn} text-white`} style={{ backgroundColor: colors.primary }}>
+      <span className="w-10 text-center text-lg font-bold tabular-nums" style={{ color: colors.primaryText }}>{value}</span>
+      <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label="+1" className={`${btn} text-white`} style={{ backgroundColor: colors.primaryStrong }}>
         <Plus size={15} />
       </button>
     </div>

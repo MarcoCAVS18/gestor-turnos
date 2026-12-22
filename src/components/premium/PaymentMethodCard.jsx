@@ -47,7 +47,7 @@ const PaymentMethodCard = ({ subscription, totalInvested, onOpenBillingPortal, p
             onClick={onOpenBillingPortal}
             disabled={portalLoading}
             className="flex items-center justify-center gap-2 p-2.5 rounded-xl transition-colors text-sm font-medium disabled:opacity-50"
-            style={{ backgroundColor: portalLoading ? colors.transparent5 : colors.transparent10, color: colors.primary }}
+            style={{ backgroundColor: portalLoading ? colors.transparent5 : colors.transparent10, color: colors.primaryText }}
             onMouseEnter={(e) => !portalLoading && (e.currentTarget.style.backgroundColor = colors.transparent20)}
             onMouseLeave={(e) => e.currentTarget.style.backgroundColor = portalLoading ? colors.transparent5 : colors.transparent10}
           >
@@ -65,7 +65,7 @@ const PaymentMethodCard = ({ subscription, totalInvested, onOpenBillingPortal, p
             onClick={onOpenBillingPortal}
             disabled={portalLoading}
             className="flex items-center justify-center gap-2 p-2.5 rounded-xl transition-colors text-sm font-medium disabled:opacity-50"
-            style={{ backgroundColor: portalLoading ? colors.transparent5 : colors.transparent10, color: colors.primary }}
+            style={{ backgroundColor: portalLoading ? colors.transparent5 : colors.transparent10, color: colors.primaryText }}
             onMouseEnter={(e) => !portalLoading && (e.currentTarget.style.backgroundColor = colors.transparent20)}
             onMouseLeave={(e) => e.currentTarget.style.backgroundColor = portalLoading ? colors.transparent5 : colors.transparent10}
           >

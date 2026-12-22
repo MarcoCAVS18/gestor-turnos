@@ -68,7 +68,7 @@ const PayslipSummaryCard = ({ payslip, formatMoney, coverage, className = '' }) 
       <div className="grid grid-cols-2 gap-2.5 mt-auto">
         <Metric label={t('payslip.gross')} value={formatMoney(gross)} />
         <Metric label={t('payslip.tax')} value={formatMoney(tax)} />
-        <Metric label={t('payslip.net')} value={formatMoney(net)} accentColor={colors.primary} />
+        <Metric label={t('payslip.net')} value={formatMoney(net)} accentColor={colors.primaryText} />
         <Metric label={t('payslip.hours')} value={hours > 0 ? hours : '—'} />
       </div>
 

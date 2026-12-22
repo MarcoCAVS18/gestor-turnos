@@ -35,7 +35,7 @@ const ChipGroup = ({ options, value, onChange, ariaLabel, className = '', wrap =
             className={`inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-full border text-sm font-medium whitespace-nowrap transition-all active:scale-95 ${
               selected ? 'shadow-sm' : 'bg-white dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 hover:border-gray-300'
             }`}
-            style={selected ? { borderColor: colors.primary, backgroundColor: `${colors.primary}14`, color: colors.primary } : undefined}
+            style={selected ? { borderColor: colors.primary, backgroundColor: `${colors.primary}14`, color: colors.primaryText } : undefined}
           >
             {opt.color && <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: opt.color }} />}
             {Icon && <Icon size={15} className="flex-shrink-0" />}

@@ -33,7 +33,7 @@ const CalendarFeedCard = ({ feed, onSubscribe, onCopy }) => {
         <ol className="px-4 pt-2 space-y-2.5">
           {steps.map((s, i) => (
             <li key={s} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
-              <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: colors.primary }}>{i + 1}</span>
+              <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold text-white" style={{ backgroundColor: colors.primaryStrong }}>{i + 1}</span>
               <span className="pt-0.5">{t(`integrations.howItWorks.${s}`)}</span>
             </li>
           ))}

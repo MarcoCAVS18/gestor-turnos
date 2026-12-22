@@ -115,7 +115,7 @@ const ShiftFilters = ({ onFiltersChange, activeFilters = {} }) => {
                   : 'text-gray-400 dark:text-gray-500 border-gray-200 dark:border-slate-600'
               }`}
               style={isActive ? {
-                backgroundColor: colors.primary,
+                backgroundColor: colors.primaryStrong,
                 borderColor: colors.primary,
               } : undefined}
             >

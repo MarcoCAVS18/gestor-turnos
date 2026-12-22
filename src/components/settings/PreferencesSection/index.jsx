@@ -92,7 +92,7 @@ const PreferencesSection = () => {
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Popover content={popoverContent} title={t('settings.preferences.taxHelp')} position="top" trigger="click">
-          <button type="button" className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: colors.primary }}>
+          <button type="button" className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: colors.primaryText }}>
             <Info size={13} />
             {t('settings.preferences.taxHelp')}
           </button>
@@ -103,7 +103,7 @@ const PreferencesSection = () => {
             onClick={() => setShowPerJob((v) => !v)}
             aria-expanded={showPerJob}
             className="text-xs font-medium"
-            style={{ color: colors.primary }}
+            style={{ color: colors.primaryText }}
           >
             {showPerJob ? t('settings.preferences.hideRates') : t('settings.preferences.configureRates')}
           </button>

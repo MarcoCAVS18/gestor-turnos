@@ -91,7 +91,7 @@ const WeekBooster = ({ week, colors, t }) => {
     <div className="flex items-start gap-3 rounded-xl p-3" style={{ backgroundColor: colors.transparent10 }}>
       <Zap size={18} className="shrink-0 mt-0.5" style={{ color: colors.primary }} />
       <div className="min-w-0">
-        <p className="text-sm font-semibold" style={{ color: colors.primary }}>
+        <p className="text-sm font-semibold" style={{ color: colors.primaryText }}>
           {t('australia88.finishLine.week.title')}
         </p>
         <p className="text-xs text-gray-600 dark:text-slate-300 mt-0.5">{message}</p>

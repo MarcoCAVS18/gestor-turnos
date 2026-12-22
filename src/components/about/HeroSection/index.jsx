@@ -69,7 +69,7 @@ const HeroSection = ({ colors }) => {
         transition={{ delay: 0.3 }}
       >
         Or
-        <span style={{ color: colors.primary }}>ary</span>
+        <span style={{ color: colors.primaryText }}>ary</span>
       </motion.h1>
 
       <div className="h-8 flex items-center justify-center">

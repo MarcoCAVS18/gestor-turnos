@@ -174,14 +174,14 @@ const DeliveryHourlyAnalysis = ({ shifts = [], className = "" }) => {
         {/* Best slot, only from slots with enough hours behind them */}
         {best ? (
           <div className="flex items-center gap-3 rounded-xl border border-gray-100 dark:border-slate-600 bg-gray-50 dark:bg-slate-700/40 p-4">
-            <div className="p-2 rounded-full flex-shrink-0" style={{ backgroundColor: `rgba(${primaryRgb}, 0.12)`, color: colors.primary }}>
+            <div className="p-2 rounded-full flex-shrink-0" style={{ backgroundColor: `rgba(${primaryRgb}, 0.12)`, color: colors.primaryText }}>
               <BestIcon size={22} />
             </div>
             <div className="min-w-0">
               <p className="text-xs text-gray-500 dark:text-gray-400 uppercase font-semibold tracking-wider">{k('bestSlot')}</p>
               <p className="font-bold text-gray-800 dark:text-gray-100 text-lg">{slotName(best.day, best.hour)}</p>
               <p className="text-sm text-gray-600 dark:text-gray-300">
-                <span className="font-semibold" style={{ color: colors.primary }}>{k('rate', { amount: money(best.rate) })}</span>
+                <span className="font-semibold" style={{ color: colors.primaryText }}>{k('rate', { amount: money(best.rate) })}</span>
                 {' · '}{k('hoursWorked', { hours: best.hours.toFixed(1) })}
               </p>
             </div>
@@ -222,7 +222,7 @@ const DeliveryHourlyAnalysis = ({ shifts = [], className = "" }) => {
                             <p className="font-bold text-sm mb-1">{slotName(dayStat.day, hourStat.hour)}</p>
                             {hourStat.totalHours > 0 ? (
                               <>
-                                <p className="font-semibold" style={{ color: colors.primary }}>{k('rate', { amount: money(hourStat.averageProfitPerHour) })}</p>
+                                <p className="font-semibold" style={{ color: colors.primaryText }}>{k('rate', { amount: money(hourStat.averageProfitPerHour) })}</p>
                                 <p className="text-gray-500">{k('tooltipDetail', { hours: hourStat.totalHours.toFixed(1), amount: money(hourStat.totalProfit) })}</p>
                                 {level === 'few' && <p className="text-gray-400 italic mt-1">{k('fewDataSlot')}</p>}
                               </>

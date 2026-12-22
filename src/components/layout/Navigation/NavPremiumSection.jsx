@@ -31,7 +31,7 @@ const NavPremiumSection = memo(({
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all"
             style={{
               backgroundColor: colors.transparent10,
-              color: colors.primary,
+              color: colors.primaryText,
             }}
             whileHover={{ scale: 1.02, backgroundColor: colors.transparent20 }}
             whileTap={{ scale: 0.98 }}

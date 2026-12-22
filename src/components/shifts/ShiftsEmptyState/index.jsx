@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Calendar, Briefcase, ArrowRight, Clock, Zap } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Card from '../../ui/Card';
+import { ensureContrast } from '../../../utils/colorUtils';
 
 function ShiftsEmptyState({ allJobs, onNewShift, onLiveMode, thematicColors }) {
   const { t } = useTranslation();
@@ -38,7 +39,7 @@ function ShiftsEmptyState({ allJobs, onNewShift, onLiveMode, thematicColors }) {
           <button
             onClick={() => navigate('/works')}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-medium transition-all hover:shadow-lg hover:scale-105"
-            style={{ backgroundColor: thematicColors?.base }}
+            style={{ backgroundColor: ensureContrast(thematicColors?.base || '#EC4899') }}
           >
             <Briefcase size={18} />
             <span>{t('shifts.goToWorks')}</span>

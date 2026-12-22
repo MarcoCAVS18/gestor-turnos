@@ -149,7 +149,7 @@ const StatisticsHours = () => {
                 style={
                   goalMet
                     ? { backgroundColor: `${GREEN}1A`, color: GREEN }
-                    : { backgroundColor: colors.transparent10, color: colors.primary }
+                    : { backgroundColor: colors.transparent10, color: colors.primaryText }
                 }
               >
                 {goalMet ? <Check size={15} /> : <X size={15} />}
@@ -159,7 +159,7 @@ const StatisticsHours = () => {
           ) : (
             <p className="text-sm text-gray-500 dark:text-slate-400">
               {t('yourHours.noGoal')}{' '}
-              <Link to="/settings" className="font-medium underline" style={{ color: colors.primary }}>
+              <Link to="/settings" className="font-medium underline" style={{ color: colors.primaryText }}>
                 {t('nav.settings')}
               </Link>
             </p>

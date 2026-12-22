@@ -7,6 +7,7 @@ import MotorbikeIcon from '../../../icons/MotorbikeIcon';
 import BaseWorkCard from '../../base/BaseWorkCard';
 import { useApp } from '../../../../contexts/AppContext';
 import Flex from '../../../ui/Flex';
+import { readableTextVars } from '../../../../utils/colorUtils';
 
 const DeliveryWorkCard = (props) => {
   const { work } = props;
@@ -54,7 +55,7 @@ const DeliveryWorkCard = (props) => {
           <Calendar size={14} style={{ color: workColor }} className="mr-2" />
           <span className="text-gray-600 dark:text-gray-400">{t('cards.deliveryWork.shifts')}</span>
         </Flex>
-        <span className="font-bold text-base" style={{ color: workColor }}>{shiftsCount}</span>
+        <span className="font-bold text-base text-readable" style={readableTextVars(workColor)}>{shiftsCount}</span>
       </Flex>
       {work?.vehicle && (
         <Flex variant="between" className="text-xs">

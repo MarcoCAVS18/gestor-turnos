@@ -4,6 +4,7 @@
 
 import { ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { ACCENT_TEXT } from '../../../utils/colorUtils';
 
 /**
  * Métrica compacta para el hero (label arriba + valor abajo, sin border).
@@ -67,7 +68,7 @@ export const DonutChart = ({ netPct, primaryColor }) => {
       >
         <span
           className="text-base sm:text-lg font-bold leading-none"
-          style={{ color: primaryColor }}
+          style={{ color: ACCENT_TEXT }}
         >
           {safePct.toFixed(0)}%
         </span>

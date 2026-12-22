@@ -57,7 +57,7 @@ const DeliveryPlatformsSection = () => {
             <span
               key={platform.id}
               className={`${chipBase} pl-3 ${platform.id === 'other' ? 'pr-3.5' : 'pr-1'} ${isDefault ? 'shadow-sm' : 'bg-white dark:bg-slate-700 border-gray-200 dark:border-slate-600 text-gray-700 dark:text-gray-200'}`}
-              style={isDefault ? { borderColor: colors.primary, backgroundColor: `${colors.primary}14`, color: colors.primary } : undefined}
+              style={isDefault ? { borderColor: colors.primary, backgroundColor: `${colors.primary}14`, color: colors.primaryText } : undefined}
             >
               <button type="button" onClick={() => toggleDefault(platform.id)} aria-pressed={isDefault} className="inline-flex items-center gap-2">
                 {isDefault
@@ -109,7 +109,7 @@ const DeliveryPlatformsSection = () => {
               disabled={!name.trim()}
               aria-label={t('common.add')}
               className="w-7 h-7 rounded-full flex items-center justify-center text-white disabled:opacity-40"
-              style={{ backgroundColor: colors.primary }}
+              style={{ backgroundColor: colors.primaryStrong }}
             >
               <Check size={14} />
             </button>

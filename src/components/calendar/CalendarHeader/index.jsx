@@ -43,7 +43,7 @@ const CalendarHeader = ({
   return (
     <div
       className="p-4 text-white flex justify-between items-center"
-      style={{ backgroundColor: colors.primary }}
+      style={{ backgroundColor: colors.primaryStrong }}
     >
       <button
         onClick={() => onChangeMonth(-1)}

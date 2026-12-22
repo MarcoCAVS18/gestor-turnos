@@ -41,7 +41,7 @@ const Australia88WeeklyChart = () => {
     return (
       <div className="p-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 text-xs">
         <p className="font-bold text-gray-800 dark:text-gray-100">{label}</p>
-        <p style={{ color: colors.primary }}>{payload[0].value} {t('australia88.daysUnit')}</p>
+        <p style={{ color: colors.primaryText }}>{payload[0].value} {t('australia88.daysUnit')}</p>
       </div>
     );
   };
@@ -68,7 +68,7 @@ const Australia88WeeklyChart = () => {
                 className="px-2 py-0.5 text-[10px] font-semibold transition-colors"
                 style={
                   viewYear === y
-                    ? { backgroundColor: colors.primary, color: '#fff' }
+                    ? { backgroundColor: colors.primaryStrong, color: '#fff' }
                     : { backgroundColor: 'transparent', color: colors.textSecondary }
                 }
               >

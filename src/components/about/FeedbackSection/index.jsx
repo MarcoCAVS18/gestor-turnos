@@ -291,7 +291,7 @@ const FeedbackSection = ({ colors }) => {
                           ? 'text-white'
                           : 'text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-700'
                       }`}
-                      style={{ touchAction: 'manipulation', ...(!isAnonymous ? { backgroundColor: colors.primary } : {}) }}
+                      style={{ touchAction: 'manipulation', ...(!isAnonymous ? { backgroundColor: colors.primaryStrong } : {}) }}
                     >
                       <User size={13} />
                       {t('about.feedback.publishAs')} {firstName}
@@ -304,7 +304,7 @@ const FeedbackSection = ({ colors }) => {
                           ? 'text-white'
                           : 'text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-700'
                       }`}
-                      style={{ touchAction: 'manipulation', ...(isAnonymous ? { backgroundColor: colors.primary } : {}) }}
+                      style={{ touchAction: 'manipulation', ...(isAnonymous ? { backgroundColor: colors.primaryStrong } : {}) }}
                     >
                       <EyeOff size={13} />
                       {t('about.feedback.anonymous')}
@@ -410,7 +410,7 @@ const FeedbackSection = ({ colors }) => {
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="flex items-center gap-2 px-3 py-2 rounded-lg mb-3 text-xs"
-                    style={{ backgroundColor: `${colors.primary}12`, color: colors.primary }}
+                    style={{ backgroundColor: `${colors.primary}12`, color: colors.primaryText }}
                   >
                     <Clock3 size={12} />
                     <span>{t('about.feedback.yourReviewPending')}</span>
@@ -455,7 +455,7 @@ const FeedbackSection = ({ colors }) => {
                               ) : (
                                 <div
                                   className="w-14 h-14 rounded-full flex items-center justify-center shrink-0 text-lg font-bold text-white"
-                                  style={{ backgroundColor: colors.primary }}
+                                  style={{ backgroundColor: colors.primaryStrong }}
                                 >
                                   {getInitial(review.displayName)}
                                 </div>
@@ -487,7 +487,7 @@ const FeedbackSection = ({ colors }) => {
                       <button
                         onClick={goToForm}
                         className="flex items-center gap-1.5 text-xs font-medium transition-opacity hover:opacity-80 cursor-pointer"
-                        style={{ color: colors.primary, touchAction: 'manipulation' }}
+                        style={{ color: colors.primaryText, touchAction: 'manipulation' }}
                       >
                         <PenLine size={12} />
                         {hasSubmitted ? t('about.feedback.changeReview') : t('about.feedback.leaveReview')}

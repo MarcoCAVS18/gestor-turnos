@@ -1,7 +1,7 @@
 // src/hooks/useThemeColors.js
 
 import { useApp } from '../contexts/AppContext';
-import { ensureContrast } from '../utils/colorUtils';
+import { ensureContrast, ACCENT_TEXT } from '../utils/colorUtils';
 
 /**
  * Hook that provides the application's theme colors
@@ -23,6 +23,9 @@ export const useThemeColors = () => {
     primaryDark,
     // The accent darkened just enough for white text on it (4.5:1)
     primaryStrong: thematicColors?.strong || ensureContrast(primary),
+    // The accent as text: darker in light mode, as is in dark mode. A CSS
+    // var(), so don't append alpha to it (use primary for tints).
+    primaryText: ACCENT_TEXT,
 
     // Transparencies
     transparent5: thematicColors?.transparent5 || `${primary}0D`, // 5% opacity

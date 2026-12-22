@@ -184,6 +184,15 @@ export const ConfigProvider = ({ children }) => {
     return generateColorVariations(primaryColor);
   }, [primaryColor]);
 
+  // Accent text colours for index.css: the darker one in light mode, the
+  // accent itself in dark mode (see ACCENT_TEXT in utils/colorUtils)
+  useEffect(() => {
+    if (!thematicColors) return;
+    const root = document.documentElement.style;
+    root.setProperty('--orary-accent', thematicColors.base);
+    root.setProperty('--orary-accent-text-light', thematicColors.text);
+  }, [thematicColors]);
+
   // Save user preferences
   const savePreferences = useCallback(async (preferences) => {
     if (!currentUser) throw new Error("Unauthenticated user");

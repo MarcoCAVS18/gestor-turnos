@@ -27,7 +27,7 @@ const ProjectionCard = memo(({ monthlyProjection, projectedHours, className = ''
           <Link
             to="/shifts"
             className="inline-flex items-center gap-1 text-xs font-medium mt-2 hover:underline"
-            style={{ color: colors.primary }}
+            style={{ color: colors.primaryText }}
           >
             {t('dashboard.projection.quietMonthLink')}
             <ArrowRight size={12} />

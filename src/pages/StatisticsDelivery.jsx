@@ -46,7 +46,7 @@ const EmptyState = ({ icon: Icon, title, text }) => {
   const { t } = useTranslation();
   return (
     <Card className="py-10 px-6 text-center flex flex-col items-center gap-3">
-      <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${colors.primary}14`, color: colors.primary }}>
+      <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${colors.primary}14`, color: colors.primaryText }}>
         <Icon size={26} />
       </div>
       {title && <p className="font-semibold text-gray-800 dark:text-gray-100">{title}</p>}
@@ -54,7 +54,7 @@ const EmptyState = ({ icon: Icon, title, text }) => {
       <Link
         to="/shifts"
         className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold"
-        style={{ color: colors.primary }}
+        style={{ color: colors.primaryText }}
       >
         {t('statistics.delivery.goToShifts')}
         <ArrowRight size={16} />

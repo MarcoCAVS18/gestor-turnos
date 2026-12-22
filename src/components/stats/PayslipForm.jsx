@@ -81,7 +81,7 @@ const PayslipForm = ({
             </p>
           </div>
           {countryLabel && (
-            <Badge variant="theme" size="sm" className="flex-shrink-0" style={{ backgroundColor: colors.transparent10, color: colors.primary }}>
+            <Badge variant="theme" size="sm" className="flex-shrink-0" style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}>
               {countryLabel}
             </Badge>
           )}

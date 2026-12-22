@@ -50,7 +50,7 @@ const Australia88LearnMore = () => {
               </p>
               <span
                 className="inline-flex items-center gap-0.5 text-xs font-medium mt-2"
-                style={{ color: colors.primary }}
+                style={{ color: colors.primaryText }}
               >
                 {t('australia88.stats.readArticle')}
                 <ChevronRight size={13} />

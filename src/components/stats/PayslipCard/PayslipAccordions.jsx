@@ -126,7 +126,7 @@ const PayslipAccordions = ({
                   {t('payslip.fy.informalDiff')}
                 </p>
                 {fiscalSummary.summary.informalRefund > 0 && (
-                  <p className="font-semibold" style={{ color: colors.primary }}>
+                  <p className="font-semibold" style={{ color: colors.primaryText }}>
                     {t('payslip.fy.informalRefund')}: {formatMoney(fiscalSummary.summary.informalRefund)}
                   </p>
                 )}

@@ -113,7 +113,7 @@ const Australia88DashboardCard = () => {
                   onClick={() => setViewYear(y)}
                   className="px-2 py-0.5 text-[10px] font-semibold transition-colors"
                   style={viewYear === y
-                    ? { backgroundColor: colors.primary, color: '#fff' }
+                    ? { backgroundColor: colors.primaryStrong, color: '#fff' }
                     : { backgroundColor: 'transparent', color: colors.textSecondary }
                   }
                 >
@@ -176,12 +176,12 @@ const Australia88DashboardCard = () => {
               <CalendarDays size={10} style={{ color: colors.primary }} />
               <p
                 className="text-[10px] uppercase tracking-wide font-medium"
-                style={{ color: colors.primary }}
+                style={{ color: colors.primaryText }}
               >
                 {t('australia88.thisWeek')}
               </p>
             </div>
-            <p className="text-base font-bold" style={{ color: colors.primary }}>
+            <p className="text-base font-bold" style={{ color: colors.primaryText }}>
               <AnimatedNumber value={currentWeekVisaDays} format="days" prefix="+" />
               <span className="text-xs font-normal ml-0.5">{t('australia88.daysUnit')}</span>
             </p>
@@ -200,7 +200,7 @@ const Australia88DashboardCard = () => {
                   <CheckCircle2 size={10} style={{ color: colors.primary }} />
                   <p
                     className="text-[10px] uppercase tracking-wide font-medium"
-                    style={{ color: colors.primary }}
+                    style={{ color: colors.primaryText }}
                   >
                     {t('australia88.complete')}
                   </p>
@@ -211,7 +211,7 @@ const Australia88DashboardCard = () => {
                   <CheckCircle2
                     size={18}
                     className="mx-auto mt-0.5"
-                    style={{ color: colors.primary }}
+                    style={{ color: colors.primaryText }}
                   />
                 )}
               </>

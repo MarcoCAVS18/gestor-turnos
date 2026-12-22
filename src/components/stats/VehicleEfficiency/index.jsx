@@ -56,7 +56,7 @@ const VehicleEfficiency = ({ vehicleStats }) => {
             >
               <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: `${colors.primary}14`, color: colors.primary }}
+                style={{ backgroundColor: `${colors.primary}14`, color: colors.primaryText }}
               >
                 <Icon size={20} />
               </div>
@@ -64,7 +64,7 @@ const VehicleEfficiency = ({ vehicleStats }) => {
                 <p className="font-semibold text-gray-800 dark:text-gray-100 truncate flex items-center gap-2">
                   {id ? t(`stats.vehicleEfficiency.vehicles.${id}`) : v.name}
                   {isBest && (
-                    <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: colors.primary }}>
+                    <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: colors.primaryStrong }}>
                       {t('stats.vehicleEfficiency.best')}
                     </span>
                   )}

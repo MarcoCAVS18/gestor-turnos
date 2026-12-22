@@ -21,6 +21,7 @@ import { generateShiftDetails } from '../utils/shiftDetailsUtils';
 import Flex from '../components/ui/Flex';
 import logger from '../utils/logger';
 import { getLocaleFromI18n } from '../utils/locale';
+import { ACCENT_TEXT } from '../utils/colorUtils';
 
 const Shifts = () => {
   const { t, i18n } = useTranslation();
@@ -230,7 +231,7 @@ const Shifts = () => {
               <button
                 onClick={() => updateFilters({ work: 'all', weekDays: [], shiftType: 'all' })}
                 className="mt-4 text-sm font-medium hover:underline"
-                style={{ color: thematicColors?.base }}
+                style={{ color: ACCENT_TEXT }}
               >
                 {t('shifts.clearFilters')}
               </button>

@@ -42,7 +42,7 @@ const VisaSubclassField = ({ className = '' }) => {
               }`}
               style={selected ? { borderColor: colors.primary, backgroundColor: `${colors.primary}0D` } : undefined}
             >
-              <span className="block text-sm font-bold" style={selected ? { color: colors.primary } : undefined}>
+              <span className="block text-sm font-bold" style={selected ? { color: colors.primaryText } : undefined}>
                 {code}
               </span>
               <span className="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">

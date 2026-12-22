@@ -257,7 +257,7 @@ const PayslipShiftGenerator = ({
       {onlyDatesSet && (
         <div
           className="flex items-start gap-2 p-3 rounded-lg text-xs"
-          style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+          style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
         >
           <Sparkles size={14} className="flex-shrink-0 mt-0.5" />
           <span>{t('payslip.fillGapsHint', { count: onlyDatesSet.size })}</span>
@@ -327,7 +327,7 @@ const PayslipShiftGenerator = ({
       {/* Preview */}
       <div
         className="p-3 rounded-lg text-sm"
-        style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+        style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
       >
         {preview.totalShifts === 0 ? (
           <span>{t('payslip.shiftsPreviewEmpty')}</span>

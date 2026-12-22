@@ -250,7 +250,7 @@ const WorkForm = ({
             <Receipt size={13} className="flex-shrink-0 mt-0.5" style={{ color: colors.primary }} />
             <span>
               {t('forms.work.differentTaxHint')}{' '}
-              <Link to="/settings" className="font-medium hover:underline" style={{ color: colors.primary }}>
+              <Link to="/settings" className="font-medium hover:underline" style={{ color: colors.primaryText }}>
                 {t('forms.work.differentTaxHintLink')}
               </Link>
             </span>
@@ -296,7 +296,7 @@ const WorkForm = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-0.5 font-medium hover:underline"
-                  style={{ color: colors.primary }}
+                  style={{ color: colors.primaryText }}
                 >
                   {t('australia88.checkHomeAffairs')}
                   <ExternalLink size={10} />

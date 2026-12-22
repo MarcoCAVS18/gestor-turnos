@@ -66,7 +66,7 @@ const InstallGuide = () => {
         <ol className="p-4 space-y-4">
           {steps.map((s, i) => (
             <li key={s.text} className="flex gap-3">
-              <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: colors.primary }}>{i + 1}</span>
+              <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: colors.primaryStrong }}>{i + 1}</span>
               <div className="min-w-0 pt-0.5">
                 <Html html={t(s.text)} className="block text-sm font-medium text-gray-800 dark:text-gray-100" />
                 {s.note && <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{t(s.note)}</p>}

@@ -272,7 +272,7 @@ const Support = () => {
                   <button
                     onClick={handleReset}
                     className="text-xs font-medium transition-opacity hover:opacity-70 mt-2"
-                    style={{ color: colors.primary }}
+                    style={{ color: colors.primaryText }}
                   >
                     {t('support.sendAnother')}
                   </button>

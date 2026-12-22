@@ -32,7 +32,7 @@ const Step = ({ number, icon: Icon, title, desc, done, disabled, onClick, colors
     >
       <span
         className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 text-white ${done ? 'bg-green-500' : ''} ${disabled ? 'bg-gray-300 dark:bg-slate-600' : ''}`}
-        style={!done && !disabled ? { backgroundColor: colors.primary } : undefined}
+        style={!done && !disabled ? { backgroundColor: colors.primaryStrong } : undefined}
       >
         {done ? <Check size={14} /> : number}
       </span>
@@ -119,7 +119,7 @@ const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, c
 
       <p className="text-xs text-gray-500 dark:text-gray-400 mt-4 text-center">
         {t('dashboard.projection.lostHelp')}{' '}
-        <Link to={blogLink()} className="font-medium hover:underline" style={{ color: colors.primary }}>
+        <Link to={blogLink()} className="font-medium hover:underline" style={{ color: colors.primaryText }}>
           {t('dashboard.projection.lostHelpLink')}
         </Link>
       </p>

@@ -30,7 +30,7 @@ const WeeklyPattern = ({ selectedDays, weeks, onSelectedDaysChange, onWeeksChang
   const getDayButtonStyle = (isSelected) => {
     if (isSelected) {
       return {
-        backgroundColor: colors.primary,
+        backgroundColor: colors.primaryStrong,
         color: '#FFFFFF',
         borderColor: colors.primary
       };

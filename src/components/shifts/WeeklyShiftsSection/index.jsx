@@ -11,6 +11,8 @@ import ShiftCard from '../../cards/shift/ShiftCard';
 import DeliveryShiftCard from '../../cards/shift/DeliveryShiftCard';
 import { createSafeDate } from '../../../utils/time';
 import { getLocaleFromI18n } from '../../../utils/locale';
+import { ensureContrast } from '../../../utils/colorUtils';
+import { ACCENT_TEXT } from '../../../utils/colorUtils';
 
 const WeeklyShiftsSection = ({
   weekRange,
@@ -71,7 +73,7 @@ const WeeklyShiftsSection = ({
             className={`font-medium text-sm block leading-snug ${
               isCurrentWeek ? '' : 'text-gray-700 dark:text-gray-300'
             }`}
-            style={isCurrentWeek ? { color: accent } : undefined}
+            style={isCurrentWeek ? { color: ACCENT_TEXT } : undefined}
           >
             {weekRange}
           </span>
@@ -81,7 +83,7 @@ const WeeklyShiftsSection = ({
             {isCurrentWeek && (
               <span
                 className="text-[10px] font-bold px-2 py-0.5 rounded-full text-white"
-                style={{ backgroundColor: accent }}
+                style={{ backgroundColor: ensureContrast(accent) }}
               >
                 {t('calendar.now')}
               </span>

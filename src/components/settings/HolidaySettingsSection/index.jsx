@@ -94,7 +94,7 @@ const HolidaySettingsSection = () => {
           onClick={useLocation}
           disabled={detecting}
           className="inline-flex items-center gap-1.5 text-xs font-medium disabled:opacity-60"
-          style={{ color: colors.primary }}
+          style={{ color: colors.primaryText }}
         >
           {detecting ? <Loader size={13} className="animate-spin" /> : <LocateFixed size={13} />}
           {detecting ? t('settings.holidays.detectingLocation') : t('settings.holidays.useLocation')}

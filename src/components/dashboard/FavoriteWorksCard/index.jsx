@@ -140,7 +140,7 @@ const FavoriteWorksCard = memo(({ favoriteWorks }) => {
                 </Flex>
                 <p
                   className="text-sm font-semibold whitespace-nowrap ml-2"
-                  style={{ color: colors.primary }}
+                  style={{ color: colors.primaryText }}
                 >
                   {formatCurrency(workInfo.earnings)}
                 </p>
@@ -165,7 +165,7 @@ const FavoriteWorksCard = memo(({ favoriteWorks }) => {
           <span className="text-sm text-gray-600 dark:text-gray-400">
             {t('dashboard.favoriteWorks.totalLabel', { count: favoriteWorks.length })}
           </span>
-          <span className="text-base font-bold" style={{ color: colors.primary }}>
+          <span className="text-base font-bold" style={{ color: colors.primaryText }}>
             {formatCurrency(favoriteWorks.reduce((sum, w) => sum + w.earnings, 0))}
           </span>
         </Flex>

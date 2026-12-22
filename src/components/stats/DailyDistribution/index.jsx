@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { formatCurrency } from '../../../utils/currency';
 import { formatHoursDecimal } from '../../../utils/time';
 import BaseStatsCard from '../../cards/base/BaseStatsCard';
+import { ACCENT_TEXT } from '../../../utils/colorUtils';
 
 const DailyDistribution = ({ currentData, loading, thematicColors }) => {
   const { t } = useTranslation();
@@ -66,7 +67,7 @@ const DailyDistribution = ({ currentData, loading, thematicColors }) => {
                       <span className={`text-sm font-semibold ${
                         isBusiest ? '' : 'text-gray-700 dark:text-gray-200'
                       }`}
-                        style={isBusiest ? { color: primaryColor } : undefined}
+                        style={isBusiest ? { color: ACCENT_TEXT } : undefined}
                       >
                         {t(`stats.days.${day}`) || day.substring(0, 3)}
                       </span>
@@ -92,7 +93,7 @@ const DailyDistribution = ({ currentData, loading, thematicColors }) => {
                       <span className={`text-sm font-bold ${
                         data.earnings > 0 ? '' : 'text-gray-300 dark:text-gray-600'
                       }`}
-                        style={data.earnings > 0 ? { color: primaryColor } : undefined}
+                        style={data.earnings > 0 ? { color: ACCENT_TEXT } : undefined}
                       >
                         {formatCurrency(data.earnings)}
                       </span>
@@ -150,7 +151,7 @@ const DailyDistribution = ({ currentData, loading, thematicColors }) => {
         <div className="mt-3 pt-3 border-t border-gray-100 dark:border-slate-700">
           <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
             <span>{days.filter(([, d]) => d.shifts > 0).length} {t('stats.dailyDistribution.activeDays')}</span>
-            <span>{t('stats.dailyDistribution.total')} <strong className="dark:text-white" style={{ color: primaryColor }}>{formatCurrency(totalEarned)}</strong></span>
+            <span>{t('stats.dailyDistribution.total')} <strong className="dark:text-white" style={{ color: ACCENT_TEXT }}>{formatCurrency(totalEarned)}</strong></span>
           </div>
         </div>
       )}

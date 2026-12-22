@@ -49,7 +49,7 @@ const Australia88VisaRecord = () => {
           ))}
           {dossier.warnings.some((w) => ['notCounting', 'missingLocation', 'missingAbn'].includes(w.code)) && (
             <li>
-              <Link to="/works" className="font-semibold" style={{ color: colors.primary }}>{k('editJobs')}</Link>
+              <Link to="/works" className="font-semibold" style={{ color: colors.primaryText }}>{k('editJobs')}</Link>
             </li>
           )}
         </ul>

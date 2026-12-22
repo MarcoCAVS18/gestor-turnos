@@ -272,6 +272,23 @@ input[type="month"]:focus {
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  /* Accent as text: darker in light mode so it reads at 4.5:1 (ConfigContext
+     sets both values from the user's accent) */
+  --orary-accent-text: var(--orary-accent-text-light, #BA3979);
+}
+
+/* Text in a job's own colour (readableTextVars in utils/colorUtils) */
+.text-readable {
+  color: var(--orary-readable-light);
+}
+
+html.dark .text-readable {
+  color: var(--orary-readable-dark);
+}
+
+html.dark {
+  --orary-accent-text: var(--orary-accent, #EC4899);
 }
 
 .dark {

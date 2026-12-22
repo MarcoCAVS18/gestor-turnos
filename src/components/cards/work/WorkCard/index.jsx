@@ -6,6 +6,7 @@ import BaseWorkCard from '../../base/BaseWorkCard';
 import { formatCurrencyExact } from '../../../../utils/currency';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import Flex from '../../../ui/Flex';
+import { readableTextVars } from '../../../../utils/colorUtils';
 
 const WorkCard = (props) => {
   const { work } = props;
@@ -26,7 +27,7 @@ const WorkCard = (props) => {
     <BaseWorkCard {...props} type="traditional">
       <Flex variant="between" className="text-sm">
         <span className="text-gray-600 dark:text-gray-400">{t('cards.work.baseRate')}</span>
-        <span className="font-bold text-base" style={{ color: workColor }}>
+        <span className="font-bold text-base text-readable" style={readableTextVars(workColor)}>
           {formatCurrencyExact(baseRate)}{t('cards.work.perHour')}
         </span>
       </Flex>

@@ -125,7 +125,7 @@ const ReportBuilder = ({ className }) => {
               disabled={working}
               className="flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors disabled:opacity-50"
               style={active
-                ? { borderColor: colors.primary, backgroundColor: colors.transparent10, color: colors.primary }
+                ? { borderColor: colors.primary, backgroundColor: colors.transparent10, color: colors.primaryText }
                 : { borderColor: colors.border }}
             >
               <Icon size={14} />

@@ -41,7 +41,7 @@ const CreatorSection = ({ colors }) => {
           </h2>
           <p
             className="text-sm font-medium mb-4"
-            style={{ color: colors.primary }}
+            style={{ color: colors.primaryText }}
           >
             {t('about.creator.role')}
           </p>

@@ -221,7 +221,7 @@ const LiveModeStartModal = ({ isOpen, onClose }) => {
                           >
                             <svg
                               className="w-4 h-4"
-                              style={{ color: colors.primary }}
+                              style={{ color: colors.primaryText }}
                               fill="none"
                               viewBox="0 0 24 24"
                               stroke="currentColor"

@@ -72,6 +72,40 @@ export const hexToRgb = (hex) => {
     return '#000000';
   };
 
+  /** `a` mixed with `b`: weight 0 gives `a`, 1 gives `b`. */
+  export const mixHex = (a, b, weight) => {
+    const x = hexToRgb(a);
+    const y = hexToRgb(b);
+    if (!x || !y) return a;
+    const m = (p, q) => p + (q - p) * weight;
+    return rgbToHex(m(x.r, y.r), m(x.g, y.g), m(x.b, y.b));
+  };
+
+  /**
+   * Coloured text on a light page: the colour darkened until it reads at 4.5:1
+   * on white and on the colour's own pale tint (chips, selected options).
+   * @param {string} hex
+   * @returns {string} hex
+   */
+  export const readableOnLight = (hex) => ensureContrast(hex, { against: mixHex(hex, '#ffffff', 0.88) });
+
+  // Coloured text that follows the theme: the darker accent in light mode,
+  // the accent itself in dark mode (it already reads at 5:1 on slate-900).
+  // ConfigContext keeps the two CSS variables up to date; index.css switches.
+  export const ACCENT_TEXT = 'var(--orary-accent-text, #BA3979)';
+
+  /**
+   * Style for text in a colour that isn't the theme accent (a job's colour):
+   * same light/dark switch as ACCENT_TEXT, for one element. Use it with the
+   * `text-readable` class.
+   * @param {string} hex
+   * @returns {Object} style
+   */
+  export const readableTextVars = (hex) => ({
+    '--orary-readable-light': readableOnLight(hex),
+    '--orary-readable-dark': hex,
+  });
+
   /**
    * Generates variations of a base color
    * @param {string} baseColor
@@ -124,6 +158,8 @@ export const hexToRgb = (hex) => {
 
       // Same hue, dark enough for white text on it (buttons, badges)
       strong: ensureContrast(baseColor),
+      // Same hue, dark enough as text on white or on its own pale tint
+      text: readableOnLight(baseColor),
 
       // Hover variation
       hover: rgbToHex(

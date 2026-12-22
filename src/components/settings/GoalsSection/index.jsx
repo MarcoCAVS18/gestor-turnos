@@ -71,7 +71,7 @@ const GoalsSection = () => {
             {t('settings.goals.hoursPerWeek')}
           </label>
           {goal > 0 && (
-            <div className="flex flex-wrap gap-x-4 gap-y-1 p-3 rounded-xl text-sm font-medium" style={{ backgroundColor: colors.transparent5, color: colors.primary }}>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 p-3 rounded-xl text-sm font-medium" style={{ backgroundColor: colors.transparent5, color: colors.primaryText }}>
               <span>{t('settings.rows.goalDaily', { hours: round1(goal / 7) })}</span>
               <span>{t('settings.rows.goalWeekday', { hours: round1(goal / 5) })}</span>
             </div>

@@ -27,7 +27,7 @@ const PayslipGenerateButton = ({
     return (
       <div
         className="flex items-start gap-2 p-3 rounded-lg text-sm"
-        style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+        style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
       >
         <Sparkles size={16} className="mt-0.5 flex-shrink-0" />
         <span>{t('payslip.generateSuccess', { count: generatedCount })}</span>

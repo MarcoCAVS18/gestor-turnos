@@ -103,7 +103,7 @@ const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
                   : t('dashboard.thisWeek.goalLeft', { left: (weeklyHoursGoal - hours).toFixed(1), goal: weeklyHoursGoal })}
               </span>
               {progress >= 50 && (
-                <button type="button" onClick={nextPhrase} className="text-xs font-medium" style={{ color: colors.primary }}>
+                <button type="button" onClick={nextPhrase} className="text-xs font-medium" style={{ color: colors.primaryText }}>
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={phraseIndex}

@@ -38,7 +38,7 @@ const PayslipList = ({
           <Badge
             variant="theme"
             size="sm"
-            style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+            style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
           >
             {countryLabel}
           </Badge>
@@ -121,7 +121,7 @@ const PayslipList = ({
             className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border text-sm font-medium transition-colors"
             style={{
               borderColor: colors.primary,
-              color: colors.primary,
+              color: colors.primaryText,
               backgroundColor: colors.transparent10,
             }}
           >

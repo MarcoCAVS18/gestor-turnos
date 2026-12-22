@@ -22,6 +22,7 @@ import Loader from '../components/other/Loader';
 import Flex from '../components/ui/Flex';
 import logger from '../utils/logger';
 import { getLocaleFromI18n } from '../utils/locale';
+import { ACCENT_TEXT } from '../utils/colorUtils';
 
 const CalendarView = () => {
   const { t, i18n } = useTranslation();
@@ -166,7 +167,7 @@ const CalendarView = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
-          <p style={{ color: thematicColors?.base || '#FFC107' }} className="text-sm font-medium">
+          <p style={{ color: ACCENT_TEXT }} className="text-sm font-medium">
             {t('calendar.noWorksMessage')}
           </p>
         </motion.div>

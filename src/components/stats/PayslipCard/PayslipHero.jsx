@@ -55,7 +55,7 @@ const PayslipHero = ({ aggregate, latestPayslip, formatMoney, mode, onToggle, ca
       {/* Toggle indicator arriba */}
       {canToggle && (
         <div className="flex items-center justify-between mb-3 text-[10px] uppercase tracking-wide">
-          <span className="font-semibold" style={{ color: colors.primary }}>
+          <span className="font-semibold" style={{ color: colors.primaryText }}>
             {isDetail ? t('payslip.dashboard.modeDetail') : t('payslip.dashboard.modeTotal')}
           </span>
           <span className="text-gray-400 dark:text-gray-500 normal-case tracking-normal">

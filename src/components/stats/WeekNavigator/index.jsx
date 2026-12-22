@@ -62,7 +62,7 @@ const WeekNavigator = ({
     <button
       onClick={() => changeWeek(weekOffset + (direction === 'left' ? -1 : 1))}
       className={`p-2 rounded-full transition-colors ${isMobile && !isTransparent ? 'p-3' : ''}`}
-      style={{ backgroundColor: colors.transparent10, color: colors.primary }}
+      style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
     >
       {direction === 'left' ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
     </button>

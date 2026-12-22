@@ -42,7 +42,7 @@ const Australia88MonthlyChart = () => {
     return (
       <div className="p-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 text-xs">
         <p className="font-bold text-gray-800 dark:text-gray-100">{row.fullLabel}</p>
-        <p style={{ color: colors.primary }}>{row.visaDays} {t('australia88.daysUnit')}</p>
+        <p style={{ color: colors.primaryText }}>{row.visaDays} {t('australia88.daysUnit')}</p>
       </div>
     );
   };
@@ -69,7 +69,7 @@ const Australia88MonthlyChart = () => {
                 className="px-2 py-0.5 text-[10px] font-semibold transition-colors"
                 style={
                   viewYear === y
-                    ? { backgroundColor: colors.primary, color: '#fff' }
+                    ? { backgroundColor: colors.primaryStrong, color: '#fff' }
                     : { backgroundColor: 'transparent', color: colors.textSecondary }
                 }
               >
@@ -108,7 +108,7 @@ const Australia88MonthlyChart = () => {
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   {formatMonthLabel(month.monthStart, i18n.language)}
                 </span>
-                <span className="text-xs font-bold tabular-nums" style={{ color: colors.primary }}>
+                <span className="text-xs font-bold tabular-nums" style={{ color: colors.primaryText }}>
                   {month.visaDays}{t('australia88.daysUnit')}
                 </span>
               </div>

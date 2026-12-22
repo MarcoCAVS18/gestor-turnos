@@ -169,7 +169,7 @@ const RecentActivityCard = memo(({ stats, allWorks, allShifts, calculatePayment 
               </div>
               
               <div className="text-right flex-shrink-0 ml-2">
-                <p className="text-sm font-semibold" style={{ color: colors.primary }}>
+                <p className="text-sm font-semibold" style={{ color: colors.primaryText }}>
                   {formatCurrencyExact(earnings)}
                 </p>
               </div>
@@ -182,7 +182,7 @@ const RecentActivityCard = memo(({ stats, allWorks, allShifts, calculatePayment 
       <div className="mt-auto pt-3 border-t border-gray-200 dark:border-slate-700">
         <Flex variant="between">
           <span className="text-sm text-gray-600">{t('dashboard.recentActivity.totalRecent')}:</span>
-          <span className="text-lg font-bold" style={{ color: colors.primary }}>
+          <span className="text-lg font-bold" style={{ color: colors.primaryText }}>
             {formatCurrency(
               recentShifts.reduce((total, shift) => total + calculateShiftEarnings(shift), 0)
             )}
