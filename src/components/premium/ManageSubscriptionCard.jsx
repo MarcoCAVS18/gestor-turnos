@@ -9,22 +9,26 @@ import Card from '../ui/Card';
 import Button from '../ui/Button';
 import { formatDate } from './constants';
 import logger from '../../utils/logger';
+import { userErrorMessage } from '../../utils/userError';
 
 const ManageSubscriptionCard = ({ subscription, onOpenBillingPortal, portalLoading, onCancelSubscription }) => {
   const { t, i18n } = useTranslation();
   const { language } = i18n;
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const [cancelLoading, setCancelLoading] = useState(false);
+  const [cancelError, setCancelError] = useState(null);
   const colors = useThemeColors();
   const isCancelling = subscription?.status === 'cancelling';
 
   const handleCancelSubscription = async () => {
     setCancelLoading(true);
+    setCancelError(null);
     try {
       await onCancelSubscription();
       setShowCancelConfirm(false);
     } catch (error) {
       logger.error('Cancel failed:', error);
+      setCancelError(userErrorMessage(error, t, 'premium.cancelError'));
     } finally {
       setCancelLoading(false);
     }
@@ -148,6 +152,7 @@ const ManageSubscriptionCard = ({ subscription, onOpenBillingPortal, portalLoadi
                   }}
                 />
               </div>
+              {cancelError && <p role="alert" className="text-xs text-red-600 dark:text-red-400">{cancelError}</p>}
               <div className="flex gap-2">
                 <Button
                   onClick={() => setShowCancelConfirm(false)}

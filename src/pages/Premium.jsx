@@ -64,11 +64,17 @@ const PremiumContent = () => {
   );
 };
 
-// Wrap with Stripe Elements Provider
-const Premium = () => (
-  <Elements stripe={getStripe()}>
-    <PremiumContent />
-  </Elements>
-);
+// Wrap with Stripe Elements Provider. Card errors from Stripe.js come in this
+// locale, so they match the app language.
+const STRIPE_LOCALES = ['en', 'es', 'fr'];
+const Premium = () => {
+  const { i18n } = useTranslation();
+  const lang = (i18n.resolvedLanguage || i18n.language || 'en').slice(0, 2);
+  return (
+    <Elements stripe={getStripe()} options={{ locale: STRIPE_LOCALES.includes(lang) ? lang : 'auto' }}>
+      <PremiumContent />
+    </Elements>
+  );
+};
 
 export default Premium;

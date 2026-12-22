@@ -18,7 +18,6 @@ export const DataProvider = ({ children }) => {
   const [works, setWorks] = useState([]);
   const [shifts, setShifts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [shiftsLimitReached, setShiftsLimitReached] = useState(false);
 
   // Latest counts for the activation funnel, read inside stable callbacks
@@ -44,7 +43,7 @@ export const DataProvider = ({ children }) => {
         {
           setWorks: wrap('works', setWorks),
           setShifts: wrap('shifts', setShifts),
-          setError: (err) => { setError(err); setLoading(false); },
+          setError: () => setLoading(false),
           setShiftsLimitReached,
         }
       );
@@ -65,59 +64,34 @@ export const DataProvider = ({ children }) => {
 
   const addJob = useCallback(async (newJob) => {
     if (!currentUser) throw new Error("User not authenticated");
-    try {
-      const isFirst = countsRef.current.works === 0;
-      const result = await firebaseService.addJob(currentUser.uid, newJob);
-      if (isFirst) trackActivation('first_work_created', { kind: 'regular', visa_eligible: Boolean(newJob.australia88Eligible) });
-      return result;
-    } catch (err) {
-      setError('Error adding job: ' + err.message);
-      throw err;
-    }
+    const isFirst = countsRef.current.works === 0;
+    const result = await firebaseService.addJob(currentUser.uid, newJob);
+    if (isFirst) trackActivation('first_work_created', { kind: 'regular', visa_eligible: Boolean(newJob.australia88Eligible) });
+    return result;
   }, [currentUser]);
 
   const editJob = useCallback(async (id, updatedData) => {
     if (!currentUser) throw new Error("User not authenticated");
-    try {
-      await firebaseService.editJob(currentUser.uid, id, updatedData);
-    } catch (err) {
-      setError('Error editing job: ' + err.message);
-      throw err;
-    }
+    await firebaseService.editJob(currentUser.uid, id, updatedData);
   }, [currentUser]);
 
   const deleteJob = useCallback(async (id) => {
     if (!currentUser) throw new Error("User not authenticated");
-    try {
-      await firebaseService.deleteJob(currentUser.uid, id);
-    } catch (err) {
-      setError('Error deleting job: ' + err.message);
-      throw err;
-    }
+    await firebaseService.deleteJob(currentUser.uid, id);
   }, [currentUser]);
 
   // Archive (active = false) or restore a job, regular or delivery (DATA-2)
   const setWorkActive = useCallback(async (id, active) => {
     if (!currentUser) throw new Error("User not authenticated");
-    try {
-      await firebaseService.setJobActive(currentUser.uid, id, active);
-    } catch (err) {
-      setError('Error archiving job: ' + err.message);
-      throw err;
-    }
+    await firebaseService.setJobActive(currentUser.uid, id, active);
   }, [currentUser]);
 
   const addShift = useCallback(async (newShift) => {
     if (!currentUser) throw new Error("User not authenticated");
-    try {
-      const isFirst = countsRef.current.shifts === 0;
-      const result = await firebaseService.addShift(currentUser.uid, newShift);
-      if (isFirst) trackActivation('first_shift_logged', { kind: 'regular' });
-      return result;
-    } catch (err) {
-      setError('Error adding shift: ' + err.message);
-      throw err;
-    }
+    const isFirst = countsRef.current.shifts === 0;
+    const result = await firebaseService.addShift(currentUser.uid, newShift);
+    if (isFirst) trackActivation('first_shift_logged', { kind: 'regular' });
+    return result;
   }, [currentUser]);
 
   const addBulkShifts = useCallback(async (shifts) => {
@@ -126,41 +100,25 @@ export const DataProvider = ({ children }) => {
       throw new Error("No shifts to create");
     }
 
-    try {
-      // Use batch writes for efficiency (single network round-trip per 500 docs)
-      const results = await firebaseService.addBulkShiftsService(currentUser.uid, shifts);
-      return results;
-    } catch (err) {
-      setError('Error creating bulk shifts: ' + err.message);
-      throw err;
-    }
+    // Use batch writes for efficiency (single network round-trip per 500 docs)
+    const results = await firebaseService.addBulkShiftsService(currentUser.uid, shifts);
+    return results;
   }, [currentUser]);
 
   const editShift = useCallback(async (id, updatedData) => {
     if (!currentUser) throw new Error("User not authenticated");
-    try {
-      await firebaseService.editShift(currentUser.uid, id, updatedData);
-    } catch (err) {
-      setError('Error editing shift: ' + err.message);
-      throw err;
-    }
+    await firebaseService.editShift(currentUser.uid, id, updatedData);
   }, [currentUser]);
 
   const deleteShift = useCallback(async (id) => {
     if (!currentUser) throw new Error("User not authenticated");
-    try {
-      await firebaseService.deleteShift(currentUser.uid, id);
-    } catch (err) {
-      setError('Error deleting shift: ' + err.message);
-      throw err;
-    }
+    await firebaseService.deleteShift(currentUser.uid, id);
   }, [currentUser]);
 
   const value = {
     works,
     shifts,
     loading,
-    error,
     shiftsLimitReached,
     addJob,
     setWorkActive,

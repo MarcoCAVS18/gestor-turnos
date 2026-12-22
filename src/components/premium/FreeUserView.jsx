@@ -14,6 +14,7 @@ import HeroCard from './HeroCard';
 import BenefitsList from './BenefitsList';
 import PaymentForm from './PaymentForm';
 import SecurityCard from './SecurityCard';
+import { userErrorMessage } from '../../utils/userError';
 
 const FreeUserView = ({ onPaymentSuccess, onProcessingStart, onPaymentError }) => {
   const { t } = useTranslation();
@@ -35,7 +36,7 @@ const FreeUserView = ({ onPaymentSuccess, onProcessingStart, onPaymentError }) =
       await activateExistingSubscription();
       onPaymentSuccess?.();
     } catch (err) {
-      setRestoreError(err.message || t('premium.restoreError', 'No active subscription found.'));
+      setRestoreError(userErrorMessage(err, t, 'premium.restoreError'));
     } finally {
       setRestoring(false);
     }

@@ -16,6 +16,7 @@ import {
   endLiveActivity,
 } from '../services/native/liveActivityService';
 import logger from '../utils/logger';
+import { AppError, userErrorMessage } from '../utils/userError';
 import { useTranslation } from 'react-i18next';
 import { isHoliday, useHolidaysVersion } from '../services/holidayService';
 import { formatCurrencyPrecise } from '../utils/currency';
@@ -364,9 +365,9 @@ export const LiveModeProvider = ({ children }) => {
       const canUse = effectiveUsage.isPremium || effectiveUsage.remaining > 0;
 
       if (!canUse) {
-        const errorMsg = t('liveMode.limitReached', { limit: premiumService.LIVE_MODE_FREE_LIMIT });
-        setError(errorMsg);
-        throw new Error(errorMsg);
+        const limitError = new AppError('liveMode.limitReached', { params: { limit: premiumService.LIVE_MODE_FREE_LIMIT } });
+        setError(userErrorMessage(limitError, t));
+        throw limitError;
       }
 
       await requestNotificationPermissionFn();
@@ -401,8 +402,8 @@ export const LiveModeProvider = ({ children }) => {
     } catch (err) {
       // Don't persist "already active" errors in global state — the modal
       // handles them silently by closing; persisting would bleed into the UI.
-      if (!err.message?.includes('already an active live session')) {
-        setError(err.message);
+      if (err.code !== liveSessionService.LIVE_ALREADY_ACTIVE) {
+        setError(userErrorMessage(err, t));
       }
       throw err;
     } finally {
@@ -441,12 +442,12 @@ export const LiveModeProvider = ({ children }) => {
         status: 'active',
         pausedAt: null,
       }));
-      setError(err.message);
+      setError(userErrorMessage(err, t));
       throw err;
     } finally {
       setLoading(false);
     }
-  }, [liveSession?.id, liveSession?.totalPauseDuration, currentEarnings]);
+  }, [liveSession?.id, liveSession?.totalPauseDuration, currentEarnings, t]);
 
   // Resume the current session
   const resumeSession = useCallback(async () => {
@@ -488,12 +489,12 @@ export const LiveModeProvider = ({ children }) => {
     } catch (err) {
       // Revert optimistic update on error
       setLiveSession(prevSession);
-      setError(err.message);
+      setError(userErrorMessage(err, t));
       throw err;
     } finally {
       setLoading(false);
     }
-  }, [liveSession, currentEarnings]);
+  }, [liveSession, currentEarnings, t]);
 
   // Helper function to safely convert any timestamp format to Date
   const toLocalDate = (timestamp) => {
@@ -608,7 +609,7 @@ export const LiveModeProvider = ({ children }) => {
       setCurrentEarnings(0);
       return { saved: true };
     } catch (err) {
-      setError(err.message);
+      setError(userErrorMessage(err, t));
       throw err;
     } finally {
       setLoading(false);
@@ -630,12 +631,12 @@ export const LiveModeProvider = ({ children }) => {
       setElapsedTime(0);
       setCurrentEarnings(0);
     } catch (err) {
-      setError(err.message);
+      setError(userErrorMessage(err, t));
       throw err;
     } finally {
       setLoading(false);
     }
-  }, [liveSession?.id]);
+  }, [liveSession?.id, t]);
 
   // Format elapsed time
   const formattedTime = liveSessionService.formatElapsedTime(elapsedTime);

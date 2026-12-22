@@ -98,6 +98,8 @@ const Login = () => {
     } catch (err) {
       if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
         setError(t('auth.errors.popupClosed'));
+      } else if (err.code === 'auth/popup-blocked') {
+        setError(t('auth.errors.popupBlocked'));
       } else {
         setError(t('auth.errors.googleSignInFailed'));
       }

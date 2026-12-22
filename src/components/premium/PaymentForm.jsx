@@ -14,6 +14,7 @@ import { CARD_NUMBER_OPTIONS, CARD_EXPIRY_OPTIONS, CARD_CVC_OPTIONS, COUNTRIES }
 import { useConfigContext } from '../../contexts/ConfigContext';
 import logger from '../../utils/logger';
 import { trackPremiumUpgradeClick } from '../../utils/analytics';
+import { AppError, userErrorMessage } from '../../utils/userError';
 
 // Same look as the app's other fields; Stripe's card inputs sit inside matching boxes
 const FIELD = 'w-full px-3 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-base text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2';
@@ -87,7 +88,7 @@ const PaymentForm = ({ onSuccess, onProcessingStart, onPaymentError, localPrice 
 
       if (pmError) {
         logger.error('[Premium] Payment method error:', pmError);
-        throw new Error(pmError.message);
+        throw Object.assign(new Error(pmError.message), { code: pmError.code, localizedMessage: pmError.message });
       }
 
       // Step 2: card tokenized — safe to switch to processing overlay now
@@ -106,21 +107,21 @@ const PaymentForm = ({ onSuccess, onProcessingStart, onPaymentError, localPrice 
       );
 
       if (!result) {
-        throw new Error(t('premium.payment.noResponse'));
+        throw new AppError('premium.payment.noResponse');
       }
 
       const successStatuses = ['success', 'active', 'succeeded', 'processing', 'trial'];
       if (successStatuses.includes(result.status)) {
         onSuccess(result);
       } else if (result.error) {
-        throw new Error(result.error);
+        throw new AppError('premium.payment.unexpectedError', { cause: result.error });
       } else {
         logger.error('[Premium] Unexpected result status:', result.status, result);
-        throw new Error(t('premium.payment.processingFailed', { status: result.status || 'unknown' }));
+        throw new AppError('premium.payment.processingFailed', { params: { status: result.status || 'unknown' } });
       }
     } catch (err) {
       logger.error('[Premium] Payment error:', err);
-      setError(err.message || t('premium.payment.unexpectedError'));
+      setError(userErrorMessage(err, t, 'premium.payment.unexpectedError'));
       onPaymentError?.();
     } finally {
       setLoading(false);

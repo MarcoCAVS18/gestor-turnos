@@ -23,6 +23,7 @@ import logger from '../utils/logger';
 import i18n from '../i18n';
 import { toSupportedLanguage } from '../utils/language';
 import { setSessionHint } from '../utils/sessionHint';
+import { AppError } from '../utils/userError';
 
 // Settings for a new user doc. language = what i18next detected (browser or
 // the language picked on the landing), so emails go out in it from day one.
@@ -46,7 +47,6 @@ export const AuthProvider = ({ children }) => {
   const [, setUserRevision] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [profilePhotoURL, setProfilePhotoURL] = useState(getDefaultProfilePhoto());
   const [resetAttempts, setResetAttempts] = useState({});
   const [isLocked, setIsLocked] = useState(false);
@@ -54,7 +54,6 @@ export const AuthProvider = ({ children }) => {
   // Register user
   const signup = async (email, password, displayName) => {
     try {
-      setError('');
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       
       // Update profile with displayName
@@ -77,7 +76,6 @@ export const AuthProvider = ({ children }) => {
       return userCredential.user;
     } catch (error) {
       logger.error('Signup error:', error);
-      setError('Error creating account. Please try again.');
       throw error;
     }
   };
@@ -85,12 +83,10 @@ export const AuthProvider = ({ children }) => {
   // Sign in with email and password
   const login = async (email, password) => {
     try {
-      setError('');
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       return userCredential.user;
     } catch (error) {
       logger.error('Login error:', error);
-      setError('Incorrect email or password.');
       throw error;
     }
   };
@@ -110,7 +106,6 @@ export const AuthProvider = ({ children }) => {
   // On web: tries signInWithPopup first, falls back to signInWithRedirect if sessionStorage
   // is blocked (Safari ITP, incognito strict mode, etc.).
   const loginWithGoogle = async () => {
-    setError('');
     const provider = buildGoogleProvider();
 
     // Native app — use native Google Sign-In plugin (bypasses WebView CORS restrictions)
@@ -173,17 +168,6 @@ export const AuthProvider = ({ children }) => {
       }
 
       // All other errors
-      if (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') {
-        setError('Sign in was cancelled. Please try again.');
-      } else if (error.code === 'auth/popup-blocked') {
-        setError('Popup was blocked by the browser. Please allow popups for this site and try again.');
-      } else if (error.code === 'auth/unauthorized-domain') {
-        setError('This domain is not authorized for Google Sign-In. Please contact support.');
-      } else if (error.message?.includes('Cross-Origin-Opener')) {
-        setError('Browser blocked the Google sign-in window. Please check your popup blocker settings and try again.');
-      } else {
-        setError('Could not sign in with Google. Please try again.');
-      }
       throw error;
     }
   };
@@ -191,11 +175,9 @@ export const AuthProvider = ({ children }) => {
   // Sign out
   const logout = async () => {
     try {
-      setError('');
       await signOut(auth);
     } catch (error) {
       logger.error('Logout error:', error);
-      setError('Error signing out. Please try again.');
       throw error;
     }
   };
@@ -208,20 +190,16 @@ export const AuthProvider = ({ children }) => {
 
     if (now - lastAttempt < COOLDOWN_MS) {
       const remainingSeconds = Math.ceil((COOLDOWN_MS - (now - lastAttempt)) / 1000);
-      const errorMsg = `Please wait ${remainingSeconds} seconds before requesting another password reset`;
-      setError(errorMsg);
-      throw new Error(errorMsg);
+      throw new AppError('auth.forgotPassword.cooldown', { params: { seconds: remainingSeconds } });
     }
 
     setResetAttempts(prev => ({ ...prev, [email]: now }));
 
     try {
-      setError('');
       const fn = httpsCallable(functions, 'sendPasswordResetEmailCustom');
       await fn({ email });
     } catch (error) {
       logger.error('Password reset error:', error);
-      setError('Error sending reset email. Please try again.');
       throw error;
     }
   };
@@ -229,12 +207,10 @@ export const AuthProvider = ({ children }) => {
   // Send verification email — sends branded email via Cloud Function (Resend)
   const sendVerificationEmail = async () => {
     try {
-      setError('');
       const fn = httpsCallable(functions, 'sendVerificationEmail');
       await fn({});
     } catch (error) {
       logger.error('Send verification email error:', error);
-      setError('Error sending verification email. Please try again.');
       throw error;
     }
   };
@@ -262,7 +238,6 @@ export const AuthProvider = ({ children }) => {
       }
     } catch (error) {
       logger.error('Get user data error:', error);
-      setError('Error loading user data. Please try again.');
       throw error;
     }
   };
@@ -270,12 +245,11 @@ export const AuthProvider = ({ children }) => {
   // Update user name
   const updateUserName = async (displayName) => {
     try {
-      setError('');
 
       // Validate there is a user and a valid displayName
       if (!currentUser) throw new Error('No logged in user');
-      if (!displayName.trim()) throw new Error('Name cannot be empty');
-      if (hasProfanity(displayName)) throw new Error('Please choose an appropriate name');
+      if (!displayName.trim()) throw new AppError('auth.errors.nameTooShort');
+      if (hasProfanity(displayName)) throw new AppError('auth.errors.inappropriateName');
 
       // Update displayName in Firebase Auth
       await updateProfile(currentUser, { displayName });
@@ -292,7 +266,6 @@ export const AuthProvider = ({ children }) => {
       return true;
     } catch (error) {
       logger.error('Update name error:', error);
-      setError('Error updating name. Please try again.');
       throw error;
     }
   };
@@ -300,7 +273,6 @@ export const AuthProvider = ({ children }) => {
   // Update profile photo
   const updateProfilePhoto = async (file) => {
     try {
-      setError('');
 
       if (!currentUser) throw new Error('No logged in user');
 
@@ -324,7 +296,6 @@ export const AuthProvider = ({ children }) => {
       return photoURL;
     } catch (error) {
       logger.error('Update photo error:', error);
-      setError('Error updating profile photo. Please try again.');
       throw error;
     }
   };
@@ -332,7 +303,6 @@ export const AuthProvider = ({ children }) => {
   // Remove profile photo
   const removeProfilePhoto = async () => {
     try {
-      setError('');
 
       if (!currentUser) throw new Error('No logged in user');
 
@@ -373,7 +343,6 @@ export const AuthProvider = ({ children }) => {
       return true;
     } catch (error) {
       logger.error('Remove photo error:', error);
-      setError('Error removing profile photo. Please try again.');
       throw error;
     }
   };
@@ -499,7 +468,6 @@ export const AuthProvider = ({ children }) => {
     currentUser,
     isAdmin,
     loading,
-    error,
     profilePhotoURL,
     isLocked,
     lockApp: () => setIsLocked(true),

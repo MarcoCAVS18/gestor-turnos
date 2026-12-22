@@ -18,7 +18,6 @@ export const DeliveryProvider = ({ children }) => {
   const [deliveryWork, setDeliveryWorks] = useState([]);
   const [deliveryShifts, setDeliveryShifts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   // Latest counts for the activation funnel, read inside stable callbacks
   const countsRef = useRef({ works: 0, shifts: 0 });
@@ -41,7 +40,7 @@ export const DeliveryProvider = ({ children }) => {
         {
           setDeliveryWork: wrap('works', setDeliveryWorks),
           setDeliveryShifts: wrap('shifts', setDeliveryShifts),
-          setError: (err) => { setError(err); setLoading(false); },
+          setError: () => setLoading(false),
         }
       );
 
@@ -61,75 +60,44 @@ export const DeliveryProvider = ({ children }) => {
 
   const addDeliveryJob = useCallback(async (newJob) => {
     if (!currentUser) throw new Error("Unauthenticated user");
-    try {
-      const isFirst = countsRef.current.works === 0;
-      const result = await firebaseService.addJob(currentUser.uid, newJob, true);
-      if (isFirst) trackActivation('first_work_created', { kind: 'delivery' });
-      return result;
-    } catch (err) {
-      setError('Error adding delivery work: ' + err.message);
-      throw err;
-    }
+    const isFirst = countsRef.current.works === 0;
+    const result = await firebaseService.addJob(currentUser.uid, newJob, true);
+    if (isFirst) trackActivation('first_work_created', { kind: 'delivery' });
+    return result;
   }, [currentUser]);
 
   const editDeliveryJob = useCallback(async (id, updatedData) => {
     if (!currentUser) throw new Error("Unauthenticated user");
-    try {
-      await firebaseService.editJob(currentUser.uid, id, updatedData, true);
-    } catch (err) {
-      setError('Error editing delivery work: ' + err.message);
-      throw err;
-    }
+    await firebaseService.editJob(currentUser.uid, id, updatedData, true);
   }, [currentUser]);
 
   const deleteDeliveryJob = useCallback(async (id) => {
     if (!currentUser) throw new Error("Unauthenticated user");
-    try {
-      await firebaseService.deleteJob(currentUser.uid, id, true);
-    } catch (err) {
-      setError('Error deleting delivery work: ' + err.message);
-      throw err;
-    }
+    await firebaseService.deleteJob(currentUser.uid, id, true);
   }, [currentUser]);
 
   const addDeliveryShift = useCallback(async (newShift) => {
     if (!currentUser) throw new Error("Unauthenticated user");
-    try {
-      const isFirst = countsRef.current.shifts === 0;
-      const result = await firebaseService.addShift(currentUser.uid, newShift, true);
-      if (isFirst) trackActivation('first_shift_logged', { kind: 'delivery' });
-      return result;
-    } catch (err) {
-      setError('Error adding delivery shift: ' + err.message);
-      throw err;
-    }
+    const isFirst = countsRef.current.shifts === 0;
+    const result = await firebaseService.addShift(currentUser.uid, newShift, true);
+    if (isFirst) trackActivation('first_shift_logged', { kind: 'delivery' });
+    return result;
   }, [currentUser]);
 
   const editDeliveryShift = useCallback(async (id, updatedData) => {
     if (!currentUser) throw new Error("Unauthenticated user");
-    try {
-      await firebaseService.editShift(currentUser.uid, id, updatedData, true);
-    } catch (err) {
-      setError('Error editing delivery shift: ' + err.message);
-      throw err;
-    }
+    await firebaseService.editShift(currentUser.uid, id, updatedData, true);
   }, [currentUser]);
 
   const deleteDeliveryShift = useCallback(async (id) => {
     if (!currentUser) throw new Error("Unauthenticated user");
-    try {
-      await firebaseService.deleteShift(currentUser.uid, id);
-    } catch (err) {
-      setError('Error deleting delivery shift: ' + err.message);
-      throw err;
-    }
+    await firebaseService.deleteShift(currentUser.uid, id);
   }, [currentUser]);
 
   const value = {
     deliveryWork,
     deliveryShifts,
     loading,
-    error,
     addDeliveryJob,
     editDeliveryJob,
     deleteDeliveryJob,

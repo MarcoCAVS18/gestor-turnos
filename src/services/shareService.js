@@ -9,6 +9,7 @@ import {
   collection
 } from 'firebase/firestore';
 import { db } from './firebase';
+import { AppError } from '../utils/userError';
 import { Share } from '@capacitor/share';
 import { Capacitor } from '@capacitor/core';
 
@@ -136,7 +137,7 @@ export const createShareLink = async (userId, work) => {
     return shareLink;
 
   } catch (error) {
-    throw new Error(`Could not create share link: ${error.message}`);
+    throw new AppError('sharedWork.errors.shareFailed', { cause: error });
   }
 };
 
@@ -224,14 +225,14 @@ export const getSharedWork = async (token) => {
     const shareDoc = await getDoc(shareDocRef);
     
     if (!shareDoc.exists()) {
-      throw new Error('The share link does not exist or has expired');
+      throw new AppError('sharedWork.errors.notFound');
     }
     
     const data = shareDoc.data();
     
     // Check if the link is still active
     if (!data.active) {
-      throw new Error('This share link is no longer active');
+      throw new AppError('sharedWork.errors.inactive');
     }
     
     // Check if it has expired
@@ -240,13 +241,13 @@ export const getSharedWork = async (token) => {
     
     if (now > expiresDate) {
       await setDoc(shareDocRef, { active: false, isPublic: false }, { merge: true });
-      throw new Error('This share link has expired');
+      throw new AppError('sharedWork.errors.expired');
     }
 
     // Check usage limit
     if (data.usesCount >= data.usageLimit) {
       await setDoc(shareDocRef, { active: false, isPublic: false }, { merge: true });
-      throw new Error('This share link has reached its usage limit');
+      throw new AppError('sharedWork.errors.usageLimit');
     }
     
     
@@ -259,6 +260,9 @@ export const getSharedWork = async (token) => {
     };
     
   } catch (error) {
+    // The rules only let a link be read while it is active and in date, so a
+    // denied read means the link is gone, inactive or expired.
+    if (error?.code === 'permission-denied') throw new AppError('sharedWork.errors.notFound', { cause: error });
     throw error;
   }
 };
@@ -281,14 +285,14 @@ export const acceptSharedWork = async (userId, token, prefetchedData = null) => 
     } else {
       const shareDoc = await getDoc(shareDocRef);
       if (!shareDoc.exists()) {
-        throw new Error('The share link does not exist');
+        throw new AppError('sharedWork.errors.notFound');
       }
       data = shareDoc.data();
     }
 
     // Check that the user is not the same who shared it
     if (data.sharedBy === userId) {
-      throw new Error('You cannot add your own shared work');
+      throw new AppError('sharedWork.errors.ownWork');
     }
 
     const userWorksRef = collection(db, 'works');

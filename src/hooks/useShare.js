@@ -3,10 +3,13 @@
 import { useState, useCallback } from 'react';
 import { shareWorkNative } from '../services/shareService';
 import { useAuth } from '../contexts/AuthContext';
+import { useTranslation } from 'react-i18next';
 import logger from '../utils/logger';
+import { userErrorMessage } from '../utils/userError';
 
 export const useShare = () => {
   const { currentUser } = useAuth();
+  const { t } = useTranslation();
   const [sharing, setSharing] = useState({});
   const [messages, setMessages] = useState({});
 
@@ -26,7 +29,7 @@ export const useShare = () => {
       logger.error('Error sharing work:', error);
       setMessages(prev => ({
         ...prev,
-        [work.id]: `Error sharing work: ${error.message}`
+        [work.id]: userErrorMessage(error, t, 'sharedWork.errors.shareFailed')
       }));
 
       setTimeout(() => {
@@ -35,7 +38,7 @@ export const useShare = () => {
     } finally {
       setSharing(prev => ({ ...prev, [work.id]: false }));
     }
-  }, [currentUser]);
+  }, [currentUser, t]);
 
   return {
     sharing,

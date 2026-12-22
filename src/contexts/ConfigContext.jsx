@@ -35,7 +35,6 @@ export const ConfigProvider = ({ children }) => {
 
   // Personalization preference and configuration states
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [primaryColor, setPrimaryColor] = useState(() => getCachedValue('orary_primaryColor', '#EC4899'));
   const [language, setLanguage] = useState(() => getCachedValue('orary_language', 'en'));
   const [defaultDiscount, setDefaultDiscount] = useState(15);
@@ -129,7 +128,6 @@ export const ConfigProvider = ({ children }) => {
         applySettings(await firebaseService.ensureUserDocument(currentUser, detected));
       } catch (err) {
         logger.error("Error loading user configuration:", err);
-        if (!cancelled && !cached) setError("Error loading configuration: " + err.message);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -254,7 +252,6 @@ export const ConfigProvider = ({ children }) => {
         if (key === 'language') i18n.changeLanguage(prevValue);
       }
       logger.error("Error saving preferences:", err);
-      setError("Error saving preferences: " + err.message);
       throw err;
     }
   }, [currentUser, isPremium]);
@@ -308,7 +305,6 @@ export const ConfigProvider = ({ children }) => {
   const value = {
     loading,
     settings,
-    error,
     primaryColor,
     language,
     defaultDiscount,

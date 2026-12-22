@@ -3,6 +3,7 @@
 import { storage } from './firebase';
 import { ref, getDownloadURL, deleteObject, uploadBytesResumable } from 'firebase/storage';
 import logger from '../utils/logger';
+import { AppError } from '../utils/userError';
 
 /**
  * Uploads a profile photo to Firebase Storage
@@ -15,20 +16,20 @@ export const uploadProfilePhoto = async (userId, file) => {
     // Validate file type - only allow specific image formats
     const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
     if (!validTypes.includes(file.type)) {
-      throw new Error('Only image files (JPG, PNG, GIF, WEBP) are allowed');
+      throw new AppError('settings.profile.photoInvalidType');
     }
 
     // Validate file extension
     const fileExtension = file.name.split('.').pop().toLowerCase();
     const validExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
     if (!validExtensions.includes(fileExtension)) {
-      throw new Error('Invalid file extension. Use JPG, PNG, GIF, or WEBP');
+      throw new AppError('settings.profile.photoInvalidType');
     }
 
     // Validate max size (5MB)
     const maxSize = 5 * 1024 * 1024; // 5MB
     if (file.size > maxSize) {
-      throw new Error('The image cannot exceed 5MB');
+      throw new AppError('settings.profile.photoTooLarge');
     }
 
     // Create reference in Storage

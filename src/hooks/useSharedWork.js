@@ -7,10 +7,13 @@ import { useAuth } from '../contexts/AuthContext';
 import { usePremium } from '../contexts/PremiumContext';
 import { useDataContext } from '../contexts/DataContext';
 import { getSharedWork, acceptSharedWork } from '../services/shareService';
+import { useTranslation } from 'react-i18next';
+import { userErrorMessage } from '../utils/userError';
 
 export const useSharedWork = () => {
   const { token } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { currentUser } = useAuth();
   const { reloadJobs } = useApp();
   const { isPremium } = usePremium();
@@ -24,7 +27,7 @@ export const useSharedWork = () => {
   useEffect(() => {
     const loadSharedWork = async () => {
       if (!token) {
-        setError('Invalid link token');
+        setError(t('sharedWork.errors.notFound'));
         setLoading(false);
         return;
       }
@@ -35,18 +38,18 @@ export const useSharedWork = () => {
         
         setSharedWork(data);
       } catch (err) {
-        setError(err.message || 'Error loading shared work');
+        setError(userErrorMessage(err, t, 'sharedWork.errors.loadFailed'));
       } finally {
         setLoading(false);
       }
     };
 
     loadSharedWork();
-  }, [token]);
+  }, [token, t]);
 
   const addWork = async () => {
     if (!sharedWork || !currentUser) {
-      setError('No work to add or user not authenticated');
+      setError(t('sharedWork.errors.addFailed'));
       return;
     }
 
@@ -55,7 +58,7 @@ export const useSharedWork = () => {
     if (sharedWorkType !== 'delivery' && !isPremium) {
       const traditionalCount = (works || []).filter(w => w.type !== 'delivery').length;
       if (traditionalCount >= 1) {
-        setError('Free accounts can only have 1 traditional work. Upgrade to Premium to add more.');
+        setError(t('sharedWork.errors.freeLimit'));
         return;
       }
     }
@@ -76,7 +79,7 @@ export const useSharedWork = () => {
       }
       
     } catch (err) {
-      setError('Error adding work: ' + err.message);
+      setError(userErrorMessage(err, t, 'sharedWork.errors.addFailed'));
     } finally {
       setAdding(false);
     }

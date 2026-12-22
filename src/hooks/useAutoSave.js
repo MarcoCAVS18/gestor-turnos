@@ -6,7 +6,9 @@
 //   const status = useAutoSave(value, { isDirty, save, validate });
 
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import logger from '../utils/logger';
+import { userErrorMessage } from '../utils/userError';
 
 /**
  * @param {*} value - what to save; a new value (by JSON) restarts the timer
@@ -18,6 +20,9 @@ import logger from '../utils/logger';
  * @returns {{ state: 'idle'|'saving'|'saved'|'error', error: string|null }}
  */
 export const useAutoSave = (value, { isDirty, save, validate, delay = 700 }) => {
+  const { t } = useTranslation();
+  const tRef = useRef(t);
+  tRef.current = t;
   const [status, setStatus] = useState({ state: 'idle', error: null });
   const saveRef = useRef(save);
   saveRef.current = save;
@@ -39,7 +44,7 @@ export const useAutoSave = (value, { isDirty, save, validate, delay = 700 }) => 
         setStatus({ state: 'saved', error: null });
       } catch (err) {
         logger.error('Auto-save failed', err);
-        setStatus({ state: 'error', error: err.message });
+        setStatus({ state: 'error', error: userErrorMessage(err, tRef.current, 'settings.saveError') });
       }
     }, delay);
     return () => clearTimeout(timer);

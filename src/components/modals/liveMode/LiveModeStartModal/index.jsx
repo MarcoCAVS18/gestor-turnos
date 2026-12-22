@@ -16,6 +16,8 @@ import { useLiveMode } from '../../../../hooks/useLiveMode';
 import { generateColorVariations } from '../../../../utils/colorUtils';
 import { PREMIUM_COLORS } from '../../../../contexts/PremiumContext';
 import { formatCurrencyExact } from '../../../../utils/currency';
+import { userErrorMessage } from '../../../../utils/userError';
+import { LIVE_ALREADY_ACTIVE } from '../../../../services/liveSessionService';
 
 const LiveModeStartModal = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
@@ -76,11 +78,11 @@ const LiveModeStartModal = ({ isOpen, onClose }) => {
     } catch (err) {
       // If the session already exists, just close — the LiveModeCard will
       // reflect the active state. No need to surface this to the user.
-      if (err.message?.includes('already an active live session')) {
+      if (err.code === LIVE_ALREADY_ACTIVE) {
         onClose();
         return;
       }
-      setLocalError(err.message);
+      setLocalError(userErrorMessage(err, t));
     }
   };
 

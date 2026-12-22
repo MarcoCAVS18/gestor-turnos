@@ -17,6 +17,9 @@ import {
 } from 'firebase/firestore';
 import { db } from './firebase';
 import logger from '../utils/logger';
+import { AppError } from '../utils/userError';
+
+export const LIVE_ALREADY_ACTIVE = 'live-already-active';
 
 // ============================================================================
 // COLLECTION REFERENCE
@@ -40,7 +43,7 @@ export const createLiveSession = async (userId, workId) => {
 
     // Check if there's already an active session via the lock
     if (lockDoc.exists() && lockDoc.data().status !== 'completed') {
-      throw new Error('There is already an active live session. Please finish it first.');
+      throw new AppError('modals.activeSession', { code: LIVE_ALREADY_ACTIVE });
     }
 
     // Also check with query as fallback
@@ -59,7 +62,7 @@ export const createLiveSession = async (userId, workId) => {
           updatedAt: serverTimestamp(),
         });
       } else {
-        throw new Error('There is already an active live session. Please finish it first.');
+        throw new AppError('modals.activeSession', { code: LIVE_ALREADY_ACTIVE });
       }
     }
 

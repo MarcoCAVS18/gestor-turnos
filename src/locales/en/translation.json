@@ -270,7 +270,8 @@
       "processing": "Processing...",
       "subscribe": "Subscribe Now",
       "securePayment": "Secure payment powered by Stripe",
-      "addAddress": "Add full address (optional)"
+      "addAddress": "Add full address (optional)",
+      "activateError": "Your payment went through but we couldn't activate Premium yet. Reload the page in a minute; if it still doesn't show, write to support@orary.app."
     },
     "invoices": {
       "title": "Recent Invoices",
@@ -329,7 +330,11 @@
       "keepAccess": "Keep access until billing period ends",
       "securePayment": "Secure payment via Stripe",
       "invoiceNote": "Invoice sent to your email after each payment"
-    }
+    },
+    "restoreError": "We couldn't find an active subscription for this account.",
+    "cancelError": "We couldn't cancel your subscription. Try again, or cancel it from the billing portal.",
+    "portalError": "We couldn't open the billing page. Try again in a moment.",
+    "invoicesError": "We couldn't load your invoices."
   },
   "notFound": {
     "title": "Page Not Found",
@@ -739,7 +744,8 @@
       "backToLogin": "Back to login",
       "emailSent": "Check your email for the reset link",
       "sending": "Sending...",
-      "errorSend": "Could not send recovery email. Check your email address."
+      "errorSend": "Could not send recovery email. Check your email address.",
+      "cooldown": "Wait {{seconds}} seconds before asking for another email."
     },
     "resetPassword": {
       "title": "Orary",
@@ -772,7 +778,8 @@
       "passwordRequirements": "Password does not meet minimum requirements",
       "passwordsMismatch": "Passwords do not match",
       "biometricFailed": "Biometric verification failed. Try your password instead.",
-      "sessionExpired": "Please log in with your email or Google to continue."
+      "sessionExpired": "Please log in with your email or Google to continue.",
+      "popupBlocked": "Your browser blocked the Google window. Allow pop-ups for orary.app and try again."
     },
     "orWithEmail": "or with email",
     "showPassword": "Show password",
@@ -1075,7 +1082,11 @@
         "sent": "Sent. Check your inbox (and spam).",
         "limited": "Too many tries. Wait a few minutes.",
         "error": "Could not send it. Try again."
-      }
+      },
+      "photoInvalidType": "Use a JPG, PNG, GIF or WEBP image.",
+      "photoTooLarge": "The photo can be 5 MB at most.",
+      "photoUploadError": "We couldn't upload your photo. Try again.",
+      "photoRemoveError": "We couldn't remove your photo. Try again."
     },
     "notifications": {
       "title": "Notifications",
@@ -1323,7 +1334,8 @@
         "read": "Couldn't read the file. Make sure it's a CSV.",
         "save": "The shifts couldn't be saved. Check your connection and try again."
       }
-    }
+    },
+    "saveError": "We couldn't save this change. Try again."
   },
   "shifts": {
     "title": "Shifts",
@@ -2070,7 +2082,11 @@
   "errors": {
     "pageNotFound": "Page not found",
     "serverError": "Server error",
-    "somethingWentWrong": "Something went wrong"
+    "somethingWentWrong": "Something went wrong",
+    "offline": "You seem to be offline. Check your connection and try again.",
+    "permission": "You don't have permission to do that. Sign in again and try once more.",
+    "sessionExpired": "Your session expired. Sign in again to continue.",
+    "tooManyRequests": "Too many attempts. Wait a minute and try again."
   },
   "calendarDaySummary": {
     "noShifts": "No shifts for",
@@ -2376,7 +2392,18 @@
     "goToWorks": "Go to my works",
     "addToMyWorks": "Add to my works",
     "adding": "Adding...",
-    "helpMessage": "By adding this work, it will be copied to your account with all its configurations."
+    "helpMessage": "By adding this work, it will be copied to your account with all its configurations.",
+    "errors": {
+      "shareFailed": "We couldn't create the share link. Try again.",
+      "notFound": "This link doesn't exist or has expired.",
+      "inactive": "This link is no longer active.",
+      "expired": "This link has expired. Ask for a new one.",
+      "usageLimit": "This link has already been used the maximum number of times.",
+      "ownWork": "This is your own job, it's already in your account.",
+      "loadFailed": "We couldn't load this shared job.",
+      "addFailed": "We couldn't add this job to your account. Try again.",
+      "freeLimit": "The free plan includes 1 hourly job. Go Premium to add more."
+    }
   },
   "clearEverything": {
     "title": "Clear Everything",

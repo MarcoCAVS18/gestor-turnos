@@ -11,6 +11,7 @@ import ConfirmActionModal from '../../components/modals/ConfirmActionModal';
 import { useClearProfile } from '../../hooks/useClearProfile';
 import { useAuth } from '../../contexts/AuthContext';
 import { usePremium } from '../../contexts/PremiumContext';
+import { userErrorMessage } from '../../utils/userError';
 
 const ClearEverything = () => {
   const { t } = useTranslation();
@@ -47,7 +48,7 @@ const ClearEverything = () => {
 
     } catch (err) {
       setShowConfirmModal(false);
-      setError(err.message || t('clearEverything.errorMessage'));
+      setError(userErrorMessage(err, t, 'clearEverything.errorMessage'));
     }
   };
 

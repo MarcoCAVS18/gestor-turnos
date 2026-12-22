@@ -9,13 +9,15 @@ import { useAuth } from '../../../contexts/AuthContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import ConfirmDeleteProfilePhotoModal from '../../modals/ConfirmDeleteProfilePhotoModal';
 import logger from '../../../utils/logger';
+import { userErrorMessage } from '../../../utils/userError';
 
 const MAX_SIZE = 5 * 1024 * 1024;
 const notify = (name) => window.dispatchEvent(new CustomEvent(name));
 
 /**
  * Avatar + its upload/remove logic. `children({ visible, disabled, onClick })`
- * renders what goes next to it, including a "remove photo" action.
+ * renders what goes next to it, including a "remove photo" action and
+ * `photoError` (why the last upload or removal failed).
  */
 const ProfilePhotoSection = ({ size = 64, children }) => {
   const { t } = useTranslation();
@@ -23,18 +25,29 @@ const ProfilePhotoSection = ({ size = 64, children }) => {
   const colors = useThemeColors();
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [photoError, setPhotoError] = useState(null);
   const fileInputRef = useRef(null);
   const isDefaultPhoto = !profilePhotoURL || profilePhotoURL.includes('logo.svg');
 
   const handleFileSelect = async (event) => {
     const file = event.target.files?.[0];
-    if (!file || !file.type.startsWith('image/') || file.size > MAX_SIZE) return;
+    if (!file) return;
+    setPhotoError(null);
+    if (!file.type.startsWith('image/')) {
+      setPhotoError(t('settings.profile.photoInvalidType'));
+      return;
+    }
+    if (file.size > MAX_SIZE) {
+      setPhotoError(t('settings.profile.photoTooLarge'));
+      return;
+    }
     notify('profile-photo-loading-start');
     setBusy(true);
     try {
       await updateProfilePhoto(file);
     } catch (error) {
-      logger.error('Error uploading photo: ' + error.message);
+      logger.error('Error uploading photo:', error);
+      setPhotoError(userErrorMessage(error, t, 'settings.profile.photoUploadError'));
     } finally {
       setBusy(false);
       notify('profile-photo-loading-end');
@@ -46,11 +59,13 @@ const ProfilePhotoSection = ({ size = 64, children }) => {
     e.preventDefault();
     notify('profile-photo-loading-start');
     setBusy(true);
+    setPhotoError(null);
     try {
       await removeProfilePhoto();
       setConfirming(false);
     } catch (error) {
-      logger.error('Error removing photo: ' + error.message);
+      logger.error('Error removing photo:', error);
+      setPhotoError(userErrorMessage(error, t, 'settings.profile.photoRemoveError'));
     } finally {
       setBusy(false);
       notify('profile-photo-loading-end');
@@ -89,7 +104,7 @@ const ProfilePhotoSection = ({ size = 64, children }) => {
         </span>
       </button>
 
-      {children?.({ visible: !isDefaultPhoto, disabled: busy, onClick: () => setConfirming(true) })}
+      {children?.({ visible: !isDefaultPhoto, disabled: busy, onClick: () => setConfirming(true), photoError })}
 
       <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileSelect} className="hidden" />
       <ConfirmDeleteProfilePhotoModal

@@ -114,6 +114,8 @@ const Register = () => {
     } catch (error) {
       if (error.code === 'auth/popup-closed-by-user') {
         setError(t('auth.errors.popupClosed'));
+      } else if (error.code === 'auth/popup-blocked') {
+        setError(t('auth.errors.popupBlocked'));
       } else if (error.code === 'auth/account-exists-with-different-credential') {
         setError(t('auth.errors.accountExists'));
       } else {

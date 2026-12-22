@@ -12,6 +12,7 @@ import Card from '../../ui/Card';
 import ProfilePhotoSection from '../ProfilePhotoSection';
 import EmailVerificationNotice from '../EmailVerificationNotice';
 import logger from '../../../utils/logger';
+import { userErrorMessage } from '../../../utils/userError';
 
 const ProfileSection = () => {
   const { t } = useTranslation();
@@ -20,11 +21,13 @@ const ProfileSection = () => {
   const stored = currentUser?.displayName || '';
   const [name, setName] = useState(stored);
   const [editing, setEditing] = useState(false);
+  const [nameError, setNameError] = useState(null);
 
   useEffect(() => setName(stored), [stored]);
 
   const commit = async () => {
     setEditing(false);
+    setNameError(null);
     const trimmed = name.trim();
     if (!trimmed || trimmed === stored) {
       setName(stored);
@@ -35,6 +38,7 @@ const ProfileSection = () => {
     } catch (error) {
       logger.error('Error updating name:', error);
       setName(stored);
+      setNameError(userErrorMessage(error, t));
     }
   };
 
@@ -70,6 +74,9 @@ const ProfileSection = () => {
                   </span>
                   <Pencil size={14} className="flex-shrink-0 opacity-60 group-hover:opacity-100" style={{ color: colors.primary }} />
                 </button>
+              )}
+              {(nameError || removePhoto.photoError) && (
+                <p role="alert" className="text-xs text-red-600 dark:text-red-400">{nameError || removePhoto.photoError}</p>
               )}
               <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{currentUser?.email}</p>
               <EmailVerificationNotice />

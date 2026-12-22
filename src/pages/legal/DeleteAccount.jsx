@@ -22,6 +22,7 @@ import Button from '../../components/ui/Button';
 import ConfirmActionModal from '../../components/modals/ConfirmActionModal';
 import { useAuth } from '../../contexts/AuthContext';
 import { usePremium } from '../../contexts/PremiumContext';
+import { userErrorMessage } from '../../utils/userError';
 
 const DeleteAccount = () => {
   const { t } = useTranslation();
@@ -118,7 +119,7 @@ const DeleteAccount = () => {
       }
 
       // Handle other errors
-      setError(err.message || t('deleteAccount.errors.generic'));
+      setError(userErrorMessage(err, t, 'deleteAccount.errors.generic'));
       setDeleting(false);
     }
   };

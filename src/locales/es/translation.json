@@ -270,7 +270,8 @@
       "testModeDesc": "Usá datos de prueba para probar el pago",
       "trialNotice": "No se realizará ningún cargo durante 15 días. Después del período de prueba, se cobrará {{price}}/mes a <strong>{{email}}</strong>. Cancelá cuando quieras.",
       "unexpectedError": "Error inesperado",
-      "addAddress": "Agregar dirección completa (opcional)"
+      "addAddress": "Agregar dirección completa (opcional)",
+      "activateError": "El pago se hizo, pero todavía no pudimos activar Premium. Recargá la página en un minuto; si sigue sin aparecer, escribinos a support@orary.app."
     },
     "invoices": {
       "title": "Facturas recientes",
@@ -329,7 +330,11 @@
       "keepAccess": "Mantenés el acceso hasta el fin del período",
       "securePayment": "Pago seguro a través de Stripe",
       "invoiceNote": "Factura enviada a tu email después de cada pago"
-    }
+    },
+    "restoreError": "No encontramos una suscripción activa para esta cuenta.",
+    "cancelError": "No pudimos cancelar tu suscripción. Probá de nuevo o cancelala desde el portal de facturación.",
+    "portalError": "No pudimos abrir la página de facturación. Probá de nuevo en un momento.",
+    "invoicesError": "No pudimos cargar tus facturas."
   },
   "auth": {
     "login": {
@@ -379,7 +384,8 @@
       "backToLogin": "Volver al inicio de sesión",
       "emailSent": "Revisá tu correo para el enlace de restablecimiento",
       "sending": "Enviando...",
-      "errorSend": "No se pudo enviar el correo de recuperación. Verificá tu dirección de correo."
+      "errorSend": "No se pudo enviar el correo de recuperación. Verificá tu dirección de correo.",
+      "cooldown": "Esperá {{seconds}} segundos antes de pedir otro email."
     },
     "resetPassword": {
       "title": "Orary",
@@ -412,7 +418,8 @@
       "passwordRequirements": "La contraseña no cumple con los requisitos mínimos",
       "passwordsMismatch": "Las contraseñas no coinciden",
       "biometricFailed": "La verificación biométrica falló. Intentá con tu contraseña.",
-      "sessionExpired": "Por favor inicia sesión con tu correo o Google para continuar."
+      "sessionExpired": "Iniciá sesión con tu correo o con Google para seguir.",
+      "popupBlocked": "Tu navegador bloqueó la ventana de Google. Permití las ventanas emergentes para orary.app y probá de nuevo."
     },
     "orWithEmail": "o con tu email",
     "showPassword": "Mostrar contraseña",
@@ -1034,7 +1041,11 @@
         "sent": "Enviado. Revisá tu bandeja (y spam).",
         "limited": "Demasiados intentos. Esperá unos minutos.",
         "error": "No se pudo enviar. Probá de nuevo."
-      }
+      },
+      "photoInvalidType": "Usá una imagen JPG, PNG, GIF o WEBP.",
+      "photoTooLarge": "La foto puede pesar 5 MB como máximo.",
+      "photoUploadError": "No pudimos subir tu foto. Probá de nuevo.",
+      "photoRemoveError": "No pudimos quitar tu foto. Probá de nuevo."
     },
     "notifications": {
       "title": "Notificaciones",
@@ -1282,7 +1293,8 @@
         "read": "No se pudo leer el archivo. Fijate que sea un CSV.",
         "save": "No se pudieron guardar los turnos. Revisá tu conexión y probá de nuevo."
       }
-    }
+    },
+    "saveError": "No pudimos guardar este cambio. Probá de nuevo."
   },
   "shifts": {
     "title": "Turnos",
@@ -2005,7 +2017,11 @@
   "errors": {
     "pageNotFound": "Página no encontrada",
     "serverError": "Error del servidor",
-    "somethingWentWrong": "Algo salió mal"
+    "somethingWentWrong": "Algo salió mal",
+    "offline": "Parece que no tenés conexión. Revisala y probá de nuevo.",
+    "permission": "No tenés permiso para hacer esto. Volvé a iniciar sesión y probá de nuevo.",
+    "sessionExpired": "Tu sesión venció. Volvé a iniciar sesión para seguir.",
+    "tooManyRequests": "Demasiados intentos. Esperá un minuto y probá de nuevo."
   },
   "stats": {
     "common": {
@@ -2352,7 +2368,18 @@
     "goToWorks": "Ir a mis trabajos",
     "addToMyWorks": "Agregar a mis trabajos",
     "adding": "Agregando...",
-    "helpMessage": "Al agregar este trabajo, se copiará a tu cuenta con todas sus configuraciones."
+    "helpMessage": "Al agregar este trabajo, se copiará a tu cuenta con todas sus configuraciones.",
+    "errors": {
+      "shareFailed": "No pudimos crear el enlace para compartir. Probá de nuevo.",
+      "notFound": "Este enlace no existe o ya venció.",
+      "inactive": "Este enlace ya no está activo.",
+      "expired": "Este enlace venció. Pedí uno nuevo.",
+      "usageLimit": "Este enlace ya se usó la cantidad máxima de veces.",
+      "ownWork": "Este trabajo es tuyo, ya está en tu cuenta.",
+      "loadFailed": "No pudimos cargar este trabajo compartido.",
+      "addFailed": "No pudimos agregar este trabajo a tu cuenta. Probá de nuevo.",
+      "freeLimit": "El plan gratis incluye 1 trabajo por hora. Pasate a Premium para agregar más."
+    }
   },
   "clearEverything": {
     "title": "Borrarlo todo",

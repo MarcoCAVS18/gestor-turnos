@@ -270,7 +270,8 @@
       "testModeDesc": "Utilisez des données de test pour tester le paiement",
       "trialNotice": "Aucun frais ne sera prélevé pendant 15 jours. Après votre essai, {{price}}/mois sera facturé à <strong>{{email}}</strong>. Annulez à tout moment.",
       "unexpectedError": "Erreur inattendue",
-      "addAddress": "Ajouter l’adresse complète (facultatif)"
+      "addAddress": "Ajouter l’adresse complète (facultatif)",
+      "activateError": "Le paiement est passé, mais Premium n'a pas encore pu être activé. Rechargez la page dans une minute ; si rien ne change, écrivez à support@orary.app."
     },
     "invoices": {
       "title": "Factures Récentes",
@@ -329,7 +330,11 @@
       "keepAccess": "Accès maintenu jusqu'à la fin de la période",
       "securePayment": "Paiement sécurisé via Stripe",
       "invoiceNote": "Facture envoyée à votre email après chaque paiement"
-    }
+    },
+    "restoreError": "Aucun abonnement actif n'a été trouvé pour ce compte.",
+    "cancelError": "Impossible d'annuler votre abonnement. Réessayez ou annulez-le depuis le portail de facturation.",
+    "portalError": "Impossible d'ouvrir la page de facturation. Réessayez dans un instant.",
+    "invoicesError": "Impossible de charger vos factures."
   },
   "auth": {
     "login": {
@@ -379,7 +384,8 @@
       "backToLogin": "Retour à la connexion",
       "emailSent": "Vérifiez votre e-mail pour le lien de réinitialisation",
       "sending": "Envoi en cours...",
-      "errorSend": "Impossible d'envoyer l'e-mail de récupération. Vérifiez votre adresse e-mail."
+      "errorSend": "Impossible d'envoyer l'e-mail de récupération. Vérifiez votre adresse e-mail.",
+      "cooldown": "Patientez {{seconds}} secondes avant de demander un autre e-mail."
     },
     "resetPassword": {
       "title": "Orary",
@@ -412,7 +418,8 @@
       "passwordRequirements": "Le mot de passe ne répond pas aux exigences minimales",
       "passwordsMismatch": "Les mots de passe ne correspondent pas",
       "biometricFailed": "La vérification biométrique a échoué. Essayez votre mot de passe.",
-      "sessionExpired": "Veuillez vous connecter avec votre e-mail ou Google pour continuer."
+      "sessionExpired": "Veuillez vous connecter avec votre e-mail ou Google pour continuer.",
+      "popupBlocked": "Votre navigateur a bloqué la fenêtre Google. Autorisez les fenêtres pop-up pour orary.app et réessayez."
     },
     "orWithEmail": "ou avec votre e-mail",
     "showPassword": "Afficher le mot de passe",
@@ -1034,7 +1041,11 @@
         "sent": "Envoyé. Vérifiez votre boîte de réception (et les spams).",
         "limited": "Trop de tentatives. Patientez quelques minutes.",
         "error": "Envoi impossible. Réessayez."
-      }
+      },
+      "photoInvalidType": "Utilisez une image JPG, PNG, GIF ou WEBP.",
+      "photoTooLarge": "La photo ne doit pas dépasser 5 Mo.",
+      "photoUploadError": "Impossible d'envoyer votre photo. Réessayez.",
+      "photoRemoveError": "Impossible de supprimer votre photo. Réessayez."
     },
     "notifications": {
       "title": "Notifications",
@@ -1282,7 +1293,8 @@
         "read": "Impossible de lire le fichier. Vérifiez qu'il s'agit d'un CSV.",
         "save": "Les services n'ont pas pu être enregistrés. Vérifiez votre connexion et réessayez."
       }
-    }
+    },
+    "saveError": "Impossible d'enregistrer cette modification. Réessayez."
   },
   "shifts": {
     "title": "Quarts",
@@ -2005,7 +2017,11 @@
   "errors": {
     "pageNotFound": "Page non trouvée",
     "serverError": "Erreur du serveur",
-    "somethingWentWrong": "Une erreur s'est produite"
+    "somethingWentWrong": "Une erreur s'est produite",
+    "offline": "Vous semblez hors ligne. Vérifiez votre connexion et réessayez.",
+    "permission": "Vous n'avez pas l'autorisation de faire cela. Reconnectez-vous et réessayez.",
+    "sessionExpired": "Votre session a expiré. Reconnectez-vous pour continuer.",
+    "tooManyRequests": "Trop de tentatives. Patientez une minute et réessayez."
   },
   "stats": {
     "common": {
@@ -2352,7 +2368,18 @@
     "goToWorks": "Aller à mes travaux",
     "addToMyWorks": "Ajouter à mes travaux",
     "adding": "Ajout en cours...",
-    "helpMessage": "En ajoutant ce travail, il sera copié dans votre compte avec toutes ses configurations."
+    "helpMessage": "En ajoutant ce travail, il sera copié dans votre compte avec toutes ses configurations.",
+    "errors": {
+      "shareFailed": "Impossible de créer le lien de partage. Réessayez.",
+      "notFound": "Ce lien n'existe pas ou a expiré.",
+      "inactive": "Ce lien n'est plus actif.",
+      "expired": "Ce lien a expiré. Demandez-en un nouveau.",
+      "usageLimit": "Ce lien a déjà été utilisé le nombre maximal de fois.",
+      "ownWork": "Ce travail est le vôtre, il est déjà dans votre compte.",
+      "loadFailed": "Impossible de charger ce travail partagé.",
+      "addFailed": "Impossible d'ajouter ce travail à votre compte. Réessayez.",
+      "freeLimit": "L'offre gratuite inclut 1 travail à l'heure. Passez à Premium pour en ajouter d'autres."
+    }
   },
   "clearEverything": {
     "title": "Tout Effacer",

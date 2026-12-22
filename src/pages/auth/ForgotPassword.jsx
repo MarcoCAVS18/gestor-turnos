@@ -9,6 +9,7 @@ import Button from '../../components/ui/Button';
 import AuthLayout from '../../components/layout/AuthLayout';
 import AuthField, { authInputClass } from '../../components/auth/AuthField';
 import logger from '../../utils/logger';
+import { userErrorMessage } from '../../utils/userError';
 
 const ForgotPassword = () => {
   const { t } = useTranslation();
@@ -38,7 +39,7 @@ const ForgotPassword = () => {
       navigate('/login', { state: { emailSent: true, email } });
     } catch (error) {
       logger.error('Error sending recovery email:', error);
-      setError(t('auth.forgotPassword.errorSend'));
+      setError(userErrorMessage(error, t, 'auth.forgotPassword.errorSend'));
       setLoading(false);
     }
   };

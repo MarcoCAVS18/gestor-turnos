@@ -8,6 +8,22 @@ import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 import { auth } from './firebase';
 import logger from '../utils/logger';
+import { AppError } from '../utils/userError';
+
+// Errors from our payment functions carry English text for the logs; the user
+// gets a translated message chosen by HTTP status, or the caller's fallback.
+const serverError = (response, data, fallbackKey) => {
+  if (response.status === 429) return new AppError('errors.tooManyRequests', { cause: data?.error });
+  if (response.status === 401) return new AppError('errors.sessionExpired', { cause: data?.error });
+  return new AppError(fallbackKey, { cause: data?.error || `HTTP ${response.status}` });
+};
+
+// Stripe.js already words card errors in the user's language (Elements gets the
+// app locale), so that text is shown as is.
+const stripeJsError = (error) => Object.assign(new Error(error.message), {
+  code: error.code,
+  localizedMessage: error.message,
+});
 
 // Detect Stripe mode from publishable key
 const STRIPE_KEY = process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY;
@@ -37,7 +53,7 @@ const FUNCTIONS_BASE_URL = process.env.REACT_APP_USE_EMULATOR === 'true'
 const getAuthToken = async () => {
   const user = auth.currentUser;
   if (!user) {
-    throw new Error('User not authenticated');
+    throw new AppError('errors.sessionExpired');
   }
   return user.getIdToken();
 };
@@ -70,7 +86,7 @@ export const createSubscription = async (paymentMethodId, email, name, address) 
     const text = await response.text();
 
     if (!text) {
-      throw new Error('Empty response from payment server');
+      throw new AppError('premium.payment.unexpectedError', { cause: 'empty response' });
     }
 
     let data;
@@ -78,11 +94,11 @@ export const createSubscription = async (paymentMethodId, email, name, address) 
       data = JSON.parse(text);
     } catch (parseError) {
       logger.error('[Stripe] JSON parse error:', parseError);
-      throw new Error('Invalid response from payment server');
+      throw new AppError('premium.payment.unexpectedError', { cause: parseError });
     }
 
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to create subscription');
+      throw serverError(response, data, 'premium.payment.unexpectedError');
     }
 
     const stripe = await getStripe();
@@ -94,7 +110,7 @@ export const createSubscription = async (paymentMethodId, email, name, address) 
       });
       if (error) {
         logger.error('[Stripe] Card setup error:', error);
-        throw new Error(error.message);
+        throw stripeJsError(error);
       }
       return { status: 'trial', trialEnd: data.trialEnd, subscriptionId: data.subscriptionId };
     }
@@ -118,7 +134,7 @@ export const createSubscription = async (paymentMethodId, email, name, address) 
 
       if (error) {
         logger.error('[Stripe] Payment confirmation error:', error);
-        throw new Error(error.message);
+        throw stripeJsError(error);
       }
 
       if (paymentIntent.status === 'succeeded' || paymentIntent.status === 'processing') {
@@ -127,7 +143,7 @@ export const createSubscription = async (paymentMethodId, email, name, address) 
         return { status: 'success', subscriptionId: data.subscriptionId };
       }
 
-      throw new Error(`Payment failed: ${paymentIntent.status}`);
+      throw new AppError('premium.payment.processingFailed', { params: { status: paymentIntent.status } });
     }
 
     // Fallback for edge cases
@@ -158,7 +174,7 @@ const verifyAndActivateSubscription = async (subscriptionId) => {
 
   if (!response.ok) {
     logger.error('[Stripe] Subscription activation error:', data);
-    throw new Error(data.error || 'Failed to activate subscription');
+    throw serverError(response, data, 'premium.payment.activateError');
   }
 
   return data;
@@ -182,7 +198,7 @@ export const activateExistingSubscription = async () => {
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.error || 'No active subscription found');
+    throw serverError(response, data, 'premium.restoreError');
   }
 
   return data;
@@ -206,7 +222,7 @@ export const cancelSubscription = async () => {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to cancel subscription');
+      throw serverError(response, data, 'premium.cancelError');
     }
 
     return data;
@@ -239,16 +255,16 @@ export const openBillingPortal = async () => {
       data = await response.json();
     } catch (parseError) {
       logger.error('[Stripe] Failed to parse billing portal response:', parseError);
-      throw new Error('Invalid response from billing portal');
+      throw new AppError('premium.portalError', { cause: parseError });
     }
 
     if (!response.ok) {
       logger.error('[Stripe] Billing portal error response:', { status: response.status, data });
-      throw new Error(data.error || `Failed to open billing portal (${response.status})`);
+      throw serverError(response, data, 'premium.portalError');
     }
 
     if (!data.url) {
-      throw new Error('No portal URL returned from server');
+      throw new AppError('premium.portalError', { cause: 'no url' });
     }
 
     // On Capacitor native, use Browser.open() (SFSafariViewController/Chrome Custom Tabs)
@@ -268,7 +284,7 @@ export const openBillingPortal = async () => {
     logger.error('[Stripe] Error opening billing portal:', error);
     // Provide more specific error messages
     if (error.message === 'Failed to fetch') {
-      throw new Error('Network error: Unable to connect to billing portal. Please check your connection and try again.');
+      throw new AppError('errors.offline', { cause: error });
     }
     throw error;
   }
@@ -291,7 +307,7 @@ export const getInvoices = async () => {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to fetch invoices');
+      throw serverError(response, data, 'premium.invoicesError');
     }
 
     return data.invoices || [];

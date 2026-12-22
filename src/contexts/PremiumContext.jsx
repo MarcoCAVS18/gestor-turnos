@@ -47,7 +47,6 @@ export const PremiumProvider = ({ children }) => {
   const [isPremium, setIsPremium] = useState(false);
   const [hasUsedTrial, setHasUsedTrial] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [liveModeUsage, setLiveModeUsage] = useState({
     monthlyCount: 0,
     remaining: LIVE_MODE_FREE_LIMIT,
@@ -73,7 +72,6 @@ export const PremiumProvider = ({ children }) => {
     let active = true;
     let firstSnapshot = true;
     setLoading(true);
-    setError(null);
 
     loadHasUsedTrial(uid).then((used) => {
       if (active) setHasUsedTrial(used);
@@ -106,7 +104,6 @@ export const PremiumProvider = ({ children }) => {
           });
         } catch (err) {
           logger.error('Error loading subscription data:', err);
-          if (active) setError(err.message);
         } finally {
           if (active) setLoading(false);
         }
@@ -114,7 +111,6 @@ export const PremiumProvider = ({ children }) => {
       (err) => {
         logger.warn('Subscription listener error:', err);
         if (active) {
-          setError(err.message);
           setLoading(false);
         }
       }
@@ -138,14 +134,12 @@ export const PremiumProvider = ({ children }) => {
     }
 
     try {
-      setError(null);
       await cancelStripeSubscription();
       // Keep isPremium true — 'cancelling' is still a valid premium status
       setSubscription(prev => prev ? { ...prev, status: 'cancelling' } : prev);
       return { status: 'cancelling' };
     } catch (err) {
       logger.error('Error cancelling subscription:', err);
-      setError(err.message);
       throw err;
     }
   }, [currentUser?.uid]);
@@ -207,7 +201,6 @@ export const PremiumProvider = ({ children }) => {
     isPremium,
     hasUsedTrial,
     loading,
-    error,
 
     // Live Mode usage
     liveModeUsage,

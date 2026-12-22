@@ -11,6 +11,7 @@ import BaseModal from '../../base/BaseModal';
 import { useLiveModeContext, MAX_SHIFT_MS } from '../../../../contexts/LiveModeContext';
 import { toLocalDateKey } from '../../../../utils/time';
 import { getLocaleFromI18n } from '../../../../utils/locale';
+import { userErrorMessage } from '../../../../utils/userError';
 
 const TYPICAL_SHIFT_MS = 8 * 60 * 60 * 1000;
 const FORM_ID = 'live-forgotten-form';
@@ -62,7 +63,7 @@ const LiveModeForgottenModal = () => {
     try {
       await finishSession(0, end);
     } catch (err) {
-      setError(err.message);
+      setError(userErrorMessage(err, t));
     }
   };
 
@@ -70,7 +71,7 @@ const LiveModeForgottenModal = () => {
     try {
       await cancelSession();
     } catch (err) {
-      setError(err.message);
+      setError(userErrorMessage(err, t));
     }
   };
 

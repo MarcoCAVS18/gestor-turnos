@@ -16,6 +16,7 @@ import PaymentMethodCard from './PaymentMethodCard';
 import ManageSubscriptionCard from './ManageSubscriptionCard';
 import RecentInvoices from './RecentInvoices';
 import logger from '../../utils/logger';
+import { userErrorMessage } from '../../utils/userError';
 
 const PremiumUserView = () => {
   const { t } = useTranslation();
@@ -48,7 +49,7 @@ const PremiumUserView = () => {
       await openBillingPortal();
     } catch (error) {
       logger.error('Billing portal error:', error);
-      setPortalError(error.message || 'Failed to open billing portal');
+      setPortalError(userErrorMessage(error, t, 'premium.portalError'));
       // Clear error after 5 seconds
       setTimeout(() => setPortalError(null), 5000);
     } finally {
