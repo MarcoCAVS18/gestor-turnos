@@ -67,7 +67,7 @@ const SubscriptionStatusCard = ({ subscription }) => {
 
         {isCancelling && (
           <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200">
-            <AlertTriangle size={16} className="text-amber-500 mt-0.5 flex-shrink-0" />
+            <AlertTriangle size={16} className="text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
             <p className="text-xs text-amber-700">
               {t('premium.subscription.cancellationInfo', { date: formatDate(subscription?.expiryDate) })}
             </p>

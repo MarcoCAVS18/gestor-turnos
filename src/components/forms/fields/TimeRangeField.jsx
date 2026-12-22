@@ -68,7 +68,7 @@ const TimeRangeField = ({ idPrefix, start, end, onStartChange, onEndChange, star
               {t('forms.fields.nextDay')}
             </span>
           )}
-          {(startError || endError) && <span className="text-red-500">{startError || endError}</span>}
+          {(startError || endError) && <span className="text-red-600 dark:text-red-400">{startError || endError}</span>}
         </p>
       )}
     </div>

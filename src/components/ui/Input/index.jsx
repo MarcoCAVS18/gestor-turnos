@@ -27,7 +27,7 @@ const Input = ({
         <label className="block text-sm font-medium text-gray-700 mb-1">
           {Icon && <Icon size={16} className="inline mr-2" />}
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span className="text-red-600 dark:text-red-400 ml-1">*</span>}
         </label>
       )}
 

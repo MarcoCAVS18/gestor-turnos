@@ -39,7 +39,7 @@ const PlatformSelector = ({ selectedPlatform, onPlatformSelect, error, isMobile 
           {deliveryPlatforms.map((p) => <option key={p.id} value={p.name}>{p.name}</option>)}
         </select>
       )}
-      {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );
 };

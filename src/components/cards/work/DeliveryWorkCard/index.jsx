@@ -20,8 +20,8 @@ const DeliveryWorkCard = (props) => {
   // Get vehicle icon
   const getVehicleIcon = (vehicleId) => {
     switch (vehicleId) {
-      case 'bicycle': return <Bike size={14} className="text-green-500" />;
-      case 'motorbike': return <MotorbikeIcon size={14} className="text-orange-500" />;
+      case 'bicycle': return <Bike size={14} className="text-green-600 dark:text-green-400" />;
+      case 'motorbike': return <MotorbikeIcon size={14} className="text-orange-600 dark:text-orange-400" />;
       case 'car': return <Car size={14} className="text-blue-500" />;
       case 'on_foot': return <User size={14} className="text-gray-500" />;
       default: return <Calendar size={14} className="text-gray-400" />;

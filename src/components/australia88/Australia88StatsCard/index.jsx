@@ -212,7 +212,7 @@ const Australia88StatsCard = ({ className = '' }) => {
                     <Link
                       to="/statistics/payslips"
                       title={t('australia88.evidenceTooltip')}
-                      className="flex-shrink-0 text-emerald-500 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors"
+                      className="flex-shrink-0 text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
                     >
                       <FileCheck size={13} />
                     </Link>

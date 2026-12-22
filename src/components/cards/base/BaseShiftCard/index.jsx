@@ -237,7 +237,7 @@ const BaseShiftCard = ({
                   <div className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1.5">{t('common.earnings')}</div>
                   <Flex variant="between" className="items-center mb-2">
                     <Flex variant="center">
-                      <DollarSign size={14} className="text-green-500 mr-1" />
+                      <DollarSign size={14} className="text-green-600 dark:text-green-400 mr-1" />
                       <span className="text-xs text-gray-600 dark:text-gray-400">{earningLabel || 'Total'}</span>
                     </Flex>
                     <span className="text-lg font-bold text-green-600">

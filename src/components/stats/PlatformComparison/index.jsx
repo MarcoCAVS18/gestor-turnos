@@ -86,7 +86,7 @@ const PlatformComparison = ({ deliveryStats }) => {
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="font-semibold text-gray-800 dark:text-gray-100 truncate flex items-center gap-1.5">
                       {p.name}
-                      {isTop && <Trophy size={14} className="text-amber-500 flex-shrink-0" aria-label={t('stats.platformComparison.top')} />}
+                      {isTop && <Trophy size={14} className="text-amber-600 dark:text-amber-400 flex-shrink-0" aria-label={t('stats.platformComparison.top')} />}
                     </p>
                     <p className="text-lg font-bold tabular-nums text-gray-900 dark:text-white whitespace-nowrap">
                       {metric.format(value)}

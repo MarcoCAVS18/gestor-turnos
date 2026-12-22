@@ -134,8 +134,8 @@ const renderText = (text, lang = 'en') => {
 // Use '✓' for yes and '✗' for no (optionally wrapped in ** for bold styling).
 const renderCell = (cell, lang) => {
   const bare = cell.replace(/\*\*/g, '').trim();
-  if (bare === '✓') return <Check size={17} className="text-emerald-500" aria-label="yes" />;
-  if (bare === '✗') return <X size={17} className="text-rose-400" aria-label="no" />;
+  if (bare === '✓') return <Check size={17} className="text-emerald-600 dark:text-emerald-400" aria-label="yes" />;
+  if (bare === '✗') return <X size={17} className="text-rose-600 dark:text-rose-400" aria-label="no" />;
   return renderText(cell, lang);
 };
 

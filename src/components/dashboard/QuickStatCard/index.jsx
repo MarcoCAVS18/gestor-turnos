@@ -89,7 +89,7 @@ const QuickStatCard = ({ icon: Icon, label, value, subtitle, details, color, typ
                   <div className="w-full bg-white p-1.5 md:p-2 rounded-lg shadow-sm border border-gray-100">
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-1.5 md:gap-2">
-                        <Bike className="w-3 h-3 md:w-[14px] md:h-[14px] text-orange-500" />
+                        <Bike className="w-3 h-3 md:w-[14px] md:h-[14px] text-orange-600 dark:text-orange-400" />
                         <span className="text-[10px] md:text-xs text-gray-600 font-medium">{t('dashboard.quickStats.delivery')}</span>
                       </div>
                       <span className="text-xs md:text-sm font-bold text-gray-800">{details?.delivery || 0}</span>

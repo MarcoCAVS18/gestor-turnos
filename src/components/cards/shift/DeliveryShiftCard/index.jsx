@@ -106,7 +106,7 @@ const DeliveryShiftCard = (props) => {
               {shiftData.tips > 0 && (
                 <Flex variant="between">
                   <Flex variant="center" className="text-gray-500 dark:text-gray-400">
-                    <DollarSign size={10} className="mr-1 text-green-500" />
+                    <DollarSign size={10} className="mr-1 text-green-600 dark:text-green-400" />
                     <span>{t('shifts.tips')}</span>
                   </Flex>
                   <span className="font-medium text-green-600">{formatCurrencyExact(shiftData.tips, currencySymbol)}</span>
@@ -116,7 +116,7 @@ const DeliveryShiftCard = (props) => {
               {shiftData.expenses > 0 && (
                 <Flex variant="between">
                   <Flex variant="center" className="text-gray-500 dark:text-gray-400">
-                    <Fuel size={10} className="mr-1 text-orange-500" />
+                    <Fuel size={10} className="mr-1 text-orange-600 dark:text-orange-400" />
                     <span>{t('cards.shift.fuelExpense')}</span>
                   </Flex>
                   <span className="font-medium text-red-600 dark:text-red-400">-{formatCurrencyExact(shiftData.expenses, currencySymbol)}</span>

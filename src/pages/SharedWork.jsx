@@ -22,7 +22,7 @@ const SharedWork = () => {
     return (
       <div className="max-w-md mx-auto px-4 py-6">
         <Card className="text-center py-8">
-          <AlertCircle size={48} className="mx-auto mb-4 text-yellow-500" />
+          <AlertCircle size={48} className="mx-auto mb-4 text-amber-600 dark:text-amber-400" />
           <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">{t('sharedWork.signInTitle')}</h2>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
             {t('sharedWork.signInDesc')}
@@ -63,7 +63,7 @@ const SharedWork = () => {
     return (
       <div className="max-w-md mx-auto px-4 py-6">
         <Card className="text-center py-8">
-          <Share2 size={48} className="mx-auto mb-4 text-red-400" />
+          <Share2 size={48} className="mx-auto mb-4 text-red-500 dark:text-red-400" />
           <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">{t('sharedWork.errorTitle')}</h2>
           <p className="text-gray-600 dark:text-gray-400 mb-6">{error}</p>
           <Button

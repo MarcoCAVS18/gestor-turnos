@@ -269,7 +269,7 @@ const FeedbackSection = ({ colors }) => {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="flex items-center gap-2 text-red-500 dark:text-red-400 mt-1.5 mb-3"
+                      className="flex items-center gap-2 text-red-600 dark:text-red-400 mt-1.5 mb-3"
                     >
                       <ShieldAlert size={14} />
                       <span className="text-xs">{t('about.feedback.profanityWarning')}</span>

@@ -27,7 +27,7 @@ const FooterSection = () => {
         <div className="flex flex-wrap justify-end items-center gap-x-3 gap-y-1 text-xs text-gray-500">
 
           <button
-            className="group flex items-center gap-1 font-bold text-amber-500 hover:text-amber-600 transition-colors cursor-pointer"
+            className="group flex items-center gap-1 font-bold text-amber-700 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300 transition-colors cursor-pointer"
             onClick={handlePremiumClick}
           >
             <Crown size={12} className="group-hover:scale-110 transition-transform fill-current" />

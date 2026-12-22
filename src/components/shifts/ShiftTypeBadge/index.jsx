@@ -4,6 +4,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../../contexts/AppContext';
 import { TURN_TYPE_COLORS } from '../../../constants/colors';
+import { readableTextVars } from '../../../utils/colorUtils';
 import { determineShiftType } from '../../../utils/shiftDetailsUtils';
 
 const ShiftTypeBadge = ({ shiftType, shift, size = 'sm' }) => {
@@ -53,10 +54,10 @@ const ShiftTypeBadge = ({ shiftType, shift, size = 'sm' }) => {
 
   return (
     <div 
-      className={`inline-flex items-center rounded-full font-medium ${sizeClasses[size]} flex-shrink-0`}
-      style={{ 
+      className={`inline-flex items-center rounded-full font-medium text-readable ${sizeClasses[size]} flex-shrink-0`}
+      style={{
         backgroundColor: typeConfig.bgColor,
-        color: typeConfig.color
+        ...readableTextVars(typeConfig.color),
       }}
       title={`${t('forms.shift.shift')} ${typeConfig.label}`}
     >

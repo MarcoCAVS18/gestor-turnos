@@ -77,7 +77,7 @@ const DeliverySummary = ({ deliveryStats, rangeLabel }) => {
 
       {mileageDeduction > 0 && (
         <div className="flex items-start gap-3 rounded-xl px-3 py-2.5 border border-dashed border-emerald-300/70 dark:border-emerald-700/60">
-          <Receipt size={16} className="mt-0.5 flex-shrink-0 text-emerald-500" />
+          <Receipt size={16} className="mt-0.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-2 text-sm">
               <span className="text-gray-700 dark:text-gray-200">{t('stats.deliverySummary.mileageDeduction')}</span>

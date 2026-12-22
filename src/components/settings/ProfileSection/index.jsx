@@ -78,7 +78,7 @@ const ProfileSection = () => {
                   type="button"
                   onClick={removePhoto.onClick}
                   disabled={removePhoto.disabled}
-                  className="mt-1 text-xs font-medium text-red-500 hover:text-red-600 disabled:opacity-50"
+                  className="mt-1 text-xs font-medium text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 disabled:opacity-50"
                 >
                   {t('settings.profile.removePhoto')}
                 </button>

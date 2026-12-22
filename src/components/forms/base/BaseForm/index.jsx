@@ -129,7 +129,7 @@ export const FormLabel = ({
 export const FormError = ({ error, size = 'xs' }) => {
   if (!error) return null;
   return (
-    <p className={`text-red-500 text-${size} mt-1`}>{error}</p>
+    <p className={`text-red-600 dark:text-red-400 text-${size} mt-1`}>{error}</p>
   );
 };
 

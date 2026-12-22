@@ -78,7 +78,7 @@ const VerifyEmail = () => {
           </div>
         ) : verified ? (
           <div className="text-center">
-            <CheckCircle2 size={48} className="mx-auto mb-3 text-green-500" />
+            <CheckCircle2 size={48} className="mx-auto mb-3 text-green-600 dark:text-green-400" />
             <h2 className="text-lg font-semibold text-gray-900 mb-1">{t('auth.verifyEmail.successTitle')}</h2>
             <p className="text-sm text-gray-600 mb-5">{t('auth.verifyEmail.successBody')}</p>
             <Button className="w-full" onClick={() => navigate(currentUser ? '/dashboard' : '/login', { replace: true })}>

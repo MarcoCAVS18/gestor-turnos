@@ -124,7 +124,7 @@ const ManageSubscriptionCard = ({ subscription, onOpenBillingPortal, portalLoadi
               exit={{ opacity: 0, height: 0 }}
               className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50"
             >
-              <AlertTriangle size={16} className="text-amber-500 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+              <AlertTriangle size={16} className="text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
               <div>
                 <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-0.5">{t('premium.cancellationScheduled')}</p>
                 <p className="text-xs text-amber-600 dark:text-amber-500">

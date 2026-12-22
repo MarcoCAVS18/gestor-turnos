@@ -50,7 +50,7 @@ const FreeUserView = ({ onPaymentSuccess, onProcessingStart, onPaymentError }) =
       <div className="p-5">
         <PaymentForm onSuccess={onPaymentSuccess} onProcessingStart={onProcessingStart} onPaymentError={onPaymentError} localPrice={localPrice} />
         <div className="mt-4 pt-4 border-t border-gray-100 dark:border-slate-700">
-          {restoreError && <p className="text-xs text-red-500 mb-2">{restoreError}</p>}
+          {restoreError && <p className="text-xs text-red-600 dark:text-red-400 mb-2">{restoreError}</p>}
           <button
             type="button"
             onClick={handleRestoreSubscription}

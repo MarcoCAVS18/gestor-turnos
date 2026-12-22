@@ -99,7 +99,7 @@ const HolidaySettingsSection = () => {
           {detecting ? <Loader size={13} className="animate-spin" /> : <LocateFixed size={13} />}
           {detecting ? t('settings.holidays.detectingLocation') : t('settings.holidays.useLocation')}
         </button>
-        {locationError && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{locationError}</p>}
+        {locationError && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{locationError}</p>}
       </SettingsRow>
 
       {regions.length > 0 && (

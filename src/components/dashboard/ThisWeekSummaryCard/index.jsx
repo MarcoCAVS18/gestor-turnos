@@ -96,7 +96,7 @@ const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
             <div className="flex items-center justify-between gap-2 text-sm">
               <span className="flex items-center gap-1.5 text-gray-600 dark:text-gray-300">
                 {goalReached
-                  ? <Check size={14} className="text-emerald-500" />
+                  ? <Check size={14} className="text-emerald-600 dark:text-emerald-400" />
                   : <Target size={14} className="text-gray-400" />}
                 {goalReached
                   ? t('dashboard.thisWeek.goalReached', { goal: weeklyHoursGoal })

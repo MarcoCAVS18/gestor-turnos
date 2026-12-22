@@ -110,7 +110,7 @@ const CalendarDaySummary = ({
               <div className="flex items-center text-sm">
                 <Clock size={14} className="mr-1 text-blue-500" />
                 <span className="mr-3">{safeShiftsOfDay.length} {safeShiftsOfDay.length === 1 ? t('common.shift') : t('common.shifts')}</span>
-                <DollarSign size={14} className="mr-1 text-green-500" />
+                <DollarSign size={14} className="mr-1 text-green-600 dark:text-green-400" />
                 <span className="font-medium">{formatCurrencyExact(dayTotal)}</span>
               </div>
             </Flex>

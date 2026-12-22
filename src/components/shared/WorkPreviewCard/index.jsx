@@ -18,8 +18,8 @@ const WorkPreviewCard = ({ work }) => {
   // Get vehicle icon for delivery
   const getVehicleIcon = (vehicle) => {
     switch (vehicle) {
-      case 'Bicycle': return <Bike size={16} className="text-green-500" />;
-      case 'Motorcycle': return <Truck size={16} className="text-orange-500" />;
+      case 'Bicycle': return <Bike size={16} className="text-green-600 dark:text-green-400" />;
+      case 'Motorcycle': return <Truck size={16} className="text-orange-600 dark:text-orange-400" />;
       case 'Car': return <Car size={16} className="text-blue-500" />;
       case 'On foot': return <User size={16} className="text-gray-500" />;
       default: return <Package size={16} className="text-gray-400" />;
@@ -78,7 +78,7 @@ const WorkPreviewCard = ({ work }) => {
             </Flex>
           )}          
           <Flex>
-            <Package className="h-5 w-5 text-green-500 mr-2" />
+            <Package className="h-5 w-5 text-green-600 dark:text-green-400 mr-2" />
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t('shared.workPreview.jobType')}</p>
               <p className="font-semibold dark:text-gray-200">{t('shared.workPreview.variableEarnings')}</p>
@@ -90,7 +90,7 @@ const WorkPreviewCard = ({ work }) => {
         <div className="space-y-3">
           {work.baseRate && (
             <Flex>
-              <Briefcase className="h-5 w-5 text-green-500 mr-2" />
+              <Briefcase className="h-5 w-5 text-green-600 dark:text-green-400 mr-2" />
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">{t('shared.workPreview.baseRate')}</p>
                 <p className="font-semibold dark:text-gray-200">{formatCurrencyExact(work.baseRate)}/hour</p>

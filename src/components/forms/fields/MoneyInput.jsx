@@ -38,7 +38,7 @@ const MoneyInput = ({ id, label, value, onChange, prefix = getCurrencySymbol(), 
         />
         {suffix && <span className={`text-gray-400 ${lg ? 'text-base' : 'text-xs'}`}>{suffix}</span>}
       </div>
-      {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
+      {error && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );
 };

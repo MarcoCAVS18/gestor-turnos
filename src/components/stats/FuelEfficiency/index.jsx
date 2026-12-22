@@ -34,10 +34,10 @@ const CustomTooltip = ({ active, payload }) => {
   const ratio = d.earnings > 0 ? (d.expenses / d.earnings * 100).toFixed(1) : null;
   const ratioNum = parseFloat(ratio);
   const ratioColor = !ratio ? 'text-gray-400'
-    : ratioNum < 10 ? 'text-green-500'
+    : ratioNum < 10 ? 'text-green-700 dark:text-green-400'
     : ratioNum < 20 ? 'text-blue-500'
-    : ratioNum < 30 ? 'text-amber-500'
-    : 'text-red-500';
+    : ratioNum < 30 ? 'text-amber-700 dark:text-amber-400'
+    : 'text-red-600 dark:text-red-400';
 
   return (
     <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3 shadow-lg text-xs min-w-[130px]">
@@ -50,7 +50,7 @@ const CustomTooltip = ({ active, payload }) => {
         </div>
         <div className="flex justify-between gap-4">
           <span className="text-gray-500 dark:text-gray-400">{t('stats.fuelEfficiency.fuel')}</span>
-          <span className="font-medium text-red-500">{formatCurrency(d.expenses)}</span>
+          <span className="font-medium text-red-600 dark:text-red-400">{formatCurrency(d.expenses)}</span>
         </div>
         {ratio && (
           <div className="flex justify-between gap-4 pt-1 border-t border-gray-100 dark:border-gray-700">

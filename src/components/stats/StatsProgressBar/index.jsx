@@ -58,7 +58,7 @@ const StatsProgressBar = ({ className = '', currentData, weeklyHoursGoal }) => {
               </div>
             </Flex>
             <Flex>
-              <DollarSign size={16} className="text-green-500 mr-2 flex-shrink-0" />
+              <DollarSign size={16} className="text-green-600 dark:text-green-400 mr-2 flex-shrink-0" />
               <div>
                 <p className="text-xs text-gray-500 dark:text-gray-400">{t('stats.progressBar.earnings')}</p>
                 <p className="font-medium dark:text-white">{formatCurrency(totalEarned)}</p>
@@ -132,7 +132,7 @@ const StatsProgressBar = ({ className = '', currentData, weeklyHoursGoal }) => {
           </Flex>
 
           <Flex>
-            <DollarSign size={16} className="text-green-500 mr-2 flex-shrink-0" />
+            <DollarSign size={16} className="text-green-600 dark:text-green-400 mr-2 flex-shrink-0" />
             <div>
               <p className="text-xs text-gray-500 dark:text-gray-400">{t('stats.progressBar.earnings')}</p>
               <p className="font-medium dark:text-white">{formatCurrency(totalEarned)}</p>

@@ -7,6 +7,7 @@ import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { getAvailableShiftTypes } from '../../../utils/shiftTypesConfig';
 import { getLocaleFromI18n } from '../../../utils/locale';
+import { readableTextVars } from '../../../utils/colorUtils';
 
 const ShiftFilters = ({ onFiltersChange, activeFilters = {} }) => {
   const { t, i18n } = useTranslation();
@@ -138,15 +139,15 @@ const ShiftFilters = ({ onFiltersChange, activeFilters = {} }) => {
               key={type.id}
               onClick={() => handleFilterChange('shiftType', type.id)}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-all border ${
-                isSelected ? '' : 'border-gray-200 dark:border-slate-600 text-gray-400 dark:text-gray-500'
+                isSelected ? 'text-readable' : 'border-gray-200 dark:border-slate-600 text-gray-500 dark:text-gray-400'
               }`}
               style={isSelected ? {
                 backgroundColor: `${type.color}18`,
                 borderColor: type.color,
-                color: type.color,
+                ...readableTextVars(type.color),
               } : undefined}
             >
-              <Icon size={11} style={{ color: isSelected ? type.color : undefined }} />
+              <Icon size={11} />
               {type.label}
             </button>
           );
