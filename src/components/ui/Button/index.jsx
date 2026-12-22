@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ensureContrast } from '../../../utils/colorUtils';
 
 const PREMIUM_BTN_COLORS = {
   primary: '#D4A000',
@@ -46,7 +47,10 @@ const Button = ({
   const currentFontSize = fontSizeClasses[size] || fontSizeClasses.md;
   const mainColor = themeColor || '#EC4899';
 
-  let currentBgColor = mainColor;
+  // Filled buttons carry white text: darken the colour just enough to read it
+  // (pink-500 alone gives 3.5:1). Ghost and outline buttons keep the colour as
+  // is, since a darker text would lose contrast in dark mode.
+  let currentBgColor = ensureContrast(mainColor);
   let currentTextColor = 'white';
   let currentBorder = 'none';
   let isPremiumGradient = false;

@@ -29,6 +29,49 @@ export const hexToRgb = (hex) => {
     return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
   };
   
+  /** WCAG relative luminance of a hex colour (0 = black, 1 = white). */
+  export const relativeLuminance = (hex) => {
+    const rgb = hexToRgb(hex);
+    if (!rgb) return null;
+    const lin = (v) => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * lin(rgb.r) + 0.7152 * lin(rgb.g) + 0.0722 * lin(rgb.b);
+  };
+
+  /** WCAG contrast ratio between two hex colours (1 to 21). */
+  export const contrastRatio = (a, b) => {
+    const la = relativeLuminance(a);
+    const lb = relativeLuminance(b);
+    if (la === null || lb === null) return null;
+    const [hi, lo] = la > lb ? [la, lb] : [lb, la];
+    return (hi + 0.05) / (lo + 0.05);
+  };
+
+  // WCAG AA for normal-size text
+  export const MIN_TEXT_CONTRAST = 4.5;
+
+  /**
+   * The colour itself when it already reaches `min` contrast with `against`,
+   * otherwise the same hue darkened just enough. For white text on a coloured
+   * button: any accent the user picks stays readable, without changing it
+   * where contrast doesn't matter (backgrounds, borders, charts).
+   * @param {string} hex
+   * @param {{ against?: string, min?: number }} [opts]
+   * @returns {string} hex
+   */
+  export const ensureContrast = (hex, { against = '#ffffff', min = MIN_TEXT_CONTRAST } = {}) => {
+    const rgb = hexToRgb(hex);
+    if (!rgb || contrastRatio(hex, against) >= min) return hex;
+    for (let step = 1; step <= 100; step += 1) {
+      const k = 1 - step / 100;
+      const candidate = rgbToHex(rgb.r * k, rgb.g * k, rgb.b * k);
+      if (contrastRatio(candidate, against) >= min) return candidate;
+    }
+    return '#000000';
+  };
+
   /**
    * Generates variations of a base color
    * @param {string} baseColor
@@ -78,6 +121,9 @@ export const hexToRgb = (hex) => {
 
       // Contrasting text color
       textContrast: getContrastText(r, g, b),
+
+      // Same hue, dark enough for white text on it (buttons, badges)
+      strong: ensureContrast(baseColor),
 
       // Hover variation
       hover: rgbToHex(
