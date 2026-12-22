@@ -16,6 +16,7 @@ import BlogHeader from '../components/blog/BlogHeader';
 import BlogPostMeta from '../components/blog/BlogPostMeta';
 import BlogTableOfContents from '../components/blog/BlogTableOfContents';
 import { BLOG_ACCENT as ACCENT, blogPath, blogHeadingId, blogTopicLabel, WHM_RULES_POST_SLUG } from '../utils/blog';
+import { useLanguageLoaded } from '../i18n';
 
 // Interactive components that posts can embed via { type: 'embed', component: '<key>' }.
 const EMBEDS = {
@@ -290,6 +291,7 @@ const BlogPost = ({ lang = 'en' }) => {
   const { slug } = useParams();
   // Footer links: the same labels as the other public pages, in the post's language
   const { i18n } = useTranslation();
+  useLanguageLoaded(lang);
   const tl = i18n.getFixedT(lang);
   const post = getPost(slug);
   const L = post ? getLocalizedPost(slug, lang) : null;

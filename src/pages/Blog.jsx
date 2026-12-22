@@ -13,6 +13,7 @@ import BlogPostMeta from '../components/blog/BlogPostMeta';
 import useBlogFilters, { ANY_COUNTRY } from '../hooks/useBlogFilters';
 import { postsForLang, getLocalizedPost } from '../data/blogPosts';
 import { BLOG_ACCENT, blogCountryLabel, blogPath, blogTopicLabel } from '../utils/blog';
+import { useLanguageLoaded } from '../i18n';
 
 const BASE = 'https://orary.app';
 const LANGS = ['en', 'es', 'fr'];
@@ -56,6 +57,7 @@ const Blog = ({ lang = 'en' }) => {
   const ui = UI[lang] || UI.en;
   // Footer links: the same labels as the other public pages, in the blog's language
   const { i18n } = useTranslation();
+  useLanguageLoaded(lang);
   const tl = i18n.getFixedT(lang);
   // Newest first; posts with the same date keep their order in the data file.
   const posts = useMemo(
