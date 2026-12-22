@@ -6,7 +6,8 @@ import { doc, onSnapshot } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { useAuth } from './AuthContext';
 import {
-  loadSubscriptionAndUsage,
+  resolveSubscriptionAndUsage,
+  loadHasUsedTrial,
   isSubscriptionValid,
   canUseLiveMode,
   incrementLiveModeUsage,
@@ -55,63 +56,74 @@ export const PremiumProvider = ({ children }) => {
   // Modal state (for premium upsell modal)
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
 
-  // Load subscription data when user changes
+  // Subscription state from one live listener on the user document. Payments,
+  // trial conversion, cancellations from the Stripe portal and webhooks all
+  // update it server-side. The first snapshot also sets the Live Mode count
+  // (writing defaults or the monthly reset when needed), so the document is
+  // not read a second time with getDoc.
   useEffect(() => {
-    const loadSubscriptionData = async () => {
-      if (!currentUser?.uid) {
-        setSubscription(null);
-        setIsPremium(false);
-        setLoading(false);
-        return;
-      }
+    if (!currentUser?.uid) {
+      setSubscription(null);
+      setIsPremium(false);
+      setLoading(false);
+      return undefined;
+    }
 
-      try {
-        setLoading(true);
-        setError(null);
+    const uid = currentUser.uid;
+    let active = true;
+    let firstSnapshot = true;
+    setLoading(true);
+    setError(null);
 
-        // Single read: load subscription + live mode usage together
-        const { subscription: subscriptionData, liveModeUsage: usageData, hasUsedTrial: trialUsed } =
-          await loadSubscriptionAndUsage(currentUser.uid);
+    loadHasUsedTrial(uid).then((used) => {
+      if (active) setHasUsedTrial(used);
+    });
 
-        setSubscription(subscriptionData);
-        setHasUsedTrial(trialUsed);
-        // Grant premium access for active, cancelling (until period ends), and
-        // trialing statuses — isSubscriptionValid also checks expiryDate/trialEnd
-        // so an expired subscription never keeps premium if a webhook was missed.
-        setIsPremium(isSubscriptionValid(subscriptionData));
-
-        setLiveModeUsage({
-          monthlyCount: usageData.monthlyCount || 0,
-          remaining: Math.max(0, LIVE_MODE_FREE_LIMIT - (usageData.monthlyCount || 0)),
-        });
-
-      } catch (err) {
-        logger.error('Error loading subscription data:', err);
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadSubscriptionData();
-  }, [currentUser?.uid]);
-
-  // Live subscription state. Payments, trial conversion, cancellations from the
-  // Stripe portal and webhooks all update the user document server-side; without
-  // this the UI only noticed after a reload.
-  useEffect(() => {
-    if (!currentUser?.uid) return undefined;
     const unsubscribe = onSnapshot(
-      doc(db, 'users', currentUser.uid),
-      (snap) => {
-        const sub = snap.data()?.subscription;
-        if (!sub) return;
-        setSubscription(sub);
-        setIsPremium(isSubscriptionValid(sub));
+      doc(db, 'users', uid),
+      async (snap) => {
+        if (!firstSnapshot) {
+          const sub = snap.data()?.subscription;
+          if (!sub) return;
+          setSubscription(sub);
+          setIsPremium(isSubscriptionValid(sub));
+          return;
+        }
+        firstSnapshot = false;
+        try {
+          const { subscription: subscriptionData, liveModeUsage: usageData } =
+            await resolveSubscriptionAndUsage(uid, snap.exists() ? snap.data() : null);
+          if (!active) return;
+          setSubscription(subscriptionData);
+          // Grant premium access for active, cancelling (until period ends), and
+          // trialing statuses — isSubscriptionValid also checks expiryDate/trialEnd
+          // so an expired subscription never keeps premium if a webhook was missed.
+          setIsPremium(isSubscriptionValid(subscriptionData));
+          const monthlyCount = usageData.monthlyCount || 0;
+          setLiveModeUsage({
+            monthlyCount,
+            remaining: Math.max(0, LIVE_MODE_FREE_LIMIT - monthlyCount),
+          });
+        } catch (err) {
+          logger.error('Error loading subscription data:', err);
+          if (active) setError(err.message);
+        } finally {
+          if (active) setLoading(false);
+        }
       },
-      (err) => logger.warn('Subscription listener error:', err)
+      (err) => {
+        logger.warn('Subscription listener error:', err);
+        if (active) {
+          setError(err.message);
+          setLoading(false);
+        }
+      }
     );
-    return unsubscribe;
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, [currentUser?.uid]);
 
   // NOTE: upgrades are handled by the Stripe payment flow (PaymentForm →

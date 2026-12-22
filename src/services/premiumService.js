@@ -78,64 +78,70 @@ export const initializeSubscription = async (userId) => {
 };
 
 /**
- * Load subscription + live mode usage in a single Firestore read
- * Combines initializeSubscription + getSubscription + getLiveModeUsage into 1 read
+ * Turn the user document's data into subscription + live mode usage.
+ * Writes the defaults when the subscription is missing and resets the monthly
+ * Live Mode count when the month changed. Shared by the one-off load and by
+ * PremiumContext's listener, so the user document is read only once.
+ */
+export const resolveSubscriptionAndUsage = async (userId, data) => {
+  if (!data) {
+    return { subscription: DEFAULT_SUBSCRIPTION, liveModeUsage: DEFAULT_LIVE_MODE_USAGE };
+  }
+  const userDocRef = doc(db, 'users', userId);
+
+  // Initialize subscription if missing (single write, no extra read)
+  if (!data.subscription) {
+    await updateDoc(userDocRef, {
+      subscription: DEFAULT_SUBSCRIPTION,
+      liveModeUsage: {
+        monthlyCount: 0,
+        lastResetDate: serverTimestamp(),
+      },
+    });
+    return {
+      subscription: DEFAULT_SUBSCRIPTION,
+      liveModeUsage: { monthlyCount: 0, lastResetDate: new Date() },
+    };
+  }
+
+  // Check live mode usage reset
+  let liveModeUsage = data.liveModeUsage || DEFAULT_LIVE_MODE_USAGE;
+  if (liveModeUsage.lastResetDate) {
+    const lastReset = liveModeUsage.lastResetDate.toDate
+      ? liveModeUsage.lastResetDate.toDate()
+      : new Date(liveModeUsage.lastResetDate);
+    const now = new Date();
+    if (lastReset.getMonth() !== now.getMonth() || lastReset.getFullYear() !== now.getFullYear()) {
+      await updateDoc(userDocRef, {
+        liveModeUsage: { monthlyCount: 0, lastResetDate: serverTimestamp() },
+      });
+      liveModeUsage = { monthlyCount: 0, lastResetDate: now };
+    }
+  }
+
+  return { subscription: data.subscription, liveModeUsage };
+};
+
+/**
+ * Whether this user already used their free trial (only words the upsell).
+ * If it cannot be read (offline and not cached) treat it as unused.
+ */
+export const loadHasUsedTrial = async (userId) => {
+  const trialDoc = await getDoc(doc(db, 'trial_records', userId)).catch(() => null);
+  return !!trialDoc?.exists();
+};
+
+/**
+ * Load subscription + live mode usage with one read of the user document.
  */
 export const loadSubscriptionAndUsage = async (userId) => {
   try {
-    const userDocRef = doc(db, 'users', userId);
-    const trialDocRef = doc(db, 'trial_records', userId);
-    // The trial record is only used to word the upsell; if it cannot be read
-    // (offline and not cached) do not fail the whole subscription load.
-    const [userDoc, trialDoc] = await Promise.all([getDoc(userDocRef), getDoc(trialDocRef).catch(() => null)]);
-    const hasUsedTrial = !!trialDoc?.exists();
-
-    if (!userDoc.exists()) {
-      return {
-        subscription: DEFAULT_SUBSCRIPTION,
-        liveModeUsage: DEFAULT_LIVE_MODE_USAGE,
-        hasUsedTrial,
-      };
-    }
-
-    const data = userDoc.data();
-
-    // Initialize subscription if missing (single write, no extra read)
-    if (!data.subscription) {
-      await updateDoc(userDocRef, {
-        subscription: DEFAULT_SUBSCRIPTION,
-        liveModeUsage: {
-          monthlyCount: 0,
-          lastResetDate: serverTimestamp(),
-        },
-      });
-      return {
-        subscription: DEFAULT_SUBSCRIPTION,
-        liveModeUsage: { monthlyCount: 0, lastResetDate: new Date() },
-        hasUsedTrial,
-      };
-    }
-
-    // Check live mode usage reset
-    let liveModeUsage = data.liveModeUsage || DEFAULT_LIVE_MODE_USAGE;
-    if (liveModeUsage.lastResetDate) {
-      const lastReset = liveModeUsage.lastResetDate.toDate
-        ? liveModeUsage.lastResetDate.toDate()
-        : new Date(liveModeUsage.lastResetDate);
-      const now = new Date();
-      if (lastReset.getMonth() !== now.getMonth() || lastReset.getFullYear() !== now.getFullYear()) {
-        await updateDoc(userDocRef, {
-          liveModeUsage: { monthlyCount: 0, lastResetDate: serverTimestamp() },
-        });
-        liveModeUsage = { monthlyCount: 0, lastResetDate: now };
-      }
-    }
-
-    return {
-      subscription: data.subscription || DEFAULT_SUBSCRIPTION,
-      liveModeUsage,
-      hasUsedTrial,
-    };
+    const [userDoc, hasUsedTrial] = await Promise.all([
+      getDoc(doc(db, 'users', userId)),
+      loadHasUsedTrial(userId),
+    ]);
+    const resolved = await resolveSubscriptionAndUsage(userId, userDoc.exists() ? userDoc.data() : null);
+    return { ...resolved, hasUsedTrial };
   } catch (error) {
     logger.error('Error loading subscription and usage:', error);
     throw error;
@@ -262,7 +268,11 @@ export const incrementLiveModeUsage = async (userId) => {
 export const canUseLiveMode = async (userId) => {
   try {
     // Single read for both subscription and usage
-    const { subscription, liveModeUsage } = await loadSubscriptionAndUsage(userId);
+    const userDoc = await getDoc(doc(db, 'users', userId));
+    const { subscription, liveModeUsage } = await resolveSubscriptionAndUsage(
+      userId,
+      userDoc.exists() ? userDoc.data() : null
+    );
 
     // Check premium validity: active, cancelling (access until period end), or trialing
     if (isSubscriptionValid(subscription)) {
