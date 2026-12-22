@@ -31,7 +31,8 @@ const WelcomeFlow = () => {
   const { isOpen, finish } = useWelcomeFlow();
 
   const [stepIndex, setStepIndex] = useState(0);
-  const [purposes, setPurposes] = useState(['shifts']);
+  // Nothing picked up front: the user says what they came for
+  const [purposes, setPurposes] = useState([]);
   const [visaYear, setVisaYear] = useState(1);
   const [location, setLocation] = useState({ country: null, region: null });
   const [locationTouched, setLocationTouched] = useState(false);
@@ -96,6 +97,7 @@ const WelcomeFlow = () => {
   };
 
   const isLast = stepIndex === STEPS.length - 1;
+  const canGoOn = isLast ? canCreateWork : step !== 'purpose' || purposes.length > 0;
   const workTitleKey = step === 'work' && kind === 'delivery' ? 'delivery' : step;
 
   return (
@@ -107,6 +109,33 @@ const WelcomeFlow = () => {
       icon={Sparkles}
       maxWidth="md"
       variant="sheet"
+      footer={(
+        <div className="flex items-center gap-3">
+          {stepIndex > 0 && (
+            <Button variant="ghost" onClick={() => setStepIndex((i) => i - 1)}>
+              {t('welcome.back')}
+            </Button>
+          )}
+          <div className="ml-auto flex items-center gap-3">
+            {isLast && (
+              <button
+                type="button"
+                onClick={() => end(false)}
+                className="text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+              >
+                {t('welcome.later')}
+              </button>
+            )}
+            <Button
+              onClick={isLast ? () => end(true) : next}
+              disabled={!canGoOn}
+              themeColor={colors.primary}
+            >
+              {isLast ? t('welcome.start') : t('welcome.next')}
+            </Button>
+          </div>
+        </div>
+      )}
     >
       <div className="pt-3">
         {step === 'purpose' && (
@@ -133,32 +162,6 @@ const WelcomeFlow = () => {
               : <FirstWorkStep draft={draft} onChange={setDraft} withVisa={withVisa} country={location.country} />}
           </div>
         )}
-      </div>
-
-      <div className="flex items-center gap-3 mt-6">
-        {stepIndex > 0 && (
-          <Button variant="ghost" onClick={() => setStepIndex((i) => i - 1)}>
-            {t('welcome.back')}
-          </Button>
-        )}
-        <div className="ml-auto flex items-center gap-3">
-          {isLast && (
-            <button
-              type="button"
-              onClick={() => end(false)}
-              className="text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-              {t('welcome.later')}
-            </button>
-          )}
-          <Button
-            onClick={isLast ? () => end(true) : next}
-            disabled={isLast && !canCreateWork}
-            themeColor={colors.primary}
-          >
-            {isLast ? t('welcome.start') : t('welcome.next')}
-          </Button>
-        </div>
       </div>
     </BaseModal>
   );

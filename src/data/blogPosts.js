@@ -2212,7 +2212,7 @@ export const BLOG_POSTS = [
         description:
           'Cada kilómetro que manejás para delivery puede bajar tus impuestos. Acá están las tasas oficiales de centavos por km de Australia, Reino Unido, EE.UU., Canadá e Irlanda, con un ejemplo de cuánto valen 200 km por semana.',
         content: [
-          { type: 'p', text: 'Si hacés delivery, los kilómetros que manejás son plata — en la temporada de impuestos. La mayoría de las oficinas fiscales te dejan reclamar un monto fijo por kilómetro (o milla) de manejo laboral, sin necesidad de recibos de combustible. Los riders que no registran su distancia dejan plata real sobre la mesa cada semana.' },
+          { type: 'p', text: 'Si hacés delivery, los kilómetros que manejás son dinero — en la temporada de impuestos. La mayoría de las oficinas fiscales te dejan reclamar un monto fijo por kilómetro (o milla) de manejo laboral, sin necesidad de recibos de combustible. Los riders que no registran su distancia dejan dinero real sobre la mesa cada semana.' },
           { type: 'h2', text: 'Cómo funciona el método de centavos por km' },
           { type: 'p', text: 'Multiplicás tus **kilómetros laborales** por la tasa oficial para obtener una deducción que baja tu ingreso gravable. Junta combustible, desgaste y costos de operación en un solo número simple — solo necesitás un registro honesto de cuánto manejaste por trabajo.' },
           { type: 'h2', text: 'Tasas oficiales por país' },
@@ -2425,7 +2425,7 @@ export const BLOG_POSTS = [
       es: {
         title: 'Cómo registrar tus ganancias de delivery entre Uber Eats, DoorDash y Menulog',
         description:
-          'Manejar varias apps de delivery reparte tu plata en tres paneles y ninguno muestra tu total real. Acá tenés exactamente qué registrar, una semana multi-app real desglosada día por día, y los números que revelan qué app realmente vale tu tiempo.',
+          'Manejar varias apps de delivery reparte tus ganancias en tres paneles y ninguno muestra tu total real. Acá tenés exactamente qué registrar, una semana multi-app real desglosada día por día, y los números que revelan qué app realmente vale tu tiempo.',
         content: [
           { type: 'p', text: 'Terminás un día de diez horas arriba de la moto, las piernas destruidas, y *sentís* que la rompiste. Uber Eats dice que ganaste **$182**. DoorDash dice **$116**. Menulog dice **$54**. Tres números, tres apps — y ninguno responde la única pregunta que importa: ¿cuánto ganaste realmente hoy, y qué app valió la pena abrir?' },
           { type: 'p', text: 'Ese punto ciego es normal. Cada plataforma te muestra su parte y esconde el resto, así que mientras más apps manejás, menos sabés de tu propia semana. Acá está cómo arreglarlo: qué registrar, cómo leerlo, y una semana real desglosada para que veas exactamente lo que los paneles te ocultan.' },
@@ -2451,7 +2451,7 @@ export const BLOG_POSTS = [
           { type: 'p', text: 'Las ganancias en bruto mienten. Un día de $250 puede ser peor que uno de $180 una vez que contás las horas y el combustible. Estas son las cifras que de verdad te dicen qué está pasando:' },
           { type: 'ul', items: [
             '**$/hora** — el número más honesto que tenés.',
-            '**$/pedido** — ¿muchos pedidos, poca plata? Te tienen ocupado, no bien pago.',
+            '**$/pedido** — ¿muchos pedidos, poco dinero? Te tienen ocupado, no bien pago.',
             '**$/km** — los recorridos cortos y densos le ganan a los largos casi siempre.',
             '**Mejor día y mejor pico** — cuándo tu esfuerzo realmente se paga.',
           ] },

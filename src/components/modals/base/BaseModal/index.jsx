@@ -4,8 +4,11 @@
 // variant="sheet": on mobile it becomes a bottom sheet (thumb reach, keeps
 // context, iOS/Android pattern); on desktop it stays a centered dialog.
 // footerSummary: live summary shown next to the save button (e.g. "8h · $241").
+// footer: custom buttons pinned under the content (instead of showActions),
+// so they stay in view however long the content gets.
 
 import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -25,14 +28,16 @@ const BaseModal = ({
   children,
   showActions = false,
   onCancel,
-  saveText = 'Save',
+  saveText,
   saveLoadingText,
-  cancelText = 'Cancel',
+  cancelText,
   formId,
   isSaveDisabled = false,
   variant = 'dialog', // 'dialog' | 'sheet'
   footerSummary,
+  footer,
 }) => {
+  const { t } = useTranslation();
   const colors = useThemeColors();
   const isMobile = useIsMobile();
   const modalRef = useRef(null);
@@ -86,17 +91,9 @@ const BaseModal = ({
 
   if (!isOpen) return null;
 
-  // Generate loading text by default
-  const generateLoadingText = (text) => {
-    if (text.endsWith('ing')) {
-      return text + '...';
-    }
-    // Special cases
-    if (text.toLowerCase().includes('create')) return 'Creating...';
-    return `${text}...`;
-  };
-
-  const finalSaveLoadingText = saveLoadingText || generateLoadingText(saveText);
+  const finalSaveText = saveText || t('common.save');
+  const finalCancelText = cancelText || t('common.cancel');
+  const finalSaveLoadingText = saveLoadingText || `${finalSaveText}...`;
 
   // Set max width according to prop
   const maxWidthClasses = {
@@ -166,7 +163,7 @@ const BaseModal = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('common.close')}
             className="flex-shrink-0 p-2 rounded-full transition-colors bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-600 dark:text-gray-300"
             disabled={loading}
           >
@@ -180,8 +177,8 @@ const BaseModal = ({
           {children}
         </div>
 
-        {/* Actions Footer */}
-        {showActions && (
+        {/* Actions Footer: custom buttons, or the standard cancel + save */}
+        {(footer || showActions) && (
           <div
             className="border-t bg-white dark:bg-slate-900 px-4 md:px-6 pt-3"
             style={{
@@ -189,6 +186,7 @@ const BaseModal = ({
               paddingBottom: isSheet ? 'calc(0.75rem + env(safe-area-inset-bottom))' : '0.75rem',
             }}
           >
+            {footer || (
             <div className={`flex gap-3 ${isSheet ? 'flex-col' : 'items-center'}`}>
               {footerSummary && <div className="flex-1 min-w-0">{footerSummary}</div>}
               <div className={`flex gap-3 ${isSheet ? 'w-full' : 'ml-auto'}`}>
@@ -198,7 +196,7 @@ const BaseModal = ({
                   disabled={loading}
                   className={isSheet ? 'flex-1' : 'flex-none'}
                 >
-                  {cancelText}
+                  {finalCancelText}
                 </Button>
                 <Button
                   type="submit"
@@ -209,10 +207,11 @@ const BaseModal = ({
                   themeColor={colors.primary}
                   className={isSheet ? 'flex-[2]' : 'flex-none'}
                 >
-                  {saveText}
+                  {finalSaveText}
                 </Button>
               </div>
             </div>
+            )}
           </div>
         )}
       </motion.div>

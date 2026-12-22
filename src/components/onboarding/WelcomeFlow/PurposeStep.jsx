@@ -3,6 +3,7 @@
 // next (the visa ones only for people counting days for a 2nd or 3rd visa). Picking the
 // visa also asks which one: the 2nd or the 3rd Working Holiday visa.
 
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Wallet, Plane, Bike, Check } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
@@ -14,6 +15,14 @@ const ICONS = { shifts: Wallet, visa: Plane, delivery: Bike };
 const PurposeStep = ({ value, onChange, visaYear, onVisaYearChange }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
+
+  // Picking the visa adds a question under the options: bring it into view
+  // on small screens, where it would open below the fold
+  const wantsVisa = value.includes('visa');
+  const visaYearRef = useRef(null);
+  useEffect(() => {
+    if (wantsVisa) visaYearRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [wantsVisa]);
 
   const toggle = (key) => {
     onChange(value.includes(key) ? value.filter((k) => k !== key) : [...value, key]);
@@ -55,8 +64,8 @@ const PurposeStep = ({ value, onChange, visaYear, onVisaYearChange }) => {
         );
       })}
 
-      {value.includes('visa') && (
-        <div className="pt-1">
+      {wantsVisa && (
+        <div ref={visaYearRef} className="pt-1">
           <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">{t('welcome.visaYear.label')}</p>
           <SegmentedControl
             ariaLabel={t('welcome.visaYear.label')}
