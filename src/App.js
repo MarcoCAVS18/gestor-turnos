@@ -1,7 +1,7 @@
 // src/App.js
 
 import React, { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Outlet, Navigate, useLocation } from 'react-router-dom';
 import {
   scheduleReengagementNotifications,
   cancelReengagementNotifications,
@@ -23,6 +23,7 @@ import Navigation from './components/layout/Navigation';
 import { usePremium } from './contexts/PremiumContext';
 import { hasSessionHint, endBootSplash } from './utils/sessionHint';
 import lazyWithPreload from './utils/lazyWithPreload';
+import { ensureAppCheck, isContentPage } from './services/firebase';
 
 // Landing — eager: it's the first page PageSpeed and most visitors see
 import Landing from './pages/Landing';
@@ -125,6 +126,15 @@ export const preloadPage = (pathname) => {
   return match[2] ? loading : Promise.resolve();
 };
 
+// Starts App Check when leaving the content pages for the app (see
+// services/firebase.js). Runs during render, so before the next page's
+// effects make their first Firebase call.
+const AppCheckOnRoute = () => {
+  const { pathname } = useLocation();
+  if (!isContentPage(pathname)) ensureAppCheck();
+  return null;
+};
+
 // Public route that allows access without authentication
 const PublicRoute = ({ children }) => {
   const { loading } = useAuth();
@@ -225,6 +235,7 @@ function App() {
       <CookieConsent />
       <UpdateBanner />
       <Router>
+      <AppCheckOnRoute />
       <ScrollToTop />
       <Routes>
         {/* Authentication */}

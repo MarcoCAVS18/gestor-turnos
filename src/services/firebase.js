@@ -66,19 +66,36 @@ if (process.env.REACT_APP_USE_EMULATOR === 'true' && !Capacitor.isNativePlatform
 // Not on native (needs Play Integrity / App Attest through a Capacitor plugin),
 // not with the emulators, not while prerendering. Enforcement is switched on in
 // the console only once the metrics show legitimate traffic carries tokens.
+//
+// It loads reCAPTCHA (~360 KB), so the content pages (landing, blog, FAQ,
+// /australia-88, legal), which never call Firebase, don't start it: it starts
+// at boot on any other page, or on the way from a content page to the app
+// (AppCheckOnRoute in App.js calls ensureAppCheck before that page's effects).
 const APP_CHECK_SITE_KEY = process.env.REACT_APP_RECAPTCHA_ENTERPRISE_SITE_KEY;
-if (
+const appCheckEnabled = Boolean(
   APP_CHECK_SITE_KEY
   && !Capacitor.isNativePlatform()
   && process.env.REACT_APP_USE_EMULATOR !== 'true'
   && typeof navigator !== 'undefined'
   && navigator.userAgent !== 'OraryPrerender'
-) {
+);
+let appCheckStarted = false;
+
+/** Pages that show content only and make no Firebase calls. */
+export const isContentPage = (pathname) =>
+  /^\/(?:(?:es|fr)\/?)?$|^\/(?:(?:es|fr)\/)?blog(?:\/|$)|^\/(?:faq|australia-88|privacy|terms)\/?$/.test(pathname);
+
+/** Starts App Check once (no-op where it doesn't apply). */
+export const ensureAppCheck = () => {
+  if (appCheckStarted || !appCheckEnabled) return;
+  appCheckStarted = true;
   initializeAppCheck(app, {
     provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
     isTokenAutoRefreshEnabled: true,
   });
-}
+};
+
+if (typeof window !== 'undefined' && !isContentPage(window.location.pathname)) ensureAppCheck();
 
 export { db, auth, storage, functions };
 export default app;
