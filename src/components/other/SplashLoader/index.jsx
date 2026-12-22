@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { LoaderAnimation } from '../Loader';
+import { startsDark } from '../../../utils/sessionHint';
 
 const SplashLoader = () => {
   return (
@@ -13,7 +14,7 @@ const SplashLoader = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: '#f3f4f6',
+      backgroundColor: startsDark() ? '#020617' : '#f3f4f6', // app background, slate-950 in dark
     }}>
       <LoaderAnimation color="#EC4899" size={40} />
     </div>

@@ -20,9 +20,13 @@
 
     var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
     document.documentElement.classList.add(native ? 'orary-booting-native' : 'orary-booting');
+    // Last theme was dark (cached by ConfigContext): start dark, no light flash
+    if (!native && signedIn && localStorage.getItem('orary_themeMode') === '"dark"') {
+      document.documentElement.classList.add('orary-booting-dark');
+    }
     // Safety net: never keep the page hidden if React fails to start.
     setTimeout(function () {
-      document.documentElement.classList.remove('orary-booting', 'orary-booting-native');
+      document.documentElement.classList.remove('orary-booting', 'orary-booting-native', 'orary-booting-dark');
     }, 10000);
   } catch (e) {
     /* storage blocked or old browser: normal startup */

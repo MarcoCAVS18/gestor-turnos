@@ -22,29 +22,30 @@ import Header from './components/layout/Header';
 import Navigation from './components/layout/Navigation';
 import { usePremium } from './contexts/PremiumContext';
 import { hasSessionHint, endBootSplash } from './utils/sessionHint';
+import lazyWithPreload from './utils/lazyWithPreload';
 
 // Landing — eager: it's the first page PageSpeed and most visitors see
 import Landing from './pages/Landing';
 
 // Everything else — lazy: only loaded when the user navigates to that route
-const Login           = lazy(() => import('./pages/auth/Login'));
-const Register        = lazy(() => import('./pages/auth/Register'));
-const ForgotPassword  = lazy(() => import('./pages/auth/ForgotPassword'));
-const ResetPassword   = lazy(() => import('./pages/auth/ResetPassword'));
-const VerifyEmail     = lazy(() => import('./pages/auth/VerifyEmail'));
+const Login           = lazyWithPreload(() => import('./pages/auth/Login'));
+const Register        = lazyWithPreload(() => import('./pages/auth/Register'));
+const ForgotPassword  = lazyWithPreload(() => import('./pages/auth/ForgotPassword'));
+const ResetPassword   = lazyWithPreload(() => import('./pages/auth/ResetPassword'));
+const VerifyEmail     = lazyWithPreload(() => import('./pages/auth/VerifyEmail'));
 
-const Australia88     = lazy(() => import('./pages/Australia88'));
-const FAQ             = lazy(() => import('./pages/FAQ'));
-const Blog            = lazy(() => import('./pages/Blog'));
-const BlogPost        = lazy(() => import('./pages/BlogPost'));
+const Australia88     = lazyWithPreload(() => import('./pages/Australia88'));
+const FAQ             = lazyWithPreload(() => import('./pages/FAQ'));
+const Blog            = lazyWithPreload(() => import('./pages/Blog'));
+const BlogPost        = lazyWithPreload(() => import('./pages/BlogPost'));
 
-const PrivacyPolicy   = lazy(() => import('./pages/legal/PrivacyPolicy'));
-const TermsOfService  = lazy(() => import('./pages/legal/TermsOfService'));
-const DeleteAccount   = lazy(() => import('./pages/legal/DeleteAccount'));
-const ClearEverything = lazy(() => import('./pages/legal/ClearEverything'));
+const PrivacyPolicy   = lazyWithPreload(() => import('./pages/legal/PrivacyPolicy'));
+const TermsOfService  = lazyWithPreload(() => import('./pages/legal/TermsOfService'));
+const DeleteAccount   = lazyWithPreload(() => import('./pages/legal/DeleteAccount'));
+const ClearEverything = lazyWithPreload(() => import('./pages/legal/ClearEverything'));
 
-const NotFound        = lazy(() => import('./pages/NotFound'));
-const ServerError     = lazy(() => import('./pages/ServerError'));
+const NotFound        = lazyWithPreload(() => import('./pages/NotFound'));
+const ServerError     = lazyWithPreload(() => import('./pages/ServerError'));
 
 // Modals — lazy: only loaded when user opens them for the first time
 const WorkModal       = lazy(() => import('./components/modals/work/WorkModal'));
@@ -53,29 +54,76 @@ const PremiumModal    = lazy(() => import('./components/modals/premium/PremiumMo
 const LiveModeForgottenModal = lazy(() => import('./components/modals/liveMode/LiveModeForgottenModal'));
 
 // Protected pages
-const loadDashboard   = () => import('./pages/Dashboard');
-const Dashboard       = lazy(loadDashboard);
+const Dashboard       = lazyWithPreload(() => import('./pages/Dashboard'));
 // Returning users land on the dashboard: fetch its chunk while Firebase is
 // still restoring the session, instead of after.
-if (hasSessionHint()) loadDashboard();
-const Works           = lazy(() => import('./pages/Works'));
-const Shifts          = lazy(() => import('./pages/Shifts'));
-const StatisticsWeekly   = lazy(() => import('./pages/StatisticsWeekly'));
-const StatisticsHours    = lazy(() => import('./pages/StatisticsHours'));
-const StatisticsMonthly  = lazy(() => import('./pages/StatisticsMonthly'));
-const StatisticsPayslips = lazy(() => import('./pages/StatisticsPayslips'));
-const StatisticsPayslipsCalculations = lazy(() => import('./pages/StatisticsPayslipsCalculations'));
-const StatisticsDelivery = lazy(() => import('./pages/StatisticsDelivery'));
-const StatisticsAustralia88 = lazy(() => import('./pages/StatisticsAustralia88'));
-const CalendarView    = lazy(() => import('./pages/CalendarView'));
-const Settings        = lazy(() => import('./pages/Settings'));
-const Admin           = lazy(() => import('./pages/Admin'));
-const Integrations    = lazy(() => import('./pages/Integrations'));
-const SharedWork      = lazy(() => import('./pages/SharedWork'));
-const Premium         = lazy(() => import('./pages/Premium'));
-const About           = lazy(() => import('./pages/About'));
-const Support         = lazy(() => import('./pages/Support'));
-const More            = lazy(() => import('./pages/More'));
+if (hasSessionHint()) Dashboard.preload();
+const Works           = lazyWithPreload(() => import('./pages/Works'));
+const Shifts          = lazyWithPreload(() => import('./pages/Shifts'));
+const StatisticsWeekly   = lazyWithPreload(() => import('./pages/StatisticsWeekly'));
+const StatisticsHours    = lazyWithPreload(() => import('./pages/StatisticsHours'));
+const StatisticsMonthly  = lazyWithPreload(() => import('./pages/StatisticsMonthly'));
+const StatisticsPayslips = lazyWithPreload(() => import('./pages/StatisticsPayslips'));
+const StatisticsPayslipsCalculations = lazyWithPreload(() => import('./pages/StatisticsPayslipsCalculations'));
+const StatisticsDelivery = lazyWithPreload(() => import('./pages/StatisticsDelivery'));
+const StatisticsAustralia88 = lazyWithPreload(() => import('./pages/StatisticsAustralia88'));
+const CalendarView    = lazyWithPreload(() => import('./pages/CalendarView'));
+const Settings        = lazyWithPreload(() => import('./pages/Settings'));
+const Admin           = lazyWithPreload(() => import('./pages/Admin'));
+const Integrations    = lazyWithPreload(() => import('./pages/Integrations'));
+const SharedWork      = lazyWithPreload(() => import('./pages/SharedWork'));
+const Premium         = lazyWithPreload(() => import('./pages/Premium'));
+const About           = lazyWithPreload(() => import('./pages/About'));
+const Support         = lazyWithPreload(() => import('./pages/Support'));
+const More            = lazyWithPreload(() => import('./pages/More'));
+
+// Page for a path, so its code can load before or during startup (see
+// utils/lazyWithPreload). index.js waits for public pages, which are shown
+// over their pre-rendered HTML; app pages load while the splash plays.
+const PAGES = [
+  [/^\/login$/, Login, true],
+  [/^\/register$/, Register, true],
+  [/^\/forgot-password$/, ForgotPassword, true],
+  [/^\/reset-password$/, ResetPassword, true],
+  [/^\/verify-email$/, VerifyEmail, true],
+  [/^\/privacy$/, PrivacyPolicy, true],
+  [/^\/terms$/, TermsOfService, true],
+  [/^\/australia-88$/, Australia88, true],
+  [/^\/faq$/, FAQ, true],
+  [/^(\/(es|fr))?\/blog$/, Blog, true],
+  [/^(\/(es|fr))?\/blog\/[^/]+$/, BlogPost, true],
+  [/^\/error$/, ServerError, true],
+  [/^\/share\/[^/]+$/, SharedWork, true],
+  [/^\/dashboard$/, Dashboard],
+  [/^\/works$/, Works],
+  [/^\/shifts$/, Shifts],
+  [/^\/statistics(\/weekly)?$/, StatisticsWeekly],
+  [/^\/statistics\/hours$/, StatisticsHours],
+  [/^\/statistics\/monthly$/, StatisticsMonthly],
+  [/^\/statistics\/payslips$/, StatisticsPayslips],
+  [/^\/statistics\/payslips\/calculations$/, StatisticsPayslipsCalculations],
+  [/^\/statistics\/delivery$/, StatisticsDelivery],
+  [/^\/statistics\/australia88$/, StatisticsAustralia88],
+  [/^\/calendar$/, CalendarView],
+  [/^\/settings$/, Settings],
+  [/^\/admin$/, Admin],
+  [/^\/integrations$/, Integrations],
+  [/^\/premium$/, Premium],
+  [/^\/about$/, About],
+  [/^\/support$/, Support],
+  [/^\/more$/, More],
+  [/^\/delete-account$/, DeleteAccount],
+  [/^\/clear-everything$/, ClearEverything],
+];
+
+/** Starts loading the page for `pathname`; resolves once a public page is ready. */
+export const preloadPage = (pathname) => {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const match = PAGES.find(([re]) => re.test(path));
+  if (!match) return Promise.resolve();
+  const loading = match[1].preload();
+  return match[2] ? loading : Promise.resolve();
+};
 
 // Public route that allows access without authentication
 const PublicRoute = ({ children }) => {

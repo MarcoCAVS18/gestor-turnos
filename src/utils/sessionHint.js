@@ -24,7 +24,18 @@ export const setSessionHint = (signedIn) => {
   }
 };
 
+// Signed-in user whose last theme was dark (ConfigContext caches it): the
+// splash starts dark too, instead of flashing light before the dark app.
+// Same check as public/boot.js.
+export const startsDark = () => {
+  try {
+    return hasSessionHint() && localStorage.getItem('orary_themeMode') === '"dark"';
+  } catch {
+    return false;
+  }
+};
+
 // Remove the boot splash set by public/boot.js once React has something to show
 export const endBootSplash = () => {
-  document.documentElement.classList.remove('orary-booting', 'orary-booting-native');
+  document.documentElement.classList.remove('orary-booting', 'orary-booting-native', 'orary-booting-dark');
 };
