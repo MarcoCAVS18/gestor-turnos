@@ -1,6 +1,6 @@
 // src/components/ui/CookieConsent/index.jsx
 // GDPR / Australian Privacy Act compliant cookie consent banner.
-// Renders a bottom banner on first visit.
+// Renders a small floating card on first visit.
 // Stores decision in localStorage key "orary_cookie_consent" = "accepted" | "declined".
 // Calls window.loadGA() on acceptance to initialise Google Analytics.
 
@@ -31,44 +31,37 @@ const CookieConsent = () => {
 
   if (!visible) return null;
 
+  // A small floating card: on mobile it keeps a margin to the edges, on
+  // desktop it sits in the bottom-left corner, away from the centred hero.
   return (
     <div
       role="dialog"
       aria-label={t('cookieConsent.label')}
       aria-live="polite"
+      className="fixed inset-x-3 sm:inset-x-auto sm:left-4 sm:max-w-sm rounded-2xl p-3 sm:p-4"
       style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
         zIndex: 9999,
+        bottom: 'calc(12px + env(safe-area-inset-bottom))',
         background: '#1e293b',
-        borderTop: '1px solid #334155',
-        padding: '16px 20px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '16px',
-        flexWrap: 'wrap',
-        boxShadow: '0 -4px 24px rgba(0,0,0,0.3)',
-        // Above native navigation bars on mobile
-        paddingBottom: 'max(16px, env(safe-area-inset-bottom))',
+        border: '1px solid #334155',
+        boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
       }}
     >
-      <p style={{ color: '#cbd5e1', fontSize: '0.8125rem', lineHeight: 1.5, flex: 1, minWidth: 200, margin: 0 }}>
+      <p style={{ color: '#cbd5e1', fontSize: '0.75rem', lineHeight: 1.45, margin: 0 }}>
         {t('cookieConsent.text')}{' '}
         <a href="/privacy" style={{ color: '#f472b6', textDecoration: 'underline' }}>{t('cookieConsent.privacy')}</a>
       </p>
-      <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
+      <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', marginTop: '10px' }}>
         <button
+          type="button"
           onClick={decline}
           style={{
             background: 'transparent',
             border: '1px solid #475569',
-            color: '#94a3b8',
-            padding: '7px 14px',
+            color: '#cbd5e1',
+            padding: '6px 12px',
             borderRadius: '8px',
-            fontSize: '0.8125rem',
+            fontSize: '0.75rem',
             cursor: 'pointer',
             fontWeight: 500,
           }}
@@ -76,14 +69,15 @@ const CookieConsent = () => {
           {t('cookieConsent.decline')}
         </button>
         <button
+          type="button"
           onClick={accept}
           style={{
             background: '#db2777', // pink-600: 4.6:1 contrast with white (WCAG AA)
             border: 'none',
             color: '#fff',
-            padding: '7px 16px',
+            padding: '6px 14px',
             borderRadius: '8px',
-            fontSize: '0.8125rem',
+            fontSize: '0.75rem',
             cursor: 'pointer',
             fontWeight: 600,
           }}
