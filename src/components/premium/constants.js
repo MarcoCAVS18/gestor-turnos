@@ -1,6 +1,7 @@
 // src/components/premium/constants.js
 
 import { FileText, Clock, BarChart3, Zap, Briefcase, Moon } from 'lucide-react';
+import { getLocaleFromI18n } from '../../utils/locale';
 
 // Note: Titles and descriptions are now handled via i18n in components
 // What Premium adds. Downloading and importing your data and the visa record
@@ -103,17 +104,9 @@ export const STATUS_CONFIG = {
 
 // Helper to format subscription dates
 // Uses the user's current i18n locale
-export const formatDate = (dateField, locale = 'en') => {
+export const formatDate = (dateField, language = 'en') => {
   if (!dateField) return '—';
   const date = dateField.toDate ? dateField.toDate() : new Date(dateField);
-  
-  // Map common locale codes to full locales
-  const localeMap = {
-    'en': 'en-US',
-    'es': 'es-ES',
-    'fr': 'fr-FR'
-  };
-  
-  const fullLocale = localeMap[locale] || locale || 'en-US';
-  return date.toLocaleDateString(fullLocale, { month: 'long', day: 'numeric', year: 'numeric' });
+  return date.toLocaleDateString(getLocaleFromI18n(language.slice(0, 2)), { month: 'long', day: 'numeric', year: 'numeric' });
 };
+

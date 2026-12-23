@@ -6,9 +6,11 @@ import { Calendar, X, Plus } from 'lucide-react';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import { FormLabel } from '../../base/BaseForm';
 import Button from '../../../ui/Button';
+import { useDateLocale } from '../../../../hooks/useDateLocale';
 
 const SpecificDates = ({ selectedDates, onSelectedDatesChange, minDate }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const colors = useThemeColors();
   const [dateInput, setDateInput] = useState('');
 
@@ -31,7 +33,7 @@ const SpecificDates = ({ selectedDates, onSelectedDatesChange, minDate }) => {
 
   const formatDisplayDate = (dateStr) => {
     const date = new Date(dateStr + 'T00:00:00');
-    return date.toLocaleDateString('en-US', {
+    return date.toLocaleDateString(dateLocale, {
       weekday: 'short',
       month: 'short',
       day: 'numeric',

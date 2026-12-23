@@ -18,6 +18,7 @@ import {
   getPayslipShiftCoverage,
 } from '../services/payslipService';
 import { isComplete, toNumeric } from '../components/stats/PayslipCard/helpers';
+import { getCurrencyFormat } from '../utils/currency';
 
 export const usePayslipsData = () => {
   const { holidayCountry } = useConfigContext() || {};
@@ -38,13 +39,13 @@ export const usePayslipsData = () => {
   const formatMoney = useCallback((amount) => {
     try {
       // Same locale as the rest of the app (utils/currency.js, AnimatedNumber)
-      return new Intl.NumberFormat('en-AU', {
+      return new Intl.NumberFormat(getCurrencyFormat().locale, {
         style: 'currency',
         currency: currencyCode,
         maximumFractionDigits: 2,
       }).format(amount || 0);
     } catch {
-      return `$${Number(amount || 0).toFixed(2)}`;
+      return `${Number(amount || 0).toFixed(2)} ${currencyCode}`;
     }
   }, [currencyCode]);
 

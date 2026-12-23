@@ -7,14 +7,16 @@ import { useNavigate } from 'react-router-dom';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useIsMobile } from '../../../hooks/useIsMobile'; 
 import { formatCurrency, formatCurrencyExact } from '../../../utils/currency';
-import { createSafeDate } from '../../../utils/time';
+import { formatRelativeDate } from '../../../utils/time';
 import { isShiftCompleted } from '../../../utils/shiftUtils';
 import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
 import Button from '../../ui/Button'; 
+import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const RecentActivityCard = memo(({ stats, allWorks, allShifts, calculatePayment }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const colors = useThemeColors();
   const navigate = useNavigate();
   const isMobile = useIsMobile(); 
@@ -45,26 +47,6 @@ const RecentActivityCard = memo(({ stats, allWorks, allShifts, calculatePayment 
   // Function to get work
   const getWork = (workId) => {
     return allWorks?.find(t => t.id === workId);
-  };
-
-  // Function to format relative date
-  const formatRelativeDate = (dateStr) => {
-    try {
-      const date = createSafeDate(dateStr);
-      const today = new Date();
-      const yesterday = new Date(today);
-      yesterday.setDate(today.getDate() - 1);
-
-      if (date.toDateString() === today.toDateString()) return t('common.today');
-      if (date.toDateString() === yesterday.toDateString()) return t('common.yesterday');
-
-      return date.toLocaleDateString('en-US', {
-        day: 'numeric',
-        month: 'short'
-      });
-    } catch {
-      return dateStr;
-    }
   };
 
   // Calculate shift earnings
@@ -145,7 +127,7 @@ const RecentActivityCard = memo(({ stats, allWorks, allShifts, calculatePayment 
         {recentShifts.map((shift, index) => {
           const work = getWork(shift.workId);
           const earnings = calculateShiftEarnings(shift);
-          const relativeDate = formatRelativeDate(shift.startDate || shift.date);
+          const relativeDate = formatRelativeDate(shift.startDate || shift.date, dateLocale, t);
 
           return (
             <Flex variant="between"

@@ -8,9 +8,12 @@ import { PREMIUM_COLORS } from '../../contexts/PremiumContext';
 import { getInvoices } from '../../services/stripeService';
 import Card from '../ui/Card';
 import logger from '../../utils/logger';
+import { useDateLocale } from '../../hooks/useDateLocale';
+import { formatMoneyIn } from '../../utils/currency';
 
 const RecentInvoices = () => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -31,7 +34,7 @@ const RecentInvoices = () => {
 
   const formatInvoiceDate = (timestamp) => {
     const date = new Date(timestamp);
-    return date.toLocaleDateString('en-US', {
+    return date.toLocaleDateString(dateLocale, {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -116,7 +119,7 @@ const RecentInvoices = () => {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-gray-900">
-                ${invoice.amount.toFixed(2)}
+                {formatMoneyIn(invoice.amount, invoice.currency || 'AUD')}
               </span>
               <div className="flex gap-1">
                 {invoice.pdfUrl && (

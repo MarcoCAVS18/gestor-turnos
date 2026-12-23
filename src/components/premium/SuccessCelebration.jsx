@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { PREMIUM_COLORS } from '../../contexts/PremiumContext';
 import PageHeader from '../layout/PageHeader';
 import { CONFETTI_COLORS } from './constants';
+import { useDateLocale } from '../../hooks/useDateLocale';
 
 const ConfettiParticle = ({ delay, left, color, size = 8 }) => (
   <motion.div
@@ -29,14 +30,15 @@ const ConfettiParticle = ({ delay, left, color, size = 8 }) => (
   />
 );
 
-const formatTrialEnd = (trialEnd) => {
+const formatTrialEnd = (trialEnd, locale) => {
   if (!trialEnd) return null;
   const date = new Date(trialEnd * 1000);
-  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  return date.toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' });
 };
 
 const SuccessCelebration = ({ isTrial = false, trialEnd = null }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   
   // Lock body scroll while celebration overlay is visible
   useEffect(() => {
@@ -116,7 +118,7 @@ const SuccessCelebration = ({ isTrial = false, trialEnd = null }) => {
             >
               <Calendar size={14} className="text-white/70 flex-shrink-0" />
               <p className="text-xs text-white/80">
-                {t('premium.celebration.cardCharged')} <strong className="text-white">{formatTrialEnd(trialEnd)}</strong>
+                {t('premium.celebration.cardCharged')} <strong className="text-white">{formatTrialEnd(trialEnd, dateLocale)}</strong>
               </p>
             </motion.div>
           )}

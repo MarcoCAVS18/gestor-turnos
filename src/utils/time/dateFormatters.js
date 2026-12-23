@@ -65,7 +65,7 @@ export const addDaysToDateKey = (dateKey, days) => {
  * @example
  * formatRelativeDate("2025-01-15") // "Today", "Yesterday", "Tomorrow" or "Jan 15th"
  */
-export const formatRelativeDate = (dateString, locale = 'en-US', t = null) => {
+export const formatRelativeDate = (dateString, locale = undefined, t = null) => {
   const date = createSafeDate(dateString);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -81,14 +81,11 @@ export const formatRelativeDate = (dateString, locale = 'en-US', t = null) => {
   const targetDate = createSafeDate(dateString);
   targetDate.setHours(0, 0, 0, 0);
 
+  // Without `t` there is no wording in the user's language: show the date.
   if (t) {
     if (targetDate.getTime() === today.getTime()) return t('common.today');
     if (targetDate.getTime() === yesterday.getTime()) return t('common.yesterday');
-    if (targetDate.getTime() === tomorrow.getTime()) return t('common.tomorrow') || 'Tomorrow';
-  } else {
-    if (targetDate.getTime() === today.getTime()) return 'Today';
-    if (targetDate.getTime() === yesterday.getTime()) return 'Yesterday';
-    if (targetDate.getTime() === tomorrow.getTime()) return 'Tomorrow';
+    if (targetDate.getTime() === tomorrow.getTime()) return t('common.tomorrow');
   }
 
   return date.toLocaleDateString(locale, {
@@ -107,7 +104,7 @@ export const formatRelativeDate = (dateString, locale = 'en-US', t = null) => {
  * @example
  * formatFullDate("2025-01-15") // "Wednesday, 15th of January 2025"
  */
-export const formatFullDate = (dateString, locale = 'en-US') => {
+export const formatFullDate = (dateString, locale = undefined) => {
   return createSafeDate(dateString).toLocaleDateString(locale, {
     weekday: 'long',
     day: 'numeric',
@@ -125,7 +122,7 @@ export const formatFullDate = (dateString, locale = 'en-US') => {
  * @example
  * formatShortDate("2025-01-15") // "Jan 15th"
  */
-export const formatShortDate = (dateString, locale = 'en-US') => {
+export const formatShortDate = (dateString, locale = undefined) => {
   return createSafeDate(dateString).toLocaleDateString(locale, {
     day: 'numeric',
     month: 'short'
@@ -141,7 +138,7 @@ export const formatShortDate = (dateString, locale = 'en-US') => {
  * @example
  * formatNumericDate("2025-01-15") // "01/15/2025"
  */
-export const formatNumericDate = (dateString, locale = 'en-US') => {
+export const formatNumericDate = (dateString, locale = undefined) => {
   return createSafeDate(dateString).toLocaleDateString(locale, {
     day: '2-digit',
     month: '2-digit',
@@ -158,7 +155,7 @@ export const formatNumericDate = (dateString, locale = 'en-US') => {
  * @example
  * getDayName("2025-01-15") // "Wednesday"
  */
-export const getDayName = (dateString, locale = 'en-US') => {
+export const getDayName = (dateString, locale = undefined) => {
   return createSafeDate(dateString).toLocaleDateString(locale, {
     weekday: 'long'
   });
@@ -173,7 +170,7 @@ export const getDayName = (dateString, locale = 'en-US') => {
  * @example
  * getShortDayName("2025-01-15") // "Wed"
  */
-export const getShortDayName = (dateString, locale = 'en-US') => {
+export const getShortDayName = (dateString, locale = undefined) => {
   return createSafeDate(dateString).toLocaleDateString(locale, {
     weekday: 'short'
   });
@@ -188,7 +185,7 @@ export const getShortDayName = (dateString, locale = 'en-US') => {
  * @example
  * getMonthName("2025-01-15") // "January"
  */
-export const getMonthName = (dateString, locale = 'en-US') => {
+export const getMonthName = (dateString, locale = undefined) => {
   return createSafeDate(dateString).toLocaleDateString(locale, {
     month: 'long'
   });
@@ -279,7 +276,7 @@ export const getMonthRange = (year, month) => {
  * @example
  * getCurrentMonthYear() // "January 2025"
  */
-export const getCurrentMonthYear = (locale = 'en-US') => {
+export const getCurrentMonthYear = (locale = undefined) => {
   const now = new Date();
   return now.toLocaleDateString(locale, {
     month: 'long',

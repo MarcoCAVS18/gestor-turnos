@@ -10,6 +10,7 @@ import { PREMIUM_COLORS, usePremium } from '../../contexts/PremiumContext';
 import { AUD_PRICE } from '../../services/currencyService';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import { flowingGradient } from '../../utils/colorUtils';
+import { formatMoneyIn } from '../../utils/currency';
 
 const HeroCard = ({ localPrice, checkoutId }) => {
   const { t } = useTranslation();
@@ -46,11 +47,11 @@ const HeroCard = ({ localPrice, checkoutId }) => {
             <>
               <span className="text-4xl font-extrabold tabular-nums">~{localPrice.symbol}{localPrice.amount}</span>
               <span className="text-base text-white/80">{localPrice.currency}/{t('premium.hero.month')}</span>
-              <span className="w-full text-xs text-white/70">A${AUD_PRICE} AUD/{t('premium.hero.month')}</span>
+              <span className="w-full text-xs text-white/70">{formatMoneyIn(AUD_PRICE, 'AUD')}/{t('premium.hero.month')}</span>
             </>
           ) : (
             <>
-              <span className="text-4xl font-extrabold tabular-nums">${AUD_PRICE}</span>
+              <span className="text-4xl font-extrabold tabular-nums">{formatMoneyIn(AUD_PRICE, 'AUD', { currencyDisplay: 'narrowSymbol' })}</span>
               <span className="text-base text-white/80">AUD/{t('premium.hero.month')}</span>
             </>
           )}

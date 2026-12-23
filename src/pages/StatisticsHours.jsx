@@ -13,6 +13,7 @@ import MonthNavigator from '../components/stats/MonthNavigator';
 import { useMonthlyStats } from '../hooks/useMonthlyStats';
 import { useThemeColors } from '../hooks/useThemeColors';
 import { createSafeDate } from '../utils/time';
+import { useDateLocale } from '../hooks/useDateLocale';
 
 const GREEN = '#10B981';
 const RED = '#EF4444';
@@ -41,7 +42,7 @@ const StatisticsHours = () => {
     goalMet,
   } = useMonthlyStats();
 
-  const locale = t('common.locale', 'en-US');
+  const locale = useDateLocale();
   const formatDay = (key) => {
     const d = createSafeDate(key);
     if (!d || isNaN(d.getTime())) return key;

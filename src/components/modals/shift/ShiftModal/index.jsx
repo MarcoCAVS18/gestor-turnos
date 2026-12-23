@@ -13,9 +13,11 @@ import DeliveryShiftForm from '../../../forms/shift/DeliveryShiftForm';
 import BulkShiftConfirmModal from '../BulkShiftConfirmModal';
 import ShiftSummary from '../../../forms/fields/ShiftSummary';
 import logger from '../../../../utils/logger';
+import { useDateLocale } from '../../../../hooks/useDateLocale';
 
 const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const {
     addShift,
     editShift,
@@ -186,12 +188,12 @@ const ShiftModal = ({ isOpen, onClose, shift, workId, initialDate }) => {
   let dateSubtitle = null;
   if (initialDate && !shift) {
     dateSubtitle = initialDate instanceof Date
-      ? initialDate.toLocaleDateString('en-US', {
+      ? initialDate.toLocaleDateString(dateLocale, {
           weekday: 'short',
           day: 'numeric',
           month: 'short'
         })
-      : createSafeDate(initialDate).toLocaleDateString('en-US', {
+      : createSafeDate(initialDate).toLocaleDateString(dateLocale, {
           weekday: 'short',
           day: 'numeric',
           month: 'short'

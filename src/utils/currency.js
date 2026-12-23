@@ -63,6 +63,23 @@ export const formatCurrency = (amount, options = {}) => {
 };
 
 /**
+ * An amount in a given currency (not the active one), e.g. the AUD price or an
+ * invoice: "A$2.99" in en-AU, "2,99 AUD" in es. Two decimals.
+ * @param {number} amount
+ * @param {string} code - ISO 4217
+ * @param {Intl.NumberFormatOptions} [options] - e.g. { currencyDisplay: 'narrowSymbol' }
+ * @returns {string}
+ */
+export const formatMoneyIn = (amount, code, options = {}) => {
+  const value = Number(amount) || 0;
+  try {
+    return new Intl.NumberFormat(active.locale, { style: 'currency', currency: code, minimumFractionDigits: 2, maximumFractionDigits: 2, ...options }).format(value);
+  } catch {
+    return `${value.toFixed(2)} ${code}`;
+  }
+};
+
+/**
  * Formats an amount with 2 decimal places for precision display
  * @param {number} amount
  * @returns {string}

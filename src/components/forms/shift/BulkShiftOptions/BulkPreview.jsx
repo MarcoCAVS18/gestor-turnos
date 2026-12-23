@@ -5,9 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { Calendar, Clock } from 'lucide-react';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import Card from '../../../ui/Card';
+import { useDateLocale } from '../../../../hooks/useDateLocale';
 
 const BulkPreview = ({ shifts, workName }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const colors = useThemeColors();
 
   if (!shifts || shifts.length === 0) {
@@ -20,7 +22,7 @@ const BulkPreview = ({ shifts, workName }) => {
 
   const formatDate = (dateStr) => {
     const date = new Date(dateStr + 'T00:00:00');
-    return date.toLocaleDateString('en-US', {
+    return date.toLocaleDateString(dateLocale, {
       weekday: 'short',
       month: 'short',
       day: 'numeric'

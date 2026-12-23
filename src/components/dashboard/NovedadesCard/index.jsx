@@ -13,6 +13,7 @@ import { useThemeColors } from '../../../hooks/useThemeColors';
 import Card from '../../ui/Card';
 import { RECENT_UPDATES, UPCOMING_UPDATES, localizeUpdate } from '../../../data/updates';
 import { blogPath, toBlogLang } from '../../../utils/blog';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const SHOWN = 3;
 
@@ -24,6 +25,7 @@ const variants = {
 
 const NovedadesCard = ({ className }) => {
   const { t, i18n } = useTranslation();
+  const dateLocale = useDateLocale();
   const colors = useThemeColors();
   const [showUpcoming, setShowUpcoming] = useState(false);
 
@@ -33,7 +35,7 @@ const NovedadesCard = ({ className }) => {
 
   const formatDate = (iso) => {
     try {
-      return new Date(iso).toLocaleDateString(lang === 'en' ? 'en-US' : lang, {
+      return new Date(iso).toLocaleDateString(dateLocale, {
         day: 'numeric',
         month: 'short',
       });

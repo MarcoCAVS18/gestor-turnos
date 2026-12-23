@@ -6,6 +6,7 @@ import { Calendar, AlertCircle } from 'lucide-react';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
 import { FormLabel } from '../../base/BaseForm';
 import Switch from '../../../ui/Switch';
+import { useDateLocale } from '../../../../hooks/useDateLocale';
 
 const DateRange = ({
   fromDate,
@@ -17,6 +18,7 @@ const DateRange = ({
   minDate
 }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const colors = useThemeColors();
 
   const isValidRange = fromDate && toDate && new Date(fromDate) <= new Date(toDate);
@@ -109,7 +111,7 @@ const DateRange = ({
               {t('forms.shift.bulk.shiftsWillBeCreated', { count: dayCount })}
             </p>
             <p className="text-xs mt-1" style={{ color: colors.textSecondary }}>
-              {t('forms.shift.bulk.fromToDate', { from: formatDate(fromDate), to: formatDate(toDate) })}
+              {t('forms.shift.bulk.fromToDate', { from: formatDate(fromDate, dateLocale), to: formatDate(toDate, dateLocale) })}
               {skipWeekends && ` (${t('forms.shift.bulk.weekdaysOnly')})`}
             </p>
           </div>
@@ -155,9 +157,9 @@ const calculateDayCount = (fromDate, toDate, skipWeekends) => {
   return count;
 };
 
-const formatDate = (dateStr) => {
+const formatDate = (dateStr, locale) => {
   const date = new Date(dateStr + 'T00:00:00');
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric'

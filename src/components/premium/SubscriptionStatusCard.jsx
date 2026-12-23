@@ -7,6 +7,7 @@ import { PREMIUM_COLORS } from '../../contexts/PremiumContext';
 import { AUD_PRICE } from '../../services/currencyService';
 import Card from '../ui/Card';
 import { formatDate, STATUS_CONFIG } from './constants';
+import { formatMoneyIn } from '../../utils/currency';
 
 const SubscriptionStatusCard = ({ subscription }) => {
   const { t, i18n } = useTranslation();
@@ -36,7 +37,7 @@ const SubscriptionStatusCard = ({ subscription }) => {
           <div>
             <p className="font-medium text-gray-900">{t('premium.subscription.planName')}</p>
             <p className="text-sm text-gray-500">
-              {isTrialing ? t('premium.subscription.freeDuringTrial') : `$${AUD_PRICE} AUD/${t('premium.hero.month')}`}
+              {isTrialing ? t('premium.subscription.freeDuringTrial') : `${formatMoneyIn(AUD_PRICE, 'AUD')}/${t('premium.hero.month')}`}
             </p>
           </div>
         </div>

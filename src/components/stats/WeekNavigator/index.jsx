@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useIsMobile } from '../../../hooks/useIsMobile'; // Import hook
+import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const WeekNavigator = ({
   weekOffset = 0,
@@ -16,6 +17,7 @@ const WeekNavigator = ({
   variant = 'default', // 'default' or 'transparent'
 }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const colors = useThemeColors();
   const isMobile = useIsMobile(); // Use hook
 
@@ -39,7 +41,7 @@ const WeekNavigator = ({
 
   const formatDate = (date) => {
     try {
-      return date.toLocaleDateString(t('common.locale', 'en-US'), { day: 'numeric', month: 'long' });
+      return date.toLocaleDateString(dateLocale, { day: 'numeric', month: 'long' });
     } catch (error) {
       return t('common.invalidDate', 'Invalid date');
     }

@@ -58,9 +58,14 @@ describe('relative labels', () => {
   const today = toLocalDateKey();
 
   test('formatRelativeDate recognises today, yesterday and tomorrow', () => {
-    expect(formatRelativeDate(today)).toBe('Today');
-    expect(formatRelativeDate(addDaysToDateKey(today, -1))).toBe('Yesterday');
-    expect(formatRelativeDate(addDaysToDateKey(today, 1))).toBe('Tomorrow');
+    const t = (key) => key;
+    expect(formatRelativeDate(today, 'en-AU', t)).toBe('common.today');
+    expect(formatRelativeDate(addDaysToDateKey(today, -1), 'en-AU', t)).toBe('common.yesterday');
+    expect(formatRelativeDate(addDaysToDateKey(today, 1), 'en-AU', t)).toBe('common.tomorrow');
+  });
+
+  test('formatRelativeDate without t shows the date, never English words', () => {
+    expect(formatRelativeDate(today, 'es-AR')).not.toMatch(/Today|Yesterday|Tomorrow/);
   });
 
   test('isToday', () => {

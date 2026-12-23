@@ -6,9 +6,11 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const MonthNavigator = ({ monthOffset = 0, onMonthChange, year, month }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const colors = useThemeColors();
 
   const changeMonth = typeof onMonthChange === 'function' ? onMonthChange : () => {};
@@ -22,7 +24,7 @@ const MonthNavigator = ({ monthOffset = 0, onMonthChange, year, month }) => {
   const monthLabel = (() => {
     try {
       return new Date(year, month, 1).toLocaleDateString(
-        t('common.locale', 'en-US'),
+        dateLocale,
         { month: 'long', year: 'numeric' }
       );
     } catch (error) {

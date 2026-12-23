@@ -17,6 +17,7 @@ import ManageSubscriptionCard from './ManageSubscriptionCard';
 import RecentInvoices from './RecentInvoices';
 import logger from '../../utils/logger';
 import { userErrorMessage } from '../../utils/userError';
+import { formatMoneyIn } from '../../utils/currency';
 
 const PremiumUserView = () => {
   const { t } = useTranslation();
@@ -38,8 +39,7 @@ const PremiumUserView = () => {
     if (!subscription?.startDate) return null;
     const start = subscription.startDate.toDate ? subscription.startDate.toDate() : new Date(subscription.startDate);
     const months = Math.max(1, Math.ceil((Date.now() - start.getTime()) / (30 * 24 * 60 * 60 * 1000)));
-    const total = (months * parseFloat(AUD_PRICE)).toFixed(2);
-    return `$${total} AUD`;
+    return formatMoneyIn(months * parseFloat(AUD_PRICE), 'AUD');
   };
 
   const handleOpenBillingPortal = async () => {

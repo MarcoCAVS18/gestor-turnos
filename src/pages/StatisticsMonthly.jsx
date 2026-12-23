@@ -27,6 +27,7 @@ import { usePremium, PREMIUM_COLORS } from '../contexts/PremiumContext';
 import { useThemeColors } from '../hooks/useThemeColors';
 import { formatCurrency } from '../utils/currency';
 import AnimatedNumber from '../components/ui/AnimatedNumber';
+import { useDateLocale } from '../hooks/useDateLocale';
 
 const StatCard = ({ icon: Icon, label, value, colors, delay = 0 }) => (
   <motion.div
@@ -83,7 +84,7 @@ const StatisticsMonthly = () => {
     monthlyTrend,
   } = useMonthlyStats();
 
-  const locale = t('common.locale', 'en-US');
+  const locale = useDateLocale();
 
   // Free: teaser + candado, sin datos
   if (!isPremium) {
