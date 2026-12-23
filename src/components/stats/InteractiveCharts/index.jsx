@@ -120,7 +120,7 @@ const InteractiveCharts = () => {
           </div>
         </Flex>
         <Flex className="space-x-2">
-          <button onClick={prevChart} className="p-2 rounded transition-colors hover:bg-gray-100" style={{ color: thematicColors?.base }}>
+          <button onClick={prevChart} aria-label={t('a11y.previousChart')} className="p-2 rounded transition-colors hover:bg-gray-100" style={{ color: thematicColors?.base }}>
             <ChevronLeft size={16} />
           </button>
           <div className="flex space-x-1">
@@ -128,7 +128,7 @@ const InteractiveCharts = () => {
               <div key={index} className={`w-2 h-2 rounded-full transition-colors ${index === currentChartIndex ? 'opacity-100' : 'opacity-30'}`} style={{ backgroundColor: thematicColors?.base }}/>
             ))}
           </div>
-          <button onClick={nextChart} className="p-2 rounded transition-colors hover:bg-gray-100" style={{ color: thematicColors?.base }}>
+          <button onClick={nextChart} aria-label={t('a11y.nextChart')} className="p-2 rounded transition-colors hover:bg-gray-100" style={{ color: thematicColors?.base }}>
             <ChevronRight size={16} />
           </button>
         </Flex>

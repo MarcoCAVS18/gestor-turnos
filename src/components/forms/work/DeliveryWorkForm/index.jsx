@@ -29,7 +29,7 @@ const toFormData = (work) => ({
 const SettingRow = ({ label, checked, onChange }) => (
   <div className="flex items-center justify-between gap-3 py-1">
     <span className="text-sm text-gray-700 dark:text-gray-200">{label}</span>
-    <Switch checked={checked} onChange={onChange} size="sm" />
+    <Switch checked={checked} onChange={onChange} size="sm" label={label} />
   </div>
 );
 

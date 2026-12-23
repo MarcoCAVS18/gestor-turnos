@@ -54,7 +54,7 @@ const FirstWorkStep = ({ draft, onChange, withVisa, country }) => {
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100">{t('welcome.work.visaTitle')}</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">{t('welcome.work.visaDesc')}</p>
             </div>
-            <Switch checked={draft.australia88Eligible} onChange={(v) => set('australia88Eligible', v)} />
+            <Switch checked={draft.australia88Eligible} onChange={(v) => set('australia88Eligible', v)} label={t('welcome.work.visaTitle')} />
           </div>
           {draft.australia88Eligible && (
             <SpecifiedWorkFields

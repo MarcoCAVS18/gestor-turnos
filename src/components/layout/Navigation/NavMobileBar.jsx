@@ -32,6 +32,7 @@ const NavMobileBar = memo(({ navigateToView, currentView, colors, t, calendarBut
         <div className="flex justify-center items-start -mt-6">
           <motion.button
             onClick={() => navigateToView('calendar')}
+            aria-label={t('nav.calendar')}
             className="text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg border-4 transition-all duration-200"
             style={calendarButtonStyle}
             whileTap={{ scale: 0.95 }}

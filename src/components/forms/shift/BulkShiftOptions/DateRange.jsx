@@ -92,6 +92,7 @@ const DateRange = ({
             id="skip-weekends"
             checked={skipWeekends}
             onChange={onSkipWeekendsChange}
+            label={t('forms.shift.bulk.skipWeekends')}
           />
         </div>
       </div>

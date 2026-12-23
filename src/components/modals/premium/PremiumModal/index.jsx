@@ -139,6 +139,7 @@ const PremiumModal = ({ isOpen, onClose }) => {
                 {/* Close button */}
                 <button
                   onClick={onClose}
+                  aria-label={t('common.close')}
                   className="p-2 rounded-xl transition-colors"
                   style={{
                     backgroundColor: `${PREMIUM_COLORS.text}10`,

@@ -86,7 +86,7 @@ const NotificationsSection = () => {
         icon={Mail}
         title={t('settings.notifications.emailNews')}
         description={t('settings.notifications.emailNewsDesc')}
-        control={<Switch checked={emailAnnouncements} onChange={(next) => save({ emailAnnouncements: next })} />}
+        control={<Switch checked={emailAnnouncements} onChange={(next) => save({ emailAnnouncements: next })} label={t('settings.notifications.emailNews')} />}
       />
     </>
   );

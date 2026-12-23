@@ -83,6 +83,7 @@ const ShiftFilters = ({ onFiltersChange, activeFilters = {} }) => {
             <select
               value={activeFilters.work || 'all'}
               onChange={(e) => handleFilterChange('work', e.target.value)}
+              aria-label={t('shifts.filters.workLabel')}
               className="pl-7 pr-6 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-800 dark:text-gray-200 text-gray-700 appearance-none cursor-pointer focus:outline-none border"
               style={{
                 borderColor: workActive ? colors.primary : undefined,

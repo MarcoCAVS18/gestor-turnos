@@ -63,6 +63,7 @@ const WeekNavigator = ({
   const renderNavButton = (direction) => (
     <button
       onClick={() => changeWeek(weekOffset + (direction === 'left' ? -1 : 1))}
+      aria-label={t(direction === 'left' ? 'a11y.previousWeek' : 'a11y.nextWeek')}
       className={`p-2 rounded-full transition-colors ${isMobile && !isTransparent ? 'p-3' : ''}`}
       style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
     >

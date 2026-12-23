@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '../../../hooks/useIsMobile';
 import Flex from '../Flex';
 
@@ -17,6 +18,7 @@ const Modal = ({
   mobileFullScreen = false
 }) => {
   const isMobile = useIsMobile();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (isOpen) {
@@ -98,6 +100,7 @@ const Modal = ({
             {showCloseButton && (
               <button
                 onClick={onClose}
+                aria-label={t('common.close')}
                 className="ml-4 p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors flex-shrink-0"
               >
                 <X size={isMobile ? 24 : 20} />

@@ -89,6 +89,7 @@ const LiveModeFinishConfirmModal = ({
               <button
                 onClick={onClose}
                 disabled={loading}
+                aria-label={t('common.close')}
                 className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
               >
                 <X size={16} className="text-white" />
@@ -171,6 +172,7 @@ const LiveModeFinishConfirmModal = ({
                   <Switch
                     checked={deductSmoko}
                     onChange={setDeductSmoko}
+                    label={t('shifts.deductSmoko')}
                   />
                 </div>
               </motion.div>

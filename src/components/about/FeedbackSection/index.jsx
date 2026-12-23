@@ -158,6 +158,8 @@ const FeedbackSection = ({ colors }) => {
           type="button"
           disabled={!interactive}
           onClick={() => interactive && setRating(star)}
+          aria-label={t('a11y.stars', { count: star })}
+          aria-pressed={interactive ? star <= rating : undefined}
           onMouseEnter={() => interactive && setHoveredStar(star)}
           onMouseLeave={() => interactive && setHoveredStar(0)}
           style={{ touchAction: 'manipulation' }}
@@ -248,6 +250,7 @@ const FeedbackSection = ({ colors }) => {
                     if (profanityError) setProfanityError(false);
                   }}
                   placeholder={t('about.feedback.commentPlaceholder')}
+                  aria-label={t('about.feedback.commentPlaceholder')}
                   rows={3}
                   // Must stay <= the comment size limit in firestore.rules (feedback).
                   maxLength={2000}

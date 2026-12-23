@@ -38,6 +38,7 @@ const MonthNavigator = ({ monthOffset = 0, onMonthChange, year, month }) => {
     return (
       <button
         onClick={() => changeMonth(monthOffset + (isNext ? 1 : -1))}
+        aria-label={t(isNext ? 'a11y.nextMonth' : 'a11y.previousMonth')}
         disabled={disabled}
         aria-disabled={disabled}
         className={`p-2 rounded-full transition-colors ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}

@@ -343,6 +343,7 @@ const ShiftForm = ({
           <textarea
             value={formData.notes}
             onChange={(e) => handleInputChange('notes', e.target.value)}
+            aria-label={t('forms.shift.notes')}
             placeholder={t('forms.shift.notesPlaceholder')}
             className={`${getInputClasses(isMobile)} border-gray-300 resize-none`}
             style={{ '--tw-ring-color': colors.primary }}

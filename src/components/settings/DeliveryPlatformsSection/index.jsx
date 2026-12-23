@@ -87,6 +87,7 @@ const DeliveryPlatformsSection = () => {
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') add(); if (e.key === 'Escape') setAdding(false); }}
               placeholder={t('settings.deliveryPlatforms.platformName')}
+              aria-label={t('settings.deliveryPlatforms.platformName')}
               className="w-28 bg-transparent text-sm focus:outline-none dark:text-white"
               autoFocus
             />

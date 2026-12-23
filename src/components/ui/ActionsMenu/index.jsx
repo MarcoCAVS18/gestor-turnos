@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react';
 import { MoreVertical } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 
 const ActionsMenu = ({ actions = [] }) => {
   const colors = useThemeColors();
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   if (actions.length === 0) return null;
@@ -17,6 +19,9 @@ const ActionsMenu = ({ actions = [] }) => {
           e.stopPropagation();
           setIsOpen(!isOpen);
         }}
+        aria-label={t('common.actions')}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
         className="p-2 rounded-lg transition-colors flex-shrink-0"
         style={{ 
           backgroundColor: isOpen ? colors.transparent10 : 'transparent',

@@ -217,6 +217,7 @@ const PayslipShiftGenerator = ({
         <select
           value={workId}
           onChange={(e) => setWorkId(e.target.value)}
+          aria-label={t('payslip.selectWork')}
           className="block w-full max-w-full px-3 py-2 border rounded-lg shadow-sm border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-offset-0"
           style={{ '--tw-ring-color': colors.primary }}
         >
@@ -240,6 +241,7 @@ const PayslipShiftGenerator = ({
               value={newWorkName}
               onChange={(e) => setNewWorkName(e.target.value)}
               placeholder={t('payslip.workNamePlaceholder')}
+              aria-label={t('payslip.workNamePlaceholder')}
               className="mt-2 block w-full max-w-full px-3 py-2 border rounded-lg shadow-sm border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-offset-0"
               style={{ '--tw-ring-color': colors.primary }}
             />

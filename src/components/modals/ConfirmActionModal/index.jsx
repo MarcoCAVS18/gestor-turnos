@@ -211,6 +211,7 @@ const ConfirmActionModal = ({
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                aria-label={t('modals.enterPassword')}
                 placeholder={t('modals.passwordPlaceholder')}
                 className="w-full px-4 py-2.5 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all"
                 disabled={loading}
@@ -218,6 +219,7 @@ const ConfirmActionModal = ({
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -287,6 +289,7 @@ const ConfirmActionModal = ({
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                aria-label={t('modals.enterPassword')}
                 placeholder={t('modals.passwordPlaceholder')}
                 className="w-full px-4 py-2.5 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
                 disabled={loading}
@@ -295,6 +298,7 @@ const ConfirmActionModal = ({
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={t(showPassword ? 'auth.hidePassword' : 'auth.showPassword')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}

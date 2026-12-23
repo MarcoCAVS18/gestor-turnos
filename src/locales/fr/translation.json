@@ -3522,5 +3522,15 @@
     "forgotPassword": "Réinitialisez votre mot de passe Orary pour retrouver l'accès à votre compte.",
     "register": "Créez votre compte Orary gratuit et suivez vos quarts et revenus automatiquement.",
     "shifts": "Tous vos quarts : revenus, heures travaillées et historique."
+  },
+  "a11y": {
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "previousWeek": "Semaine précédente",
+    "nextWeek": "Semaine suivante",
+    "previousChart": "Graphique précédent",
+    "nextChart": "Graphique suivant",
+    "stars_one": "{{count}} étoile",
+    "stars_other": "{{count}} étoiles"
   }
 }

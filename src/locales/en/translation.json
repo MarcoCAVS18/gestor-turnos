@@ -3526,5 +3526,15 @@
     "forgotPassword": "Reset your Orary password to get back into your account.",
     "register": "Create your free Orary account and track your shifts and earnings automatically.",
     "shifts": "All your shifts: earnings, hours worked and history."
+  },
+  "a11y": {
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "previousChart": "Previous chart",
+    "nextChart": "Next chart",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars"
   }
 }

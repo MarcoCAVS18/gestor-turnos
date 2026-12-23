@@ -162,6 +162,7 @@ const Australia88ActivateYear2 = ({ className = '' }) => {
                     type="button"
                     onClick={close}
                     disabled={step === 'saving'}
+                    aria-label={t('common.close')}
                     className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 disabled:opacity-40"
                   >
                     <X size={18} />

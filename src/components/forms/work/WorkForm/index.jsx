@@ -306,6 +306,7 @@ const WorkForm = ({
             <Switch
               checked={formData.australia88Eligible}
               onChange={(v) => handleInputChange('australia88Eligible', v)}
+              label={t('australia88.qualifiesDescription')}
             />
           </div>
 
@@ -334,6 +335,7 @@ const WorkForm = ({
                   <select
                     value={formData.australia88FullTimeDays}
                     onChange={(e) => handleInputChange('australia88FullTimeDays', e.target.value)}
+                    aria-label={t('australia88.fullTimeDaysLabel')}
                     className={getInputClasses(isMobile)}
                     style={{ '--tw-ring-color': colors.primary }}
                   >
@@ -350,6 +352,7 @@ const WorkForm = ({
                     inputMode="decimal"
                     value={formData.australia88StandardDayHours}
                     onChange={(e) => handleInputChange('australia88StandardDayHours', e.target.value)}
+                    aria-label={t('australia88.standardDayHoursLabel')}
                     placeholder={String(DEFAULT_STANDARD_DAY_HOURS)}
                     className={getInputClasses(isMobile)}
                     style={{ '--tw-ring-color': colors.primary }}

@@ -162,6 +162,7 @@ const NZWorkingHolidayFinder = ({ lang = 'en' }) => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.placeholder}
+          aria-label={t.placeholder}
           className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2.5 text-sm text-slate-700 outline-none focus:border-slate-400 focus:bg-white transition-colors"
         />
         {query.trim() && (

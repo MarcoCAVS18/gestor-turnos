@@ -3522,5 +3522,15 @@
     "forgotPassword": "Restablecé tu contraseña de Orary para volver a entrar.",
     "register": "Creá tu cuenta gratis en Orary y registrá tus turnos y ganancias sin esfuerzo.",
     "shifts": "Todos tus turnos: ganancias, horas trabajadas e historial."
+  },
+  "a11y": {
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "previousWeek": "Semana anterior",
+    "nextWeek": "Semana siguiente",
+    "previousChart": "Gráfico anterior",
+    "nextChart": "Gráfico siguiente",
+    "stars_one": "{{count}} estrella",
+    "stars_other": "{{count}} estrellas"
   }
 }

@@ -47,6 +47,7 @@ const BulkShiftOptions = ({ isEnabled, onToggle }) => {
         <Switch
           checked={isEnabled}
           onChange={onToggle}
+          label={t('forms.shift.bulk.enableBulkCreation')}
         />
       </div>
     </div>

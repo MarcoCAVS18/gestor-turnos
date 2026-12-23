@@ -47,6 +47,7 @@ const CalendarHeader = ({
     >
       <button
         onClick={() => onChangeMonth(-1)}
+        aria-label={t('a11y.previousMonth')}
         className="text-white p-2 rounded-full transition-colors hover:bg-black hover:bg-opacity-20"
       >
         <ChevronLeft size={20} />
@@ -66,6 +67,7 @@ const CalendarHeader = ({
       
       <button
         onClick={() => onChangeMonth(1)}
+        aria-label={t('a11y.nextMonth')}
         className="text-white p-2 rounded-full transition-colors hover:bg-black hover:bg-opacity-20"
       >
         <ChevronRight size={20} />

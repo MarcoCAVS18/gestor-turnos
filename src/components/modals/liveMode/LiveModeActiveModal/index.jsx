@@ -198,6 +198,7 @@ const LiveModeActiveModal = ({ isOpen, onClose }) => {
                 {/* Close button */}
                 <button
                   onClick={handleHide}
+                  aria-label={t('common.close')}
                   className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
                 >
                   <X size={20} className="text-white" />

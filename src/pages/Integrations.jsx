@@ -353,6 +353,7 @@ const Integrations = () => {
                 <Switch
                   checked={notifications.enabled}
                   onChange={handleNotificationToggle}
+                  label={t('integrations.notifications.title')}
                   disabled={notificationsBlocked}
                 />
               )}
@@ -375,6 +376,7 @@ const Integrations = () => {
                 <Switch
                   checked={shiftReminders.enabled}
                   onChange={handleShiftRemindersToggle}
+                  label={t('integrations.reminders.title')}
                   disabled={shiftReminders.loading}
                 />
               )}
@@ -412,6 +414,7 @@ const Integrations = () => {
                 <Switch
                   checked={biometric.enabled}
                   onChange={handleBiometricToggle}
+                  label={t('integrations.biometric.title')}
                   disabled={biometric.loading || biometric.supported === null}
                 />
               )}

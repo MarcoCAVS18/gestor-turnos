@@ -3,7 +3,8 @@
 import React from 'react';
 import { useApp } from '../../../contexts/AppContext';
 
-const Switch = ({ checked, onChange, disabled = false, size = 'md' }) => {
+// label: accessible name, usually the same text shown next to the switch
+const Switch = ({ checked, onChange, disabled = false, size = 'md', label, id }) => {
   const { thematicColors } = useApp();
   
   const getSizeClasses = () => {
@@ -31,8 +32,10 @@ const Switch = ({ checked, onChange, disabled = false, size = 'md' }) => {
   return (
     <button
       type="button"
+      id={id}
       role="switch"
       aria-checked={checked}
+      aria-label={label}
       onClick={handleClick}
       className={`relative inline-flex ${sizeClasses.container} items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
         disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
