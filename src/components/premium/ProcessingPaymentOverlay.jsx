@@ -5,13 +5,10 @@ import React, { useState, useEffect } from 'react';
 import { Loader2, AlertCircle, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PREMIUM_COLORS } from '../../contexts/PremiumContext';
+import { useTranslation } from 'react-i18next';
 
 // Messages that cycle in the title while processing
-const MESSAGES = [
-  'Setting up…',
-  'Thanks for trusting our work',
-  'Almost ready for you…',
-];
+const MESSAGE_KEYS = ['settingUp', 'thanks', 'almostReady'];
 
 // How long before showing the timeout error (ms)
 const TIMEOUT_MS = 35000;
@@ -19,6 +16,7 @@ const TIMEOUT_MS = 35000;
 const MSG_INTERVAL_MS = 3500;
 
 const ProcessingPaymentOverlay = ({ onRetry }) => {
+  const { t } = useTranslation();
   const [msgIndex, setMsgIndex] = useState(0);
   const [timedOut, setTimedOut] = useState(false);
 
@@ -31,7 +29,7 @@ const ProcessingPaymentOverlay = ({ onRetry }) => {
   // Cycle through messages
   useEffect(() => {
     const interval = setInterval(() => {
-      setMsgIndex(i => (i + 1) % MESSAGES.length);
+      setMsgIndex(i => (i + 1) % MESSAGE_KEYS.length);
     }, MSG_INTERVAL_MS);
     return () => clearInterval(interval);
   }, []);
@@ -86,13 +84,13 @@ const ProcessingPaymentOverlay = ({ onRetry }) => {
                 </motion.div>
 
                 <h2 className="text-xl font-bold text-white mb-3 drop-shadow-md">
-                  Taking longer than expected
+                  {t('premium.processing.slowTitle')}
                 </h2>
                 <p className="text-white/80 text-sm mb-2 leading-relaxed">
-                  Your payment may still be processing. Check your email for a confirmation — if you received one, you're all set.
+                  {t('premium.processing.slowText')}
                 </p>
                 <p className="text-white/60 text-xs mb-6">
-                  Don't worry, you won't be charged twice.
+                  {t('premium.processing.noDoubleCharge')}
                 </p>
 
                 <button
@@ -100,7 +98,7 @@ const ProcessingPaymentOverlay = ({ onRetry }) => {
                   className="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
                 >
                   <ArrowLeft size={16} />
-                  Go back
+                  {t('premium.processing.goBack')}
                 </button>
               </motion.div>
             ) : (
@@ -132,7 +130,7 @@ const ProcessingPaymentOverlay = ({ onRetry }) => {
                       transition={{ duration: 0.4, ease: 'easeInOut' }}
                       className="text-xl font-bold text-white drop-shadow-md text-center px-2"
                     >
-                      {MESSAGES[msgIndex]}
+                      {t(`premium.processing.${MESSAGE_KEYS[msgIndex]}`)}
                     </motion.h2>
                   </AnimatePresence>
                 </div>
@@ -143,7 +141,7 @@ const ProcessingPaymentOverlay = ({ onRetry }) => {
                   transition={{ delay: 0.35 }}
                   className="text-white/80 text-sm mb-1"
                 >
-                  Setting up your subscription
+                  {t('premium.processing.subtitle')}
                 </motion.p>
 
                 <motion.p
@@ -152,7 +150,7 @@ const ProcessingPaymentOverlay = ({ onRetry }) => {
                   transition={{ delay: 0.6 }}
                   className="text-white/50 text-xs"
                 >
-                  Please don't close this page
+                  {t('premium.processing.dontClose')}
                 </motion.p>
               </motion.div>
             )}

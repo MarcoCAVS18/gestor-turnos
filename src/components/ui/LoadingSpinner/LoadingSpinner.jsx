@@ -1,5 +1,6 @@
 // src/components/ui/LoadingSpinner/LoadingSpinner.jsx
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 /**
  * @param {object} props
@@ -9,12 +10,13 @@ import React from 'react';
  * @param {string} props.className - Additional CSS classes.
  */
 const LoadingSpinner = ({ size = 'h-6 w-6', color = 'border-gray-900', style, className = '' }) => {
+  const { t } = useTranslation();
   return (
     <div
       className={`animate-spin rounded-full border-b-2 ${size} ${color} ${className}`}
       style={style}
       role="status"
-      aria-label="Loading..."
+      aria-label={t('common.loading')}
     />
   );
 };

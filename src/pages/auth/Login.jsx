@@ -114,7 +114,7 @@ const Login = () => {
     <>
       <Helmet>
         <title>{`${t('landing.signIn')} - Orary`}</title>
-        <meta name="description" content="Sign in to your Orary account to track your work shifts and earnings." />
+        <meta name="description" content={t('meta.login')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <AuthLayout title={t('auth.login.title')} subtitle={t('auth.login.subtitle')}>

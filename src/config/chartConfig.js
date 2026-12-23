@@ -7,22 +7,16 @@ import { formatCurrency } from '../utils/currency';
 export const CHART_CONFIGS = [
   {
     id: 'evolution',
-    title: 'Weekly Evolution',
-    subtitle: 'Earnings progress',
     icon: TrendingUp,
     type: 'line'
   },
   {
     id: 'works',
-    title: 'By Works',
-    subtitle: 'Earnings distribution',
     icon: PieChart,
     type: 'pie'
   },
   {
     id: 'daily',
-    title: 'Daily Hours',
-    subtitle: 'Weekly distribution',
     icon: Clock,
     type: 'area'
   }

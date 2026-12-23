@@ -326,7 +326,7 @@ const Integrations = () => {
     <div className="px-4 py-6 space-y-6">
       <Helmet>
         <title>{`${t('nav.integrations')} - Orary`}</title>
-        <meta name="description" content="Connect Orary with notifications, calendar feeds, biometrics, and other integrations." />
+        <meta name="description" content={t('meta.integrations')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <BackLink to={cameFromMore ? '/more' : '/settings'}>

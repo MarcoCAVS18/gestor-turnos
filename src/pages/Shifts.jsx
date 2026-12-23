@@ -183,7 +183,7 @@ const Shifts = () => {
     <div className="px-4 py-6 pb-32 space-y-4">
       <Helmet>
         <title>{`${t('nav.shifts')} - Orary`}</title>
-        <meta name="description" content="Track and manage all your work shifts. View earnings, hours worked, and shift history." />
+        <meta name="description" content={t('meta.shifts')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <PageHeader

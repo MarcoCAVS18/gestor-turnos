@@ -40,7 +40,7 @@ const NavSidebarHeader = memo(({
         >
           <img
             src={profilePhotoURL}
-            alt="Profile"
+            alt={t('settings.profile.avatar')}
             className={`w-full h-full ${
               profilePhotoURL?.includes('logo.svg')
                 ? 'object-contain p-2 filter brightness-0 invert'

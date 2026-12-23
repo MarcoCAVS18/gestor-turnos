@@ -3,6 +3,7 @@
 // On web: uses WebAuthn (navigator.credentials) — web behavior is UNCHANGED.
 
 import { Capacitor } from '@capacitor/core';
+import i18n from '../i18n';
 
 const isNative = () => Capacitor.isNativePlatform();
 const CRED_KEY = (uid) => `orary_biometric_cred_${uid}`;
@@ -40,10 +41,10 @@ export const registerBiometric = async (userId, userEmail) => {
     // On native: trigger Face ID / Touch ID once to confirm it works, then store flag
     const { NativeBiometric } = await import('@capgo/capacitor-native-biometric');
     await NativeBiometric.verifyIdentity({
-      reason: 'Enable biometric login for Orary',
-      title: 'Set up Biometric Login',
-      subtitle: 'Use your fingerprint or face to sign in faster',
-      negativeButtonText: 'Cancel', // Required on Android
+      reason: i18n.t('biometric.setupReason'),
+      title: i18n.t('biometric.setupTitle'),
+      subtitle: i18n.t('biometric.setupSubtitle'),
+      negativeButtonText: i18n.t('common.cancel'), // Required on Android
     });
     localStorage.setItem(CRED_KEY(userId), 'native');
     localStorage.setItem(UID_KEY, userId);
@@ -73,9 +74,9 @@ export const verifyBiometric = async (userId) => {
   if (isNative()) {
     const { NativeBiometric } = await import('@capgo/capacitor-native-biometric');
     await NativeBiometric.verifyIdentity({
-      reason: 'Unlock Orary',
-      title: 'Biometric Login',
-      negativeButtonText: 'Cancel', // Required on Android
+      reason: i18n.t('biometric.unlockReason'),
+      title: i18n.t('biometric.unlockTitle'),
+      negativeButtonText: i18n.t('common.cancel'), // Required on Android
     });
     return; // Resolves = success, rejects = cancelled/failed
   }

@@ -48,7 +48,7 @@ const ForgotPassword = () => {
     <>
       <Helmet>
         <title>{`${t('auth.forgotPassword.subtitle')} - Orary`}</title>
-        <meta name="description" content="Reset your Orary account password to regain access to your shift tracking data." />
+        <meta name="description" content={t('meta.forgotPassword')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <AuthLayout title={t('auth.forgotPassword.title')} subtitle={t('auth.forgotPassword.subtitle')}>

@@ -161,7 +161,7 @@ const Works = () => {
     <>
       <Helmet>
         <title>{`${t('nav.works')} - Orary`}</title>
-        <meta name="description" content="Manage your jobs and workplaces. Add, edit, and organize your work positions." />
+        <meta name="description" content={t('meta.works')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="px-4 py-6 pb-32 space-y-6">

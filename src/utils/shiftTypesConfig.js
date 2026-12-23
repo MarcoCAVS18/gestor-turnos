@@ -30,56 +30,49 @@ export const getShiftTypesConfig = (thematicColors, t) => {
       label: getLabel('day'),
       icon: Sun,
       color: '#F59E0B',
-      bgColor: '#FEF3C7',
-      description: 'Day shift'
+      bgColor: '#FEF3C7'
     },
     afternoon: {
       id: 'afternoon',
       label: getLabel('afternoon'),
       icon: Sunset,
       color: '#F97316',
-      bgColor: '#FED7AA',
-      description: 'Afternoon shift'
+      bgColor: '#FED7AA'
     },
     night: {
       id: 'night',
       label: getLabel('night'),
       icon: Moon,
       color: thematicColors?.base || '#6366F1',
-      bgColor: thematicColors?.transparent10 || '#E0E7FF',
-      description: 'Night shift'
+      bgColor: thematicColors?.transparent10 || '#E0E7FF'
     },
     saturday: {
       id: 'saturday',
       label: getLabel('saturday'),
       icon: Calendar,
       color: '#8B5CF6',
-      bgColor: '#EDE9FE',
-      description: 'Saturday shift'
+      bgColor: '#EDE9FE'
     },
     sunday: {
       id: 'sunday',
       label: getLabel('sunday'),
       icon: Calendar,
       color: '#EF4444',
-      bgColor: '#FEE2E2',
-      description: 'Sunday shift'
+      bgColor: '#FEE2E2'
     },
     delivery: {
       id: 'delivery',
       label: getLabel('delivery'),
       icon: Truck,
       color: '#10B981',
-      bgColor: '#D1FAE5',
-      description: 'Delivery shift'
+      bgColor: '#D1FAE5'
     },
     mixed: {
       id: 'mixed',
       label: getLabel('mixed'),
       icon: Layers,
       color: '#8B5CF6',
-      bgColor: '#EDE9FE',
-      description: 'Mixed shift (multiple time types)'
+      bgColor: '#EDE9FE'
     }
   };
 };

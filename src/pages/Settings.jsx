@@ -123,7 +123,7 @@ const Settings = () => {
     <div className="px-4 py-6 space-y-6">
       <Helmet>
         <title>{`${t('nav.settings')} - Orary`}</title>
-        <meta name="description" content="Configure your Orary preferences, pay rates, currency, and account settings." />
+        <meta name="description" content={t('meta.settings')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <PageHeader

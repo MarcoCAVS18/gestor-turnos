@@ -127,7 +127,7 @@ const Australia88StatsCard = ({ className = '' }) => {
                     : { backgroundColor: 'transparent', color: colors.textSecondary }
                   }
                 >
-                  Year {y}
+                  {t('australia88.statsCard.year', { year: y })}
                 </button>
               ))}
             </div>
@@ -141,27 +141,27 @@ const Australia88StatsCard = ({ className = '' }) => {
       <div className="grid grid-cols-3 gap-2 mb-3">
         <StatBox
           icon={CalendarDays}
-          label={year2Active ? 'Year 2' : 'Total'}
+          label={year2Active ? t('australia88.statsCard.year', { year: 2 }) : t('australia88.statsCard.total')}
           value={displayDays}
-          suffix="d"
+          suffix={t('australia88.statsCard.daysSuffix')}
           color={colors.primary}
           highlight
         />
 
         <StatBox
           icon={CalendarDays}
-          label="This week"
+          label={t('australia88.thisWeek')}
           value={`+${currentWeekVisaDays}`}
-          suffix="d"
+          suffix={t('australia88.statsCard.daysSuffix')}
           color={colors.primary}
           highlight={false}
         />
 
         <StatBox
           icon={isComplete ? CheckCircle2 : Target}
-          label={isComplete ? 'Done' : 'Left'}
+          label={isComplete ? t('australia88.statsCard.done') : t('australia88.statsCard.left')}
           value={isComplete ? '✓' : daysRemaining}
-          suffix={isComplete ? '' : 'd'}
+          suffix={isComplete ? '' : t('australia88.statsCard.daysSuffix')}
           color={colors.primary}
           highlight={isComplete}
         />
@@ -174,10 +174,10 @@ const Australia88StatsCard = ({ className = '' }) => {
           {/* Ledger header */}
           <Flex variant="between" className="mb-2 px-1">
             <span className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 font-medium">
-              Recent weeks
+              {t('australia88.statsCard.recentWeeks')}
             </span>
             <span className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 font-medium">
-              Hours · Days
+              {t('australia88.statsCard.hoursDays')}
             </span>
           </Flex>
 
@@ -223,7 +223,7 @@ const Australia88StatsCard = ({ className = '' }) => {
                     className="text-xs font-bold ml-auto flex-shrink-0 tabular-nums"
                     style={{ color: week.visaDays > 0 ? colors.primary : colors.textSecondary }}
                   >
-                    {week.visaDays}d
+                    {t('australia88.statsCard.daysValue', { count: week.visaDays })}
                   </span>
                 </div>
               );

@@ -141,7 +141,7 @@ const CalendarView = () => {
     <div className="px-4 py-6 pb-32 space-y-6">
       <Helmet>
         <title>{`${t('nav.calendar')} - Orary`}</title>
-        <meta name="description" content="View your work shifts on a calendar. Plan upcoming shifts and track your schedule." />
+        <meta name="description" content={t('meta.calendar')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <PageHeader

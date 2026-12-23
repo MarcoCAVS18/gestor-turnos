@@ -97,7 +97,7 @@ const ResetPassword = () => {
     <>
       <Helmet>
         <title>{`${t('auth.resetPassword.subtitle')} - Orary`}</title>
-        <meta name="description" content="Set a new password for your Orary account." />
+        <meta name="description" content={t('meta.resetPassword')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <AuthLayout title={t('auth.resetPassword.title')} subtitle={t('auth.resetPassword.subtitle')}>

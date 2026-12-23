@@ -487,11 +487,7 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider value={value}>
-      {loading ? (
-        <div className="hidden">Loading authentication state...</div> 
-      ) : (
-        children
-      )}
+      {loading ? null : children}
     </AuthContext.Provider>
   );
 };

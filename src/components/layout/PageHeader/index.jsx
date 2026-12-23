@@ -26,8 +26,8 @@ const PageHeader = ({
     if (title) {
       document.title = `${title} - Orary`;
     }
-    return () => { document.title = 'Orary - Shift Management & Earnings Tracker'; };
-  }, [title]);
+    return () => { document.title = t('meta.defaultTitle'); };
+  }, [title, t]);
 
   useEffect(() => {
     if (!isMobile) {

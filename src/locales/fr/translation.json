@@ -108,7 +108,9 @@
     "paused": "En pause",
     "liveMode": "Mode Live",
     "share": "Partager",
-    "more": "Plus"
+    "more": "Plus",
+    "goToDashboard": "Aller au tableau de bord",
+    "goToSettings": "Aller aux paramètres"
   },
   "more": {
     "title": "Plus",
@@ -333,7 +335,18 @@
     "restoreError": "Aucun abonnement actif n'a été trouvé pour ce compte.",
     "cancelError": "Impossible d'annuler votre abonnement. Réessayez ou annulez-le depuis le portail de facturation.",
     "portalError": "Impossible d'ouvrir la page de facturation. Réessayez dans un instant.",
-    "invoicesError": "Impossible de charger vos factures."
+    "invoicesError": "Impossible de charger vos factures.",
+    "processing": {
+      "settingUp": "Préparation en cours…",
+      "thanks": "Merci pour votre confiance",
+      "almostReady": "Presque prêt…",
+      "subtitle": "Activation de votre abonnement",
+      "dontClose": "Ne fermez pas cette page",
+      "slowTitle": "Cela prend plus de temps que prévu",
+      "slowText": "Votre paiement est peut-être encore en cours. Vérifiez vos e-mails : si vous avez reçu une confirmation, tout est en ordre.",
+      "noDoubleCharge": "Pas d'inquiétude, vous ne serez pas débité deux fois.",
+      "goBack": "Retour"
+    }
   },
   "auth": {
     "login": {
@@ -1405,7 +1418,8 @@
       }
     },
     "limitReached": "Seuls vos {{count}} derniers services sont chargés. Les plus anciens sont conservés, mais ne sont pas inclus dans les totaux sur cet appareil.",
-    "createdWithImport": "Importé depuis un tableur"
+    "createdWithImport": "Importé depuis un tableur",
+    "notFound": "Quart introuvable"
   },
   "works": {
     "title": "Travaux",
@@ -1934,6 +1948,16 @@
         "noPayslip": "Aucune fiche de paie pour : {{employers}}.",
         "manualDays": "Il inclut {{days}} jours saisis à la main, sans services pour les justifier."
       }
+    },
+    "statsCard": {
+      "year": "Année {{year}}",
+      "total": "Total",
+      "done": "Terminé",
+      "left": "Restant",
+      "recentWeeks": "Dernières semaines",
+      "hoursDays": "Heures · Jours",
+      "daysSuffix": "j",
+      "daysValue": "{{count}} j"
     }
   },
   "about": {
@@ -3476,5 +3500,27 @@
     "privacy": "Politique de confidentialité",
     "decline": "Refuser",
     "accept": "Accepter"
+  },
+  "biometric": {
+    "setupReason": "Activez la connexion biométrique pour Orary",
+    "setupTitle": "Configurer la connexion biométrique",
+    "setupSubtitle": "Utilisez votre empreinte ou votre visage pour vous connecter plus vite",
+    "unlockReason": "Déverrouiller Orary",
+    "unlockTitle": "Connexion biométrique"
+  },
+  "meta": {
+    "defaultTitle": "Orary — Suivi des quarts et des revenus",
+    "integrations": "Connectez Orary aux notifications, au calendrier, à la biométrie et plus.",
+    "dashboard": "Vos quarts, revenus et chiffres clés en un coup d'œil.",
+    "weekly": "Vos revenus, heures et gains par semaine, avec graphiques.",
+    "settings": "Vos préférences Orary, tarifs, devise et compte.",
+    "resetPassword": "Choisissez un nouveau mot de passe pour votre compte Orary.",
+    "works": "Vos travaux : ajoutez-les, modifiez-les et organisez-les.",
+    "login": "Connectez-vous à Orary pour suivre vos quarts et vos revenus.",
+    "calendar": "Vos quarts dans un calendrier : planifiez et consultez votre emploi du temps.",
+    "premium": "Orary Premium : plus de travaux, exports, Mode Live illimité et plus.",
+    "forgotPassword": "Réinitialisez votre mot de passe Orary pour retrouver l'accès à votre compte.",
+    "register": "Créez votre compte Orary gratuit et suivez vos quarts et revenus automatiquement.",
+    "shifts": "Tous vos quarts : revenus, heures travaillées et historique."
   }
 }

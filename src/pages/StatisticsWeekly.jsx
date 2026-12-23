@@ -50,7 +50,7 @@ const StatisticsWeekly = () => {
     <>
       <Helmet>
         <title>{`${t('statsHub.weekly')} - Orary`}</title>
-        <meta name="description" content="Analyze your income trends, hours worked, and earnings breakdowns with detailed charts and reports." />
+        <meta name="description" content={t('meta.weekly')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="px-4 py-6 space-y-6">

@@ -129,7 +129,7 @@ const Register = () => {
     <>
       <Helmet>
         <title>{`${t('auth.register.subtitle')} - Orary`}</title>
-        <meta name="description" content="Create your free Orary account to start tracking work shifts and calculating earnings automatically." />
+        <meta name="description" content={t('meta.register')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <AuthLayout title={t('auth.register.title')} subtitle={t('auth.register.subtitle')}>

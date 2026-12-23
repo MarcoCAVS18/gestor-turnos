@@ -52,7 +52,7 @@ const PremiumContent = () => {
     <>
       <Helmet>
         <title>{`${t('premium.title')} - Orary`}</title>
-        <meta name="description" content="Unlock advanced analytics, PDF/Excel exports, and premium features for $2.99 AUD/month." />
+        <meta name="description" content={t('meta.premium')} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <FreeUserView

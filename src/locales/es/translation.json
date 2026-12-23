@@ -108,7 +108,9 @@
     "paused": "Pausado",
     "liveMode": "Modo Live",
     "share": "Compartir",
-    "more": "Más"
+    "more": "Más",
+    "goToDashboard": "Ir al inicio",
+    "goToSettings": "Ir a ajustes"
   },
   "more": {
     "title": "Más",
@@ -333,7 +335,18 @@
     "restoreError": "No encontramos una suscripción activa para esta cuenta.",
     "cancelError": "No pudimos cancelar tu suscripción. Probá de nuevo o cancelala desde el portal de facturación.",
     "portalError": "No pudimos abrir la página de facturación. Probá de nuevo en un momento.",
-    "invoicesError": "No pudimos cargar tus facturas."
+    "invoicesError": "No pudimos cargar tus facturas.",
+    "processing": {
+      "settingUp": "Preparando todo…",
+      "thanks": "Gracias por confiar en nuestro trabajo",
+      "almostReady": "Ya casi está…",
+      "subtitle": "Estamos activando tu suscripción",
+      "dontClose": "No cierres esta página",
+      "slowTitle": "Está tardando más de lo normal",
+      "slowText": "Puede que el pago todavía se esté procesando. Revisá tu email: si te llegó la confirmación, ya está todo listo.",
+      "noDoubleCharge": "Tranquilo, no se te va a cobrar dos veces.",
+      "goBack": "Volver"
+    }
   },
   "auth": {
     "login": {
@@ -1405,7 +1418,8 @@
       }
     },
     "limitReached": "Solo se cargan tus últimos {{count}} turnos. Los anteriores se conservan, pero no se incluyen en los totales en este dispositivo.",
-    "createdWithImport": "Importado desde una planilla"
+    "createdWithImport": "Importado desde una planilla",
+    "notFound": "No se encontró el turno"
   },
   "works": {
     "title": "Trabajos",
@@ -1934,6 +1948,16 @@
         "noPayslip": "Sin payslip cargado: {{employers}}.",
         "manualDays": "Incluye {{days}} días que cargaste a mano, sin turnos que los respalden."
       }
+    },
+    "statsCard": {
+      "year": "Año {{year}}",
+      "total": "Total",
+      "done": "Listo",
+      "left": "Faltan",
+      "recentWeeks": "Últimas semanas",
+      "hoursDays": "Horas · Días",
+      "daysSuffix": "d",
+      "daysValue": "{{count}} d"
     }
   },
   "about": {
@@ -3476,5 +3500,27 @@
     "privacy": "Política de privacidad",
     "decline": "Rechazar",
     "accept": "Aceptar"
+  },
+  "biometric": {
+    "setupReason": "Activá el ingreso biométrico en Orary",
+    "setupTitle": "Configurar ingreso biométrico",
+    "setupSubtitle": "Usá tu huella o tu cara para entrar más rápido",
+    "unlockReason": "Desbloquear Orary",
+    "unlockTitle": "Ingreso biométrico"
+  },
+  "meta": {
+    "defaultTitle": "Orary — Registro de turnos y ganancias",
+    "integrations": "Conectá Orary con notificaciones, calendario, biometría y más.",
+    "dashboard": "Tus turnos, ganancias y números clave de un vistazo.",
+    "weekly": "Tus ingresos, horas y ganancias por semana, con gráficos.",
+    "settings": "Tus preferencias de Orary, tarifas, moneda y cuenta.",
+    "resetPassword": "Creá una contraseña nueva para tu cuenta de Orary.",
+    "works": "Tus trabajos: agregalos, editalos y organizalos.",
+    "login": "Iniciá sesión en Orary para registrar tus turnos y ganancias.",
+    "calendar": "Tus turnos en un calendario: planificá y mirá tu semana.",
+    "premium": "Orary Premium: más trabajos, exportaciones, Modo Live sin límites y más.",
+    "forgotPassword": "Restablecé tu contraseña de Orary para volver a entrar.",
+    "register": "Creá tu cuenta gratis en Orary y registrá tus turnos y ganancias sin esfuerzo.",
+    "shifts": "Todos tus turnos: ganancias, horas trabajadas e historial."
   }
 }

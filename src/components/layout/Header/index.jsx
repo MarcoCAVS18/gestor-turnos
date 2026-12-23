@@ -61,14 +61,14 @@ const Header = () => {
       <Flex className="flex-1 relative z-10">
         <button
           onClick={handleLogoClick}
-          aria-label="Go to dashboard"
+          aria-label={t('nav.goToDashboard')}
           className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity"
         >
           {/* Logo SVG: compacto en mobile, mismo tamaño que antes en desktop */}
           <Flex variant="center" className="w-10 h-10 sm:w-14 sm:h-14">
             <img
               src={isPremium ? "/assets/SVG/premium.svg" : "/assets/SVG/logo.svg"}
-              alt={isPremium ? "Premium Logo" : "Logo"}
+              alt="Orary"
               className="w-full h-full filter brightness-0 invert"
               style={{ filter: 'brightness(0) invert(1)' }}
             />
@@ -91,7 +91,7 @@ const Header = () => {
       <div className="flex gap-2 relative z-10">
         <button
           onClick={handleSettingsClick}
-          aria-label="Go to settings"
+          aria-label={t('nav.goToSettings')}
           className="rounded-full transition-all duration-200 hover:bg-white/15 active:scale-95"
         >
           {!hasCustomPhoto ? (
@@ -108,7 +108,7 @@ const Header = () => {
             <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-white/40 shadow-md">
               <img
                 src={profilePhotoURL}
-                alt="Profile"
+                alt={t('settings.profile.avatar')}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
                 onError={() => setImageError(true)}

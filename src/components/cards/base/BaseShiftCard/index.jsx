@@ -40,7 +40,7 @@ const BaseShiftCard = ({
     return (
       <Card variant="outlined" className="opacity-50">
         <div className="text-center text-gray-500">
-          <p className="text-sm">Shift not found</p>
+          <p className="text-sm">{t('shifts.notFound')}</p>
         </div>
       </Card>
     );

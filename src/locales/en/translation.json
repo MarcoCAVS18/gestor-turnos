@@ -108,7 +108,9 @@
     "paused": "Paused",
     "liveMode": "Live Mode",
     "share": "Share",
-    "more": "More"
+    "more": "More",
+    "goToDashboard": "Go to dashboard",
+    "goToSettings": "Go to settings"
   },
   "more": {
     "title": "More",
@@ -333,7 +335,18 @@
     "restoreError": "We couldn't find an active subscription for this account.",
     "cancelError": "We couldn't cancel your subscription. Try again, or cancel it from the billing portal.",
     "portalError": "We couldn't open the billing page. Try again in a moment.",
-    "invoicesError": "We couldn't load your invoices."
+    "invoicesError": "We couldn't load your invoices.",
+    "processing": {
+      "settingUp": "Setting up…",
+      "thanks": "Thanks for trusting our work",
+      "almostReady": "Almost ready for you…",
+      "subtitle": "Setting up your subscription",
+      "dontClose": "Please don't close this page",
+      "slowTitle": "Taking longer than expected",
+      "slowText": "Your payment may still be processing. Check your email for a confirmation — if you received one, you're all set.",
+      "noDoubleCharge": "Don't worry, you won't be charged twice.",
+      "goBack": "Go back"
+    }
   },
   "notFound": {
     "title": "Page Not Found",
@@ -1446,7 +1459,8 @@
       }
     },
     "limitReached": "Only your latest {{count}} shifts are loaded. Older shifts are kept, but they are not included in totals on this device.",
-    "createdWithImport": "Imported from a spreadsheet"
+    "createdWithImport": "Imported from a spreadsheet",
+    "notFound": "Shift not found"
   },
   "filters": {
     "allWorks": "All works",
@@ -1999,6 +2013,16 @@
         "noPayslip": "No payslip uploaded for: {{employers}}.",
         "manualDays": "It includes {{days}} days you entered by hand, which have no shifts behind them."
       }
+    },
+    "statsCard": {
+      "year": "Year {{year}}",
+      "total": "Total",
+      "done": "Done",
+      "left": "Left",
+      "recentWeeks": "Recent weeks",
+      "hoursDays": "Hours · Days",
+      "daysSuffix": "d",
+      "daysValue": "{{count}}d"
     }
   },
   "about": {
@@ -3480,5 +3504,27 @@
     "privacy": "Privacy Policy",
     "decline": "Decline",
     "accept": "Accept"
+  },
+  "biometric": {
+    "setupReason": "Turn on biometric sign-in for Orary",
+    "setupTitle": "Set up biometric sign-in",
+    "setupSubtitle": "Use your fingerprint or face to sign in faster",
+    "unlockReason": "Unlock Orary",
+    "unlockTitle": "Biometric sign-in"
+  },
+  "meta": {
+    "defaultTitle": "Orary — Shift and earnings tracker",
+    "integrations": "Connect Orary with notifications, calendar feeds, biometrics and more.",
+    "dashboard": "Your shifts, earnings and quick stats at a glance.",
+    "weekly": "Your income, hours and earnings by week, with charts.",
+    "settings": "Your Orary preferences, pay rates, currency and account.",
+    "resetPassword": "Set a new password for your Orary account.",
+    "works": "Your jobs and workplaces: add, edit and organize them.",
+    "login": "Sign in to Orary to track your shifts and earnings.",
+    "calendar": "Your shifts on a calendar: plan ahead and see your schedule.",
+    "premium": "Orary Premium: more jobs, exports, unlimited Live Mode and more.",
+    "forgotPassword": "Reset your Orary password to get back into your account.",
+    "register": "Create your free Orary account and track your shifts and earnings automatically.",
+    "shifts": "All your shifts: earnings, hours worked and history."
   }
 }
