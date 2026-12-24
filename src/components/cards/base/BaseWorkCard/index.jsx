@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Edit, Edit2, Trash2, Share2, MoreVertical, Briefcase, Bike, Archive, ArchiveRestore } from 'lucide-react';
+import { Edit, Edit2, Trash2, Share2, Briefcase, Bike, Archive, ArchiveRestore } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Card from '../../../ui/Card';
 import WorkAvatar from '../../../work/WorkAvatar';
@@ -164,14 +164,7 @@ const BaseWorkCard = ({
           </div>
 
           {showActions && (
-            <ActionsMenu
-              actions={actions}
-              trigger={
-                <button type="button" aria-label={t('common.actions')} className="p-2 rounded-full hover:bg-white/60 dark:hover:bg-white/10 transition-colors">
-                  <MoreVertical size={18} className="text-gray-600 dark:text-gray-300" />
-                </button>
-              }
-            />
+            <ActionsMenu actions={actions} />
           )}
         </div>
 
