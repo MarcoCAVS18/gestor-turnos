@@ -147,7 +147,7 @@ const CalendarDaySummary = ({
           </div>
         </Card>
       ) : (
-        <Card variant="transparent" className="text-center py-6 lg:max-w-[440px] lg:h-full lg:flex lg:flex-col lg:items-center lg:justify-center">
+        <Card variant="transparent" className="text-center py-6 lg:h-full lg:flex lg:flex-col lg:items-center lg:justify-center">
           {hasWorks ? (
             <>
               <SearchX className="mx-auto mb-3 lg:mb-4 w-10 h-10 lg:w-16 lg:h-16 text-gray-300 dark:text-slate-600" />

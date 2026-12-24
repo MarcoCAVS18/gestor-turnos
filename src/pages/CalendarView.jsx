@@ -173,10 +173,10 @@ const CalendarView = () => {
         </motion.div>
       )}
       
-      {/* Master–detail on desktop: a compact month on the left, the selected
-          day on the right, capped at the calendar's height.
+      {/* Master–detail on desktop: the month and the selected day split the
+          full width in halves, the day capped at the calendar's height.
           Stacked on mobile. */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] gap-6 lg:items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:items-start">
       <motion.div
         variants={calendarVariants}
         initial="hidden"
