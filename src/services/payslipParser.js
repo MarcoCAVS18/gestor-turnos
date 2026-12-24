@@ -21,7 +21,7 @@ async function getPdfjs() {
   return lib;
 }
 
-async function loadPdf(file) {
+export async function loadPdf(file) {
   const pdfjsLib = await getPdfjs();
   const buf = await file.arrayBuffer();
   // verbosity 0 = errors only — silences noisy font warnings like
@@ -106,8 +106,10 @@ export function groupRows(items, page = 1) {
   }).filter((row) => row.text);
 }
 
-// Returns { lines: [{ text, y, page }], fullText }, rows top-to-bottom.
-async function getLayoutLines(pdf) {
+// Returns { lines: [{ text, y, page, items }], fullText }, rows top-to-bottom.
+// Items keep their position and size (x, y, w, h in PDF units) for the
+// payslip view, which marks what was read.
+export async function getLayoutLines(pdf) {
   const lines = [];
   for (let p = 1; p <= pdf.numPages; p++) {
     const page = await pdf.getPage(p);
@@ -117,6 +119,7 @@ async function getLayoutLines(pdf) {
       x: item.transform[4],
       y: item.transform[5],
       w: item.width,
+      h: Math.abs(item.transform[3]) || item.height || 0,
     }));
     lines.push(...groupRows(items, p));
   }
@@ -553,6 +556,11 @@ const round2 = (n) => Math.round(n * 100) / 100;
  * @returns {Array<{ description: string, rate: number|null, hours: number|null, amount: number, kind: string }>}
  */
 export function extractEarningRows(lines) {
+  return findEarningRows(lines).map((r) => r.row);
+}
+
+// Same rows, each with the line it was read from (for the payslip view).
+export function findEarningRows(lines) {
   // Column order from the earnings header: is Hours/Qty before Rate?
   let hoursBeforeRate = null;
   for (const line of lines) {
@@ -602,11 +610,14 @@ export function extractEarningRows(lines) {
     // *AustralianSuper E 230.45") y la columna derecha no debe clasificarla.
     const description = descriptionBefore(text, nums, a, b, hit.idx).trim();
     rows.push({
-      description,
-      rate,
-      hours: hrs,
-      amount: round2(hit.val),
-      kind: classifyEarning(description, rate, hrs),
+      row: {
+        description,
+        rate,
+        hours: hrs,
+        amount: round2(hit.val),
+        kind: classifyEarning(description, rate, hrs),
+      },
+      line,
     });
   }
   return rows;

@@ -13,7 +13,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calculator, ChevronRight } from 'lucide-react';
+import { Calculator, ChevronRight, FileText } from 'lucide-react';
 import PageHeader from '../components/layout/PageHeader';
 import BackLink from '../components/ui/BackLink';
 import PeriodPicker from '../components/stats/PayslipCalculations/PeriodPicker';
@@ -24,6 +24,8 @@ import { usePayslipsData } from '../hooks/usePayslipsData';
 import { usePayCheckPdf } from '../hooks/usePayCheckPdf';
 import { useThemeColors } from '../hooks/useThemeColors';
 import { usePayslipRateOffer } from '../hooks/usePayslipRateOffer';
+import { useIsMobile } from '../hooks/useIsMobile';
+import PayslipPdfView from '../components/stats/PayslipCalculations/PayslipPdfView';
 
 const enter = (delay = 0) => ({
   initial: { opacity: 0, y: 12 },
@@ -44,6 +46,7 @@ const StatisticsPayslipsCalculations = () => {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const {
+    payslips,
     loaded,
     completePayslips: unsorted,
     country,
@@ -66,6 +69,10 @@ const StatisticsPayslipsCalculations = () => {
 
   const check = selected ? payCheckByPayslipId[selected.id] : null;
   const why = usePayslipRateOffer(selected, check);
+  // Desktop: the PDF in its own column. Phone: below, opened on demand (it
+  // loads pdf.js and draws pages)
+  const isDesktop = !useIsMobile(1024);
+  const [pdfOpen, setPdfOpen] = useState(false);
 
   // Nothing to calculate yet: send the user to the one place that uploads.
   // `replace` so Back doesn't bounce them here again.
@@ -79,7 +86,7 @@ const StatisticsPayslipsCalculations = () => {
         <meta name="robots" content="noindex" />
       </Helmet>
 
-      <div className="px-4 py-6 space-y-5 max-w-3xl">
+      <div className="px-4 py-6 space-y-5 max-w-3xl lg:max-w-6xl">
         <div className="md:hidden">
           <BackLink to="/statistics/payslips">{t('common.back')}</BackLink>
         </div>
@@ -88,44 +95,73 @@ const StatisticsPayslipsCalculations = () => {
 
         {selected && (
           <>
-            <PeriodPicker payslips={completePayslips} selectedId={selected.id} onSelect={setChosenId} />
+            <PeriodPicker
+              payslips={completePayslips}
+              selectedId={selected.id}
+              onSelect={setChosenId}
+              className="mx-auto w-full max-w-md py-1"
+            />
 
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={selected.id}
-                className="space-y-5"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-              >
-                <PayCheckCard
-                  check={check}
-                  payslip={selected}
-                  formatMoney={formatMoney}
-                  onDownload={() => pdf.download(check, selected)}
-                  downloadState={pdf.state}
-                  why={why}
-                />
-                <TakeHomeCard
-                  data={{ gross: selected.gross, tax: selected.tax, net: selected.gross - selected.tax, hours: paidHours(selected) }}
-                  currencyCode={currencyCode}
-                />
-              </motion.div>
-            </AnimatePresence>
+            <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-6 lg:items-start">
+              <div className="space-y-5 min-w-0">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={selected.id}
+                    className="space-y-5"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <PayCheckCard
+                      check={check}
+                      payslip={selected}
+                      formatMoney={formatMoney}
+                      onDownload={() => pdf.download(check, selected)}
+                      downloadState={pdf.state}
+                      why={why}
+                    />
+                    <TakeHomeCard
+                      data={{ gross: selected.gross, tax: selected.tax, net: selected.gross - selected.tax, hours: paidHours(selected) }}
+                      currencyCode={currencyCode}
+                    />
+                  </motion.div>
+                </AnimatePresence>
 
-            <motion.div {...enter(0.08)}>
-              <TaxYearCard fiscalSummary={fiscalSummary} country={country} currencyCode={currencyCode} formatMoney={formatMoney} />
-            </motion.div>
+                <motion.div {...enter(0.08)}>
+                  <TaxYearCard fiscalSummary={fiscalSummary} country={country} currencyCode={currencyCode} formatMoney={formatMoney} />
+                </motion.div>
 
-            <Link
-              to="/statistics/payslips"
-              className="inline-flex items-center gap-1 px-1 text-sm font-medium hover:underline"
-              style={{ color: colors.primaryText }}
-            >
-              {t('payslipCalc.manage')}
-              <ChevronRight size={15} />
-            </Link>
+                {!isDesktop && (pdfOpen ? (
+                  <PayslipPdfView payslip={selected} payslips={payslips} formatMoney={formatMoney} />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setPdfOpen(true)}
+                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-slate-700 py-3 text-sm font-medium"
+                    style={{ color: colors.primaryText }}
+                  >
+                    <FileText size={16} />
+                    {t('payslipPdf.show')}
+                  </button>
+                ))}
+
+                <Link
+                  to="/statistics/payslips"
+                  className="inline-flex items-center gap-1 px-1 text-sm font-medium hover:underline"
+                  style={{ color: colors.primaryText }}
+                >
+                  {t('payslipCalc.manage')}
+                  <ChevronRight size={15} />
+                </Link>
+              </div>
+
+              {isDesktop && (
+                <div className="lg:sticky lg:top-4 min-w-0 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
+                  <PayslipPdfView payslip={selected} payslips={payslips} formatMoney={formatMoney} />
+                </div>
+              )}
+            </div>
           </>
         )}
       </div>

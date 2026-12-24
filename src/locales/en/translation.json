@@ -3581,5 +3581,35 @@
     "generatorOfferTitle": "Update {{name}} with the payslip rates",
     "updateRates": "Update rates",
     "missingRates": "{{name}} is missing rates from the payslip"
+  },
+  "payslipPdf": {
+    "title": "The payslip",
+    "show": "Show the payslip",
+    "loading": "Opening the payslip…",
+    "tapHint": "Tap a marked part to see what Orary read or fix it.",
+    "legend": {
+      "title": "What each mark means",
+      "compared": "Compared with your shifts",
+      "notCompared": "Not compared",
+      "totals": "Totals"
+    },
+    "gross": "Gross",
+    "tax": "Tax",
+    "net": "Net",
+    "netIs": "Gross minus tax:",
+    "hours": "Hours",
+    "rate": "Rate",
+    "amount": "Amount",
+    "save": "Save",
+    "close": "Close",
+    "saveError": "Couldn't save. Try again.",
+    "storedDevice": "Saved on this device only.",
+    "storedCloud": "Saved in your account: you see it on all your devices.",
+    "premiumHint": "With Premium you see it on all your devices.",
+    "missingTitle": "What Orary read",
+    "missingBody": "This payslip's PDF isn't on this device. Upload it to see it here with what was read marked.",
+    "upload": "Upload this payslip's PDF",
+    "wrongPeriod": "That PDF is for another pay period. Pick the one for these dates.",
+    "readError": "That PDF couldn't be read."
   }
 }

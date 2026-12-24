@@ -3577,5 +3577,35 @@
     "generatorOfferTitle": "Mettre à jour {{name}} avec les taux du bulletin",
     "updateRates": "Mettre à jour les taux",
     "missingRates": "Il manque à {{name}} des taux du bulletin"
+  },
+  "payslipPdf": {
+    "title": "Le bulletin",
+    "show": "Voir le bulletin",
+    "loading": "Ouverture du bulletin…",
+    "tapHint": "Touchez une zone marquée pour voir ce qu’Orary a lu ou le corriger.",
+    "legend": {
+      "title": "Ce que signifie chaque marque",
+      "compared": "Comparé à vos quarts",
+      "notCompared": "Non comparé",
+      "totals": "Totaux"
+    },
+    "gross": "Brut",
+    "tax": "Impôt",
+    "net": "Net",
+    "netIs": "Brut moins impôt :",
+    "hours": "Heures",
+    "rate": "Taux",
+    "amount": "Montant",
+    "save": "Enregistrer",
+    "close": "Fermer",
+    "saveError": "Impossible d’enregistrer. Réessayez.",
+    "storedDevice": "Enregistré uniquement sur cet appareil.",
+    "storedCloud": "Enregistré dans votre compte : vous le voyez sur tous vos appareils.",
+    "premiumHint": "Avec Premium, vous le voyez sur tous vos appareils.",
+    "missingTitle": "Ce qu’Orary a lu",
+    "missingBody": "Le PDF de ce bulletin n’est pas sur cet appareil. Importez-le pour le voir ici avec ce qui a été lu marqué.",
+    "upload": "Importer le PDF de ce bulletin",
+    "wrongPeriod": "Ce PDF correspond à une autre période. Choisissez celui de ces dates.",
+    "readError": "Ce PDF n’a pas pu être lu."
   }
 }

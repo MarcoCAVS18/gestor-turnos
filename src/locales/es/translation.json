@@ -3577,5 +3577,35 @@
     "generatorOfferTitle": "Actualizar {{name}} con las tarifas del recibo",
     "updateRates": "Actualizar tarifas",
     "missingRates": "A {{name}} le faltan tarifas del recibo"
+  },
+  "payslipPdf": {
+    "title": "El recibo",
+    "show": "Ver el recibo",
+    "loading": "Abriendo el recibo…",
+    "tapHint": "Tocá una parte marcada para ver qué leyó Orary o corregirlo.",
+    "legend": {
+      "title": "Qué significa cada marca",
+      "compared": "Comparado con tus turnos",
+      "notCompared": "No se compara",
+      "totals": "Totales"
+    },
+    "gross": "Bruto",
+    "tax": "Impuesto",
+    "net": "Neto",
+    "netIs": "Bruto menos impuesto:",
+    "hours": "Horas",
+    "rate": "Tarifa",
+    "amount": "Monto",
+    "save": "Guardar",
+    "close": "Cerrar",
+    "saveError": "No se pudo guardar. Probá de nuevo.",
+    "storedDevice": "Guardado solo en este dispositivo.",
+    "storedCloud": "Guardado en tu cuenta: lo ves en todos tus dispositivos.",
+    "premiumHint": "Con Premium lo ves en todos tus dispositivos.",
+    "missingTitle": "Lo que Orary leyó",
+    "missingBody": "El PDF de este recibo no está en este dispositivo. Subilo para verlo acá con lo que se leyó marcado.",
+    "upload": "Subir el PDF de este recibo",
+    "wrongPeriod": "Ese PDF es de otro período. Elegí el de estas fechas.",
+    "readError": "No se pudo leer ese PDF."
   }
 }

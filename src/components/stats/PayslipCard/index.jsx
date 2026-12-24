@@ -45,6 +45,7 @@ import { VIEW, emptyPayslip, toNumeric, isComplete } from './helpers';
 import { getPayslipBaseRate } from '../../../services/payslipPayCheck';
 import { getPayslipRates, newJobRates, applyRateChanges } from '../../../services/payslipRates';
 import { usePayslipRateOffer } from '../../../hooks/usePayslipRateOffer';
+import { savePayslipFile, removePayslipFile } from '../../../services/payslipFiles';
 import { workNameFromEmployer } from '../../../utils/payslipMatch';
 
 const PayslipCard = ({ className = '', showCalculations = true }) => {
@@ -123,6 +124,17 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   // El generador no puede saltarse ese gate creando trabajos nuevos.
   const { isPremium } = usePremium();
   const canCreateWork = isPremium || regularWorks.length === 0;
+
+  // F-14: the PDF stays on this device, and in the cloud with Premium
+  const keepFile = (payslip, file, known) =>
+    savePayslipFile({
+      uid: currentUser?.uid,
+      payslip,
+      file,
+      isPremium,
+      payslips: known,
+      saveSlot: (id, slot) => firebaseService.updatePayslip(currentUser.uid, id, { fileSlot: slot }),
+    }).catch((err) => logger.warn('PayslipCard: keeping the PDF failed', err));
 
   const periodsWithShifts = useMemo(
     () => completePayslips.filter((p) => hasShiftsInPeriod(shifts, p.periodStart, p.periodEnd)),
@@ -235,6 +247,9 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
           // The same PDF again fills in what an older parser missed: the
           // earnings rows (for the pay check) and a cleaner employer name.
           const match = conflict.match;
+          // Same PDF again: keep it, so Calculations can show it
+          const original = payslips.find((p) => p.id === match?.id);
+          if (original) await keepFile(original, file, [...payslips, ...createdDocs]);
           const refresh = {};
           if (base.earnings && !match?.earnings) refresh.earnings = base.earnings;
           if (base.employer && base.employer !== match?.employer) refresh.employer = base.employer;
@@ -257,6 +272,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         try {
           const created = await firebaseService.addPayslip(currentUser.uid, base);
           createdDocs.push(created);
+          await keepFile(created, file, [...payslips, ...createdDocs]);
         } catch (err) {
           logger.error('PayslipCard: addPayslip failed', err);
         }
@@ -436,7 +452,9 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
     setGenerationStatus(null);
     if (!currentUser?.uid) return;
     try {
+      const doomed = payslips.find((p) => p.id === id);
       await firebaseService.deletePayslip(currentUser.uid, id);
+      if (doomed) removePayslipFile({ uid: currentUser.uid, payslip: doomed });
       setConflictMessage(null);
       // Si borraste el recibo activo, soltamos la edición: el efecto de
       // sincronización reselecciona el primero restante (o muestra el estado

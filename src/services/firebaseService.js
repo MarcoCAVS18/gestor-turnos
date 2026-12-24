@@ -22,6 +22,7 @@ import {
 import { httpsCallable } from 'firebase/functions';
 import { db, functions } from './firebase';
 import logger from '../utils/logger';
+import { clearPayslipFiles } from './payslipFiles';
 import { addDaysToDateKey } from '../utils/time';
 import { shiftCrossesMidnight, resolveShiftEndDate, normalizeShiftDates } from '../utils/shiftUtils';
 
@@ -694,6 +695,9 @@ export const clearUserData = async (userUid) => {
   }
 
   const { worksRef, shiftsRef, payslipsRef } = getCollections();
+
+  // Payslip PDFs, on this device and in Storage (F-14)
+  await clearPayslipFiles(userUid);
 
   // Get all shifts, works and payslips for this user
   const shiftsQuery = query(shiftsRef, where('userId', '==', userUid));
