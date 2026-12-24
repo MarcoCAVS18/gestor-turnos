@@ -170,7 +170,7 @@ const Button = ({
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.18 }}
             className="flex items-center"
-            style={{ gap }}
+            style={{ gap: loading ? gap : 0 }}
           >
             {loading ? (
               <>
@@ -180,24 +180,28 @@ const Button = ({
             ) : (
               <>
                 {iconPosition === 'left' && Icon && renderIcon()}
-                <AnimatePresence>
-                  {!collapsed && children && (
-                    <motion.span
-                      key="label"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{
-                        duration: 0.18,
-                        // On expand, wait for button to open before fading text in
-                        delay: useExplicitWidth ? 0.14 : 0,
-                      }}
-                      className="whitespace-nowrap"
-                    >
-                      {children}
-                    </motion.span>
-                  )}
-                </AnimatePresence>
+                {/* Always mounted: it shrinks with the button instead of waiting
+                    for an exit, which left "uevo +" clipped inside the circle. */}
+                {children && (
+                  <motion.span
+                    initial={false}
+                    animate={{
+                      opacity: collapsed ? 0 : 1,
+                      maxWidth: collapsed ? 0 : 240,
+                      marginLeft: collapsed || !(Icon && iconPosition === 'left') ? 0 : gap,
+                      marginRight: collapsed || !(Icon && iconPosition === 'right') ? 0 : gap,
+                    }}
+                    transition={{
+                      duration: 0.18,
+                      // On expand, wait for button to open before fading text in
+                      opacity: { duration: 0.18, delay: !collapsed && useExplicitWidth ? 0.14 : 0 },
+                    }}
+                    aria-hidden={collapsed || undefined}
+                    className="whitespace-nowrap overflow-hidden"
+                  >
+                    {children}
+                  </motion.span>
+                )}
                 {iconPosition === 'right' && Icon && renderIcon()}
               </>
             )}

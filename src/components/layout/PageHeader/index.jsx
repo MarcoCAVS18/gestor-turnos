@@ -89,6 +89,7 @@ const PageHeader = ({
             themeColor={action.themeColor || colors.primary}
             collapsed={isCollapsed}
             expandedWidth="7.5rem"
+            aria-label={isCollapsed ? action.label : undefined}
           >
             <span className="hidden sm:inline">{action.label}</span>
             <span className="sm:hidden">{action.mobileLabel || t('common.new')}</span>
