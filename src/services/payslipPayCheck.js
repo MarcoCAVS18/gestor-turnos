@@ -30,7 +30,7 @@ const sumAmounts = (rows) => round2(rows.reduce((sum, r) => sum + (Number(r.amou
  *   paid: { hours: number, amount: number|null },
  *   expected: { hours: number, amount: number },
  *   difference: number|null,        // paid - expected; negative = paid less
- *   others: { leave: number, other: number, rows: object[] },
+ *   others: { leave: number, other: number, rows: object[], unread: number },
  *   days: Array<{ date: string, hours: number, amount: number, shifts: object[] }>,
  * }}
  */
@@ -81,6 +81,7 @@ export function getPayslipPayCheck({ payslip, shifts = [], works = [], calculate
     leave: sumAmounts(leaveRows),
     other: round2(sumAmounts(otherRows) + (unread > 0.5 ? unread : 0)),
     rows: [...leaveRows, ...otherRows],
+    unread: unread > 0.5 ? unread : 0,
   };
 
   let status;

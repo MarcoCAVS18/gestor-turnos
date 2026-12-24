@@ -7,6 +7,7 @@
 import { useMemo, useCallback } from 'react';
 import { useConfigContext } from '../contexts/ConfigContext';
 import { useDataContext } from '../contexts/DataContext';
+import { useCalculations } from '../contexts/CalculationsContext';
 import { usePayslipsSubscription } from './usePayslipsSubscription';
 import {
   calculateAggregateRefund,
@@ -17,12 +18,14 @@ import {
   buildFiscalYearSummary,
   getPayslipShiftCoverage,
 } from '../services/payslipService';
+import { getPayslipPayCheck } from '../services/payslipPayCheck';
 import { isComplete, toNumeric } from '../components/stats/PayslipCard/helpers';
 import { getCurrencyFormat } from '../utils/currency';
 
 export const usePayslipsData = () => {
   const { holidayCountry } = useConfigContext() || {};
-  const { shifts = [] } = useDataContext() || {};
+  const { shifts = [], works = [] } = useDataContext() || {};
+  const { calculatePayment } = useCalculations() || {};
 
   // Lista suscrita en tiempo real desde Firestore (cross-device)
   const { payslips, loaded } = usePayslipsSubscription();
@@ -89,6 +92,15 @@ export const usePayslipsData = () => {
     return map;
   }, [completePayslips, shifts]);
 
+  // F-10: worked pay on each payslip against the pay of its shifts
+  const payCheckByPayslipId = useMemo(() => {
+    const map = {};
+    completePayslips.forEach((p) => {
+      map[p.id] = getPayslipPayCheck({ payslip: p, shifts, works, calculatePayment });
+    });
+    return map;
+  }, [completePayslips, shifts, works, calculatePayment]);
+
   return {
     payslips,
     loaded,
@@ -100,6 +112,7 @@ export const usePayslipsData = () => {
     breakdown,
     fiscalSummary,
     coverageByPayslipId,
+    payCheckByPayslipId,
   };
 };
 

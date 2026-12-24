@@ -140,27 +140,75 @@
     "newWorkPremium": "Ajouter un deuxième travail nécessite Premium"
   },
   "payslipCalc": {
-    "subtitle": "Ce que vos bulletins ont payé, période par période",
+    "subtitle": "Votre travail a-t-il été bien payé ? Bulletin par bulletin",
     "manage": "Ajouter ou modifier des bulletins dans Documents",
     "hero": {
-      "periods": "Périodes de paie",
-      "all_one": "Tous",
-      "all_other": "Tous ({{count}})",
-      "allPeriods_one": "1 bulletin",
-      "allPeriods_other": "Total de {{count}} bulletins",
       "takeHome": "Net perçu",
       "perHour": "Net / h",
       "noHours": "Ajoutez les heures du bulletin pour voir le net par heure.",
-      "splitLabel": "{{net}} % net, {{tax}} % impôt"
-    },
-    "periods": {
-      "title": "Périodes de paie",
-      "subtitle_one": "1 bulletin · touchez-le pour le voir en haut",
-      "subtitle_other": "{{count}} bulletins · touchez-en un pour le voir en haut",
-      "grossShort": "{{amount}} brut"
+      "splitLabel": "{{net}} % net, {{tax}} % impôt",
+      "title": "Ce que vous avez touché"
     },
     "tax": {
       "basedOn": "Estimation à partir des bulletins chargés pour cette année fiscale."
+    },
+    "picker": {
+      "label": "Période de paie",
+      "previous": "Bulletin précédent",
+      "next": "Bulletin suivant",
+      "position": "{{n}} sur {{count}}"
+    },
+    "check": {
+      "title": "Votre paie face à vos quarts",
+      "verdict": {
+        "match": {
+          "title": "Votre paie correspond à vos quarts",
+          "body": "Le travail de ce bulletin a été payé comme vous l’avez noté."
+        },
+        "under": {
+          "title": "Vous avez été payé {{amount}} de moins",
+          "body": "Selon vos quarts, le travail de cette période fait {{expected}}."
+        },
+        "over": {
+          "title": "Vous avez été payé {{amount}} de plus",
+          "body": "Un taux ou une majoration manque peut-être dans Orary. Vérifiez les taux de ce travail."
+        },
+        "noShifts": {
+          "title": "Aucun quart sur cette période",
+          "body": "Notez vos quarts de ces dates pour les comparer au bulletin."
+        },
+        "noLines": {
+          "title": "Importez de nouveau ce PDF pour comparer la paie",
+          "body": "Ce bulletin a été enregistré avant qu’Orary lise ses lignes. Importez le même PDF dans Documents : il se complète, sans doublon."
+        },
+        "manual": {
+          "title": "Seules les heures peuvent être comparées",
+          "body": "Ce bulletin a été saisi à la main, Orary ne sait donc pas quelle partie paie le travail. Importez le PDF pour comparer la paie."
+        }
+      },
+      "addShifts": "Ajouter les quarts dans Documents",
+      "tableCaption": "Bulletin et quarts notés côte à côte",
+      "concept": "Élément",
+      "payslip": "Bulletin",
+      "shifts": "Vos quarts",
+      "hours": "Heures travaillées",
+      "payForWork": "Paie du travail",
+      "difference": "Écart",
+      "none": "Aucun",
+      "others": {
+        "title": "Aussi sur le bulletin · non comparé",
+        "kind": {
+          "leave": "congé",
+          "other": "indemnité ou autre"
+        },
+        "unread": "Autres éléments"
+      },
+      "dayByDay": "Jour par jour",
+      "daysNote": "Calculé avec les taux et majorations de ce travail dans Orary.",
+      "download": "Télécharger le résumé pour réclamer",
+      "downloading": "Création du PDF…",
+      "downloadError": "Le PDF n’a pas pu être créé. Réessayez.",
+      "note": "Calculé avec vos taux dans Orary. Si un taux n’est pas bon, l’écart non plus."
     }
   },
   "yourHours": {
@@ -2825,7 +2873,11 @@
       "viewDetail": "Voir le détail jour par jour",
       "noShiftThisDay": "Aucun shift",
       "addMissing": "Ajouter les shifts manquants",
-      "goToDocuments": "Gérer dans Documents"
+      "goToDocuments": "Gérer dans Documents",
+      "pay": {
+        "under": "Payé {{amount}} de moins que vos quarts · voir Calculs",
+        "over": "Payé {{amount}} de plus que vos quarts · voir Calculs"
+      }
     },
     "fillGapsTitle": "Compléter les shifts manquants",
     "fillGapsHint": "Seuls les {{count}} jour(s) manquant(s) seront complétés, avec le même horaire et jours de la semaine ci-dessous.",

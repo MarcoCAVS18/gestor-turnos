@@ -50,35 +50,40 @@ export const isComplete = (p) =>
   p.periodStart &&
   p.periodEnd;
 
-// Formato corto de un solo día: "lun. 24 feb." Usa el locale del browser.
-export const formatDayShort = (dateStr) => {
+// 'YYYY-MM-DD' interpretado en horario local, evitando el corrimiento de un
+// día que causa `new Date('YYYY-MM-DD')` (lo parsea como UTC medianoche).
+const localDate = (dateStr) => {
+  const [y, m, d] = String(dateStr).split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
+
+// Formato corto de un solo día: "lun. 24 feb.". `locale`: el de useDateLocale.
+export const formatDayShort = (dateStr, locale) => {
   if (!dateStr) return '—';
   try {
-    // 'YYYY-MM-DD' interpretado en horario local, evitando el corrimiento de
-    // un día que causa `new Date('YYYY-MM-DD')` (lo parsea como UTC medianoche).
-    const [y, m, d] = dateStr.split('-').map(Number);
-    const date = new Date(y, m - 1, d);
+    const date = localDate(dateStr);
     if (isNaN(date.getTime())) return dateStr;
-    return new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' }).format(date);
+    return new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short' }).format(date);
   } catch {
     return dateStr;
   }
 };
 
 // Formato corto de un rango de período: "24 feb. → 2 mar." (sin año si los
-// dos extremos caen en el mismo año). Usa el locale del browser.
-export const formatPeriodShort = (start, end) => {
+// dos extremos caen en el mismo año; `withYear` lo agrega al final).
+export const formatPeriodShort = (start, end, locale, { withYear = false } = {}) => {
   if (!start || !end) return '—';
   try {
-    const s = new Date(start);
-    const e = new Date(end);
+    const s = localDate(start);
+    const e = localDate(end);
     if (isNaN(s.getTime()) || isNaN(e.getTime())) return `${start} → ${end}`;
     const sameYear = s.getFullYear() === e.getFullYear();
     const opts = sameYear
       ? { day: 'numeric', month: 'short' }
       : { day: 'numeric', month: 'short', year: '2-digit' };
-    const fmt = new Intl.DateTimeFormat(undefined, opts);
-    return `${fmt.format(s)} → ${fmt.format(e)}`;
+    const fmt = new Intl.DateTimeFormat(locale, opts);
+    const range = `${fmt.format(s)} → ${fmt.format(e)}`;
+    return withYear && sameYear ? `${range} ${e.getFullYear()}` : range;
   } catch {
     return `${start} → ${end}`;
   }

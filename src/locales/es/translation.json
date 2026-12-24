@@ -140,27 +140,75 @@
     "newWorkPremium": "Agregar un segundo trabajo requiere Premium"
   },
   "payslipCalc": {
-    "subtitle": "Lo que pagaron tus recibos, período por período",
+    "subtitle": "¿Te pagaron bien el trabajo? Recibo por recibo",
     "manage": "Agregar o editar recibos en Documentos",
     "hero": {
-      "periods": "Períodos de pago",
-      "all_one": "Todos",
-      "all_other": "Todos ({{count}})",
-      "allPeriods_one": "1 recibo",
-      "allPeriods_other": "Total de {{count}} recibos",
       "takeHome": "Neto cobrado",
       "perHour": "Neto / h",
       "noHours": "Cargá las horas del recibo para ver el neto por hora.",
-      "splitLabel": "{{net}}% neto, {{tax}}% impuesto"
-    },
-    "periods": {
-      "title": "Períodos de pago",
-      "subtitle_one": "1 recibo · tócalo para verlo arriba",
-      "subtitle_other": "{{count}} recibos · toca uno para verlo arriba",
-      "grossShort": "{{amount}} bruto"
+      "splitLabel": "{{net}}% neto, {{tax}}% impuesto",
+      "title": "Lo que cobraste"
     },
     "tax": {
       "basedOn": "Estimación según los recibos cargados de este año fiscal."
+    },
+    "picker": {
+      "label": "Período de pago",
+      "previous": "Recibo anterior",
+      "next": "Recibo siguiente",
+      "position": "{{n}} de {{count}}"
+    },
+    "check": {
+      "title": "Tu pago contra tus turnos",
+      "verdict": {
+        "match": {
+          "title": "Tu pago coincide con tus turnos",
+          "body": "El trabajo de este recibo se pagó como lo registraste."
+        },
+        "under": {
+          "title": "Te pagaron {{amount}} menos",
+          "body": "Según tus turnos, el trabajo de este período suma {{expected}}."
+        },
+        "over": {
+          "title": "Te pagaron {{amount}} más",
+          "body": "Puede faltar una tarifa o un recargo en Orary. Revisá las tarifas de este trabajo."
+        },
+        "noShifts": {
+          "title": "No hay turnos en este período",
+          "body": "Registrá tus turnos de estas fechas para compararlos con el recibo."
+        },
+        "noLines": {
+          "title": "Volvé a subir este PDF para comparar el pago",
+          "body": "Este recibo se guardó antes de que Orary leyera sus líneas. Subí el mismo PDF en Documentos: se completa solo, sin duplicarse."
+        },
+        "manual": {
+          "title": "Solo se pueden comparar las horas",
+          "body": "Este recibo se cargó a mano, así que Orary no sabe qué parte paga el trabajo. Subí el PDF para comparar el pago."
+        }
+      },
+      "addShifts": "Agregar los turnos en Documentos",
+      "tableCaption": "Recibo y turnos registrados lado a lado",
+      "concept": "Concepto",
+      "payslip": "Recibo",
+      "shifts": "Tus turnos",
+      "hours": "Horas trabajadas",
+      "payForWork": "Pago por el trabajo",
+      "difference": "Diferencia",
+      "none": "Ninguna",
+      "others": {
+        "title": "También en el recibo · no se compara",
+        "kind": {
+          "leave": "vacaciones o licencia",
+          "other": "asignación u otro"
+        },
+        "unread": "Otros conceptos"
+      },
+      "dayByDay": "Día por día",
+      "daysNote": "Calculado con las tarifas y recargos de este trabajo en Orary.",
+      "download": "Descargar resumen para reclamar",
+      "downloading": "Creando PDF…",
+      "downloadError": "No se pudo crear el PDF. Probá de nuevo.",
+      "note": "Calculado con tus tarifas en Orary. Si una tarifa no está bien cargada, la diferencia tampoco."
     }
   },
   "yourHours": {
@@ -2825,7 +2873,11 @@
       "viewDetail": "Ver detalle día por día",
       "noShiftThisDay": "Sin turno",
       "addMissing": "Agregar turnos faltantes",
-      "goToDocuments": "Gestionar en Documentos"
+      "goToDocuments": "Gestionar en Documentos",
+      "pay": {
+        "under": "Te pagaron {{amount}} menos que tus turnos · ver Cálculos",
+        "over": "Te pagaron {{amount}} más que tus turnos · ver Cálculos"
+      }
     },
     "fillGapsTitle": "Completar turnos faltantes",
     "fillGapsHint": "Se van a completar solo los {{count}} día(s) faltantes, usando el mismo patrón de días y horario de abajo.",

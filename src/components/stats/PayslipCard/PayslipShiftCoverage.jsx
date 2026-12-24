@@ -18,6 +18,7 @@ import Button from '../../ui/Button';
 import Modal from '../../ui/Modal';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { formatDayShort } from './helpers';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const STATUS_BADGE = {
   full: { variant: 'success', icon: CheckCircle2 },
@@ -25,8 +26,11 @@ const STATUS_BADGE = {
   empty: { variant: 'default', icon: Calendar },
 };
 
-const PayslipShiftCoverage = ({ coverage, onAddMissing, className = '', bare = false }) => {
+// payCheck (F-10, optional): when the pay doesn't match the shifts, one line
+// with the difference and a link to Calculations.
+const PayslipShiftCoverage = ({ coverage, payCheck, formatMoney, onAddMissing, className = '', bare = false }) => {
   const { t } = useTranslation();
+  const locale = useDateLocale();
   const colors = useThemeColors();
   const [detailOpen, setDetailOpen] = useState(false);
 
@@ -59,6 +63,17 @@ const PayslipShiftCoverage = ({ coverage, onAddMissing, className = '', bare = f
             <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
             {t('payslip.coverage.hoursMismatch', { delta: Math.abs(hoursDelta) })}
           </p>
+        )}
+
+        {formatMoney && (payCheck?.status === 'under' || payCheck?.status === 'over') && (
+          <Link
+            to="/statistics/payslips/calculations"
+            className={`flex items-start gap-1.5 text-xs font-medium mt-1.5 hover:underline ${payCheck.status === 'under' ? 'text-orange-600 dark:text-orange-400' : 'text-gray-600 dark:text-slate-300'}`}
+          >
+            <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
+            {t(`payslip.coverage.pay.${payCheck.status}`, { amount: formatMoney(Math.abs(payCheck.difference)) })}
+            <ChevronRight size={13} className="flex-shrink-0 mt-0.5" />
+          </Link>
         )}
 
         <button
@@ -128,7 +143,7 @@ const PayslipShiftCoverage = ({ coverage, onAddMissing, className = '', bare = f
                 className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs bg-gray-50 dark:bg-slate-800/50"
               >
                 <span className="text-gray-600 dark:text-gray-300 font-medium capitalize">
-                  {formatDayShort(day.date)}
+                  {formatDayShort(day.date, locale)}
                 </span>
                 {day.hasShift ? (
                   <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">

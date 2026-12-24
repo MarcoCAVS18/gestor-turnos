@@ -8,6 +8,7 @@ import { Calendar, TrendingUp } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { Accordion } from './ui';
 import { formatPeriodShort } from './helpers';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const PayslipAccordions = ({
   breakdown,
@@ -18,6 +19,7 @@ const PayslipAccordions = ({
   onToggleExpanded,
 }) => {
   const { t } = useTranslation();
+  const locale = useDateLocale();
   const colors = useThemeColors();
 
   return (
@@ -45,7 +47,7 @@ const PayslipAccordions = ({
               {breakdown.items.map((it, idx) => (
                 <tr key={idx} className="border-t border-gray-200 dark:border-slate-700">
                   <td className="px-3 py-2 text-gray-700 dark:text-gray-300 whitespace-nowrap">
-                    {formatPeriodShort(it.periodStart, it.periodEnd)}
+                    {formatPeriodShort(it.periodStart, it.periodEnd, locale)}
                   </td>
                   <td className="px-3 py-2 text-right">{formatMoney(it.gross)}</td>
                   <td className="px-3 py-2 text-right">{formatMoney(it.tax)}</td>

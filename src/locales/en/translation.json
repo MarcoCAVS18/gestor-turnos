@@ -140,27 +140,75 @@
     "newWorkPremium": "Adding a second job requires Premium"
   },
   "payslipCalc": {
-    "subtitle": "What your payslips paid, period by period",
+    "subtitle": "Was your work paid right? One payslip at a time",
     "manage": "Add or edit payslips in Documents",
     "hero": {
-      "periods": "Pay periods",
-      "all_one": "All",
-      "all_other": "All ({{count}})",
-      "allPeriods_one": "1 payslip",
-      "allPeriods_other": "Total of {{count}} payslips",
       "takeHome": "Take-home pay",
       "perHour": "Take-home / h",
       "noHours": "Add the payslip hours to see take-home per hour.",
-      "splitLabel": "{{net}}% take-home, {{tax}}% tax"
-    },
-    "periods": {
-      "title": "Pay periods",
-      "subtitle_one": "1 payslip · tap to see it above",
-      "subtitle_other": "{{count}} payslips · tap one to see it above",
-      "grossShort": "{{amount}} gross"
+      "splitLabel": "{{net}}% take-home, {{tax}}% tax",
+      "title": "What you took home"
     },
     "tax": {
       "basedOn": "Estimate from the payslips loaded for this tax year."
+    },
+    "picker": {
+      "label": "Pay period",
+      "previous": "Previous payslip",
+      "next": "Next payslip",
+      "position": "{{n}} of {{count}}"
+    },
+    "check": {
+      "title": "Your pay against your shifts",
+      "verdict": {
+        "match": {
+          "title": "Your pay matches your shifts",
+          "body": "The work on this payslip was paid as you logged it."
+        },
+        "under": {
+          "title": "You were paid {{amount}} less",
+          "body": "Your shifts add up to {{expected}} for the work in this period."
+        },
+        "over": {
+          "title": "You were paid {{amount}} more",
+          "body": "A rate or penalty rate may be missing in Orary. Check the rates of this job."
+        },
+        "noShifts": {
+          "title": "No shifts logged in this period",
+          "body": "Log your shifts for these dates to compare them with the payslip."
+        },
+        "noLines": {
+          "title": "Upload this PDF again to compare the pay",
+          "body": "This payslip was saved before Orary read its lines. Upload the same PDF in Documents: it fills in, without a duplicate."
+        },
+        "manual": {
+          "title": "Only the hours can be compared",
+          "body": "This payslip was typed in by hand, so Orary doesn't know which part pays for work. Upload the PDF to compare the pay."
+        }
+      },
+      "addShifts": "Add the shifts in Documents",
+      "tableCaption": "Payslip and logged shifts side by side",
+      "concept": "Item",
+      "payslip": "Payslip",
+      "shifts": "Your shifts",
+      "hours": "Hours worked",
+      "payForWork": "Pay for the work",
+      "difference": "Difference",
+      "none": "None",
+      "others": {
+        "title": "Also on the payslip · not compared",
+        "kind": {
+          "leave": "leave",
+          "other": "allowance or other"
+        },
+        "unread": "Other items"
+      },
+      "dayByDay": "Day by day",
+      "daysNote": "Worked out with this job's rates and penalty rates in Orary.",
+      "download": "Download summary to claim",
+      "downloading": "Creating PDF…",
+      "downloadError": "The PDF couldn't be created. Try again.",
+      "note": "Worked out with your rates in Orary. If a rate isn't right there, the difference won't be either."
     }
   },
   "yourHours": {
@@ -2829,7 +2877,11 @@
       "viewDetail": "View day-by-day detail",
       "noShiftThisDay": "No shift",
       "addMissing": "Add missing shifts",
-      "goToDocuments": "Manage in Documents"
+      "goToDocuments": "Manage in Documents",
+      "pay": {
+        "under": "Paid {{amount}} less than your shifts · see Calculations",
+        "over": "Paid {{amount}} more than your shifts · see Calculations"
+      }
     },
     "fillGapsTitle": "Fill missing shifts",
     "fillGapsHint": "Only the {{count}} missing day(s) will be filled, using the same weekday pattern and time below.",

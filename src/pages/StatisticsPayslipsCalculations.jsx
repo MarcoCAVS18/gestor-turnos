@@ -1,9 +1,9 @@
 // src/pages/StatisticsPayslipsCalculations.jsx
 // Statistics > Payslips > Calculations (/statistics/payslips/calculations).
-// Read-only view of what the payslips paid:
-//   1. TakeHomeHero  - pick a period (or all): take-home, gross split, $/h
-//   2. ShiftsCheck   - the selected payslip against the shifts logged for it
-//   3. PayPeriods    - every payslip as a row (tap to select)
+// Read-only view of one payslip at a time (newest first):
+//   1. PeriodPicker  - previous / next payslip, or jump to any of them
+//   2. PayCheckCard  - F-10: was the work paid what the shifts say?
+//   3. TakeHomeCard  - take-home, gross split, take-home per hour
 //   4. TaxYearCard   - refund / owing estimate for the current tax year
 // Payslips are added and edited in /statistics/payslips (Documents), the only
 // upload screen: with no complete payslip this page redirects there.
@@ -16,11 +16,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Calculator, ChevronRight } from 'lucide-react';
 import PageHeader from '../components/layout/PageHeader';
 import BackLink from '../components/ui/BackLink';
-import TakeHomeHero from '../components/stats/PayslipCalculations/TakeHomeHero';
-import ShiftsCheck from '../components/stats/PayslipCalculations/ShiftsCheck';
-import PayPeriods from '../components/stats/PayslipCalculations/PayPeriods';
+import PeriodPicker from '../components/stats/PayslipCalculations/PeriodPicker';
+import PayCheckCard from '../components/stats/PayslipCalculations/PayCheckCard';
+import TakeHomeCard from '../components/stats/PayslipCalculations/TakeHomeCard';
 import TaxYearCard from '../components/stats/PayslipCalculations/TaxYearCard';
 import { usePayslipsData } from '../hooks/usePayslipsData';
+import { usePayCheckPdf } from '../hooks/usePayCheckPdf';
 import { useThemeColors } from '../hooks/useThemeColors';
 
 const enter = (delay = 0) => ({
@@ -28,6 +29,15 @@ const enter = (delay = 0) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.3, delay },
 });
+
+// Hours the take-home was paid for: worked hours plus leave hours, so a
+// payslip that is mostly annual leave doesn't show a huge rate per hour.
+const paidHours = (payslip) => {
+  const leaveHours = (payslip.earnings || [])
+    .filter((r) => r.kind === 'leave' && r.hours > 1)
+    .reduce((sum, r) => sum + r.hours, 0);
+  return (Number(payslip.hours) || 0) + leaveHours;
+};
 
 const StatisticsPayslipsCalculations = () => {
   const { t } = useTranslation();
@@ -38,32 +48,26 @@ const StatisticsPayslipsCalculations = () => {
     country,
     currencyCode,
     formatMoney,
-    aggregate,
     fiscalSummary,
-    coverageByPayslipId,
+    payCheckByPayslipId,
   } = usePayslipsData();
+  const pdf = usePayCheckPdf({ country, currencyCode });
+
   // newest period first
   const completePayslips = useMemo(
     () => [...unsorted].sort((a, b) => String(b.periodStart).localeCompare(String(a.periodStart))),
     [unsorted]
   );
 
-  // null = not chosen yet: a single payslip is selected on its own, several start on "all"
+  // The newest payslip until the user picks another one
   const [chosenId, setChosenId] = useState(null);
-  const single = completePayslips.length === 1;
-  const exists = completePayslips.some((p) => p.id === chosenId);
-  const selectedId = single ? completePayslips[0].id : (chosenId === 'all' || exists ? chosenId : 'all');
-  const selected = completePayslips.find((p) => p.id === selectedId) || null;
-
-  const data = selected
-    ? { gross: selected.gross, tax: selected.tax, net: selected.gross - selected.tax, hours: selected.hours }
-    : { gross: aggregate.totalGross, tax: aggregate.totalTax, net: aggregate.totalNet, hours: aggregate.totalHours };
-
-  const hasData = completePayslips.length > 0;
+  const selected = completePayslips.find((p) => p.id === chosenId) || completePayslips[0] || null;
 
   // Nothing to calculate yet: send the user to the one place that uploads.
   // `replace` so Back doesn't bounce them here again.
-  if (loaded && !hasData) return <Navigate to="/statistics/payslips" replace />;
+  if (loaded && !selected) return <Navigate to="/statistics/payslips" replace />;
+
+  const check = selected ? payCheckByPayslipId[selected.id] : null;
 
   return (
     <>
@@ -79,46 +83,34 @@ const StatisticsPayslipsCalculations = () => {
 
         <PageHeader icon={Calculator} title={t('payslipNav.calculations')} subtitle={t('payslipCalc.subtitle')} />
 
-        {hasData && (
+        {selected && (
           <>
-            <motion.div {...enter()}>
-              <TakeHomeHero
-                payslips={completePayslips}
-                selectedId={selectedId}
-                onSelect={setChosenId}
-                data={data}
-                currencyCode={currencyCode}
-                employer={selected?.employer}
-              />
-            </motion.div>
+            <PeriodPicker payslips={completePayslips} selectedId={selected.id} onSelect={setChosenId} />
 
             <AnimatePresence mode="wait" initial={false}>
-              {selected && (
-                <motion.div
-                  key={selected.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <ShiftsCheck coverage={coverageByPayslipId[selected.id]} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {completePayslips.length > 1 && (
-              <motion.div {...enter(0.08)}>
-                <PayPeriods
-                  payslips={completePayslips}
-                  selectedId={selectedId}
-                  onSelect={(id) => { setChosenId(id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  coverageByPayslipId={coverageByPayslipId}
+              <motion.div
+                key={selected.id}
+                className="space-y-5"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+              >
+                <PayCheckCard
+                  check={check}
+                  payslip={selected}
                   formatMoney={formatMoney}
+                  onDownload={() => pdf.download(check, selected)}
+                  downloadState={pdf.state}
+                />
+                <TakeHomeCard
+                  data={{ gross: selected.gross, tax: selected.tax, net: selected.gross - selected.tax, hours: paidHours(selected) }}
+                  currencyCode={currencyCode}
                 />
               </motion.div>
-            )}
+            </AnimatePresence>
 
-            <motion.div {...enter(0.12)}>
+            <motion.div {...enter(0.08)}>
               <TaxYearCard fiscalSummary={fiscalSummary} country={country} currencyCode={currencyCode} formatMoney={formatMoney} />
             </motion.div>
 

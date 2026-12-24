@@ -63,6 +63,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
     breakdown,
     fiscalSummary,
     coverageByPayslipId,
+    payCheckByPayslipId,
   } = usePayslipsData();
 
   const [view, setView] = useState(VIEW.IDLE);
@@ -552,9 +553,12 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   // la 2da columna) — analiza el período apenas se agrega/selecciona un payslip.
   const activePayslip = editingId ? payslips.find((p) => p.id === editingId) : null;
   const activeCoverage = editingId ? coverageByPayslipId[editingId] : null;
+  const activePayCheck = editingId ? payCheckByPayslipId[editingId] : null;
   const payslipCoverageEl = activeCoverage ? (
     <PayslipShiftCoverage
       coverage={activeCoverage}
+      payCheck={activePayCheck}
+      formatMoney={formatMoney}
       onAddMissing={activePayslip ? () => startGapFill(activePayslip, activeCoverage) : null}
     />
   ) : null;
@@ -564,6 +568,8 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   const payslipCoverageBareEl = activeCoverage ? (
     <PayslipShiftCoverage
       coverage={activeCoverage}
+      payCheck={activePayCheck}
+      formatMoney={formatMoney}
       onAddMissing={activePayslip ? () => startGapFill(activePayslip, activeCoverage) : null}
       bare
     />

@@ -14,9 +14,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { DonutChart, MiniStat } from './ui';
 import { formatPeriodShort } from './helpers';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const PayslipHero = ({ aggregate, latestPayslip, formatMoney, mode, onToggle, canToggle }) => {
   const { t } = useTranslation();
+  const locale = useDateLocale();
   const colors = useThemeColors();
 
   // Selecciona la fuente de datos según el modo. Cuando estamos en 'detail'
@@ -40,7 +42,7 @@ const PayslipHero = ({ aggregate, latestPayslip, formatMoney, mode, onToggle, ca
     : '—';
 
   const periodLabel = isDetail
-    ? formatPeriodShort(latestPayslip.periodStart, latestPayslip.periodEnd)
+    ? formatPeriodShort(latestPayslip.periodStart, latestPayslip.periodEnd, locale)
     : null;
 
   return (

@@ -8,6 +8,7 @@ import Card from '../../ui/Card';
 import Badge from '../../ui/Badge';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { isComplete, formatPeriodShort } from './helpers';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 import PayslipShiftCoverage from './PayslipShiftCoverage';
 
 const Metric = ({ label, value, accentColor }) => (
@@ -27,6 +28,7 @@ const InfoRow = ({ icon: Icon, label, value, accentColor }) => (
 
 const PayslipSummaryCard = ({ payslip, formatMoney, coverage, className = '' }) => {
   const { t } = useTranslation();
+  const locale = useDateLocale();
   const colors = useThemeColors();
   if (!payslip) return null;
 
@@ -48,7 +50,7 @@ const PayslipSummaryCard = ({ payslip, formatMoney, coverage, className = '' }) 
         </Badge>
       </div>
       <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
-        {formatPeriodShort(payslip.periodStart, payslip.periodEnd)}
+        {formatPeriodShort(payslip.periodStart, payslip.periodEnd, locale)}
       </p>
 
       {hasMeta && (

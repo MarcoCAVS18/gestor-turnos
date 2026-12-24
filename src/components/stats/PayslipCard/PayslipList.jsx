@@ -9,6 +9,7 @@ import { FileText, Plus, Edit2, Trash2, AlertCircle, ChevronLeft } from 'lucide-
 import Badge from '../../ui/Badge';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { isComplete, formatPeriodShort } from './helpers';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 import PayslipDropZone from './PayslipDropZone';
 
 const PayslipList = ({
@@ -26,6 +27,7 @@ const PayslipList = ({
   onFilesDropped, // recibe los archivos arrastrados
 }) => {
   const { t } = useTranslation();
+  const locale = useDateLocale();
   const colors = useThemeColors();
 
   return (
@@ -76,7 +78,7 @@ const PayslipList = ({
                 </div>
                 {complete ? (
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">
-                    {formatPeriodShort(p.periodStart, p.periodEnd)} · {formatMoney(p.gross)}
+                    {formatPeriodShort(p.periodStart, p.periodEnd, locale)} · {formatMoney(p.gross)}
                   </p>
                 ) : (
                   <p className="text-xs text-orange-600 dark:text-orange-400 mt-0.5 flex items-center gap-1">
