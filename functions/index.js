@@ -1713,6 +1713,7 @@ exports.cleanupDeletedUser = functions.auth.user().onDelete(async (user) => {
     () => db.collection('trial_records').doc(uid).delete(),
     () => db.collection('subscription_locks').doc(uid).delete(),
     () => getStorage().bucket().deleteFiles({ prefix: `profile-photos/${uid}/` }),
+    () => getStorage().bucket().deleteFiles({ prefix: `payslip-files/${uid}/` }), // F-14 payslip PDFs
   ];
   for (const step of steps) {
     try { await step(); } catch (err) { console.warn('cleanupDeletedUser step failed:', err.message); }

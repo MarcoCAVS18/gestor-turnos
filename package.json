@@ -66,7 +66,8 @@
     "prepare:ocr": "node scripts/copy-ocr-assets.js",
     "native:version": "node scripts/sync-native-version.js",
     "cap:sync": "npm run native:version && npx cap sync",
-    "postbuild": "node scripts/copy-404.js"
+    "postbuild": "node scripts/copy-404.js",
+    "test:rules": "firebase emulators:exec --config firebase.rules-test.json --project demo-orary-rules --only firestore,storage 'node --test tests/rules/*.test.mjs'"
   },
   "eslintConfig": {
     "extends": [
@@ -87,6 +88,7 @@
     ]
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
     "@tailwindcss/postcss": "^4.1.7",
     "@tesseract.js-data/eng": "1.0.0",
     "autoprefixer": "^10.4.21",

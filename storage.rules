@@ -20,6 +20,53 @@ service firebase.storage {
       allow delete: if request.auth != null && request.auth.uid == userId;
     }
 
+    // Payslip PDFs (F-14) - Premium cloud copy. Free users keep the PDF on
+    // their device only. Every limit lives here, not in the app:
+    //   - path: one folder per user, files 0.pdf … 51.pdf. The 52-file cap is
+    //     the set of valid names, so no client-side counter can be tampered with.
+    //   - only the owner reads, writes or deletes their folder.
+    //   - writing needs a valid Premium read from Firestore. users/{uid}.subscription
+    //     is server-only (see firestore.rules), and this mirrors the client's
+    //     isSubscriptionValid: isPremium, status active / trialing / cancelling,
+    //     trialEnd or expiryDate (when set) not past.
+    //   - a non-empty PDF under 2 MB, no custom metadata.
+    // Reads and deletes don't need Premium: after it lapses the owner can still
+    // open and remove their files, just not add new ones.
+    match /payslip-files/{userId}/{fileName} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function hasPremium() {
+        let userPath = /databases/(default)/documents/users/$(userId);
+        return firestore.exists(userPath) && premiumIn(firestore.get(userPath).data.get('subscription', {}));
+      }
+
+      function premiumIn(sub) {
+        let status = sub.get('status', '');
+        return sub.get('isPremium', false) == true
+          && status in ['active', 'trialing', 'cancelling']
+          && (
+            (status == 'trialing'
+              && (sub.get('trialEnd', null) == null || sub.get('trialEnd', null) > request.time))
+            || (status != 'trialing'
+              && (sub.get('expiryDate', null) == null || sub.get('expiryDate', null) > request.time))
+          );
+      }
+
+      function isValidPdf() {
+        return fileName.matches('^([0-9]|[1-4][0-9]|5[01])[.]pdf$')
+          && request.resource.size > 0
+          && request.resource.size < 2 * 1024 * 1024
+          && request.resource.contentType == 'application/pdf'
+          && (request.resource.metadata == null || request.resource.metadata.keys().size() == 0);
+      }
+
+      allow read: if isOwner();
+      allow delete: if isOwner();
+      allow create, update: if isOwner() && isValidPdf() && hasPremium();
+    }
+
     // Allow public read access to assets (logos, icons, etc.)
     match /assets/{allPaths=**} {
       allow read: if true;
