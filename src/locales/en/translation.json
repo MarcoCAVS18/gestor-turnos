@@ -2963,7 +2963,8 @@
     "twoLectures": {
       "informal": "Informal estimate",
       "fyView": "Fiscal year view"
-    }
+    },
+    "newWorkTitle": "New job"
   },
   "admin": {
     "title": "Admin",

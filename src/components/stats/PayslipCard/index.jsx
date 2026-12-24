@@ -226,12 +226,15 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         const existing = [...payslips, ...inFlight].filter(isComplete).map(toNumeric);
         const conflict = detectConflict(existing, candidate);
         if (conflict.isDuplicate) {
-          // The same PDF again fills in the earnings rows a payslip saved
-          // before they were read, so its pay check can run.
+          // The same PDF again fills in what an older parser missed: the
+          // earnings rows (for the pay check) and a cleaner employer name.
           const match = conflict.match;
-          if (base.earnings && match?.id && !match.earnings && currentUser?.uid) {
+          const refresh = {};
+          if (base.earnings && !match?.earnings) refresh.earnings = base.earnings;
+          if (base.employer && base.employer !== match?.employer) refresh.employer = base.employer;
+          if (match?.id && Object.keys(refresh).length > 0 && currentUser?.uid) {
             try {
-              await firebaseService.updatePayslip(currentUser.uid, match.id, { earnings: base.earnings });
+              await firebaseService.updatePayslip(currentUser.uid, match.id, refresh);
               continue;
             } catch (err) {
               logger.error('PayslipCard: adding earnings failed', err);

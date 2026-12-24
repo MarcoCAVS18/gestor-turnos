@@ -2959,7 +2959,8 @@
     "twoLectures": {
       "informal": "Estimation informelle",
       "fyView": "Vue par année fiscale"
-    }
+    },
+    "newWorkTitle": "Nouveau travail"
   },
   "admin": {
     "title": "Admin",

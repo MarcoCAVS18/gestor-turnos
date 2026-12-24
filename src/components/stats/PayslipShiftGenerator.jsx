@@ -211,11 +211,13 @@ const PayslipShiftGenerator = ({
   return (
     // min-w-0 evita overflow horizontal en grids hijos
     <div className="space-y-4 min-w-0">
-      {/* Selector de work */}
+      {/* Selector de work. Sin trabajos no hay nada que elegir: directo al
+          trabajo nuevo, con el nombre y la tarifa leídos del recibo. */}
       <div className="min-w-0">
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-          {t('payslip.selectWork')}
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" htmlFor={works.length === 0 ? 'payslip-new-work-name' : undefined}>
+          {works.length === 0 ? t('payslip.newWorkTitle') : t('payslip.selectWork')}
         </label>
+        {works.length > 0 && (
         <select
           value={workId}
           onChange={(e) => setWorkId(e.target.value)}
@@ -230,6 +232,7 @@ const PayslipShiftGenerator = ({
             + {t('payslip.createWork')}{!canCreateWork ? ` (${t('premium.badge')})` : ''}
           </option>
         </select>
+        )}
         {!canCreateWork && (
           <p className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400">
             <Crown size={12} style={{ color: '#F59E0B' }} className="flex-shrink-0" />
@@ -239,12 +242,13 @@ const PayslipShiftGenerator = ({
         {creatingNew && canCreateWork && (
           <>
             <input
+              id="payslip-new-work-name"
               type="text"
               value={newWorkName}
               onChange={(e) => setNewWorkName(e.target.value)}
               placeholder={t('payslip.workNamePlaceholder')}
               aria-label={t('payslip.workNamePlaceholder')}
-              className="mt-2 block w-full max-w-full px-3 py-2 border rounded-lg shadow-sm border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-offset-0"
+              className={`${works.length > 0 ? 'mt-2 ' : ''}block w-full max-w-full px-3 py-2 border rounded-lg shadow-sm border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-offset-0`}
               style={{ '--tw-ring-color': colors.primary }}
             />
             {estimatedRateLabel && (

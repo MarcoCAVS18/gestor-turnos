@@ -662,6 +662,15 @@ const COMPANY_SUFFIX_RE = /^(.*?\b(?:pty\s*ltd|p\/l|ltd|limited|inc|llc|gmbh|s\.
 const EMPLOYER_LABEL_RE = /(?:employer|company|paid\s*by|empleador|empresa|raz[oó]n\s*social|employeur|entreprise)\s*[:-]?\s+(.+)/i;
 const EMPLOYER_STRIP_RE = /^(employer|company|paid\s*by|empleador|empresa|employeur|entreprise)\s*[:-]?\s*/i;
 
+// Two label / value pairs often share a row ("Employee Name: Ana Ruiz
+// Employer: Compass Group Pty Ltd"). A value ends where the next "Label:"
+// starts, and a value never includes the labels before it.
+// The next label is the word glued to a colon, plus the word before it when
+// that word usually starts a label ("Pay Period:", "Job Title:").
+const NEXT_LABEL_RE = /\s+(?:(?:pay|job|employee|employer|payment|tax|base|award|agreement|bank|super|site|work|period|account|acct|cost|business|company|abn|tfn|ird)\s+)?[A-Za-z.()/&'-]+:(?:\s|$).*$/i;
+const cutAtNextLabel = (text) => String(text || '').replace(NEXT_LABEL_RE, '').trim();
+const afterLastLabel = (text) => String(text || '').replace(/^.*\b[A-Za-z][A-Za-z.()/&' -]{0,30}:\s*/, '').trim();
+
 function cleanEmployer(raw) {
   if (!raw) return null;
   // Cut off ABN/tax-id and anything after a big number block.
@@ -674,14 +683,14 @@ function extractEmployer(lines) {
   for (const line of lines) {
     const m = line.text.match(COMPANY_SUFFIX_RE);
     if (m && m[1]) {
-      const v = cleanEmployer(m[1].replace(EMPLOYER_STRIP_RE, ''));
+      const v = cleanEmployer(afterLastLabel(m[1].replace(EMPLOYER_STRIP_RE, '')));
       if (v) return v;
     }
   }
   for (const line of lines) {
     const m = line.text.match(EMPLOYER_LABEL_RE);
     if (m && m[1]) {
-      const v = cleanEmployer(m[1]);
+      const v = cleanEmployer(cutAtNextLabel(m[1]));
       if (v) return v;
     }
   }
@@ -709,7 +718,7 @@ function extractEmployee(lines) {
   for (const line of lines) {
     const m = line.text.match(EMPLOYEE_LABEL_RE);
     if (m && m[1]) {
-      const v = cleanPersonName(m[1]);
+      const v = cleanPersonName(cutAtNextLabel(m[1]));
       if (v) return v;
     }
   }
@@ -720,7 +729,7 @@ function extractLocation(lines) {
   for (const line of lines) {
     const m = line.text.match(LOCATION_LABEL_RE);
     if (m && m[1]) {
-      const v = cleanEmployer(m[1]); // reuse cleaner: trims trailing numbers/ids
+      const v = cleanEmployer(cutAtNextLabel(m[1])); // reuse cleaner: trims trailing numbers/ids
       if (v) return v;
     }
   }

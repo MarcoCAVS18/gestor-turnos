@@ -13,7 +13,9 @@ const shiftDate = (s) => s.startDate || s.date;
 
 /** "YHA LTD" → "YHA": the employer on a payslip as a job name. */
 export const workNameFromEmployer = (employer) => {
-  const name = String(employer ?? '').trim().replace(/[\s,]+(pty\.?\s*ltd|p\/l|ltd|limited|inc|llc|gmbh|s\.?a\.?|s\.?l\.?)\.?$/i, '').trim();
+  // Payslips saved before the parser cut labels can hold "Employee Name: …
+  // Employer: Compass Group": keep what follows the last label.
+  const name = String(employer ?? '').replace(/^.*\b[A-Za-z][A-Za-z.()/&' -]{0,30}:\s*/, '').trim().replace(/[\s,]+(pty\.?\s*ltd|p\/l|ltd|limited|inc|llc|gmbh|s\.?a\.?|s\.?l\.?)\.?$/i, '').trim();
   return name.slice(0, 60);
 };
 
