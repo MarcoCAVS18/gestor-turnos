@@ -56,44 +56,53 @@ const PayslipShiftCoverage = ({ coverage, payCheck, rateOffer, formatMoney, onAd
       <div className={bare ? className : `rounded-xl border border-gray-200 dark:border-slate-700 p-4 ${className}`}>
         <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">{t('payslip.coverage.title')}</p>
 
-        <div className="grid grid-cols-2 gap-3 mt-3">
-          <Figure value={hours(payslipHours)} label={t('payslip.coverage.onPayslip')} />
-          <Figure
-            value={status === 'empty' ? '—' : hours(loggedHours)}
-            label={t('payslip.coverage.inShifts')}
-            tone={hoursMismatch && status !== 'empty' ? WARN : undefined}
-          />
-        </div>
-
-        {payDiff && rateOffer && (
-          <div className="mt-3">
-            <p className={`text-2xl font-bold tabular-nums leading-tight ${payCheck.status === 'under' ? WARN : 'text-gray-900 dark:text-white'}`}>
-              {payCheck.difference < 0 ? '−' : '+'}{formatMoney(Math.abs(payCheck.difference))}
-            </p>
-            <p className="text-xs text-gray-500 dark:text-slate-400">
-              {t(`payslip.coverage.pay.${payCheck.status}`)}
-              {' · '}
-              <PayslipRatesAction offer={rateOffer} formatMoney={formatMoney} />
-            </p>
+        {/* Left: the hours, one under the other. Right: the difference, big,
+            as tall as both rows, with what to do about it. */}
+        <div className="grid grid-cols-2 gap-4 mt-3">
+          <div className="space-y-3 min-w-0">
+            <Figure value={hours(payslipHours)} label={t('payslip.coverage.onPayslip')} />
+            <Figure
+              value={status === 'empty' ? '—' : hours(loggedHours)}
+              label={t('payslip.coverage.inShifts')}
+              tone={hoursMismatch && status !== 'empty' ? WARN : undefined}
+            />
           </div>
-        )}
-        {payDiff && !rateOffer && (
-          <Link to="/statistics/payslips/calculations" className="block mt-3 group">
-            <p className={`text-2xl font-bold tabular-nums leading-tight ${payCheck.status === 'under' ? WARN : 'text-gray-900 dark:text-white'}`}>
-              {payCheck.difference < 0 ? '−' : '+'}{formatMoney(Math.abs(payCheck.difference))}
-            </p>
-            <p className="text-xs text-gray-500 dark:text-slate-400">
-              {t(`payslip.coverage.pay.${payCheck.status}`)}
-              {' · '}
-              <span className="font-medium group-hover:underline" style={{ color: colors.primaryText }}>
-                {t('payslip.coverage.seeCalculations')}
-              </span>
-            </p>
-          </Link>
-        )}
-        {payMatch && (
-          <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 mt-3">{t('payslip.coverage.pay.match')}</p>
-        )}
+
+          <div className="min-w-0 flex flex-col justify-center border-l border-gray-100 dark:border-slate-800 pl-4">
+            {payDiff && (
+              <>
+                <p className={`text-3xl sm:text-4xl font-bold tabular-nums leading-tight ${payCheck.status === 'under' ? WARN : 'text-gray-900 dark:text-white'}`}>
+                  {payCheck.difference < 0 ? '−' : '+'}{formatMoney(Math.abs(payCheck.difference))}
+                </p>
+                <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">{t(`payslip.coverage.pay.${payCheck.status}`)}</p>
+                <div className="mt-2 text-sm">
+                  {rateOffer ? (
+                    <PayslipRatesAction offer={rateOffer} formatMoney={formatMoney} />
+                  ) : (
+                    <Link
+                      to="/statistics/payslips/calculations"
+                      className="font-medium hover:underline"
+                      style={{ color: colors.primaryText }}
+                    >
+                      {t('payslip.coverage.seeCalculations')}
+                    </Link>
+                  )}
+                </div>
+              </>
+            )}
+            {payMatch && (
+              <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{t('payslip.coverage.pay.match')}</p>
+            )}
+            {!payDiff && !payMatch && hoursMismatch && status !== 'empty' && (
+              <>
+                <p className={`text-3xl sm:text-4xl font-bold tabular-nums leading-tight ${hoursDelta > 0 ? WARN : 'text-gray-900 dark:text-white'}`}>
+                  {hoursDelta > 0 ? '−' : '+'}{hours(Math.abs(hoursDelta))}
+                </p>
+                <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">{t('payslip.coverage.inShifts')}</p>
+              </>
+            )}
+          </div>
+        </div>
 
         <div className="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-gray-100 dark:border-slate-800">
           <p className="text-xs text-gray-500 dark:text-slate-400">
