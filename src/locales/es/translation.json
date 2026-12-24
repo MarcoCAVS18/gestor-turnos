@@ -1481,8 +1481,7 @@
     "trackDeliveries": "Registrá tus deliveries",
     "addAnotherPlatform": "Agregar otra plataforma",
     "multipleApps": "Múltiples apps compatibles",
-    "deleteWarning": "Todos los turnos asociados a este trabajo también serán eliminados. Si solo dejaste de trabajar ahí, archívalo y conservas sus turnos.",
-    "deleteWarningDelivery": "Todos los turnos de delivery asociados a este trabajo también serán eliminados. Si solo dejaste de trabajar ahí, archívalo y conservas sus turnos.",
+    "deleteWarning": "Si solo dejaste de trabajar ahí, archivalo y conservás sus turnos.",
     "traditionalBadge": "Tradicional",
     "deliveryBadge": "Delivery",
     "platform": "Plataforma",
@@ -2068,8 +2067,15 @@
   },
   "alerts": {
     "delete": {
-      "title": "¿Eliminar {{type}}?",
-      "warning": "Advertencia: El trabajo seleccionado será eliminado permanentemente."
+      "title": "¿Eliminar este elemento?",
+      "warning": "Esta acción no se puede deshacer.",
+      "titles": {
+        "work": "¿Eliminar trabajo?",
+        "shift": "¿Eliminar turno?"
+      },
+      "baseRate": "Base",
+      "shiftsGoing_one": "turno se elimina con él",
+      "shiftsGoing_other": "turnos se eliminan con él"
     }
   },
   "errors": {
@@ -3273,9 +3279,6 @@
     "orders_one": "{{count}} pedido",
     "orders_other": "{{count}} pedidos",
     "liveTracked": "Registrado con Modo Live",
-    "platform": "Plataforma: {{platform}}",
-    "vehicle": "Vehículo: {{vehicle}}",
-    "rate": "Tarifa: {{rate}}/h",
     "types": {
       "day": "Turno de día",
       "afternoon": "Turno de tarde",

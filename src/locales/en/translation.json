@@ -1546,8 +1546,7 @@
     "trackDeliveries": "Track your deliveries",
     "addAnotherPlatform": "Add another platform",
     "multipleApps": "Multiple apps supported",
-    "deleteWarning": "All shifts associated with this job will also be deleted. If you just stopped working there, archive it instead to keep its shifts.",
-    "deleteWarningDelivery": "All delivery shifts associated with this job will also be deleted. If you just stopped working there, archive it instead to keep its shifts.",
+    "deleteWarning": "If you just stopped working there, archive it instead to keep its shifts.",
     "traditionalBadge": "Traditional",
     "deliveryBadge": "Delivery",
     "platform": "Platform",
@@ -2133,8 +2132,15 @@
   },
   "alerts": {
     "delete": {
-      "title": "Delete {{type}}?",
-      "warning": "Warning: The selected job will be permanently deleted."
+      "title": "Delete this item?",
+      "warning": "This can't be undone.",
+      "titles": {
+        "work": "Delete job?",
+        "shift": "Delete shift?"
+      },
+      "baseRate": "Base",
+      "shiftsGoing_one": "shift goes with it",
+      "shiftsGoing_other": "shifts go with it"
     }
   },
   "errors": {
@@ -3277,9 +3283,6 @@
     "orders_one": "{{count}} order",
     "orders_other": "{{count}} orders",
     "liveTracked": "Tracked with Live Mode",
-    "platform": "Platform: {{platform}}",
-    "vehicle": "Vehicle: {{vehicle}}",
-    "rate": "Rate: {{rate}}/h",
     "types": {
       "day": "Day shift",
       "afternoon": "Afternoon shift",

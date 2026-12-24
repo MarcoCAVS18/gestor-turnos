@@ -15,7 +15,7 @@ import { WORK_CARD_HEIGHT } from '../components/cards/base/BaseWorkCard';
 import DeliveryWorkCard from '../components/cards/work/DeliveryWorkCard';
 import WorkModal from '../components/modals/work/WorkModal';
 import DeleteAlert from '../components/alerts/DeleteAlert';
-import { generateWorkDetails } from '../utils/workUtils';
+import WorkDeleteSummary from '../components/alerts/DeleteAlert/WorkDeleteSummary';
 import { usePremium, PREMIUM_COLORS } from '../contexts/PremiumContext';
 
 // ?new=<value> → which form to open (null = let the user choose the kind).
@@ -111,7 +111,11 @@ const Works = () => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
   const [showArchived, setShowArchived] = useState(false);
-  const { setWorkActive } = useApp();
+  const { setWorkActive, shifts = [], deliveryShifts = [] } = useApp();
+  const workToDelete = deleteManager.itemToDelete;
+  const shiftsToDelete = workToDelete
+    ? (workToDelete.type === 'delivery' ? deliveryShifts : shifts).filter((s) => s.workId === workToDelete.id).length
+    : 0;
 
   // Auto-clear live mode error after 4 seconds
   useEffect(() => {
@@ -377,13 +381,10 @@ const Works = () => {
         onConfirm={deleteManager.confirmDeletion}
         deleting={deleteManager.deleting}
         type="work"
-        details={generateWorkDetails(deleteManager.itemToDelete)}
-        warning={
-          deleteManager.itemToDelete?.type === 'delivery'
-            ? t('works.deleteWarningDelivery')
-            : t('works.deleteWarning')
-        }
-      />
+        warning={t('works.deleteWarning')}
+      >
+        <WorkDeleteSummary work={workToDelete} shiftsCount={shiftsToDelete} />
+      </DeleteAlert>
     </>
   );
 };

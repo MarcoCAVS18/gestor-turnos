@@ -1481,8 +1481,7 @@
     "trackDeliveries": "Suivez vos livraisons",
     "addAnotherPlatform": "Ajouter une autre plateforme",
     "multipleApps": "Plusieurs applications prises en charge",
-    "deleteWarning": "Tous les quarts associés à ce travail seront également supprimés. Si vous avez simplement arrêté d’y travailler, archivez-le pour garder ses services.",
-    "deleteWarningDelivery": "Tous les quarts de livraison associés à ce travail seront également supprimés. Si vous avez simplement arrêté d’y travailler, archivez-le pour garder ses services.",
+    "deleteWarning": "Si vous avez simplement arrêté d’y travailler, archivez-le pour garder ses quarts.",
     "traditionalBadge": "Traditionnel",
     "deliveryBadge": "Delivery",
     "platform": "Plateforme",
@@ -2068,8 +2067,15 @@
   },
   "alerts": {
     "delete": {
-      "title": "Supprimer {{type}} ?",
-      "warning": "Attention : Le travail sélectionné sera définitivement supprimé."
+      "title": "Supprimer cet élément ?",
+      "warning": "Cette action est irréversible.",
+      "titles": {
+        "work": "Supprimer le travail ?",
+        "shift": "Supprimer le quart ?"
+      },
+      "baseRate": "Base",
+      "shiftsGoing_one": "quart supprimé avec lui",
+      "shiftsGoing_other": "quarts supprimés avec lui"
     }
   },
   "errors": {
@@ -3273,9 +3279,6 @@
     "orders_one": "{{count}} commande",
     "orders_other": "{{count}} commandes",
     "liveTracked": "Enregistré avec le Mode Live",
-    "platform": "Plateforme : {{platform}}",
-    "vehicle": "Véhicule : {{vehicle}}",
-    "rate": "Taux : {{rate}}/h",
     "types": {
       "day": "Service de jour",
       "afternoon": "Service d’après-midi",
