@@ -1,5 +1,6 @@
 // src/components/stats/PayslipCard/PayslipShiftCoverage.jsx
-// Panel COMPACTO de cobertura: badge de estado + una línea + link a detalle.
+// Panel de cobertura: horas del recibo y de los turnos en números grandes, la
+// diferencia de pago (F-10) y los días con turno, con link al detalle.
 // El desglose día por día vive en un Modal (no inline) a propósito — un
 // acordeón inline dentro de un grid de cards (PayslipSummaryCard) o de un
 // layout de 2 columnas (PayslipCard) cambia de alto al expandirse y eso
@@ -7,27 +8,31 @@
 // overlay: nunca afecta el alto de la card ni del grid que la contiene.
 //   - onAddMissing presente (Documentos) → botón para completar los días
 //     faltantes reusando PayslipShiftGenerator en modo "solo huecos".
-//   - onAddMissing ausente (Cálculos, de solo lectura) → link a Documentos.
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, AlertTriangle, Calendar, Plus, ChevronRight } from 'lucide-react';
-import Badge from '../../ui/Badge';
+import { CheckCircle2, Plus } from 'lucide-react';
 import Button from '../../ui/Button';
 import Modal from '../../ui/Modal';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { formatDayShort } from './helpers';
 import { useDateLocale } from '../../../hooks/useDateLocale';
 
-const STATUS_BADGE = {
-  full: { variant: 'success', icon: CheckCircle2 },
-  partial: { variant: 'warning', icon: AlertTriangle },
-  empty: { variant: 'default', icon: Calendar },
-};
+// Two big numbers (hours on the payslip, hours in the shifts), the money
+// difference when there is one, and how many days of the period have a shift.
+// The colour says what's wrong; no badges or icons.
+const Figure = ({ value, label, tone = 'text-gray-900 dark:text-white' }) => (
+  <div className="min-w-0">
+    <p className={`text-2xl font-bold tabular-nums leading-tight ${tone}`}>{value}</p>
+    <p className="text-xs text-gray-500 dark:text-slate-400">{label}</p>
+  </div>
+);
 
-// payCheck (F-10, optional): when the pay doesn't match the shifts, one line
-// with the difference and a link to Calculations.
+const WARN = 'text-orange-600 dark:text-orange-400';
+
+// payCheck (F-10, optional): the money difference against the shifts, with a
+// link to Calculations.
 const PayslipShiftCoverage = ({ coverage, payCheck, formatMoney, onAddMissing, className = '', bare = false }) => {
   const { t } = useTranslation();
   const locale = useDateLocale();
@@ -36,81 +41,68 @@ const PayslipShiftCoverage = ({ coverage, payCheck, formatMoney, onAddMissing, c
 
   if (!coverage) return null;
 
-  const { status, daysMissing, loggedHours, payslipHours, hoursDelta, days } = coverage;
-  const badge = STATUS_BADGE[status];
+  const { status, totalDays, daysWithShifts, loggedHours, payslipHours, hoursDelta, days } = coverage;
   const hoursMismatch = Math.abs(hoursDelta) > 0.5;
+  const hours = (h) => `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(Number(h) || 0)} h`;
+  const payDiff = formatMoney && (payCheck?.status === 'under' || payCheck?.status === 'over');
+  const payMatch = formatMoney && payCheck?.status === 'match';
 
   return (
     <>
-      <div className={bare ? className : `rounded-xl border border-gray-200 dark:border-slate-700 p-3 ${className}`}>
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">
-            {t('payslip.coverage.title')}
-          </p>
-          <Badge variant={badge.variant} icon={badge.icon}>
-            {t(`payslip.coverage.status.${status}`)}
-          </Badge>
+      <div className={bare ? className : `rounded-xl border border-gray-200 dark:border-slate-700 p-4 ${className}`}>
+        <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">{t('payslip.coverage.title')}</p>
+
+        <div className="grid grid-cols-2 gap-3 mt-3">
+          <Figure value={hours(payslipHours)} label={t('payslip.coverage.onPayslip')} />
+          <Figure
+            value={status === 'empty' ? '—' : hours(loggedHours)}
+            label={t('payslip.coverage.inShifts')}
+            tone={hoursMismatch && status !== 'empty' ? WARN : undefined}
+          />
         </div>
 
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-          {status === 'full' && t('payslip.coverage.full')}
-          {status === 'partial' && t('payslip.coverage.partial', { count: daysMissing })}
-          {status === 'empty' && t('payslip.coverage.empty')}
-        </p>
-
-        {hoursMismatch && (
-          <p className="flex items-start gap-1.5 text-xs text-orange-600 dark:text-orange-400 mt-1.5">
-            <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
-            {t('payslip.coverage.hoursMismatch', { delta: Math.abs(hoursDelta) })}
-          </p>
-        )}
-
-        {formatMoney && (payCheck?.status === 'under' || payCheck?.status === 'over') && (
-          <Link
-            to="/statistics/payslips/calculations"
-            className={`flex items-start gap-1.5 text-xs font-medium mt-1.5 hover:underline ${payCheck.status === 'under' ? 'text-orange-600 dark:text-orange-400' : 'text-gray-600 dark:text-slate-300'}`}
-          >
-            <AlertTriangle size={13} className="flex-shrink-0 mt-0.5" />
-            {t(`payslip.coverage.pay.${payCheck.status}`, { amount: formatMoney(Math.abs(payCheck.difference)) })}
-            <ChevronRight size={13} className="flex-shrink-0 mt-0.5" />
+        {payDiff && (
+          <Link to="/statistics/payslips/calculations" className="block mt-3 group">
+            <p className={`text-2xl font-bold tabular-nums leading-tight ${payCheck.status === 'under' ? WARN : 'text-gray-900 dark:text-white'}`}>
+              {payCheck.difference < 0 ? '−' : '+'}{formatMoney(Math.abs(payCheck.difference))}
+            </p>
+            <p className="text-xs text-gray-500 dark:text-slate-400">
+              {t(`payslip.coverage.pay.${payCheck.status}`)}
+              {' · '}
+              <span className="font-medium group-hover:underline" style={{ color: colors.primaryText }}>
+                {t('payslip.coverage.seeCalculations')}
+              </span>
+            </p>
           </Link>
         )}
+        {payMatch && (
+          <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 mt-3">{t('payslip.coverage.pay.match')}</p>
+        )}
 
-        <button
-          type="button"
-          onClick={() => setDetailOpen(true)}
-          className="mt-2 inline-flex items-center gap-1 text-xs font-medium hover:underline"
-          style={{ color: colors.primaryText }}
-        >
-          {t('payslip.coverage.viewDetail')}
-          <ChevronRight size={13} />
-        </button>
+        <div className="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-gray-100 dark:border-slate-800">
+          <p className="text-xs text-gray-500 dark:text-slate-400">
+            {status === 'empty'
+              ? t('payslip.coverage.empty')
+              : t('payslip.coverage.daysWithShift', { n: daysWithShifts, count: totalDays })}
+          </p>
+          {status !== 'empty' && (
+            <button
+              type="button"
+              onClick={() => setDetailOpen(true)}
+              className="shrink-0 text-xs font-medium hover:underline"
+              style={{ color: colors.primaryText }}
+            >
+              {t('payslip.coverage.dayByDay')}
+            </button>
+          )}
+        </div>
 
-        {status !== 'full' && (
-          <div className="mt-2.5">
-            {onAddMissing ? (
-              status === 'partial' && (
-                <Button
-                  onClick={onAddMissing}
-                  icon={Plus}
-                  iconPosition="left"
-                  themeColor={colors.primary}
-                  size="sm"
-                  className="w-full"
-                >
-                  {t('payslip.coverage.addMissing')}
-                </Button>
-              )
-            ) : (
-              <Link
-                to="/statistics/payslips"
-                className="inline-flex items-center justify-center gap-1.5 w-full text-xs font-medium py-2 rounded-lg border transition-colors"
-                style={{ borderColor: colors.primary, color: colors.primaryText }}
-              >
-                {t('payslip.coverage.goToDocuments')}
-              </Link>
-            )}
-          </div>
+        {/* Days without a shift are often days off: offer to fill them only
+            when the payslip has more hours than the shifts. */}
+        {status === 'partial' && onAddMissing && hoursDelta > 0.5 && (
+          <Button onClick={onAddMissing} themeColor={colors.primary} size="sm" className="w-full mt-3">
+            {t('payslip.coverage.addMissing', { hours: hours(hoursDelta) })}
+          </Button>
         )}
       </div>
 

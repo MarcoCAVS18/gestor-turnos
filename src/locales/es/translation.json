@@ -2858,26 +2858,21 @@
     },
     "coverage": {
       "title": "Turnos vs. recibo",
-      "status": {
-        "full": "Todo registrado",
-        "partial": "Faltan algunos días",
-        "empty": "Sin turnos registrados"
-      },
-      "full": "Todos los días de este período ya tienen un turno registrado.",
-      "partial": "Faltan turnos en {{count}} día(s) de este período.",
-      "empty": "Todavía no hay turnos registrados en este período.",
+      "empty": "Todavía no hay turnos en este período",
       "loggedHours": "Horas registradas",
       "payslipHours": "Horas del recibo",
-      "hoursMismatch": "Las horas no coinciden exactamente (diferencia de {{delta}}h).",
       "dayByDay": "Día por día",
-      "viewDetail": "Ver detalle día por día",
       "noShiftThisDay": "Sin turno",
-      "addMissing": "Agregar turnos faltantes",
-      "goToDocuments": "Gestionar en Documentos",
+      "addMissing": "Agregar las {{hours}} que faltan",
       "pay": {
-        "under": "Te pagaron {{amount}} menos que tus turnos · ver Cálculos",
-        "over": "Te pagaron {{amount}} más que tus turnos · ver Cálculos"
-      }
+        "under": "menos de lo que registraste",
+        "over": "más de lo que registraste",
+        "match": "El pago coincide con tus turnos"
+      },
+      "onPayslip": "en el recibo",
+      "inShifts": "en tus turnos",
+      "daysWithShift": "{{n}} de {{count}} días con turno",
+      "seeCalculations": "ver Cálculos"
     },
     "fillGapsTitle": "Completar turnos faltantes",
     "fillGapsHint": "Se van a completar solo los {{count}} día(s) faltantes, usando el mismo patrón de días y horario de abajo.",

@@ -2862,26 +2862,21 @@
     },
     "coverage": {
       "title": "Shifts vs. payslip",
-      "status": {
-        "full": "Fully logged",
-        "partial": "Some days missing",
-        "empty": "No shifts logged"
-      },
-      "full": "Every day in this period already has a shift logged.",
-      "partial": "{{count}} day(s) in this period don't have a shift logged yet.",
-      "empty": "No shifts are logged for this period yet.",
+      "empty": "No shifts logged in this period yet",
       "loggedHours": "Logged hours",
       "payslipHours": "Payslip hours",
-      "hoursMismatch": "Hours don't match exactly ({{delta}}h difference).",
       "dayByDay": "Day by day",
-      "viewDetail": "View day-by-day detail",
       "noShiftThisDay": "No shift",
-      "addMissing": "Add missing shifts",
-      "goToDocuments": "Manage in Documents",
+      "addMissing": "Add the {{hours}} missing",
       "pay": {
-        "under": "Paid {{amount}} less than your shifts · see Calculations",
-        "over": "Paid {{amount}} more than your shifts · see Calculations"
-      }
+        "under": "less than you logged",
+        "over": "more than you logged",
+        "match": "The pay matches your shifts"
+      },
+      "onPayslip": "on the payslip",
+      "inShifts": "in your shifts",
+      "daysWithShift": "{{n}} of {{count}} days with a shift",
+      "seeCalculations": "see Calculations"
     },
     "fillGapsTitle": "Fill missing shifts",
     "fillGapsHint": "Only the {{count}} missing day(s) will be filled, using the same weekday pattern and time below.",

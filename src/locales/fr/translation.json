@@ -2858,26 +2858,21 @@
     },
     "coverage": {
       "title": "Shifts vs. bulletin",
-      "status": {
-        "full": "Tout enregistré",
-        "partial": "Quelques jours manquants",
-        "empty": "Aucun shift enregistré"
-      },
-      "full": "Tous les jours de cette période ont déjà un shift enregistré.",
-      "partial": "{{count}} jour(s) de cette période n'ont pas encore de shift enregistré.",
-      "empty": "Aucun shift n'est encore enregistré pour cette période.",
+      "empty": "Aucun quart noté sur cette période",
       "loggedHours": "Heures enregistrées",
       "payslipHours": "Heures du bulletin",
-      "hoursMismatch": "Les heures ne correspondent pas exactement (écart de {{delta}}h).",
       "dayByDay": "Jour par jour",
-      "viewDetail": "Voir le détail jour par jour",
       "noShiftThisDay": "Aucun shift",
-      "addMissing": "Ajouter les shifts manquants",
-      "goToDocuments": "Gérer dans Documents",
+      "addMissing": "Ajouter les {{hours}} manquantes",
       "pay": {
-        "under": "Payé {{amount}} de moins que vos quarts · voir Calculs",
-        "over": "Payé {{amount}} de plus que vos quarts · voir Calculs"
-      }
+        "under": "de moins que ce que vous avez noté",
+        "over": "de plus que ce que vous avez noté",
+        "match": "La paie correspond à vos quarts"
+      },
+      "onPayslip": "sur le bulletin",
+      "inShifts": "dans vos quarts",
+      "daysWithShift": "{{n}} jours sur {{count}} avec un quart",
+      "seeCalculations": "voir Calculs"
     },
     "fillGapsTitle": "Compléter les shifts manquants",
     "fillGapsHint": "Seuls les {{count}} jour(s) manquant(s) seront complétés, avec le même horaire et jours de la semaine ci-dessous.",
