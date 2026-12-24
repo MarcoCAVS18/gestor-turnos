@@ -30,16 +30,16 @@ const buildFixture = (lines) => ({
 
 describe('extractFields — payslip YHA (AU, fortnightly, tabular)', () => {
   const { lines, fullText } = buildFixture([
-    L(1, 900, [['MR Ignacio (Nacho) FLORES RODR', 40]]),
-    L(1, 890, [['279 McLeod Street', 40]]),
-    L(1, 880, [['CAIRNS NORTH QLD 4870', 40]]),
+    L(1, 900, [['MR Alex (Al) SAMPLE WORK', 40]]),
+    L(1, 890, [['1 Example Street', 40]]),
+    L(1, 880, [['TOWN WEST QLD 4000', 40]]),
     L(1, 860, [['EMPLOYEE PAY DETAILS', 300]]),
     L(1, 850, [
       ['Fortnight to', 40], ['Pay Date', 160], ['Emp No.', 260], ['Name', 430], ['Status', 700],
     ]),
     L(1, 840, [
-      ['26/01/2025', 40], ['28/01/2025', 160], ['003873', 260],
-      ['FLORES RODRIGUEZ, Ignacio (Nac', 430], ['Full Time', 700],
+      ['26/01/2025', 40], ['28/01/2025', 160], ['000001', 260],
+      ['SAMPLE WORKER, Alex (Al', 430], ['Full Time', 700],
     ]),
     L(1, 830, [
       ['Pay Point', 40], ['Pay Advice', 200], ['Classification', 300], ['Location', 500],
@@ -81,7 +81,7 @@ describe('extractFields — payslip YHA (AU, fortnightly, tabular)', () => {
       ['Amount', 340], ['Description', 420], ['Entitlement', 560], ['Prorata', 650], ['Total', 720],
     ]),
     L(1, 660, [
-      ['EFT1', 40], ['662595189', 110], ['014-111', 210], ['ANZ', 290],
+      ['EFT1', 40], ['000000000', 110], ['000-000', 210], ['ANZ', 290],
       ['1703.93', 340], ['Annual Lea', 420], ['33.77 (4.4)', 720],
     ]),
     L(1, 650, [['LS Leave', 420], ['.00 (.0)', 720]]),

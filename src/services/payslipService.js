@@ -369,7 +369,8 @@ export function payslipFingerprint(p) {
  * - Duplicado exacto: misma fingerprint.
  * - Solapamiento: rangos de fechas que se cruzan.
  *
- * @returns {{ isDuplicate: boolean, isOverlap: boolean }}
+ * @returns {{ isDuplicate: boolean, isOverlap: boolean, match?: object }}
+ *   match: the existing payslip a duplicate equals.
  */
 export function detectConflict(existing, candidate) {
   if (!candidate) return { isDuplicate: false, isOverlap: false };
@@ -377,7 +378,7 @@ export function detectConflict(existing, candidate) {
   const fp = payslipFingerprint(candidate);
   for (const p of existing) {
     if (payslipFingerprint(p) === fp) {
-      return { isDuplicate: true, isOverlap: true };
+      return { isDuplicate: true, isOverlap: true, match: p };
     }
   }
 

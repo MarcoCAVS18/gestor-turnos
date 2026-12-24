@@ -66,31 +66,60 @@ async function getTesseract() {
 }
 
 // ---------- text + layout extraction ----------
-// Returns { lines: [{ text, y, page }], fullText } with rows reconstructed from
-// item coordinates (top-to-bottom, left-to-right).
+// Items on the same visual row can sit a pixel apart ("Ordinary" at y=659,
+// its hours at y=658), so rows are clustered by distance, not by fixed bands.
+const ROW_Y_TOLERANCE = 2.5;
+// Fragments that touch (one ends where the next starts) are one word that the
+// PDF split: "25.850" + "6" is the rate 25.8506, not two numbers.
+const JOIN_GAP = 0.6;
+
+/**
+ * Builds text rows from positioned items of one page. Exported for tests.
+ * @param {Array<{ str: string, x: number, y: number, w?: number }>} items
+ * @param {number} page
+ * @returns {Array<{ text: string, y: number, page: number, items: Array }>}
+ */
+export function groupRows(items, page = 1) {
+  const sorted = items.filter((i) => i.str && i.str.trim()).sort((a, b) => b.y - a.y);
+  const rows = [];
+  for (const item of sorted) {
+    const row = rows[rows.length - 1];
+    if (row && row.y - item.y <= ROW_Y_TOLERANCE) row.items.push(item);
+    else rows.push({ y: item.y, items: [item] });
+  }
+  return rows.map((row) => {
+    const cells = [];
+    row.items.sort((a, b) => a.x - b.x).forEach((item) => {
+      const prev = cells[cells.length - 1];
+      const touches = prev && prev.w !== undefined && item.x - (prev.x + prev.w) <= JOIN_GAP;
+      if (touches) {
+        prev.str += item.str;
+        prev.w = item.x + (item.w ?? 0) - prev.x;
+      } else {
+        cells.push({ ...item });
+      }
+    });
+    const text = cells.map((c) => c.str).join(' ').replace(/\s+/g, ' ').trim();
+    // items se conserva para poder emparejar labels con valores por columna
+    // (formatos donde los labels están en una fila y los montos en la de abajo).
+    return { text, y: row.y, page, items: cells };
+  }).filter((row) => row.text);
+}
+
+// Returns { lines: [{ text, y, page }], fullText }, rows top-to-bottom.
 async function getLayoutLines(pdf) {
   const lines = [];
   for (let p = 1; p <= pdf.numPages; p++) {
     const page = await pdf.getPage(p);
     const content = await page.getTextContent();
-    const rows = {};
-    for (const item of content.items) {
-      if (!item.str || !item.str.trim()) continue;
-      const x = item.transform[4];
-      const y = item.transform[5];
-      // Bucket y (~3px) so fragments on the same visual row group together.
-      const key = `${p}:${Math.round(y / 3)}`;
-      (rows[key] = rows[key] || []).push({ str: item.str, x, y });
-    }
-    for (const items of Object.values(rows)) {
-      items.sort((a, b) => a.x - b.x);
-      const text = items.map((i) => i.str).join(' ').replace(/\s+/g, ' ').trim();
-      // items se conserva para poder emparejar labels con valores por columna
-      // (formatos donde los labels están en una fila y los montos en la de abajo).
-      if (text) lines.push({ text, y: items[0].y, page: p, items });
-    }
+    const items = content.items.map((item) => ({
+      str: item.str,
+      x: item.transform[4],
+      y: item.transform[5],
+      w: item.width,
+    }));
+    lines.push(...groupRows(items, p));
   }
-
   lines.sort((a, b) => a.page - b.page || b.y - a.y); // top of page first
   const fullText = lines.map((l) => l.text).join('\n');
   return { lines, fullText };
@@ -452,14 +481,10 @@ function collectAmounts(lines) {
 }
 
 // ---------- worked-hours extraction ----------
-// Hours rarely have a single "total hours" label; they live in a Qty/Hours
-// column across the worked-time earnings rows. We detect each earnings row by
-// the rate × hours = amount relationship and sum the hours of the WORKED rows
-// (excluding allowances, loadings/penalties, leave, super, tax…).
+// Earnings rows are found by the rate × hours = amount relationship.
 const HOURS_COL_RE = /\b(hours|hrs|qty|units|horas|heures)\b/i;
 const RATE_COL_RE = /\b(rate|tasa|taux)\b/i;
 const AMOUNT_COL_RE = /\b(amount|value|importe|montant|this\s*pay)\b/i;
-const HOURS_EXCLUDE_RE = /leave|laundry|allowance|loading|penalt|super|\btax\b|deduction|sacrifice|disburs|gross|net\s*pay|\btotal\b|balance|entitlement|accru|guarantee/i;
 
 // Numbers in a line, in order, with a flag for a leading $ (marks the rate).
 // Handles leading-dot decimals like ".50" / ".2500" (common on payslips).
@@ -491,7 +516,43 @@ function descriptionBefore(text, nums, a, b, hitIdx) {
   return text.slice(0, first);
 }
 
-function extractHours(lines) {
+// What an earnings row pays for. Only 'worked' rows count as hours; 'penalty'
+// rows pay extra on hours already counted (loadings, penalties); 'leave' and
+// 'other' (allowances, reimbursements) are on the payslip but not shift pay.
+const LEAVE_RE = /leave|annual|vacation|sick|personal|carer|lieu|long\s*service|not\s*worked|vacaciones|licencia|cong[eé]/i;
+const OTHER_RE = /laundry|allowance|allow\b|uniform|meal|travel|tool|first\s*aid|vehicle|\bkm\b|fares|phone|bonus|commission|reimburs|\btips?\b|super|\btax\b|deduction|sacrifice|disburs|gross|net\s*pay|\btotal\b|balance|entitlement|accru|guarantee/i;
+const PENALTY_RE = /loading|penalt|recargo|majoration/i;
+const WORKED_RE = /ordinary|normal|base|regular|hourly|casual|wage|salary|time|overtime|\bo\/?t\b|saturday|sunday|weekend|night|evening|afternoon|morning|shift|public\s*hol|\bhrs\b|hours|horas|heures|ordinaire|s[aá]bado|domingo|nocturn/i;
+
+/**
+ * @param {string} description - row text before its numbers
+ * @param {number|null} rate
+ * @param {number|null} hours
+ * @returns {'worked'|'penalty'|'leave'|'other'}
+ */
+export function classifyEarning(description, rate, hours) {
+  const d = String(description || '');
+  if (LEAVE_RE.test(d)) return 'leave';
+  if (OTHER_RE.test(d)) return 'other';
+  if (PENALTY_RE.test(d)) return 'penalty';
+  // Per-unit allowances ($2.40 laundry, $0.25 meal) give themselves away by
+  // their rate even when the keyword isn't known.
+  if (rate !== null && rate < 5) return 'other';
+  if (WORKED_RE.test(d)) return 'worked';
+  // An unknown code paid once ("1S P(A450) 11.24 × 1") is an allowance, not
+  // one hour of work.
+  if (hours === 1) return 'other';
+  return 'worked';
+}
+
+const round2 = (n) => Math.round(n * 100) / 100;
+
+/**
+ * Earnings rows of a payslip: every row where rate × quantity = amount.
+ * Exported for tests.
+ * @returns {Array<{ description: string, rate: number|null, hours: number|null, amount: number, kind: string }>}
+ */
+export function extractEarningRows(lines) {
   // Column order from the earnings header: is Hours/Qty before Rate?
   let hoursBeforeRate = null;
   for (const line of lines) {
@@ -501,8 +562,7 @@ function extractHours(lines) {
     if (h >= 0 && r >= 0) { hoursBeforeRate = h < r; break; }
   }
 
-  let total = 0;
-  let found = false;
+  const rows = [];
   for (const line of lines) {
     const text = line.text;
     if (YTD_RE.test(text)) continue;
@@ -510,22 +570,21 @@ function extractHours(lines) {
     if (nums.length < 3) continue;
 
     // Find a rate × hours = amount triple (amount = product of two others).
-    let a = null;
-    let b = null;
-    let hit = null;
-    for (let i = 0; i < nums.length && !a; i++) {
-      for (let j = i + 1; j < nums.length && !a; j++) {
+    // Prefer the amount after both factors, then the factors furthest right:
+    // in "Laundry 1 2.4000 1.0000 2.40" the "1" belongs to the name.
+    let best = null;
+    for (let i = 0; i < nums.length; i++) {
+      for (let j = i + 1; j < nums.length; j++) {
         const prod = nums[i].val * nums[j].val;
         if (prod <= 0) continue;
-        const h = nums.find((n, k) => k !== i && k !== j && Math.abs(n.val - prod) / prod < 0.01);
-        if (h && tripleHasDecimals(nums[i], nums[j], h)) { a = nums[i]; b = nums[j]; hit = h; }
+        const k = nums.findIndex((n, idx) => idx !== i && idx !== j && Math.abs(n.val - prod) / prod < 0.01);
+        if (k < 0 || !tripleHasDecimals(nums[i], nums[j], nums[k])) continue;
+        const score = (k > j ? 1000 : 0) + i;
+        if (!best || score > best.score) best = { score, a: nums[i], b: nums[j], hit: nums[k] };
       }
     }
-    if (!a) continue;
-
-    // La exclusión se evalúa SOLO sobre la descripción de la fila (antes del
-    // primer número), no sobre la línea completa — ver descriptionBefore().
-    if (HOURS_EXCLUDE_RE.test(descriptionBefore(text, nums, a, b, hit.idx))) continue;
+    if (!best) continue;
+    const { a, b, hit } = best;
 
     // Which factor is hours? $ marks the rate; else use the header column order.
     let hrs = null;
@@ -537,13 +596,29 @@ function extractHours(lines) {
       hrs = hoursBeforeRate ? a.val : b.val;
       rate = hoursBeforeRate ? b.val : a.val;
     }
-    // Tarifas irrisorias (< $5/h) delatan allowances por unidad (laundry $2.40,
-    // meal $0.25…) aunque el keyword no los atrape — no son horas trabajadas.
-    if (rate !== null && rate < 5) continue;
-    if (hrs !== null && hrs > 0 && hrs < 200) { total += hrs; found = true; }
-  }
 
-  return found && total > 0 && total < 1000 ? Math.round(total * 100) / 100 : null;
+    // La descripción es SOLO el texto antes del primer número de la fila: las
+    // filas de dos columnas se fusionan ("Ordinary 24.98 61.5 1536.27
+    // *AustralianSuper E 230.45") y la columna derecha no debe clasificarla.
+    const description = descriptionBefore(text, nums, a, b, hit.idx).trim();
+    rows.push({
+      description,
+      rate,
+      hours: hrs,
+      amount: round2(hit.val),
+      kind: classifyEarning(description, rate, hrs),
+    });
+  }
+  return rows;
+}
+
+// Hours rarely have a single "total hours" label; they live in a Qty/Hours
+// column across the worked-time earnings rows.
+function extractHours(rows) {
+  const total = rows
+    .filter((r) => r.kind === 'worked' && r.hours !== null && r.hours > 0 && r.hours < 200)
+    .reduce((sum, r) => sum + r.hours, 0);
+  return total > 0 && total < 1000 ? round2(total) : null;
 }
 
 // Period gross = sum of each earnings row's amount (rate × qty = amount). That
@@ -705,7 +780,8 @@ export function extractFields(lines, fullText) {
 
   // Hours: sum worked-time rows (rate × hours = amount). Fall back to a
   // directly-labelled total (e.g. "Total hours: 38") if that finds nothing.
-  let hours = extractHours(lines);
+  const earnings = extractEarningRows(lines);
+  let hours = extractHours(earnings);
   if (hours === null) {
     for (const label of HOURS_LABELS) {
       for (const line of lines) {
@@ -732,7 +808,7 @@ export function extractFields(lines, fullText) {
   const employee = extractEmployee(lines);
   const location = extractLocation(lines);
 
-  return { data: { gross, tax, hours, periodStart, periodEnd, frequency, employer, employee, location }, guessed };
+  return { data: { gross, tax, hours, periodStart, periodEnd, frequency, employer, employee, location, earnings: earnings.length > 0 ? earnings : null }, guessed };
 }
 
 // Render up to `maxPages` pages to images and OCR them (scanned PDFs).

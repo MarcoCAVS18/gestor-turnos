@@ -629,6 +629,9 @@ export const addPayslip = async (userUid, payslipData) => {
     tax: Number(payslipData.tax) || 0,
     // Read from the PDF; links the payslip to a job (visa record, report)
     employer: payslipData.employer || null,
+    // Earnings rows read from the PDF (rate × hours = amount, with what each
+    // pays for); the pay check compares the worked ones against the shifts.
+    earnings: Array.isArray(payslipData.earnings) ? payslipData.earnings : null,
     source: payslipData.source || 'manual',
     fileName: payslipData.fileName || null,
     parseStatus: payslipData.parseStatus || null,

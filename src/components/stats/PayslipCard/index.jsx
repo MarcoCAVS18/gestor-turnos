@@ -206,6 +206,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         if (d.employer) base.employer = d.employer;
         if (d.employee) base.employee = d.employee;
         if (d.location) base.location = d.location;
+        if (Array.isArray(d.earnings)) base.earnings = d.earnings;
         base.parseStatus = 'ok';
         // Client text-layer parse ('pdf') is high-confidence; OCR or the Cloud
         // Function fallback are lower → flag the payslip for review.
@@ -220,6 +221,17 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         const existing = [...payslips, ...inFlight].filter(isComplete).map(toNumeric);
         const conflict = detectConflict(existing, candidate);
         if (conflict.isDuplicate) {
+          // The same PDF again fills in the earnings rows a payslip saved
+          // before they were read, so its pay check can run.
+          const match = conflict.match;
+          if (base.earnings && match?.id && !match.earnings && currentUser?.uid) {
+            try {
+              await firebaseService.updatePayslip(currentUser.uid, match.id, { earnings: base.earnings });
+              continue;
+            } catch (err) {
+              logger.error('PayslipCard: adding earnings failed', err);
+            }
+          }
           skippedConflicts += 1;
           continue;
         }

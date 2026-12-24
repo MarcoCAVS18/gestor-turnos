@@ -3,8 +3,11 @@
 // employer name read from the PDF (when there is one) and a pay period. Used
 // by the visa record and the Premium report.
 
+// "YHA LTD" on the payslip is the job "YHA": company suffixes don't count.
+const COMPANY_SUFFIX = /\b(pty\.?\s*ltd|p\/l|ltd|limited|inc|llc|gmbh|s\.?a\.?|s\.?l\.?)\.?$/;
+
 const normalize = (text) => String(text ?? '').toLowerCase().normalize('NFD')
-  .replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  .replace(/[̀-ͯ]/g, '').trim().replace(COMPANY_SUFFIX, '').replace(/[^a-z0-9]/g, '');
 
 const shiftDate = (s) => s.startDate || s.date;
 
