@@ -48,6 +48,7 @@ export function getPayslipBaseRate(payslip) {
  *   difference: number|null,        // paid - expected; negative = paid less
  *   others: { leave: number, other: number, rows: object[], unread: number },
  *   days: Array<{ date: string, hours: number, amount: number, shifts: object[] }>,
+ *   weekendHours: { saturday: number, sunday: number },   // in the shifts
  * }}
  */
 export function getPayslipPayCheck({ payslip, shifts = [], works = [], calculatePayment }) {
@@ -80,6 +81,12 @@ export function getPayslipPayCheck({ payslip, shifts = [], works = [], calculate
     hours: round2(days.reduce((sum, d) => sum + d.hours, 0)),
     amount: round2(days.reduce((sum, d) => sum + d.amount, 0)),
   };
+  // Weekend hours in the shifts, to compare with the payslip's weekend lines
+  const weekday = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).getDay(); };
+  const weekendHours = {
+    saturday: round2(days.filter((d) => weekday(d.date) === 6).reduce((sum, d) => sum + d.hours, 0)),
+    sunday: round2(days.filter((d) => weekday(d.date) === 0).reduce((sum, d) => sum + d.hours, 0)),
+  };
 
   const rows = Array.isArray(payslip.earnings) ? payslip.earnings : [];
   const forWork = rows.filter((r) => r.kind === 'worked' || r.kind === 'penalty');
@@ -110,5 +117,5 @@ export function getPayslipPayCheck({ payslip, shifts = [], works = [], calculate
     else status = difference < 0 ? 'under' : 'over';
   }
 
-  return { status, workId, paid, expected, difference, others, days };
+  return { status, workId, paid, expected, difference, others, days, weekendHours };
 }

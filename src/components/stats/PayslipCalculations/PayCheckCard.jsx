@@ -12,6 +12,7 @@ import { CheckCircle2, AlertTriangle, Info, CalendarDays, Download, ChevronRight
 import Card from '../../ui/Card';
 import Button from '../../ui/Button';
 import PayCheckDays from './PayCheckDays';
+import PayslipRatesOffer from '../PayslipRatesOffer';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useDateLocale } from '../../../hooks/useDateLocale';
 
@@ -25,7 +26,9 @@ const VERDICT = {
 
 const hoursText = (h, locale) => `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(Number(h) || 0)} h`;
 
-const PayCheckCard = ({ check, payslip, formatMoney, onDownload, downloadState }) => {
+// why: { rateOffer?: { changes, workName, onApply, applying }, weekend?: { payslip, shifts } }
+//   what explains a difference, shown under the table.
+const PayCheckCard = ({ check, payslip, formatMoney, onDownload, downloadState, why = {} }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const locale = useDateLocale();
@@ -108,6 +111,31 @@ const PayCheckCard = ({ check, payslip, formatMoney, onDownload, downloadState }
             </tfoot>
           )}
         </table>
+      )}
+
+      {/* Why there's a difference: rates the job lacks, weekend work not logged */}
+      {(status === 'under' || status === 'over') && (why.rateOffer || why.weekend) && (
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-gray-500 dark:text-slate-400">{t('payslipRates.whyTitle')}</p>
+          {why.weekend && (
+            <p className="text-sm text-gray-700 dark:text-slate-200">
+              {t('payslipRates.weekendMissing', {
+                payslip: hoursText(why.weekend.payslip, locale),
+                shifts: hoursText(why.weekend.shifts, locale),
+              })}
+            </p>
+          )}
+          {why.rateOffer && (
+            <PayslipRatesOffer
+              changes={why.rateOffer.changes}
+              formatMoney={formatMoney}
+              title={t('payslipRates.offerTitle', { name: why.rateOffer.workName })}
+              workName={why.rateOffer.workName}
+              onApply={why.rateOffer.onApply}
+              applying={why.rateOffer.applying}
+            />
+          )}
+        </div>
       )}
 
       {/* On the payslip but not shift pay */}

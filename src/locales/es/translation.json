@@ -3580,5 +3580,13 @@
     "nextChart": "Gráfico siguiente",
     "stars_one": "{{count}} estrella",
     "stars_other": "{{count}} estrellas"
+  },
+  "payslipRates": {
+    "whyTitle": "Por qué hay diferencia",
+    "weekendMissing": "El recibo paga {{payslip}} de fin de semana; tus turnos de este período tienen {{shifts}}.",
+    "offerTitle": "El recibo paga tarifas que {{name}} no tiene en Orary",
+    "apply": "Usar estas tarifas en {{name}}",
+    "newWorkTitle": "Usar las tarifas del recibo",
+    "generatorOfferTitle": "Actualizar {{name}} con las tarifas del recibo"
   }
 }

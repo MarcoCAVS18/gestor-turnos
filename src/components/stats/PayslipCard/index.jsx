@@ -43,6 +43,7 @@ import PayslipUploadCard from './PayslipUploadCard';
 import PayslipNotesFooter from './PayslipNotesFooter';
 import { VIEW, emptyPayslip, toNumeric, isComplete } from './helpers';
 import { getPayslipBaseRate } from '../../../services/payslipPayCheck';
+import { getPayslipRates, newJobRates, applyRateChanges } from '../../../services/payslipRates';
 import { workNameFromEmployer } from '../../../utils/payslipMatch';
 
 const PayslipCard = ({ className = '', showCalculations = true }) => {
@@ -149,6 +150,10 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   // asignaciones). Nombre sugerido: el empleador del recibo, sin "Pty Ltd".
   const estimatedRate = useMemo(
     () => (generatablePeriods.length > 0 ? getPayslipBaseRate(generatablePeriods[generatablePeriods.length - 1]) : null),
+    [generatablePeriods]
+  );
+  const generatorRates = useMemo(
+    () => (generatablePeriods.length > 0 ? getPayslipRates(generatablePeriods[generatablePeriods.length - 1]) : null),
     [generatablePeriods]
   );
   const suggestedWorkName = useMemo(
@@ -309,6 +314,10 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   // discrepancias): { payslip, coverage } del recibo activo, o null si el
   // modal de "agregar turnos faltantes" está cerrado.
   const [gapFillTarget, setGapFillTarget] = useState(null);
+  const gapFillRates = useMemo(
+    () => (gapFillTarget ? getPayslipRates(gapFillTarget.payslip) : null),
+    [gapFillTarget]
+  );
 
   // Recibo activo: se muestra editable en la 2da columna (form).
   // Clickear un recibo en la lista lo activa.
@@ -497,7 +506,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   };
 
   // Generación de turnos para todos los períodos
-  const handleGenerateShifts = async ({ shifts: newShifts, workId, newWorkName, australia88 }) => {
+  const handleGenerateShifts = async ({ shifts: newShifts, workId, newWorkName, australia88, useRates, rateChanges }) => {
     if (!newShifts || newShifts.length === 0) return;
     setGenerating(true);
     try {
@@ -507,20 +516,14 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
       let targetWorkId = workId;
       if (newWorkName && addJob && canCreateWork) {
         // The rate of the payslip being filled in, else of the ones generated
+        const payslipRates = gapFillTarget ? gapFillRates : generatorRates;
         const rate = gapFillTarget ? getPayslipBaseRate(gapFillTarget.payslip) : estimatedRate;
-        const ratePayload = rate
-          ? {
-              baseRate: rate,
-              rates: {
-                day: rate,
-                afternoon: rate,
-                night: rate,
-                saturday: rate,
-                sunday: rate,
-                holidays: rate,
-              },
-            }
-          : {};
+        // Derived rates (accepted by the user), else the ordinary rate everywhere
+        const ratePayload = payslipRates
+          ? newJobRates(payslipRates, useRates)
+          : rate
+            ? { baseRate: rate, rates: { day: rate, afternoon: rate, night: rate, saturday: rate, sunday: rate, holidays: rate } }
+            : {};
         const created = await addJob({ name: newWorkName, type: 'regular', ...ratePayload });
         targetWorkId = created?.id || null;
       }
@@ -529,11 +532,14 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         : newShifts;
 
       await addBulkShifts(finalShifts);
-      if (isAustralia && australia88 && targetWorkId && editJob) {
-        const targetWork = regularWorks.find((w) => w.id === targetWorkId);
-        if (targetWork && !targetWork.australia88Eligible) {
-          await editJob(targetWorkId, { ...targetWork, australia88Eligible: true });
+      // One edit for an existing job: the payslip's rates and/or the 88 days
+      const targetWork = targetWorkId && editJob ? regularWorks.find((w) => w.id === targetWorkId) : null;
+      if (targetWork) {
+        let updated = rateChanges ? applyRateChanges(targetWork, rateChanges) : targetWork;
+        if (isAustralia && australia88 && !targetWork.australia88Eligible) {
+          updated = { ...updated, australia88Eligible: true };
         }
+        if (updated !== targetWork) await editJob(targetWorkId, updated);
       }
       setGeneratedCount(newShifts.length);
       setGenerationStatus('success');
@@ -804,6 +810,8 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
           canCreateWork={canCreateWork}
           suggestedWorkName={suggestedWorkName}
           estimatedRateLabel={estimatedRate !== null ? formatMoney(estimatedRate) : null}
+          payslipRates={generatorRates}
+          formatMoney={formatMoney}
           onCancel={cancelGenerator}
           onConfirm={handleGenerateShifts}
         />
@@ -837,6 +845,8 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
                 ? formatMoney(getPayslipBaseRate(gapFillTarget.payslip))
                 : null
             }
+            payslipRates={gapFillRates}
+            formatMoney={formatMoney}
             onCancel={cancelGapFill}
             onConfirm={handleGenerateShifts}
           />

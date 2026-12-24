@@ -3580,5 +3580,13 @@
     "nextChart": "Graphique suivant",
     "stars_one": "{{count}} étoile",
     "stars_other": "{{count}} étoiles"
+  },
+  "payslipRates": {
+    "whyTitle": "Pourquoi il y a un écart",
+    "weekendMissing": "Le bulletin paie {{payslip}} de week-end ; vos quarts de cette période en ont {{shifts}}.",
+    "offerTitle": "Le bulletin paie des taux que {{name}} n’a pas dans Orary",
+    "apply": "Utiliser ces taux pour {{name}}",
+    "newWorkTitle": "Utiliser les taux du bulletin",
+    "generatorOfferTitle": "Mettre à jour {{name}} avec les taux du bulletin"
   }
 }

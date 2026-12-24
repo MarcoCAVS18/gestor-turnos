@@ -3584,5 +3584,13 @@
     "nextChart": "Next chart",
     "stars_one": "{{count}} star",
     "stars_other": "{{count}} stars"
+  },
+  "payslipRates": {
+    "whyTitle": "Why there is a difference",
+    "weekendMissing": "The payslip pays {{payslip}} of weekend work; your shifts in this period have {{shifts}}.",
+    "offerTitle": "The payslip pays rates that {{name}} doesn’t have in Orary",
+    "apply": "Use these rates in {{name}}",
+    "newWorkTitle": "Use the payslip rates",
+    "generatorOfferTitle": "Update {{name}} with the payslip rates"
   }
 }

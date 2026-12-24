@@ -4,6 +4,9 @@
 // patrón (días + horario + work) a cada uno. Por período, si las horas no
 // cierran exacto, el último turno se ajusta para llegar al total.
 // Si hay países como Australia, agrega la pregunta de los 88 días una sola vez.
+// Con `payslipRates` (getPayslipRates del recibo) arranca con los días y el
+// horario del recibo y ofrece sus tarifas: al trabajo nuevo (marcado) o al
+// existente cuando difieren (desmarcado, decide el usuario).
 
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +15,8 @@ import Button from '../ui/Button';
 import Input from '../ui/Input';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import { createSafeDate, calculateShiftHours } from '../../utils/time';
+import { getOfferedRates, getRateChanges } from '../../services/payslipRates';
+import PayslipRatesOffer from './PayslipRatesOffer';
 
 // Orden visual lunes → domingo, mapeado a getDay() (0 = domingo, 1 = lunes, ...)
 const WEEKDAY_ORDER = [
@@ -39,6 +44,42 @@ const computeAdjustedEnd = (start, hours) => {
   return `${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`;
 };
 
+// Fechas del período que caen en los días elegidos (y en onlyDates, si hay)
+const datesInPeriod = ({ periodStart, periodEnd, selectedDays, onlyDates = null }) => {
+  const start = createSafeDate(periodStart);
+  const end = createSafeDate(periodEnd);
+  if (!start || !end || start > end) return [];
+  const dates = [];
+  const cursor = new Date(start);
+  while (cursor <= end) {
+    if (selectedDays.includes(cursor.getDay()) && (!onlyDates || onlyDates.has(formatDate(cursor)))) {
+      dates.push(new Date(cursor));
+    }
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return dates;
+};
+
+const DEFAULT_START = '09:00';
+
+/**
+ * Starting pattern from the payslip: weekdays, plus Saturday / Sunday when it
+ * paid weekend hours; the end time so that hours ÷ days ≈ the payslip's hours
+ * (rounded to 15 min, 1–12 h), instead of a fixed 9 to 5.
+ */
+export const defaultPattern = ({ period, payslipRates, onlyDates = null }) => {
+  const days = [1, 2, 3, 4, 5];
+  if (payslipRates?.hours.saturday > 0) days.push(6);
+  if (payslipRates?.hours.sunday > 0) days.push(0);
+  let endTime = '17:00';
+  const count = period ? datesInPeriod({ ...period, selectedDays: days, onlyDates }).length : 0;
+  if (count > 0 && Number(period.hours) > 0) {
+    const perDay = Math.min(12, Math.max(1, Math.round((Number(period.hours) / count) * 4) / 4));
+    endTime = computeAdjustedEnd(DEFAULT_START, perDay);
+  }
+  return { days, startTime: DEFAULT_START, endTime };
+};
+
 /**
  * Genera turnos para un único período aplicando el patrón.
  * `onlyDates` (Set opcional de 'YYYY-MM-DD') restringe los turnos generados
@@ -47,18 +88,7 @@ const computeAdjustedEnd = (start, hours) => {
  * Devuelve los turnos generados + flags de ajuste.
  */
 const buildShiftsForPeriod = ({ periodStart, periodEnd, selectedDays, startTime, endTime, totalHours, workId, onlyDates = null }) => {
-  const start = createSafeDate(periodStart);
-  const end = createSafeDate(periodEnd);
-  if (!start || !end || start > end) return { shifts: [], hoursPerShift: 0, lastHours: 0, adjusted: false };
-
-  const matchingDates = [];
-  const cursor = new Date(start);
-  while (cursor <= end) {
-    if (selectedDays.includes(cursor.getDay()) && (!onlyDates || onlyDates.has(formatDate(cursor)))) {
-      matchingDates.push(new Date(cursor));
-    }
-    cursor.setDate(cursor.getDate() + 1);
-  }
+  const matchingDates = datesInPeriod({ periodStart, periodEnd, selectedDays, onlyDates });
   if (matchingDates.length === 0) {
     return { shifts: [], hoursPerShift: 0, lastHours: 0, adjusted: false };
   }
@@ -103,6 +133,9 @@ const PayslipShiftGenerator = ({
   canCreateWork = true,
   // Tarifa del recibo (formateada) con la que se precargará el trabajo nuevo
   estimatedRateLabel = null,
+  // getPayslipRates del recibo: días, horario y tarifas sugeridas
+  payslipRates = null,
+  formatMoney = null,
   // Nombre del trabajo nuevo sugerido desde el empleador del recibo
   suggestedWorkName = '',
   // Fechas puntuales ('YYYY-MM-DD') a completar — modo "solo huecos" del
@@ -120,9 +153,11 @@ const PayslipShiftGenerator = ({
     [restrictToDates]
   );
 
-  const [selectedDays, setSelectedDays] = useState([1, 2, 3, 4, 5]); // L–V por defecto
-  const [startTime, setStartTime] = useState('09:00');
-  const [endTime, setEndTime] = useState('17:00');
+  // Arranque desde el recibo (una sola vez; después manda el usuario)
+  const [pattern] = useState(() => defaultPattern({ period: periods[periods.length - 1], payslipRates, onlyDates: onlyDatesSet }));
+  const [selectedDays, setSelectedDays] = useState(pattern.days);
+  const [startTime, setStartTime] = useState(pattern.startTime);
+  const [endTime, setEndTime] = useState(pattern.endTime);
   // '__new__' = create a brand-new work (reuses the app's addJob via onConfirm).
   const [workId, setWorkId] = useState(works[0]?.id || '__new__');
   const [newWorkName, setNewWorkName] = useState(suggestedWorkName || '');
@@ -130,6 +165,16 @@ const PayslipShiftGenerator = ({
   const [error, setError] = useState(null);
 
   const creatingNew = workId === '__new__';
+
+  // Tarifas del recibo: todas para el trabajo nuevo (marcadas), solo las que
+  // difieren para uno existente (sin marcar). Se guardan al confirmar.
+  const offeredRates = useMemo(() => (formatMoney ? getOfferedRates(payslipRates) : []), [payslipRates, formatMoney]);
+  const existingChanges = useMemo(
+    () => (formatMoney && !creatingNew ? getRateChanges(works.find((w) => w.id === workId), payslipRates) : []),
+    [formatMoney, creatingNew, works, workId, payslipRates]
+  );
+  const [useRatesNew, setUseRatesNew] = useState(true);
+  const [useRatesExisting, setUseRatesExisting] = useState(false);
 
   const toggleDay = (dayIndex) => {
     setSelectedDays((prev) =>
@@ -204,6 +249,10 @@ const PayslipShiftGenerator = ({
       shifts: preview.allShifts,
       workId: creatingNew ? null : workId,
       newWorkName: creatingNew ? newWorkName.trim() : null,
+      // Nuevo: true/false (tarifas del recibo o la ordinaria en todo).
+      // Existente: los cambios aceptados, o null.
+      useRates: creatingNew ? useRatesNew && offeredRates.length > 0 : false,
+      rateChanges: !creatingNew && useRatesExisting && existingChanges.length > 0 ? existingChanges : null,
       australia88: showAustralia88 ? Boolean(australia88) : false,
     });
   };
@@ -251,13 +300,34 @@ const PayslipShiftGenerator = ({
               className={`${works.length > 0 ? 'mt-2 ' : ''}block w-full max-w-full px-3 py-2 border rounded-lg shadow-sm border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-offset-0`}
               style={{ '--tw-ring-color': colors.primary }}
             />
-            {estimatedRateLabel && (
+            {offeredRates.length > 0 ? (
+              <div className="mt-2">
+                <PayslipRatesOffer
+                  changes={offeredRates}
+                  formatMoney={formatMoney}
+                  title={t('payslipRates.newWorkTitle')}
+                  checked={useRatesNew}
+                  onToggle={setUseRatesNew}
+                />
+              </div>
+            ) : estimatedRateLabel && (
               <p className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-500 dark:text-slate-400">
                 <Sparkles size={12} className="flex-shrink-0" style={{ color: colors.primary }} />
                 {t('payslipNav.rateFromPayslip', { rate: estimatedRateLabel })}
               </p>
             )}
           </>
+        )}
+        {!creatingNew && existingChanges.length > 0 && (
+          <div className="mt-2">
+            <PayslipRatesOffer
+              changes={existingChanges}
+              formatMoney={formatMoney}
+              title={t('payslipRates.generatorOfferTitle', { name: works.find((w) => w.id === workId)?.name })}
+              checked={useRatesExisting}
+              onToggle={setUseRatesExisting}
+            />
+          </div>
         )}
       </div>
 
