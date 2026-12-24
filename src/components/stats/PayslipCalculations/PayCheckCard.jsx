@@ -168,12 +168,13 @@ const PayCheckCard = ({ check, payslip, formatMoney, onDownload, downloadState, 
       {/* Actions */}
       {days.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" icon={CalendarDays} iconPosition="left" onClick={() => setDaysOpen(true)}>
+          <Button variant="outline" size="sm" themeColor={colors.primary} icon={CalendarDays} iconPosition="left" onClick={() => setDaysOpen(true)}>
             {t('payslipCalc.check.dayByDay')}
           </Button>
           {differs && (
             <Button
               size="sm"
+              themeColor={colors.primary}
               icon={Download}
               iconPosition="left"
               onClick={onDownload}

@@ -181,7 +181,7 @@ const MarkEditor = ({ mark, payslip, formatMoney, onSave, onClose }) => {
             {t('payslipPdf.save')}
           </Button>
         )}
-        <Button size="sm" variant="outline" onClick={onClose}>
+        <Button size="sm" variant="outline" themeColor={colors.primary} onClick={onClose}>
           {t('payslipPdf.close')}
         </Button>
       </div>
@@ -265,10 +265,8 @@ const PayslipPdfView = ({ payslip, payslips, formatMoney, className = '' }) => {
   const pages = view.pdf ? Math.min(view.pdf.numPages, MAX_PAGES) : 0;
   const markLabel = (m) => (m.kind === 'total' ? t(`payslipPdf.${m.field}`) : m.row?.description || '');
 
-  const storage = view.inCloud ? t('payslipPdf.storedCloud') : t('payslipPdf.storedDevice');
-
   return (
-    <Card className={`p-4 space-y-3 ${className}`}>
+    <Card variant="transparent" padding="none" className={`space-y-3 ${className}`}>
       <div className="flex items-center gap-2">
         <FileText size={16} style={{ color: colors.primary }} className="shrink-0" />
         <p className="text-sm font-semibold text-gray-900 dark:text-white">{t('payslipPdf.title')}</p>
@@ -325,12 +323,6 @@ const PayslipPdfView = ({ payslip, payslips, formatMoney, className = '' }) => {
         ))}
       </div>
 
-      {view.status === 'ready' && (
-        <p className="text-xs text-gray-500 dark:text-slate-400">
-          {storage}
-          {!view.isPremium && ` ${t('payslipPdf.premiumHint')}`}
-        </p>
-      )}
     </Card>
   );
 };

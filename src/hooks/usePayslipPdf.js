@@ -134,8 +134,6 @@ export function usePayslipPdf(payslip, payslips = []) {
     status: state.status,
     pdf: state.pdf,
     marks,
-    inCloud: Number.isInteger(fileSlot),
-    isPremium: Boolean(isPremium),
     saveFix,
     addFile,
   };

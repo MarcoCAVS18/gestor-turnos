@@ -86,7 +86,7 @@ const StatisticsPayslipsCalculations = () => {
         <meta name="robots" content="noindex" />
       </Helmet>
 
-      <div className="px-4 py-6 space-y-5 max-w-3xl lg:max-w-6xl">
+      <div className="px-4 py-6 space-y-5 w-full">
         <div className="md:hidden">
           <BackLink to="/statistics/payslips">{t('common.back')}</BackLink>
         </div>
@@ -102,7 +102,7 @@ const StatisticsPayslipsCalculations = () => {
               className="mx-auto w-full max-w-md py-1"
             />
 
-            <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-6 lg:items-start">
+            <div className="lg:grid lg:grid-cols-2 lg:gap-6 lg:items-start">
               <div className="space-y-5 min-w-0">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div

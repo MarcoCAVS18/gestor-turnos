@@ -791,7 +791,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
                 {payslipFormEl}
               </Card>
               {payslipCoverageBareEl && (
-                <Card className="p-4 shrink-0">
+                <Card variant="transparent" className="p-4 shrink-0">
                   {payslipCoverageBareEl}
                 </Card>
               )}
