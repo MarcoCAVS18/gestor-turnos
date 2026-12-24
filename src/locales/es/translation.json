@@ -2884,7 +2884,7 @@
     "generateShifts": "Generar turnos desde este recibo",
     "shiftsExist": "Ya hay turnos cargados en este período — generación omitida.",
     "selectWork": "Seleccioná un trabajo",
-    "noWorks": "Creá primero un trabajo para poder generar turnos.",
+    "noWorks": "Todavía no tenés un trabajo: lo creamos con el empleador y la tarifa del recibo.",
     "createWork": "Crear trabajo nuevo",
     "addWorkNamed": "Agregar trabajo: {{name}}",
     "workNamePlaceholder": "Nombre del trabajo / empleador",

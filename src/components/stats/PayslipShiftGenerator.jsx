@@ -101,8 +101,10 @@ const PayslipShiftGenerator = ({
   showAustralia88 = false,
   // Gate premium: free con >=1 trabajo tradicional no puede crear otro
   canCreateWork = true,
-  // Tarifa efectiva del recibo (formateada) con la que se precargará el trabajo nuevo
+  // Tarifa del recibo (formateada) con la que se precargará el trabajo nuevo
   estimatedRateLabel = null,
+  // Nombre del trabajo nuevo sugerido desde el empleador del recibo
+  suggestedWorkName = '',
   // Fechas puntuales ('YYYY-MM-DD') a completar — modo "solo huecos" del
   // detector de cobertura (PayslipShiftCoverage). undefined/[] = período completo.
   restrictToDates = null,
@@ -123,7 +125,7 @@ const PayslipShiftGenerator = ({
   const [endTime, setEndTime] = useState('17:00');
   // '__new__' = create a brand-new work (reuses the app's addJob via onConfirm).
   const [workId, setWorkId] = useState(works[0]?.id || '__new__');
-  const [newWorkName, setNewWorkName] = useState('');
+  const [newWorkName, setNewWorkName] = useState(suggestedWorkName || '');
   const [australia88, setAustralia88] = useState(showAustralia88 ? null : false);
   const [error, setError] = useState(null);
 

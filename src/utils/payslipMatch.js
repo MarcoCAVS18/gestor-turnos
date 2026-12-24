@@ -11,6 +11,12 @@ const normalize = (text) => String(text ?? '').toLowerCase().normalize('NFD')
 
 const shiftDate = (s) => s.startDate || s.date;
 
+/** "YHA LTD" → "YHA": the employer on a payslip as a job name. */
+export const workNameFromEmployer = (employer) => {
+  const name = String(employer ?? '').trim().replace(/[\s,]+(pty\.?\s*ltd|p\/l|ltd|limited|inc|llc|gmbh|s\.?a\.?|s\.?l\.?)\.?$/i, '').trim();
+  return name.slice(0, 60);
+};
+
 /**
  * @param {object} payslip - { employer?, periodStart, periodEnd }
  * @param {object[]} works - candidate jobs ({ id, name, australia88BusinessName? })

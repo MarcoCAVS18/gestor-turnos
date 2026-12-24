@@ -1,5 +1,6 @@
 // src/services/__tests__/payslipPayCheck.test.js
-import { getPayslipPayCheck } from '../payslipPayCheck';
+import { getPayslipPayCheck, getPayslipBaseRate } from '../payslipPayCheck';
+import { workNameFromEmployer } from '../../utils/payslipMatch';
 
 const works = [{ id: 'yha', name: 'YHA' }, { id: 'cafe', name: 'Cafe' }];
 const RATE = 25.85;
@@ -75,5 +76,26 @@ describe('getPayslipPayCheck', () => {
     const rows = [{ ...YHA_ROWS[0], amount: 530.2 }];
     const check = getPayslipPayCheck({ payslip: payslip(rows, { gross: 530.2 }), shifts, works, calculatePayment });
     expect(check.status).toBe('match');
+  });
+});
+
+describe('a job made from a payslip', () => {
+  it('starts with the ordinary rate, not gross per hour (which counts leave)', () => {
+    expect(getPayslipBaseRate(payslip(YHA_ROWS))).toBe(25.85);
+  });
+
+  it('falls back to gross per hour on a payslip without rows', () => {
+    expect(getPayslipBaseRate({ gross: 760, hours: 38 })).toBe(20);
+    expect(getPayslipBaseRate({ gross: 760, hours: 0 })).toBeNull();
+  });
+
+  it.each([
+    ['YHA LTD', 'YHA'],
+    ['Sunrise Farms Pty Ltd', 'Sunrise Farms'],
+    ['Cafe Roma, Inc.', 'Cafe Roma'],
+    ['Woolworths', 'Woolworths'],
+    [undefined, ''],
+  ])('takes its name from the employer: %s → %s', (employer, name) => {
+    expect(workNameFromEmployer(employer)).toBe(name);
   });
 });

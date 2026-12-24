@@ -5,7 +5,8 @@
 //   - allPeriodsHaveShifts: muestra aviso de que ya hay turnos
 //   - default: muestra el botón habilitado/deshabilitado
 //
-// Si no hay works regulares, muestra una nota en lugar del botón.
+// Sin trabajos el botón sigue activo: el generador crea el trabajo con el
+// nombre del empleador y la tarifa del recibo.
 
 import { useTranslation } from 'react-i18next';
 import { CheckSquare, Sparkles, AlertCircle, Calendar } from 'lucide-react';
@@ -46,11 +47,11 @@ const PayslipGenerateButton = ({
 
   // El botón siempre se muestra; cambia su disponibilidad y subtítulo según el motivo:
   //   - allPeriodsHaveShifts → disabled gris + nota "ya hay turnos"
-  //   - sin works regulares  → disabled gris + nota "creá un trabajo"
+  //   - sin works regulares  → activo + nota "creamos el trabajo desde el recibo"
   //   - sin períodos válidos → disabled gris + nota implícita
   const noWorks = regularWorks.length === 0;
   const noPeriods = generatablePeriods.length === 0;
-  const isDisabled = noWorks || noPeriods || allPeriodsHaveShifts;
+  const isDisabled = noPeriods || allPeriodsHaveShifts;
 
   let subtitle = null;
   if (allPeriodsHaveShifts) subtitle = t('payslip.shiftsExist');
@@ -71,12 +72,13 @@ const PayslipGenerateButton = ({
       {subtitle && (
         <p
           className={`text-xs flex items-start gap-1 ${
-            allPeriodsHaveShifts
+            allPeriodsHaveShifts || noWorks
               ? 'text-gray-500 dark:text-gray-400'
               : 'text-orange-600 dark:text-orange-400'
           }`}
         >
           {allPeriodsHaveShifts && <Calendar size={12} className="mt-0.5 flex-shrink-0" />}
+          {noWorks && !allPeriodsHaveShifts && <Sparkles size={12} className="mt-0.5 flex-shrink-0" />}
           <span>{subtitle}</span>
         </p>
       )}

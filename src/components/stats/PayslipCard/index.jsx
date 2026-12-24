@@ -42,6 +42,8 @@ import PayslipTaxSuggestion from './PayslipTaxSuggestion';
 import PayslipUploadCard from './PayslipUploadCard';
 import PayslipNotesFooter from './PayslipNotesFooter';
 import { VIEW, emptyPayslip, toNumeric, isComplete } from './helpers';
+import { getPayslipBaseRate } from '../../../services/payslipPayCheck';
+import { workNameFromEmployer } from '../../../utils/payslipMatch';
 
 const PayslipCard = ({ className = '', showCalculations = true }) => {
   const { t } = useTranslation();
@@ -136,21 +138,23 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
           periodEnd: p.periodEnd,
           hours: p.hours,
           gross: p.gross,
+          earnings: p.earnings,
+          employer: p.employer,
         })),
     [completePayslips, shifts]
   );
 
-  // Tarifa efectiva estimada de los períodos a generar (bruto ÷ horas):
-  // precarga las tarifas del trabajo nuevo para que los turnos generados
-  // calculen ganancias consistentes con el recibo (en vez de $0/h).
-  const estimatedRate = useMemo(() => {
-    const totals = generatablePeriods.reduce(
-      (acc, p) => ({ h: acc.h + (Number(p.hours) || 0), g: acc.g + (Number(p.gross) || 0) }),
-      { h: 0, g: 0 }
-    );
-    if (totals.h <= 0 || totals.g <= 0) return null;
-    return Math.round((totals.g / totals.h) * 100) / 100;
-  }, [generatablePeriods]);
+  // Tarifa con la que arranca el trabajo nuevo: la de la línea "Ordinary" del
+  // recibo más reciente a generar (no bruto ÷ horas, que suma vacaciones y
+  // asignaciones). Nombre sugerido: el empleador del recibo, sin "Pty Ltd".
+  const estimatedRate = useMemo(
+    () => (generatablePeriods.length > 0 ? getPayslipBaseRate(generatablePeriods[generatablePeriods.length - 1]) : null),
+    [generatablePeriods]
+  );
+  const suggestedWorkName = useMemo(
+    () => workNameFromEmployer(generatablePeriods.find((p) => p.employer)?.employer),
+    [generatablePeriods]
+  );
 
   // Carga de archivos (uno o varios PDFs)
   const handleFilesSelected = async (files) => {
@@ -499,16 +503,18 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
       // canCreateWork refuerza el gate premium por si la UI fue salteada.
       let targetWorkId = workId;
       if (newWorkName && addJob && canCreateWork) {
-        const ratePayload = estimatedRate
+        // The rate of the payslip being filled in, else of the ones generated
+        const rate = gapFillTarget ? getPayslipBaseRate(gapFillTarget.payslip) : estimatedRate;
+        const ratePayload = rate
           ? {
-              baseRate: estimatedRate,
+              baseRate: rate,
               rates: {
-                day: estimatedRate,
-                afternoon: estimatedRate,
-                night: estimatedRate,
-                saturday: estimatedRate,
-                sunday: estimatedRate,
-                holidays: estimatedRate,
+                day: rate,
+                afternoon: rate,
+                night: rate,
+                saturday: rate,
+                sunday: rate,
+                holidays: rate,
               },
             }
           : {};
@@ -793,6 +799,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
           showAustralia88={isAustralia}
           loading={generating}
           canCreateWork={canCreateWork}
+          suggestedWorkName={suggestedWorkName}
           estimatedRateLabel={estimatedRate !== null ? formatMoney(estimatedRate) : null}
           onCancel={cancelGenerator}
           onConfirm={handleGenerateShifts}
@@ -821,9 +828,10 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
             showAustralia88={isAustralia}
             loading={generating}
             canCreateWork={canCreateWork}
+            suggestedWorkName={workNameFromEmployer(gapFillTarget.payslip.employer)}
             estimatedRateLabel={
-              gapFillTarget.payslip.hours > 0
-                ? formatMoney(Math.round((gapFillTarget.payslip.gross / gapFillTarget.payslip.hours) * 100) / 100)
+              getPayslipBaseRate(gapFillTarget.payslip) !== null
+                ? formatMoney(getPayslipBaseRate(gapFillTarget.payslip))
                 : null
             }
             onCancel={cancelGapFill}

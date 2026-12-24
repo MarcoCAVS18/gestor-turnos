@@ -19,6 +19,22 @@ const toleranceFor = (expected) => Math.max(PAY_CHECK_TOLERANCE, expected * 0.01
 const sumAmounts = (rows) => round2(rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0));
 
 /**
+ * The hourly rate a job made from this payslip should start with: the rate
+ * of its main worked row (the one with the most hours). Without rows, the
+ * gross per hour, which can include leave and allowances.
+ * @returns {number|null}
+ */
+export function getPayslipBaseRate(payslip) {
+  const worked = (Array.isArray(payslip?.earnings) ? payslip.earnings : [])
+    .filter((r) => r.kind === 'worked' && Number(r.rate) >= 5 && Number(r.hours) > 0)
+    .sort((a, b) => b.hours - a.hours);
+  if (worked.length > 0) return round2(worked[0].rate);
+  const gross = Number(payslip?.gross) || 0;
+  const hours = Number(payslip?.hours) || 0;
+  return gross > 0 && hours > 0 ? round2(gross / hours) : null;
+}
+
+/**
  * @param {object} args
  * @param {object} args.payslip - { periodStart, periodEnd, gross, hours, employer?, earnings? }
  * @param {object[]} args.shifts - all the user's shifts

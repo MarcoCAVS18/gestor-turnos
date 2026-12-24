@@ -2884,7 +2884,7 @@
     "generateShifts": "Générer des shifts à partir de ce bulletin",
     "shiftsExist": "Des shifts existent déjà sur cette période — génération ignorée.",
     "selectWork": "Sélectionnez un emploi",
-    "noWorks": "Créez d'abord un emploi pour générer des shifts.",
+    "noWorks": "Vous n'avez pas encore de travail : nous le créons avec l'employeur et le taux du bulletin.",
     "createWork": "Créer un nouveau travail",
     "addWorkNamed": "Ajouter le travail : {{name}}",
     "workNamePlaceholder": "Nom du travail / employeur",

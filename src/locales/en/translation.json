@@ -2888,7 +2888,7 @@
     "generateShifts": "Generate shifts from this payslip",
     "shiftsExist": "You already have shifts logged in this period — generation skipped.",
     "selectWork": "Select a job",
-    "noWorks": "Create a job first to generate shifts.",
+    "noWorks": "You don't have a job yet: we'll create it with the employer and rate from the payslip.",
     "createWork": "Create new work",
     "addWorkNamed": "Add work: {{name}}",
     "workNamePlaceholder": "Work / employer name",
