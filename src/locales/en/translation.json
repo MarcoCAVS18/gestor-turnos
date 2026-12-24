@@ -166,12 +166,10 @@
           "body": "The work on this payslip was paid as you logged it."
         },
         "under": {
-          "title": "You were paid {{amount}} less",
-          "body": "Your shifts add up to {{expected}} for the work in this period."
+          "title": "You were paid {{amount}} less"
         },
         "over": {
-          "title": "You were paid {{amount}} more",
-          "body": "A rate or penalty rate may be missing in Orary. Check the rates of this job."
+          "title": "You were paid {{amount}} more"
         },
         "noShifts": {
           "title": "No shifts logged in this period",
@@ -187,28 +185,17 @@
         }
       },
       "addShifts": "Add the shifts in Documents",
-      "tableCaption": "Payslip and logged shifts side by side",
-      "concept": "Item",
-      "payslip": "Payslip",
-      "shifts": "Your shifts",
-      "hours": "Hours worked",
-      "payForWork": "Pay for the work",
-      "difference": "Difference",
-      "none": "None",
       "others": {
-        "title": "Also on the payslip · not compared",
-        "kind": {
-          "leave": "leave",
-          "other": "allowance or other"
-        },
-        "unread": "Other items"
+        "unread": "Other items",
+        "summary": "Plus {{amount}} for other items"
       },
       "dayByDay": "Day by day",
       "daysNote": "Worked out with this job's rates and penalty rates in Orary.",
       "download": "Download summary to claim",
       "downloading": "Creating PDF…",
       "downloadError": "The PDF couldn't be created. Try again.",
-      "note": "Worked out with your rates in Orary. If a rate isn't right there, the difference won't be either."
+      "paidLabel": "You were paid",
+      "shiftsLabel": "Your shifts say"
     }
   },
   "yourHours": {
@@ -3591,6 +3578,8 @@
     "offerTitle": "The payslip pays rates that {{name}} doesn’t have in Orary",
     "apply": "Use these rates in {{name}}",
     "newWorkTitle": "Use the payslip rates",
-    "generatorOfferTitle": "Update {{name}} with the payslip rates"
+    "generatorOfferTitle": "Update {{name}} with the payslip rates",
+    "updateRates": "Update rates",
+    "missingRates": "{{name}} is missing rates from the payslip"
   }
 }

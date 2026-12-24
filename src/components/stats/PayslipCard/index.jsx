@@ -44,6 +44,7 @@ import PayslipNotesFooter from './PayslipNotesFooter';
 import { VIEW, emptyPayslip, toNumeric, isComplete } from './helpers';
 import { getPayslipBaseRate } from '../../../services/payslipPayCheck';
 import { getPayslipRates, newJobRates, applyRateChanges } from '../../../services/payslipRates';
+import { usePayslipRateOffer } from '../../../hooks/usePayslipRateOffer';
 import { workNameFromEmployer } from '../../../utils/payslipMatch';
 
 const PayslipCard = ({ className = '', showCalculations = true }) => {
@@ -569,10 +570,12 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   const activePayslip = editingId ? payslips.find((p) => p.id === editingId) : null;
   const activeCoverage = editingId ? coverageByPayslipId[editingId] : null;
   const activePayCheck = editingId ? payCheckByPayslipId[editingId] : null;
+  const activeWhy = usePayslipRateOffer(activePayslip, activePayCheck);
   const payslipCoverageEl = activeCoverage ? (
     <PayslipShiftCoverage
       coverage={activeCoverage}
       payCheck={activePayCheck}
+      rateOffer={activeWhy.rateOffer}
       formatMoney={formatMoney}
       onAddMissing={activePayslip ? () => startGapFill(activePayslip, activeCoverage) : null}
     />
@@ -584,6 +587,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
     <PayslipShiftCoverage
       coverage={activeCoverage}
       payCheck={activePayCheck}
+      rateOffer={activeWhy.rateOffer}
       formatMoney={formatMoney}
       onAddMissing={activePayslip ? () => startGapFill(activePayslip, activeCoverage) : null}
       bare

@@ -16,7 +16,7 @@ const ProgressBar = ({ value, color, height = 'h-2' }) => {
   }, [value]);
 
   return (
-    <div className={`w-full bg-gray-100 rounded-full ${height}`}>
+    <div className={`w-full bg-gray-100 dark:bg-slate-700 rounded-full ${height}`}>
       <div
         className="h-full rounded-full"
         style={{

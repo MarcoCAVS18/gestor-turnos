@@ -23,9 +23,7 @@ import TaxYearCard from '../components/stats/PayslipCalculations/TaxYearCard';
 import { usePayslipsData } from '../hooks/usePayslipsData';
 import { usePayCheckPdf } from '../hooks/usePayCheckPdf';
 import { useThemeColors } from '../hooks/useThemeColors';
-import { useDataContext } from '../contexts/DataContext';
-import { getPayslipRates, getRateChanges, applyRateChanges } from '../services/payslipRates';
-import logger from '../utils/logger';
+import { usePayslipRateOffer } from '../hooks/usePayslipRateOffer';
 
 const enter = (delay = 0) => ({
   initial: { opacity: 0, y: 12 },
@@ -42,42 +40,6 @@ const paidHours = (payslip) => {
   return (Number(payslip.hours) || 0) + leaveHours;
 };
 
-// What explains a pay difference: rates on the payslip that the job doesn't
-// have (offered, the user decides) and weekend hours the shifts don't have.
-const explainDifference = ({ check, payslip, works, editJob, applying, setApplying }) => {
-  if (!check || !payslip || (check.status !== 'under' && check.status !== 'over')) return {};
-  const rates = getPayslipRates(payslip);
-  if (!rates) return {};
-  const why = {};
-
-  const payslipWeekend = rates.hours.saturday + rates.hours.sunday;
-  const shiftsWeekend = (check.weekendHours?.saturday || 0) + (check.weekendHours?.sunday || 0);
-  if (payslipWeekend > 0.5 && shiftsWeekend < payslipWeekend - 0.5) {
-    why.weekend = { payslip: payslipWeekend, shifts: shiftsWeekend };
-  }
-
-  const work = works.find((w) => w.id === check.workId);
-  const changes = getRateChanges(work, rates);
-  if (work && changes.length > 0 && editJob) {
-    why.rateOffer = {
-      changes,
-      workName: work.name,
-      applying,
-      onApply: async () => {
-        setApplying(true);
-        try {
-          await editJob(work.id, applyRateChanges(work, changes));
-        } catch (error) {
-          logger.error('Applying payslip rates failed', error);
-        } finally {
-          setApplying(false);
-        }
-      },
-    };
-  }
-  return why;
-};
-
 const StatisticsPayslipsCalculations = () => {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -91,8 +53,6 @@ const StatisticsPayslipsCalculations = () => {
     payCheckByPayslipId,
   } = usePayslipsData();
   const pdf = usePayCheckPdf({ country, currencyCode });
-  const { works = [], editJob } = useDataContext() || {};
-  const [applying, setApplying] = useState(false);
 
   // newest period first
   const completePayslips = useMemo(
@@ -104,12 +64,13 @@ const StatisticsPayslipsCalculations = () => {
   const [chosenId, setChosenId] = useState(null);
   const selected = completePayslips.find((p) => p.id === chosenId) || completePayslips[0] || null;
 
+  const check = selected ? payCheckByPayslipId[selected.id] : null;
+  const why = usePayslipRateOffer(selected, check);
+
   // Nothing to calculate yet: send the user to the one place that uploads.
   // `replace` so Back doesn't bounce them here again.
   if (loaded && !selected) return <Navigate to="/statistics/payslips" replace />;
 
-  const check = selected ? payCheckByPayslipId[selected.id] : null;
-  const why = explainDifference({ check, payslip: selected, works, editJob, applying, setApplying });
 
   return (
     <>

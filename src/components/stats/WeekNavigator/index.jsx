@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useThemeColors } from '../../../hooks/useThemeColors';
+import PeriodNavigator from '../PeriodNavigator';
 import { useIsMobile } from '../../../hooks/useIsMobile'; // Import hook
 import { useDateLocale } from '../../../hooks/useDateLocale';
 
@@ -18,7 +17,6 @@ const WeekNavigator = ({
 }) => {
   const { t } = useTranslation();
   const dateLocale = useDateLocale();
-  const colors = useThemeColors();
   const isMobile = useIsMobile(); // Use hook
 
   const changeWeek = typeof onWeekChange === 'function' ? onWeekChange : () => {};
@@ -48,65 +46,22 @@ const WeekNavigator = ({
   };
 
   const isTransparent = variant === 'transparent';
+  const mobileTransparent = isMobile && isTransparent;
 
-  const containerClasses = isTransparent
-    ? 'p-4'
-    : 'rounded-xl p-4';
-
-  const titleClasses = isTransparent
-    ? 'text-lg text-gray-700'
-    : 'text-xl font-semibold';
-
-  const subtitleClasses = isTransparent ? 'text-gray-500' : 'text-sm text-gray-600';
-
-  // Unify buttons to avoid duplication
-  const renderNavButton = (direction) => (
-    <button
-      onClick={() => changeWeek(weekOffset + (direction === 'left' ? -1 : 1))}
-      aria-label={t(direction === 'left' ? 'a11y.previousWeek' : 'a11y.nextWeek')}
-      className={`p-2 rounded-full transition-colors ${isMobile && !isTransparent ? 'p-3' : ''}`}
-      style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
-    >
-      {direction === 'left' ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
-    </button>
-  );
-
-  // Conditional rendering based on isMobile and variant
-  if (isMobile && isTransparent) {
-    // Layout for mobile and transparent (below title)
-    return (
-      <div className="flex items-center justify-between w-full">
-        {renderNavButton('left')}
-        <div className="text-center">
-          <h2 className="text-lg font-semibold">{getWeekTitle()}</h2>
-          <p className="text-sm text-gray-500">
-            {formatDate(validStartDate)} - {formatDate(validEndDate)}
-          </p>
-        </div>
-        {renderNavButton('right')}
-      </div>
-    );
-  }
-
-  // Original layout for desktop or when not transparent on mobile
   return (
-    <div className={containerClasses}>
-      <div className="flex flex-row items-center justify-between">
-        {/* Left Button */}
-        {renderNavButton('left')}
-
-        {/* Center Content */}
-        <div className="text-center">
-          <h2 className={titleClasses}>{getWeekTitle()}</h2>
-          <p className={subtitleClasses}>
-            {formatDate(validStartDate)} - {formatDate(validEndDate)}
-          </p>
-        </div>
-
-        {/* Right Button */}
-        {renderNavButton('right')}
-      </div>
-    </div>
+    <PeriodNavigator
+      title={getWeekTitle()}
+      subtitle={`${formatDate(validStartDate)} - ${formatDate(validEndDate)}`}
+      onPrevious={() => changeWeek(weekOffset - 1)}
+      onNext={() => changeWeek(weekOffset + 1)}
+      previousLabel={t('a11y.previousWeek')}
+      nextLabel={t('a11y.nextWeek')}
+      // Mobile + transparent sits under the page title: full width, no padding
+      className={mobileTransparent ? 'w-full' : isTransparent ? 'p-4' : 'rounded-xl p-4'}
+      titleClassName={mobileTransparent ? 'text-lg font-semibold' : isTransparent ? 'text-lg text-gray-700' : 'text-xl font-semibold'}
+      subtitleClassName={mobileTransparent ? 'text-sm text-gray-500' : isTransparent ? 'text-gray-500' : 'text-sm text-gray-600'}
+      buttonClassName={isMobile && !isTransparent ? 'p-3' : 'p-2'}
+    />
   );
 };
 

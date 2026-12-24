@@ -166,12 +166,10 @@
           "body": "El trabajo de este recibo se pagó como lo registraste."
         },
         "under": {
-          "title": "Te pagaron {{amount}} menos",
-          "body": "Según tus turnos, el trabajo de este período suma {{expected}}."
+          "title": "Te pagaron {{amount}} menos"
         },
         "over": {
-          "title": "Te pagaron {{amount}} más",
-          "body": "Puede faltar una tarifa o un recargo en Orary. Revisá las tarifas de este trabajo."
+          "title": "Te pagaron {{amount}} más"
         },
         "noShifts": {
           "title": "No hay turnos en este período",
@@ -187,28 +185,17 @@
         }
       },
       "addShifts": "Agregar los turnos en Documentos",
-      "tableCaption": "Recibo y turnos registrados lado a lado",
-      "concept": "Concepto",
-      "payslip": "Recibo",
-      "shifts": "Tus turnos",
-      "hours": "Horas trabajadas",
-      "payForWork": "Pago por el trabajo",
-      "difference": "Diferencia",
-      "none": "Ninguna",
       "others": {
-        "title": "También en el recibo · no se compara",
-        "kind": {
-          "leave": "vacaciones o licencia",
-          "other": "asignación u otro"
-        },
-        "unread": "Otros conceptos"
+        "unread": "Otros conceptos",
+        "summary": "Además, {{amount}} en otros conceptos"
       },
       "dayByDay": "Día por día",
       "daysNote": "Calculado con las tarifas y recargos de este trabajo en Orary.",
       "download": "Descargar resumen para reclamar",
       "downloading": "Creando PDF…",
       "downloadError": "No se pudo crear el PDF. Probá de nuevo.",
-      "note": "Calculado con tus tarifas en Orary. Si una tarifa no está bien cargada, la diferencia tampoco."
+      "paidLabel": "Cobraste",
+      "shiftsLabel": "Según tus turnos"
     }
   },
   "yourHours": {
@@ -3587,6 +3574,8 @@
     "offerTitle": "El recibo paga tarifas que {{name}} no tiene en Orary",
     "apply": "Usar estas tarifas en {{name}}",
     "newWorkTitle": "Usar las tarifas del recibo",
-    "generatorOfferTitle": "Actualizar {{name}} con las tarifas del recibo"
+    "generatorOfferTitle": "Actualizar {{name}} con las tarifas del recibo",
+    "updateRates": "Actualizar tarifas",
+    "missingRates": "A {{name}} le faltan tarifas del recibo"
   }
 }

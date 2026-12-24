@@ -49,7 +49,10 @@ const PayslipRatesOffer = ({
             <dt className="text-gray-600 dark:text-slate-300">{t(`report.rates.${SLOT_LABEL[c.slot]}`)}</dt>
             <dd className="tabular-nums shrink-0">
               {c.current !== undefined && (
-                <span className="text-gray-400 dark:text-slate-500 line-through mr-1.5">{formatMoney(c.current)}</span>
+                <>
+                  <span className="text-gray-400 dark:text-slate-500 line-through">{formatMoney(c.current)}</span>
+                  <span className="text-gray-400 dark:text-slate-500 mx-1.5" aria-hidden="true">→</span>
+                </>
               )}
               <span className="font-semibold text-gray-900 dark:text-white">{formatMoney(c.suggested)}</span>
             </dd>

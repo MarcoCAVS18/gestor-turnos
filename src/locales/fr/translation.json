@@ -166,12 +166,10 @@
           "body": "Le travail de ce bulletin a été payé comme vous l’avez noté."
         },
         "under": {
-          "title": "Vous avez été payé {{amount}} de moins",
-          "body": "Selon vos quarts, le travail de cette période fait {{expected}}."
+          "title": "Vous avez été payé {{amount}} de moins"
         },
         "over": {
-          "title": "Vous avez été payé {{amount}} de plus",
-          "body": "Un taux ou une majoration manque peut-être dans Orary. Vérifiez les taux de ce travail."
+          "title": "Vous avez été payé {{amount}} de plus"
         },
         "noShifts": {
           "title": "Aucun quart sur cette période",
@@ -187,28 +185,17 @@
         }
       },
       "addShifts": "Ajouter les quarts dans Documents",
-      "tableCaption": "Bulletin et quarts notés côte à côte",
-      "concept": "Élément",
-      "payslip": "Bulletin",
-      "shifts": "Vos quarts",
-      "hours": "Heures travaillées",
-      "payForWork": "Paie du travail",
-      "difference": "Écart",
-      "none": "Aucun",
       "others": {
-        "title": "Aussi sur le bulletin · non comparé",
-        "kind": {
-          "leave": "congé",
-          "other": "indemnité ou autre"
-        },
-        "unread": "Autres éléments"
+        "unread": "Autres éléments",
+        "summary": "En plus, {{amount}} pour d’autres éléments"
       },
       "dayByDay": "Jour par jour",
       "daysNote": "Calculé avec les taux et majorations de ce travail dans Orary.",
       "download": "Télécharger le résumé pour réclamer",
       "downloading": "Création du PDF…",
       "downloadError": "Le PDF n’a pas pu être créé. Réessayez.",
-      "note": "Calculé avec vos taux dans Orary. Si un taux n’est pas bon, l’écart non plus."
+      "paidLabel": "Vous avez reçu",
+      "shiftsLabel": "Selon vos quarts"
     }
   },
   "yourHours": {
@@ -3587,6 +3574,8 @@
     "offerTitle": "Le bulletin paie des taux que {{name}} n’a pas dans Orary",
     "apply": "Utiliser ces taux pour {{name}}",
     "newWorkTitle": "Utiliser les taux du bulletin",
-    "generatorOfferTitle": "Mettre à jour {{name}} avec les taux du bulletin"
+    "generatorOfferTitle": "Mettre à jour {{name}} avec les taux du bulletin",
+    "updateRates": "Mettre à jour les taux",
+    "missingRates": "Il manque à {{name}} des taux du bulletin"
   }
 }

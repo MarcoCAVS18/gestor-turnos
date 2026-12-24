@@ -1,164 +1,167 @@
 // src/components/stats/PayslipCalculations/PayCheckCard.jsx
 // F-10, the main card of Calculations: was the work on this payslip paid what
-// the shifts say? A verdict first, then the payslip and the shifts side by
-// side (hours, pay for the work, difference), then what else the payslip pays
-// that isn't compared (leave, allowances), and the actions: day by day and
-// the summary to claim.
+// the shifts say? Kept to what a user needs at a glance:
+//   1. the verdict, big ("You were paid $747.02 more")
+//   2. two bars: what the payslip paid and what the shifts add up to
+//   3. one line on why, with the fix ("Update rates" opens a Modal)
+//   4. day by day and the summary to claim
+// What the payslip pays besides the work (leave, allowances) folds into one
+// line that opens.
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, AlertTriangle, Info, CalendarDays, Download, ChevronRight } from 'lucide-react';
+import { CalendarDays, Download, ChevronRight, ChevronDown } from 'lucide-react';
 import Card from '../../ui/Card';
 import Button from '../../ui/Button';
+import ProgressBar from '../../ui/ProgressBar';
 import PayCheckDays from './PayCheckDays';
-import PayslipRatesOffer from '../PayslipRatesOffer';
+import PayslipRatesAction from '../PayslipRatesAction';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useDateLocale } from '../../../hooks/useDateLocale';
 
-const VERDICT = {
-  match: { icon: CheckCircle2, tone: 'text-emerald-700 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-  under: { icon: AlertTriangle, tone: 'text-orange-700 dark:text-orange-400', bg: 'bg-orange-50 dark:bg-orange-900/20' },
-  over: { icon: Info, tone: 'text-gray-700 dark:text-slate-200', bg: 'bg-gray-50 dark:bg-slate-800/60' },
-  noShifts: { icon: Info, tone: 'text-gray-700 dark:text-slate-200', bg: 'bg-gray-50 dark:bg-slate-800/60' },
-  noLines: { icon: Info, tone: 'text-gray-700 dark:text-slate-200', bg: 'bg-gray-50 dark:bg-slate-800/60' },
+const TONE = {
+  match: 'text-emerald-700 dark:text-emerald-400',
+  under: 'text-orange-600 dark:text-orange-400',
 };
+const NEUTRAL = 'text-gray-900 dark:text-white';
+const GREY_BAR = '#9CA3AF';
 
 const hoursText = (h, locale) => `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(Number(h) || 0)} h`;
 
-// why: { rateOffer?: { changes, workName, onApply, applying }, weekend?: { payslip, shifts } }
-//   what explains a difference, shown under the table.
+// One bar: label and amount on top, hours under it. Width relative to the
+// larger of the two, so the gap between the bars is the difference.
+const Bar = ({ label, value, detail, percent, color }) => (
+  <div>
+    <div className="flex items-baseline justify-between gap-3">
+      <span className="text-sm text-gray-600 dark:text-slate-300">{label}</span>
+      <span className="text-lg font-bold tabular-nums text-gray-900 dark:text-white">{value}</span>
+    </div>
+    <div className="mt-1.5">
+      <ProgressBar value={percent} color={color} height="h-2.5" />
+    </div>
+    {detail && <p className="mt-1 text-xs text-gray-500 dark:text-slate-400 tabular-nums">{detail}</p>}
+  </div>
+);
+
+// why: usePayslipRateOffer() → { rateOffer?, weekend? }
 const PayCheckCard = ({ check, payslip, formatMoney, onDownload, downloadState, why = {} }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const locale = useDateLocale();
   const [daysOpen, setDaysOpen] = useState(false);
+  const [othersOpen, setOthersOpen] = useState(false);
   if (!check) return null;
 
   const { status, paid, expected, difference, others, days } = check;
   // A payslip typed in by hand never had rows: say that instead of "upload again"
-  const noLinesKey = payslip?.source === 'pdf' ? 'noLines' : 'manual';
-  const verdictKey = status === 'noLines' ? noLinesKey : status;
-  const verdict = VERDICT[status];
-  const VerdictIcon = verdict.icon;
+  const verdictKey = status === 'noLines' ? (payslip?.source === 'pdf' ? 'noLines' : 'manual') : status;
   const amount = difference !== null ? formatMoney(Math.abs(difference)) : null;
-  const compared = status === 'match' || status === 'under' || status === 'over';
+  const differs = status === 'under' || status === 'over';
 
-  const rows = [
-    { label: t('payslipCalc.check.hours'), paid: hoursText(paid.hours, locale), expected: hoursText(expected.hours, locale) },
-    {
-      label: t('payslipCalc.check.payForWork'),
-      paid: paid.amount !== null ? formatMoney(paid.amount) : '—',
-      expected: formatMoney(expected.amount),
-    },
-  ];
+  // Money when both sides have it, else hours (a payslip without rows)
+  const byMoney = paid.amount !== null;
+  const paidValue = byMoney ? paid.amount : paid.hours;
+  const expectedValue = byMoney ? expected.amount : expected.hours;
+  const max = Math.max(paidValue, expectedValue, 0.01);
+  const fmt = (v) => (byMoney ? formatMoney(v) : hoursText(v, locale));
+
+  const othersTotal = others.rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0) + (others.unread || 0);
 
   return (
-    <Card className="p-5 space-y-4">
-      <p className="text-sm font-semibold text-gray-900 dark:text-white">{t('payslipCalc.check.title')}</p>
-
+    <Card className="p-5 space-y-5">
       {/* Verdict */}
-      <div className={`rounded-xl p-4 flex gap-3 ${verdict.bg}`} role="status">
-        <VerdictIcon size={20} className={`shrink-0 mt-0.5 ${verdict.tone}`} />
-        <div className="min-w-0">
-          <p className={`text-base font-semibold ${verdict.tone}`}>
-            {t(`payslipCalc.check.verdict.${verdictKey}.title`, { amount })}
-          </p>
-          <p className="text-sm text-gray-600 dark:text-slate-300 mt-0.5">
+      <div role="status">
+        <p className="text-xs font-medium text-gray-500 dark:text-slate-400">{t('payslipCalc.check.title')}</p>
+        <p className={`mt-1 text-2xl font-bold leading-tight ${TONE[status] || NEUTRAL}`}>
+          {t(`payslipCalc.check.verdict.${verdictKey}.title`, { amount })}
+        </p>
+        {!differs && (
+          <p className="text-sm text-gray-600 dark:text-slate-300 mt-1">
             {t(`payslipCalc.check.verdict.${verdictKey}.body`, { expected: formatMoney(expected.amount) })}
           </p>
-          {status === 'noShifts' && (
-            <Link
-              to="/statistics/payslips"
-              className="inline-flex items-center gap-1 mt-2 text-sm font-medium hover:underline"
-              style={{ color: colors.primaryText }}
-            >
-              {t('payslipCalc.check.addShifts')}
-              <ChevronRight size={15} />
-            </Link>
-          )}
-        </div>
+        )}
+        {status === 'noShifts' && (
+          <Link
+            to="/statistics/payslips"
+            className="inline-flex items-center gap-1 mt-2 text-sm font-medium hover:underline"
+            style={{ color: colors.primaryText }}
+          >
+            {t('payslipCalc.check.addShifts')}
+            <ChevronRight size={15} />
+          </Link>
+        )}
       </div>
 
-      {/* Payslip vs shifts */}
+      {/* Payslip vs shifts, as bars */}
       {status !== 'noShifts' && (
-        <table className="w-full text-sm">
-          <caption className="sr-only">{t('payslipCalc.check.tableCaption')}</caption>
-          <thead>
-            <tr className="text-xs text-gray-500 dark:text-slate-400">
-              <th scope="col" className="text-left font-medium pb-2"><span className="sr-only">{t('payslipCalc.check.concept')}</span></th>
-              <th scope="col" className="text-right font-medium pb-2">{t('payslipCalc.check.payslip')}</th>
-              <th scope="col" className="text-right font-medium pb-2 pl-3">{t('payslipCalc.check.shifts')}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
-            {rows.map((r) => (
-              <tr key={r.label}>
-                <th scope="row" className="text-left font-normal text-gray-600 dark:text-slate-300 py-2.5">{r.label}</th>
-                <td className="text-right font-semibold text-gray-900 dark:text-white tabular-nums py-2.5">{r.paid}</td>
-                <td className="text-right font-semibold text-gray-900 dark:text-white tabular-nums py-2.5 pl-3">{r.expected}</td>
-              </tr>
-            ))}
-          </tbody>
-          {compared && (
-            <tfoot>
-              <tr className="border-t-2 border-gray-200 dark:border-slate-700">
-                <th scope="row" className="text-left font-semibold text-gray-900 dark:text-white pt-2.5">{t('payslipCalc.check.difference')}</th>
-                <td colSpan={2} className={`text-right font-bold tabular-nums pt-2.5 ${status === 'under' ? 'text-orange-600 dark:text-orange-400' : 'text-gray-900 dark:text-white'}`}>
-                  {status === 'match' ? t('payslipCalc.check.none') : `${difference < 0 ? '−' : '+'}${amount}`}
-                </td>
-              </tr>
-            </tfoot>
-          )}
-        </table>
+        <div className="space-y-4">
+          <Bar
+            label={t('payslipCalc.check.paidLabel')}
+            value={fmt(paidValue)}
+            detail={byMoney ? hoursText(paid.hours, locale) : null}
+            percent={(paidValue / max) * 100}
+            color={colors.primary}
+          />
+          <Bar
+            label={t('payslipCalc.check.shiftsLabel')}
+            value={fmt(expectedValue)}
+            detail={byMoney ? hoursText(expected.hours, locale) : null}
+            percent={(expectedValue / max) * 100}
+            color={GREY_BAR}
+          />
+        </div>
       )}
 
-      {/* Why there's a difference: rates the job lacks, weekend work not logged */}
-      {(status === 'under' || status === 'over') && (why.rateOffer || why.weekend) && (
-        <div className="space-y-2">
-          <p className="text-xs font-medium text-gray-500 dark:text-slate-400">{t('payslipRates.whyTitle')}</p>
+      {/* Why, in one or two lines, with the fix */}
+      {differs && (why.rateOffer || why.weekend) && (
+        <div className="space-y-1 text-sm text-gray-700 dark:text-slate-200">
+          {why.rateOffer && (
+            <p>
+              {t('payslipRates.missingRates', { name: why.rateOffer.workName })}
+              {' · '}
+              <PayslipRatesAction offer={why.rateOffer} formatMoney={formatMoney} />
+            </p>
+          )}
           {why.weekend && (
-            <p className="text-sm text-gray-700 dark:text-slate-200">
+            <p>
               {t('payslipRates.weekendMissing', {
                 payslip: hoursText(why.weekend.payslip, locale),
                 shifts: hoursText(why.weekend.shifts, locale),
               })}
             </p>
           )}
-          {why.rateOffer && (
-            <PayslipRatesOffer
-              changes={why.rateOffer.changes}
-              formatMoney={formatMoney}
-              title={t('payslipRates.offerTitle', { name: why.rateOffer.workName })}
-              workName={why.rateOffer.workName}
-              onApply={why.rateOffer.onApply}
-              applying={why.rateOffer.applying}
-            />
-          )}
         </div>
       )}
 
-      {/* On the payslip but not shift pay */}
-      {(others.rows.length > 0 || others.unread > 0) && (
-        <div className="rounded-xl border border-gray-200 dark:border-slate-700 p-3">
-          <p className="text-xs font-medium text-gray-500 dark:text-slate-400">{t('payslipCalc.check.others.title')}</p>
-          <ul className="mt-1.5 space-y-2">
-            {others.rows.map((r, i) => (
-              <li key={`${r.description}-${i}`} className="flex justify-between gap-3 text-sm">
-                <span className="min-w-0">
-                  <span className="block text-gray-700 dark:text-slate-200 truncate">{r.description}</span>
-                  <span className="block text-xs text-gray-500 dark:text-slate-400">{t(`payslipCalc.check.others.kind.${r.kind}`)}</span>
-                </span>
-                <span className="tabular-nums text-gray-900 dark:text-white shrink-0">{formatMoney(r.amount)}</span>
-              </li>
-            ))}
-            {others.unread > 0 && (
-              <li className="flex justify-between gap-3 text-sm">
-                <span className="text-gray-600 dark:text-slate-300">{t('payslipCalc.check.others.unread')}</span>
-                <span className="tabular-nums text-gray-900 dark:text-white shrink-0">{formatMoney(others.unread)}</span>
-              </li>
-            )}
-          </ul>
+      {/* On the payslip but not shift pay: one line that opens */}
+      {othersTotal > 0 && (
+        <div className="border-t border-gray-100 dark:border-slate-800 pt-3">
+          <button
+            type="button"
+            onClick={() => setOthersOpen((v) => !v)}
+            aria-expanded={othersOpen}
+            className="w-full flex items-center justify-between gap-3 text-sm text-gray-600 dark:text-slate-300"
+          >
+            <span>{t('payslipCalc.check.others.summary', { amount: formatMoney(othersTotal) })}</span>
+            <ChevronDown size={16} className={`shrink-0 transition-transform ${othersOpen ? 'rotate-180' : ''}`} />
+          </button>
+          {othersOpen && (
+            <ul className="mt-2 space-y-1.5">
+              {others.rows.map((r, i) => (
+                <li key={`${r.description}-${i}`} className="flex justify-between gap-3 text-sm">
+                  <span className="min-w-0 text-gray-700 dark:text-slate-200 truncate">{r.description}</span>
+                  <span className="tabular-nums text-gray-900 dark:text-white shrink-0">{formatMoney(r.amount)}</span>
+                </li>
+              ))}
+              {others.unread > 0 && (
+                <li className="flex justify-between gap-3 text-sm">
+                  <span className="text-gray-600 dark:text-slate-300">{t('payslipCalc.check.others.unread')}</span>
+                  <span className="tabular-nums text-gray-900 dark:text-white shrink-0">{formatMoney(others.unread)}</span>
+                </li>
+              )}
+            </ul>
+          )}
         </div>
       )}
 
@@ -168,7 +171,7 @@ const PayCheckCard = ({ check, payslip, formatMoney, onDownload, downloadState, 
           <Button variant="outline" size="sm" icon={CalendarDays} iconPosition="left" onClick={() => setDaysOpen(true)}>
             {t('payslipCalc.check.dayByDay')}
           </Button>
-          {(status === 'under' || status === 'over') && (
+          {differs && (
             <Button
               size="sm"
               icon={Download}
@@ -185,8 +188,6 @@ const PayCheckCard = ({ check, payslip, formatMoney, onDownload, downloadState, 
       {downloadState === 'error' && (
         <p className="text-xs text-orange-600 dark:text-orange-400" role="alert">{t('payslipCalc.check.downloadError')}</p>
       )}
-
-      {compared && <p className="text-xs text-gray-400 dark:text-slate-500">{t('payslipCalc.check.note')}</p>}
 
       <PayCheckDays isOpen={daysOpen} onClose={() => setDaysOpen(false)} days={days} formatMoney={formatMoney} />
     </Card>

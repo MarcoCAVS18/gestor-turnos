@@ -15,6 +15,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Plus } from 'lucide-react';
 import Button from '../../ui/Button';
 import Modal from '../../ui/Modal';
+import PayslipRatesAction from '../PayslipRatesAction';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { formatDayShort } from './helpers';
 import { useDateLocale } from '../../../hooks/useDateLocale';
@@ -32,8 +33,11 @@ const Figure = ({ value, label, tone = 'text-gray-900 dark:text-white' }) => (
 const WARN = 'text-orange-600 dark:text-orange-400';
 
 // payCheck (F-10, optional): the money difference against the shifts, with a
-// link to Calculations.
-const PayslipShiftCoverage = ({ coverage, payCheck, formatMoney, onAddMissing, className = '', bare = false }) => {
+// link to Calculations. rateOffer (usePayslipRateOffer): the payslip's rates the
+// job lacks. The card only swaps "see Calculations" for "Update rates" (same
+// line, the card keeps its height next to its neighbours); the rates and the
+// apply button open in a Modal.
+const PayslipShiftCoverage = ({ coverage, payCheck, rateOffer, formatMoney, onAddMissing, className = '', bare = false }) => {
   const { t } = useTranslation();
   const locale = useDateLocale();
   const colors = useThemeColors();
@@ -61,7 +65,19 @@ const PayslipShiftCoverage = ({ coverage, payCheck, formatMoney, onAddMissing, c
           />
         </div>
 
-        {payDiff && (
+        {payDiff && rateOffer && (
+          <div className="mt-3">
+            <p className={`text-2xl font-bold tabular-nums leading-tight ${payCheck.status === 'under' ? WARN : 'text-gray-900 dark:text-white'}`}>
+              {payCheck.difference < 0 ? '−' : '+'}{formatMoney(Math.abs(payCheck.difference))}
+            </p>
+            <p className="text-xs text-gray-500 dark:text-slate-400">
+              {t(`payslip.coverage.pay.${payCheck.status}`)}
+              {' · '}
+              <PayslipRatesAction offer={rateOffer} formatMoney={formatMoney} />
+            </p>
+          </div>
+        )}
+        {payDiff && !rateOffer && (
           <Link to="/statistics/payslips/calculations" className="block mt-3 group">
             <p className={`text-2xl font-bold tabular-nums leading-tight ${payCheck.status === 'under' ? WARN : 'text-gray-900 dark:text-white'}`}>
               {payCheck.difference < 0 ? '−' : '+'}{formatMoney(Math.abs(payCheck.difference))}
