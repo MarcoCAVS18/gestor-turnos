@@ -184,6 +184,7 @@ const Navigation = memo(({ openNewWorkModal, openNewShiftModal }) => {
           currentView={currentView}
           currentPath={location.pathname}
           hasWorks={hasWorks}
+          hasPayslips={hasPayslips}
           deliveryEnabled={deliveryEnabled}
           australia88Enabled={australia88Enabled}
           isPremium={isPremium}

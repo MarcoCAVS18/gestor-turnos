@@ -10,7 +10,7 @@
 
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calculator, ChevronRight, FileText } from 'lucide-react';
@@ -63,8 +63,10 @@ const StatisticsPayslipsCalculations = () => {
     [unsorted]
   );
 
-  // The newest payslip until the user picks another one
-  const [chosenId, setChosenId] = useState(null);
+  // The payslip in the link (?p=, from "Calculate" in Documents), else the
+  // newest, until the user picks another one
+  const [searchParams] = useSearchParams();
+  const [chosenId, setChosenId] = useState(() => searchParams.get('p'));
   const selected = completePayslips.find((p) => p.id === chosenId) || completePayslips[0] || null;
 
   const check = selected ? payCheckByPayslipId[selected.id] : null;

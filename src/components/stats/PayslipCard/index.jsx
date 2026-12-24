@@ -13,6 +13,7 @@
 //   - Desktop (lg+): grid de 2 columnas (lista | formulario)
 
 import { useState, useRef, useMemo, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink } from 'lucide-react';
 import Card from '../../ui/Card';
@@ -123,6 +124,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   // Misma regla que Works: el segundo trabajo tradicional es premium.
   // El generador no puede saltarse ese gate creando trabajos nuevos.
   const { isPremium } = usePremium();
+  const navigate = useNavigate();
   const canCreateWork = isPremium || regularWorks.length === 0;
 
   // F-14: the PDF stays on this device, and in the cloud with Premium
@@ -493,6 +495,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
       return;
     }
 
+    let savedId = editingId;
     try {
       if (editingId) {
         await firebaseService.updatePayslip(currentUser.uid, editingId, candidate);
@@ -501,6 +504,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         // siga visible en el form (la 2da columna no se vacía).
         const created = await firebaseService.addPayslip(currentUser.uid, candidate);
         if (created?.id) {
+          savedId = created.id;
           setSelectedId(created.id);
           setEditingId(created.id);
           setFormValues({ ...created });
@@ -522,6 +526,9 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
     setFormError(null);
     setView(VIEW.LIST);
     setMobileEditorOpen(false);
+    // "Calculate" means it: with the figures saved, open this payslip in
+    // Calculations (an incomplete one stays here to be finished)
+    if (savedId && isComplete(candidate)) navigate(`/statistics/payslips/calculations?p=${savedId}`);
   };
 
   // Generación de turnos para todos los períodos
