@@ -43,7 +43,8 @@
             "Accept full responsibility for all activities that occur under your account.",
             "Not use the application for any illegal purpose or to harass other users.",
             "Understand that calculations provided by the app are estimates based on user input and should not be used as official legal or tax documents without verification.",
-            "Configure your hourly rates, shift types, and deductions accurately to obtain the most precise estimates."
+            "Configure your hourly rates, shift types, and deductions accurately to obtain the most precise estimates.",
+            "Upload only payslips that are your own or that you have the right to use."
           ]
         }
       ]
@@ -88,6 +89,16 @@
             "You can cancel your subscription at any time from the app settings.",
             "Cancellation takes effect at the end of your current billing period.",
             "No refunds are provided for partial billing periods or unused trial days, except where the law of your country requires it."
+          ]
+        },
+        {
+          "h3": "5.3 Payslips with Premium"
+        },
+        {
+          "ul": [
+            "With Premium, the PDF of each payslip you upload is also kept in your account so you can see it on all your devices, up to 52 payslips per account and 2 MB per file. Without Premium, the PDF stays only on the device you uploaded it from.",
+            "If your subscription ends, you can still view and delete the PDFs already in the cloud, but new ones stay only on your device.",
+            "We may change these limits with notice in advance."
           ]
         }
       ]

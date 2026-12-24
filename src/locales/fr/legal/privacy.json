@@ -44,7 +44,7 @@
             "<strong>Données de livraison :</strong> plateforme (par ex. DoorDash, Uber Eats), type de véhicule, revenus, pourboires et kilomètres parcourus.",
             "<strong>Calcul des revenus :</strong> revenus calculés selon les taux que vous configurez (il s’agit uniquement d’estimations).",
             "<strong>Impôts et déductions :</strong> taux d’imposition, pourcentages de superannuation et déductions personnalisées que vous configurez.",
-            "<strong>Données des fiches de paie :</strong> si vous utilisez la fonction fiches de paie, Orary essaie d’abord de lire le fichier (PDF ou image) sur votre appareil. Ce n’est que s’il ne peut pas y être lu que le fichier est transmis de manière sécurisée à notre service de traitement, uniquement pour en extraire les montants, et il n’y est pas conservé. Les données extraites (période de paie, nom de l’employeur, salaire brut, impôt retenu et salaire net) sont enregistrées dans votre compte pour que vous puissiez les vérifier, générer les services correspondants et voir des estimations d’impôt. Vous pouvez supprimer à tout moment une fiche de paie enregistrée depuis l’application."
+            "<strong>Données des fiches de paie :</strong> si vous utilisez la fonction fiches de paie, Orary essaie d’abord de lire le fichier (PDF ou image) sur votre appareil. Ce n’est que s’il ne peut pas y être lu que le fichier est transmis de manière sécurisée à notre service de traitement, uniquement pour en extraire les montants, et il n’y est pas conservé. Les données extraites (période de paie, nom de l’employeur, salaire brut, impôt retenu et salaire net) sont enregistrées dans votre compte pour que vous puissiez les vérifier, générer les services correspondants et voir des estimations d’impôt. Vous pouvez supprimer à tout moment une fiche de paie enregistrée depuis l’application. <strong>PDF du bulletin :</strong> le PDF que vous importez est conservé sur votre appareil pour que vous puissiez le voir dans Calculs avec ce qu’Orary a lu marqué dessus, et y corriger un montant. Avec Orary Premium, une copie est aussi conservée dans votre compte (Firebase Storage) pour que vous le voyiez sur tous vos appareils, dans la limite de 52 bulletins et de 2 Mo par fichier. Le PDF peut contenir d’autres données personnelles figurant sur le bulletin, comme votre nom, votre adresse, votre numéro d’employé ou votre compte bancaire ; Orary ne les extrait pas et ne les utilise que pour vous montrer le document."
           ]
         },
         {
@@ -195,7 +195,8 @@
             "<strong>Isolation des données :</strong> les données de chaque utilisateur sont strictement isolées et accessibles uniquement à cet utilisateur.",
             "<strong>Communications sécurisées :</strong> toutes les communications entre l’application et nos serveurs sont chiffrées.",
             "<strong>Rien en clair :</strong> les données sensibles ne sont jamais stockées en texte clair.",
-            "<strong>Connexion biométrique :</strong> dans les applications natives iOS et Android, vous pouvez activer le déverrouillage par Face ID ou empreinte digitale. Les données biométriques sont entièrement gérées par le système d’exploitation de votre appareil et ne le quittent jamais. Orary reçoit uniquement un signal de réussite ou d’échec."
+            "<strong>Connexion biométrique :</strong> dans les applications natives iOS et Android, vous pouvez activer le déverrouillage par Face ID ou empreinte digitale. Les données biométriques sont entièrement gérées par le système d’exploitation de votre appareil et ne le quittent jamais. Orary reçoit uniquement un signal de réussite ou d’échec.",
+            "<strong>PDF de bulletins dans le cloud (Premium) :</strong> seul votre compte peut les lire, les remplacer ou les supprimer. Les règles du serveur l’interdisent à toute autre personne, n’acceptent que des PDF de moins de 2 Mo et limitent chaque compte à 52 bulletins."
           ]
         }
       ]
@@ -251,7 +252,7 @@
           "ul": [
             "<strong>Cookies d’authentification :</strong> pour vous garder connecté de manière sécurisée.",
             "<strong>Stockage local :</strong> pour mémoriser vos préférences et améliorer les performances.",
-            "<strong>IndexedDB et cache hors connexion :</strong> pour le fonctionnement hors connexion et la mise en cache des données.",
+            "<strong>IndexedDB et cache hors connexion :</strong> pour le fonctionnement hors connexion et la mise en cache des données. Les PDF de vos bulletins sont conservés ici, sur votre appareil, et supprimés quand vous supprimez le bulletin ou votre compte.",
             "<strong>Cookies d’analyse (facultatifs) :</strong> avec votre consentement, nous utilisons Google Analytics pour comprendre l’utilisation globale des fonctions et améliorer l’application. Ces cookies ne sont déposés qu’après votre acceptation via le bandeau de consentement, et vous pouvez les refuser ou retirer votre consentement à tout moment sans incidence sur le fonctionnement."
           ]
         },
@@ -286,6 +287,7 @@
           "ul": [
             "<strong>Consulter ou modifier vos données :</strong> depuis les Paramètres.",
             "<strong>Effacer vos données :</strong> utilisez « Tout effacer » pour supprimer tous vos emplois et services tout en conservant votre compte.",
+            "<strong>Supprimer un bulletin :</strong> le supprimer dans Documents supprime aussi son PDF, sur votre appareil et dans le cloud. « Tout effacer » et « Supprimer le compte » suppriment aussi tous vos bulletins et leurs PDF.",
             "<strong>Supprimer le compte :</strong> utilisez « Supprimer le compte » pour supprimer définitivement votre compte et toutes vos données.",
             "<strong>Exporter vos données :</strong> téléchargez gratuitement toutes vos données (JSON) ou vos services (CSV) depuis Paramètres → Compte → Télécharger mes données. Les rapports PDF et Excel avec totaux et graphiques font partie d’Orary Premium.",
             "<strong>Révoquer l’autorisation de localisation :</strong> refusez ou révoquez l’accès à la localisation dans les paramètres de votre navigateur à tout moment."
@@ -302,7 +304,8 @@
             "<strong>Comptes actifs :</strong> nous conservons vos données tant que votre compte est actif.",
             "<strong>Comptes supprimés :</strong> lorsque vous supprimez votre compte, toutes les données sont définitivement effacées sous 30 jours.",
             "<strong>Copies de sauvegarde :</strong> des copies de sauvegarde peuvent être conservées jusqu’à 90 jours pour la reprise après sinistre, puis elles sont définitivement supprimées.",
-            "<strong>Obligations légales :</strong> nous pouvons conserver certaines données plus longtemps si la loi l’exige (par ex. les registres de facturation à des fins fiscales)."
+            "<strong>Obligations légales :</strong> nous pouvons conserver certaines données plus longtemps si la loi l’exige (par ex. les registres de facturation à des fins fiscales).",
+            "<strong>PDF de bulletins :</strong> conservés jusqu’à ce que vous supprimiez le bulletin ou votre compte. Si votre abonnement Premium prend fin, la copie dans le cloud reste disponible pour vous et vous pouvez la supprimer à tout moment, mais aucune nouvelle copie n’est conservée dans le cloud."
           ]
         }
       ]

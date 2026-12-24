@@ -43,7 +43,8 @@
             "Assumer l’entière responsabilité de toute activité effectuée depuis votre compte.",
             "Ne pas utiliser l’application à des fins illégales ni pour harceler d’autres utilisateurs.",
             "Comprendre que les calculs de l’application sont des estimations basées sur vos saisies et ne doivent pas être utilisés comme documents juridiques ou fiscaux officiels sans vérification.",
-            "Configurer avec exactitude vos taux horaires, types de service et déductions afin d’obtenir les estimations les plus précises."
+            "Configurer avec exactitude vos taux horaires, types de service et déductions afin d’obtenir les estimations les plus précises.",
+            "N’importer que des bulletins de paie qui sont les vôtres ou que vous avez le droit d’utiliser."
           ]
         }
       ]
@@ -88,6 +89,16 @@
             "Vous pouvez résilier votre abonnement à tout moment depuis les paramètres de l’application.",
             "La résiliation prend effet à la fin de la période de facturation en cours.",
             "Aucun remboursement n’est effectué pour les périodes de facturation partielles ou les jours d’essai non utilisés, sauf lorsque la loi de votre pays l’exige."
+          ]
+        },
+        {
+          "h3": "5.3 Bulletins de paie avec Premium"
+        },
+        {
+          "ul": [
+            "Avec Premium, le PDF de chaque bulletin de paie que vous importez est aussi conservé dans votre compte pour que vous le voyiez sur tous vos appareils, dans la limite de 52 bulletins par compte et de 2 Mo par fichier. Sans Premium, le PDF reste uniquement sur l’appareil depuis lequel vous l’avez importé.",
+            "Si votre abonnement prend fin, vous pouvez encore voir et supprimer les PDF déjà dans le cloud, mais les nouveaux restent uniquement sur votre appareil.",
+            "Nous pouvons modifier ces limites en vous prévenant à l’avance."
           ]
         }
       ]

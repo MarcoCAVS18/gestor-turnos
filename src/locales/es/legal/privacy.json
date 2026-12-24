@@ -44,7 +44,7 @@
             "<strong>Datos de trabajos de reparto:</strong> plataforma (p. ej. DoorDash, Uber Eats), tipo de vehículo, ganancias, propinas y kilómetros recorridos.",
             "<strong>Cálculo de ganancias:</strong> ganancias calculadas según las tarifas que configuras (son solo estimaciones).",
             "<strong>Impuestos y deducciones:</strong> porcentajes de impuestos, de superannuation y deducciones personalizadas que configuras.",
-            "<strong>Datos de recibos de sueldo:</strong> si usas la función de recibos de sueldo (payslips), Orary primero intenta leer el archivo (PDF o imagen) en tu dispositivo. Solo si no puede leerlo ahí, el archivo se envía de forma segura a nuestro servicio de procesamiento, únicamente para extraer sus cifras, y no se guarda allí. Los datos extraídos (período de pago, nombre del empleador, sueldo bruto, impuestos retenidos y sueldo neto) se guardan en tu cuenta para que puedas revisarlos, generar los turnos correspondientes y ver estimaciones de impuestos. Puedes borrar cualquier recibo guardado en cualquier momento desde la app."
+            "<strong>Datos de recibos de sueldo:</strong> si usas la función de recibos de sueldo (payslips), Orary primero intenta leer el archivo (PDF o imagen) en tu dispositivo. Solo si no puede leerlo ahí, el archivo se envía de forma segura a nuestro servicio de procesamiento, únicamente para extraer sus cifras, y no se guarda allí. Los datos extraídos (período de pago, nombre del empleador, sueldo bruto, impuestos retenidos y sueldo neto) se guardan en tu cuenta para que puedas revisarlos, generar los turnos correspondientes y ver estimaciones de impuestos. Puedes borrar cualquier recibo guardado en cualquier momento desde la app. <strong>PDF del recibo:</strong> el PDF que subes se guarda en tu dispositivo para que puedas verlo en Cálculos con lo que Orary leyó marcado y corregir ahí cualquier cifra. Si tienes Orary Premium, también se guarda una copia en tu cuenta (Firebase Storage) para que lo veas en todos tus dispositivos, con un máximo de 52 recibos y 2 MB por archivo. El PDF puede contener otros datos personales que figuran en el recibo, como tu nombre, dirección, número de empleado o cuenta bancaria; Orary no los extrae ni los usa para nada más que mostrarte el documento."
           ]
         },
         {
@@ -195,7 +195,8 @@
             "<strong>Aislamiento de datos:</strong> los datos de cada usuario están estrictamente aislados y solo ese usuario puede acceder a ellos.",
             "<strong>Comunicaciones seguras:</strong> toda la comunicación entre la app y nuestros servidores está cifrada.",
             "<strong>Nada en texto plano:</strong> los datos sensibles nunca se guardan en texto plano.",
-            "<strong>Inicio de sesión biométrico:</strong> en las apps nativas de iOS y Android puedes activar el desbloqueo con Face ID o huella. Los datos biométricos los maneja por completo el sistema operativo de tu dispositivo y nunca salen de él. Orary solo recibe una señal de éxito o fallo."
+            "<strong>Inicio de sesión biométrico:</strong> en las apps nativas de iOS y Android puedes activar el desbloqueo con Face ID o huella. Los datos biométricos los maneja por completo el sistema operativo de tu dispositivo y nunca salen de él. Orary solo recibe una señal de éxito o fallo.",
+            "<strong>PDF de recibos en la nube (Premium):</strong> solo tu cuenta puede leerlos, reemplazarlos o borrarlos. Las reglas del servidor lo impiden para cualquier otra persona, aceptan únicamente archivos PDF de menos de 2 MB y limitan cada cuenta a 52 recibos."
           ]
         }
       ]
@@ -251,7 +252,7 @@
           "ul": [
             "<strong>Cookies de autenticación:</strong> para mantener tu sesión iniciada de forma segura.",
             "<strong>Almacenamiento local:</strong> para guardar tus preferencias y mejorar el rendimiento.",
-            "<strong>IndexedDB y caché sin conexión:</strong> para que la app funcione sin conexión y guardar datos en caché.",
+            "<strong>IndexedDB y caché sin conexión:</strong> para que la app funcione sin conexión y guardar datos en caché. Los PDF de tus recibos se guardan aquí, en tu dispositivo, y se borran al borrar el recibo o tu cuenta.",
             "<strong>Cookies de analítica (opcionales):</strong> con tu consentimiento, usamos Google Analytics para entender el uso agregado de las funciones y mejorar la app. Estas cookies solo se activan si las aceptas en el aviso de consentimiento, y puedes rechazarlas o retirar tu consentimiento en cualquier momento sin afectar al funcionamiento."
           ]
         },
@@ -286,6 +287,7 @@
           "ul": [
             "<strong>Ver o editar datos:</strong> accede a tus datos y modifícalos desde Ajustes.",
             "<strong>Borrar datos:</strong> usa \"Borrarlo todo\" para eliminar todos tus trabajos y turnos sin perder tu cuenta.",
+            "<strong>Borrar un recibo:</strong> al borrarlo desde Documentos se borra también su PDF, en tu dispositivo y en la nube. \"Borrarlo todo\" y \"Eliminar cuenta\" también borran todos tus recibos y sus PDF.",
             "<strong>Eliminar la cuenta:</strong> usa \"Eliminar cuenta\" para borrar de forma permanente tu cuenta y todos sus datos.",
             "<strong>Exportar datos:</strong> descarga gratis todos tus datos (JSON) o tus turnos (CSV) desde Ajustes → Cuenta → Descargar mis datos. Los reportes PDF y Excel con totales y gráficos son parte de Orary Premium.",
             "<strong>Revocar el permiso de ubicación:</strong> niega o revoca el acceso a la ubicación desde los ajustes de tu navegador en cualquier momento."
@@ -302,7 +304,8 @@
             "<strong>Cuentas activas:</strong> conservamos tus datos mientras tu cuenta esté activa.",
             "<strong>Cuentas eliminadas:</strong> cuando eliminas tu cuenta, todos los datos se borran de forma permanente en un plazo de 30 días.",
             "<strong>Copias de seguridad:</strong> las copias de seguridad pueden conservarse hasta 90 días para recuperación ante desastres y luego se eliminan definitivamente.",
-            "<strong>Obligaciones legales:</strong> podemos conservar algunos datos por más tiempo si la ley lo exige (p. ej. registros de facturación por motivos fiscales)."
+            "<strong>Obligaciones legales:</strong> podemos conservar algunos datos por más tiempo si la ley lo exige (p. ej. registros de facturación por motivos fiscales).",
+            "<strong>PDF de recibos:</strong> se conservan hasta que borras el recibo o tu cuenta. Si tu suscripción Premium termina, la copia en la nube sigue disponible para ti y puedes borrarla cuando quieras, pero no se guardan copias nuevas en la nube."
           ]
         }
       ]

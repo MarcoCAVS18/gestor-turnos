@@ -43,7 +43,8 @@
             "Asumir toda la responsabilidad por la actividad que ocurra en tu cuenta.",
             "No usar la aplicación con fines ilegales ni para acosar a otros usuarios.",
             "Entender que los cálculos de la app son estimaciones basadas en los datos que ingresás y que no deben usarse como documentos legales o fiscales oficiales sin verificarlos.",
-            "Configurar con exactitud tus tarifas por hora, tipos de turno y deducciones para obtener las estimaciones más precisas."
+            "Configurar con exactitud tus tarifas por hora, tipos de turno y deducciones para obtener las estimaciones más precisas.",
+            "Subir solo recibos de sueldo propios o que tengas derecho a usar."
           ]
         }
       ]
@@ -88,6 +89,16 @@
             "Podés cancelar tu suscripción en cualquier momento desde los ajustes de la app.",
             "La cancelación se aplica al final del período de facturación en curso.",
             "No se hacen reembolsos por períodos de facturación parciales ni por días de prueba sin usar, salvo cuando la ley de tu país lo exija."
+          ]
+        },
+        {
+          "h3": "5.3 Recibos de sueldo en Premium"
+        },
+        {
+          "ul": [
+            "Con Premium, el PDF de cada recibo de sueldo que subís se guarda también en tu cuenta para que lo veas en todos tus dispositivos, hasta 52 recibos por cuenta y 2 MB por archivo. Sin Premium, el PDF queda solo en el dispositivo donde lo subiste.",
+            "Si tu suscripción termina, podés seguir viendo y borrando los PDF que ya estaban en la nube, pero los nuevos quedan solo en tu dispositivo.",
+            "Podemos cambiar estos límites avisándote con anticipación."
           ]
         }
       ]
