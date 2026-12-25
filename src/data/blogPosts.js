@@ -520,7 +520,7 @@ export const BLOG_POSTS = [
         type: "table",
         headers: ["", "Online (DASP application system)", "Paper form"],
         rows: [
-          ["Where", "On the ATO website", "Form NAT 7204, printed and posted to each fund"],
+          ["Where", "On the ATO website", "The ATO form NAT 7204 or your fund's own DASP form, sent to each fund"],
           ["When", "You can start it in Australia and submit it once you've left", "After you've left"],
           [
             "Documents",
@@ -540,7 +540,7 @@ export const BLOG_POSTS = [
       },
       {
         type: "p",
-        text: "I didn't use the online system: I printed the paper form, filled it in and sent it with my documents. A while after sending it they asked me for some **extra verifications** to confirm who I was. I sent what they asked for, and the money arrived. It takes longer than doing it online, but it works fine. If you go the paper route, keep copies of everything you send and check your email, including the spam folder.",
+        text: "This is just my case. I didn't use the online system: my fund, **Hostplus**, sent me its own form, the \"Hostplus Departing Australia Superannuation Payment (DASP) application\". I printed it, filled it in and sent it back with my documents. A while later they asked me for some **extra verifications** to confirm who I was. I sent what they asked for, and the money arrived. It takes longer than doing it online, but it works fine. If you go the paper route, ask your own fund how it handles it: each fund has its own process, some send their own form and others take the ATO's NAT 7204. Keep copies of everything you send and check your email, including the spam folder.",
       },
       {
         type: "h2",
@@ -667,7 +667,7 @@ export const BLOG_POSTS = [
             type: "table",
             headers: ["", "Online (sistema DASP)", "Formulario en papel"],
             rows: [
-              ["Dónde", "En la web de la ATO", "Formulario NAT 7204, impreso y enviado por correo a cada fondo"],
+              ["Dónde", "En la web de la ATO", "El formulario NAT 7204 de la ATO o el formulario DASP de tu fondo, enviado a cada fondo"],
               ["Cuándo", "Lo podés empezar en Australia y enviarlo cuando ya te fuiste", "Después de irte"],
               [
                 "Documentos",
@@ -687,7 +687,7 @@ export const BLOG_POSTS = [
           },
           {
             type: "p",
-            text: "No usé el sistema online: imprimí el formulario en papel, lo completé y lo mandé con mis documentos. Un tiempo después me pidieron algunas **verificaciones extra** para confirmar mi identidad. Mandé lo que me pidieron y el dinero llegó. Tarda más que hacerlo online, pero funciona bien. Si vas por el papel, guardá copia de todo lo que mandás y revisá tu correo, también la carpeta de spam.",
+            text: "Esto es solo mi caso. No usé el sistema online: mi fondo, **Hostplus**, me mandó su propio formulario, el \"Hostplus Departing Australia Superannuation Payment (DASP) application\". Lo imprimí, lo completé y se lo devolví con mis documentos. Un tiempo después me pidieron algunas **verificaciones extra** para confirmar mi identidad. Mandé lo que me pidieron y el dinero llegó. Tarda más que hacerlo online, pero funciona bien. Si vas por el papel, preguntale a tu fondo cómo lo maneja: cada fondo tiene su propio proceso, algunos mandan su formulario y otros usan el NAT 7204 de la ATO. Guardá copia de todo lo que mandás y revisá tu correo, también la carpeta de spam.",
           },
           {
             type: "h2",
@@ -809,7 +809,7 @@ export const BLOG_POSTS = [
             type: "table",
             headers: ["", "En ligne (système DASP)", "Formulaire papier"],
             rows: [
-              ["Où", "Sur le site de l'ATO", "Formulaire NAT 7204, imprimé et envoyé par courrier à chaque fonds"],
+              ["Où", "Sur le site de l'ATO", "Le formulaire NAT 7204 de l'ATO ou le formulaire DASP de ton fonds, envoyé à chaque fonds"],
               ["Quand", "Tu peux la commencer en Australie et l'envoyer une fois parti", "Après ton départ"],
               [
                 "Documents",
@@ -829,7 +829,7 @@ export const BLOG_POSTS = [
           },
           {
             type: "p",
-            text: "Je n'ai pas utilisé le système en ligne : j'ai imprimé le formulaire papier, je l'ai rempli et envoyé avec mes documents. Quelque temps après, on m'a demandé quelques **vérifications supplémentaires** pour confirmer mon identité. J'ai envoyé ce qu'on me demandait, et l'argent est arrivé. C'est plus long qu'en ligne, mais ça marche bien. Si tu passes par le papier, garde une copie de tout ce que tu envoies et surveille tes e-mails, spams compris.",
+            text: "Ce n'est que mon cas. Je n'ai pas utilisé le système en ligne : mon fonds, **Hostplus**, m'a envoyé son propre formulaire, la « Hostplus Departing Australia Superannuation Payment (DASP) application ». Je l'ai imprimé, rempli et renvoyé avec mes documents. Quelque temps après, on m'a demandé quelques **vérifications supplémentaires** pour confirmer mon identité. J'ai envoyé ce qu'on me demandait, et l'argent est arrivé. C'est plus long qu'en ligne, mais ça marche bien. Si tu passes par le papier, demande à ton fonds comment il procède : chaque fonds a sa propre démarche, certains envoient leur formulaire et d'autres prennent le NAT 7204 de l'ATO. Garde une copie de tout ce que tu envoies et surveille tes e-mails, spams compris.",
           },
           {
             type: "h2",
