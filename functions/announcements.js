@@ -12,6 +12,7 @@
 
 const crypto = require('crypto');
 const { footerHtml } = require('./brand');
+const layout = require('./emailLayout');
 
 const LANGS = ['en', 'es', 'fr'];
 const APP_URL = 'https://orary.app';
@@ -22,6 +23,7 @@ const LIMITS = { subject: 120, title: 120, body: 4000, ctaLabel: 40, ctaUrl: 300
 // Fixed strings around the admin-written content.
 const COPY = {
   en: {
+    eyebrow: 'News',
     greeting: (name) => (name ? `Hi ${name},` : 'Hi,'),
     why: 'You are getting this email because you have an Orary account.',
     unsubscribe: 'Unsubscribe from these updates',
@@ -34,6 +36,7 @@ const COPY = {
     back: 'Go to Orary',
   },
   es: {
+    eyebrow: 'Novedad',
     greeting: (name) => (name ? `Hola ${name},` : 'Hola,'),
     why: 'Recibís este email porque tenés una cuenta en Orary.',
     unsubscribe: 'Darme de baja de estos avisos',
@@ -46,6 +49,7 @@ const COPY = {
     back: 'Ir a Orary',
   },
   fr: {
+    eyebrow: 'Nouveauté',
     greeting: (name) => (name ? `Bonjour ${name},` : 'Bonjour,'),
     why: 'Vous recevez cet e-mail parce que vous avez un compte Orary.',
     unsubscribe: 'Me désabonner de ces annonces',
@@ -71,18 +75,6 @@ const escapeHtml = (str) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-
-// Body: plain text. Blank lines split paragraphs, single newlines become <br>,
-// **text** becomes bold. Everything else is escaped.
-const renderBody = (text) =>
-  String(text || '')
-    .trim()
-    .split(/\n\s*\n/)
-    .map((para) => escapeHtml(para.trim())
-      .replace(/\*\*(.+?)\*\*/g, '<strong style="color:#1e293b;">$1</strong>')
-      .replace(/\n/g, '<br>'))
-    .map((html) => `<p style="margin:0 0 16px;font-size:15px;color:#475569;line-height:1.65;">${html}</p>`)
-    .join('\n');
 
 // CTA links may only point at orary.app, so a stolen admin session can't turn
 // the list into a phishing channel.
@@ -147,38 +139,27 @@ const unsubscribeUrl = (uid, secret, lang) =>
 
 // ── Rendering ────────────────────────────────────────────────────────────────
 
-const ctaBlock = (label, url) =>
-  !label || !url
-    ? ''
-    : `<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:12px 0 8px;">
-        <a href="${escapeHtml(url)}" target="_blank" rel="noopener"
-          style="display:inline-block;background:linear-gradient(135deg,#EC4899,#db2777);color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:8px;border:1px solid #db2777;">
-          ${escapeHtml(label)}
-        </a>
-      </td></tr></table>`;
-
 /**
- * Build one recipient's email.
- * @param {{ template: string, fill: Function, content: object, language: string,
- *           displayName?: string, unsubscribe: string }} p
+ * Build one recipient's email, on the Orary layout (emailLayout.js).
+ * @param {{ content: object, language: string, displayName?: string, unsubscribe: string }} p
  * @returns {{ subject: string, html: string, lang: string }}
  */
-const buildAnnouncement = ({ template, fill, content, language, displayName, unsubscribe }) => {
+const buildAnnouncement = ({ content, language, displayName, unsubscribe }) => {
   const wanted = pickLang(language);
   const lang = content[wanted] ? wanted : 'en';
   const c = content[lang];
   const copy = COPY[lang];
   const firstName = String(displayName || '').trim().split(/\s+/)[0] || '';
-  const html = fill(template, {
-    LANG: lang,
-    SUBJECT: escapeHtml(c.subject),
-    GREETING: escapeHtml(copy.greeting(firstName)),
-    TITLE: escapeHtml(c.title),
-    BODY: renderBody(c.body),
-    CTA: ctaBlock(c.ctaLabel, c.ctaUrl),
-    WHY: escapeHtml(copy.why),
-    UNSUBSCRIBE_URL: escapeHtml(unsubscribe),
-    UNSUBSCRIBE_LABEL: escapeHtml(copy.unsubscribe),
+  const html = layout.renderEmail({
+    lang,
+    preheader: String(c.body || '').replace(/\*\*/g, '').split(/\n/)[0].slice(0, 140),
+    eyebrow: copy.eyebrow,
+    title: c.title,
+    intro: layout.p(copy.greeting(firstName)) + layout.paragraphs(c.body),
+    cta: c.ctaLabel && c.ctaUrl ? { label: c.ctaLabel, url: c.ctaUrl } : null,
+    signature: true,
+    why: copy.why,
+    unsubscribe: { url: unsubscribe, label: copy.unsubscribe },
   });
   return { subject: c.subject, html, lang };
 };
@@ -222,7 +203,6 @@ module.exports = {
   LANGS,
   pickLang,
   escapeHtml,
-  renderBody,
   isAllowedUrl,
   validateContent,
   signUid,

@@ -70,7 +70,7 @@ export const AuthProvider = ({ children }) => {
       // Branded verification email (Cloud Function + Resend). Not awaited: a
       // failure must not block signup. A verified email is what lets the
       // backend safely match an existing Stripe customer by email.
-      httpsCallable(functions, 'sendVerificationEmail')({})
+      httpsCallable(functions, 'sendVerificationEmail')({ language: i18n.language })
         .catch((err) => logger.warn('Verification email not sent:', err));
 
       return userCredential.user;
@@ -197,7 +197,7 @@ export const AuthProvider = ({ children }) => {
 
     try {
       const fn = httpsCallable(functions, 'sendPasswordResetEmailCustom');
-      await fn({ email });
+      await fn({ email, language: i18n.language });
     } catch (error) {
       logger.error('Password reset error:', error);
       throw error;
@@ -208,7 +208,7 @@ export const AuthProvider = ({ children }) => {
   const sendVerificationEmail = async () => {
     try {
       const fn = httpsCallable(functions, 'sendVerificationEmail');
-      await fn({});
+      await fn({ language: i18n.language });
     } catch (error) {
       logger.error('Send verification email error:', error);
       throw error;

@@ -13,7 +13,6 @@ import { getStorage } from 'firebase-admin/storage';
 
 const require = createRequire(import.meta.url);
 const { runPayslipFileRetention, cancelPendingNotices, automationsRef } = require('../../functions/fileRetentionJob.js');
-const { loadTemplate, fillTemplate } = require('../../functions/emailService.js');
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.UTC(2027, 5, 1, 3);
@@ -46,8 +45,6 @@ const fakeAuth = {
   }),
 };
 const fakeEmail = {
-  loadTemplate,
-  fillTemplate,
   sendEmail: async (msg) => {
     if (msg.to === failFor) throw new Error('Resend down');
     sent.push(msg);

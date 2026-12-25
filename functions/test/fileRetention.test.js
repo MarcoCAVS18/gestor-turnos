@@ -1,7 +1,6 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert');
 const { RETENTION, DAY, isPremiumValid, premiumEndedAt, decide, buildRetentionEmail } = require('../fileRetention');
-const { loadTemplate, fillTemplate } = require('../emailService');
 
 const NOW = Date.UTC(2027, 5, 1, 3); // 1 Jun 2027
 const ago = (days) => NOW - days * DAY;
@@ -86,9 +85,8 @@ describe('decide', () => {
 });
 
 describe('buildRetentionEmail', () => {
-  const template = loadTemplate('file-retention.html');
   const build = (over) => buildRetentionEmail({
-    template, fill: fillTemplate, kind: 'warn', reason: 'inactive', deleteAt: Date.UTC(2027, 6, 1), fileCount: 3,
+    kind: 'warn', reason: 'inactive', deleteAt: Date.UTC(2027, 6, 1), fileCount: 3,
     language: 'es-AR', displayName: 'Ana López', ...over,
   });
 
@@ -97,7 +95,7 @@ describe('buildRetentionEmail', () => {
     assert.strictEqual(lang, 'es');
     assert.match(subject, /1 de julio de 2027/);
     assert.match(html, /Hola Ana,/);
-    assert.match(html, /\(3\)/);
+    assert.match(html, />3</); // the file count fact
     assert.match(html, /https:\/\/orary\.app\/statistics\/payslips\/calculations/);
     assert.doesNotMatch(html, /%[A-Z_]+%/); // every placeholder filled
   });

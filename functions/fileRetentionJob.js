@@ -59,7 +59,6 @@ async function runPayslipFileRetention({ db, bucket, auth, emailService, FieldVa
 
   const uids = [...counts.keys()];
   summary.users = uids.length;
-  const template = emailService.loadTemplate('file-retention.html');
   let emails = 0;
 
   for (let i = 0; i < uids.length; i += 100) {
@@ -110,7 +109,6 @@ async function runPayslipFileRetention({ db, bucket, auth, emailService, FieldVa
         if (decision.action === 'warn' || decision.action === 'remind') {
           if (emails >= RETENTION_MAX_EMAILS) { summary.skipped += 1; continue; }
           const built = fileRetention.buildRetentionEmail({
-            template, fill: emailService.fillTemplate,
             kind: decision.action, reason: decision.reason, deleteAt: decision.deleteAt,
             fileCount: counts.get(uid), language: data.settings?.language, displayName: data.displayName || authUser.displayName,
           });

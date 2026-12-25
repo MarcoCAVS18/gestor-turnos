@@ -2,38 +2,12 @@
 //
 // Sends transactional emails via Resend (https://resend.com).
 // Uses Node 20's native fetch — no extra npm package needed.
-// Templates are HTML files in ./email-templates/ with %PLACEHOLDER% vars.
+// Every email is built on the one layout (emailLayout.js): account emails in
+// accountEmails.js, announcements in announcements.js, file notices in fileRetention.js.
 
-const fs = require('fs');
-const path = require('path');
-const { footerHtml } = require('./brand');
+const accountEmails = require('./accountEmails');
 
 const FROM = 'Orary <noreply@orary.app>';
-const TEMPLATES_DIR = path.join(__dirname, 'email-templates');
-
-// ── Template loader ───────────────────────────────────────────────────────────
-
-const templateCache = {};
-
-const loadTemplate = (filename) => {
-  if (templateCache[filename]) return templateCache[filename];
-  const filePath = path.join(TEMPLATES_DIR, filename);
-  const html = fs.readFileSync(filePath, 'utf8');
-  templateCache[filename] = html;
-  return html;
-};
-
-/**
- * Replace all %KEY% placeholders in the template with the provided values.
- * @param {string} html
- * @param {Record<string, string>} vars
- */
-const fillTemplate = (html, vars) => {
-  // FOOTER (sender identity) is shared by every template: see brand.js.
-  return Object.entries({ FOOTER: footerHtml(), ...vars }).reduce((result, [key, value]) => {
-    return result.split(`%${key}%`).join(value ?? '');
-  }, html);
-};
 
 // ── Core sender ───────────────────────────────────────────────────────────────
 
@@ -95,96 +69,31 @@ const sendBatch = async (emails, idempotencyKey) => {
   return response.json();
 };
 
-// ── Email helpers ─────────────────────────────────────────────────────────────
+// ── Account emails (accountEmails.js builds them, in the person's language) ──
 
-/**
- * Send email verification email.
- * @param {{ email: string, displayName: string, link: string }} params
- */
-const sendVerificationEmail = async ({ email, displayName, link }) => {
-  const html = fillTemplate(loadTemplate('email-verification.html'), {
-    EMAIL: email,
-    DISPLAY_NAME: displayName || 'there',
-    LINK: link,
-  });
-  return sendEmail({
-    to: email,
-    subject: 'Verify your email address – Orary',
-    html,
-  });
-};
+const sendBuilt = (to, built) => sendEmail({ to, subject: built.subject, html: built.html });
 
-/**
- * Send password reset email.
- * @param {{ email: string, link: string }} params
- */
-const sendPasswordResetEmail = async ({ email, link }) => {
-  const html = fillTemplate(loadTemplate('password-reset.html'), {
-    EMAIL: email,
-    LINK: link,
-  });
-  return sendEmail({
-    to: email,
-    subject: 'Reset your password – Orary',
-    html,
-  });
-};
+/** @param {{ email, displayName, link, language }} params */
+const sendVerificationEmail = ({ email, displayName, link, language }) =>
+  sendBuilt(email, accountEmails.verificationEmail({ language, displayName, link }));
 
-/**
- * Send email-change notification (sent to the OLD address).
- * @param {{ oldEmail: string, newEmail: string, displayName: string, link: string }} params
- */
-const sendEmailChangeNotification = async ({ oldEmail, newEmail, displayName, link }) => {
-  const html = fillTemplate(loadTemplate('email-change.html'), {
-    EMAIL: oldEmail,
-    NEW_EMAIL: newEmail,
-    DISPLAY_NAME: displayName || 'there',
-    LINK: link,
-  });
-  return sendEmail({
-    to: oldEmail,
-    subject: 'Your Orary email address has been changed',
-    html,
-  });
-};
+/** @param {{ email, link, language }} params */
+const sendPasswordResetEmail = ({ email, link, language }) =>
+  sendBuilt(email, accountEmails.passwordResetEmail({ language, email, link }));
 
-/**
- * Send MFA enrollment confirmation.
- * @param {{ email: string, displayName: string }} params
- */
-const sendMFAEnrollmentNotification = async ({ email, displayName }) => {
-  const html = fillTemplate(loadTemplate('mfa-enrollment.html'), {
-    EMAIL: email,
-    DISPLAY_NAME: displayName || 'there',
-  });
-  return sendEmail({
-    to: email,
-    subject: 'Two-factor authentication enabled – Orary',
-    html,
-  });
-};
+/** Sent to the OLD address. @param {{ oldEmail, newEmail, displayName, language }} params */
+const sendEmailChangeNotification = ({ oldEmail, newEmail, displayName, language }) =>
+  sendBuilt(oldEmail, accountEmails.emailChangeEmail({ language, displayName, oldEmail, newEmail }));
 
-/**
- * Send subscription confirmation email.
- * @param {{ email: string, displayName: string, amount: string, nextBillingDate: string, invoiceUrl: string }} params
- */
-const sendSubscriptionConfirmationEmail = async ({ email, displayName, amount, nextBillingDate, invoiceUrl }) => {
-  const html = fillTemplate(loadTemplate('subscription-confirmation.html'), {
-    DISPLAY_NAME: displayName || 'there',
-    AMOUNT: amount,
-    NEXT_BILLING_DATE: nextBillingDate,
-    INVOICE_URL: invoiceUrl || 'https://orary.app',
-  });
-  return sendEmail({
-    to: email,
-    subject: '🎉 Welcome to Orary Premium!',
-    html,
-  });
-};
+/** @param {{ email, displayName, language }} params */
+const sendMFAEnrollmentNotification = ({ email, displayName, language }) =>
+  sendBuilt(email, accountEmails.mfaEnabledEmail({ language, displayName }));
+
+/** @param {{ email, displayName, language, amountCents, currency, renewsAt, invoiceUrl }} params */
+const sendSubscriptionConfirmationEmail = ({ email, ...rest }) =>
+  sendBuilt(email, accountEmails.premiumWelcomeEmail(rest));
 
 module.exports = {
-  loadTemplate,
-  fillTemplate,
   sendEmail,
   sendBatch,
   sendVerificationEmail,

@@ -17,6 +17,8 @@
 // State lives in users/{uid}.fileRetention (server-only, see firestore.rules):
 //   { reason: 'inactive'|'premium', warnedAt, remindedAt, deleteAt } (ms)
 
+const layout = require('./emailLayout');
+
 const DAY = 24 * 60 * 60 * 1000;
 
 const RETENTION = {
@@ -99,14 +101,6 @@ const pickLang = (language) => {
   return LANGS.includes(code) ? code : 'en';
 };
 
-const escapeHtml = (str) =>
-  String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-
 const DATE_LOCALE = { en: 'en-AU', es: 'es', fr: 'fr' };
 const formatDate = (when, lang) =>
   new Date(when).toLocaleDateString(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -121,14 +115,17 @@ const COPY = {
       premium: 'Your Premium ended a while ago',
     },
     why: {
-      inactive: "You haven't opened Orary for more than 6 months. We don't keep files longer than needed, so the copies of your payslips saved in your account ({count}) will be deleted on **{date}**.",
-      premium: 'Your Premium subscription ended more than 90 days ago. The copies of your payslips saved in your account ({count}) are a Premium feature, so they will be deleted on **{date}**.',
+      inactive: "You haven't opened Orary for more than 6 months. We don't keep files longer than needed, so the copies of your payslips saved in your account will be deleted on **{date}**.",
+      premium: 'Your Premium subscription ended more than 90 days ago. The copies of your payslips saved in your account are a Premium feature, so they will be deleted on **{date}**.',
     },
     keep: {
       inactive: 'Want to keep them? Just open Orary before that date and nothing will be deleted. You can also download each one from Calculations.',
       premium: 'Want to keep them? Download each one from Calculations before that date, or renew Premium and they stay in your account.',
     },
-    stays: 'Only the files go. The figures Orary read from each payslip (period, hours, gross, tax and super) stay, and so does the copy on any device where you uploaded them.',
+    files: 'Payslip files', filesHint: 'saved in your account', date: 'Deleted on',
+    dateHint: { inactive: 'unless you open Orary before', premium: 'unless you renew or download them' },
+    kept: 'Staying in Orary', keptHint: 'the figures of each payslip and the copy on your device',
+    eyebrow: 'Your payslips',
     cta: 'Open my payslips',
     footer: 'You are getting this email because you saved payslips in your Orary account. It is about your data, so it is sent even if you turned off product news.',
   },
@@ -140,14 +137,17 @@ const COPY = {
       premium: 'Tu Premium terminó hace un tiempo',
     },
     why: {
-      inactive: 'Hace más de 6 meses que no abrís Orary. No guardamos archivos más tiempo del necesario, así que las copias de tus recibos guardadas en tu cuenta ({count}) se van a borrar el **{date}**.',
-      premium: 'Tu suscripción Premium terminó hace más de 90 días. Las copias de tus recibos guardadas en tu cuenta ({count}) son parte de Premium, así que se van a borrar el **{date}**.',
+      inactive: 'Hace más de 6 meses que no abrís Orary. No guardamos archivos más tiempo del necesario, así que las copias de tus recibos guardadas en tu cuenta se van a borrar el **{date}**.',
+      premium: 'Tu suscripción Premium terminó hace más de 90 días. Las copias de tus recibos guardadas en tu cuenta son parte de Premium, así que se van a borrar el **{date}**.',
     },
     keep: {
       inactive: '¿Las querés conservar? Solo tenés que abrir Orary antes de esa fecha y no se borra nada. También podés descargar cada una desde Cálculos.',
       premium: '¿Las querés conservar? Descargá cada una desde Cálculos antes de esa fecha, o renová Premium y quedan en tu cuenta.',
     },
-    stays: 'Solo se borran los archivos. Los números que Orary leyó de cada recibo (período, horas, bruto, impuesto y super) quedan, y también la copia en el dispositivo donde los subiste.',
+    files: 'Archivos de recibos', filesHint: 'guardados en tu cuenta', date: 'Se borran el',
+    dateHint: { inactive: 'si no entrás antes', premium: 'si no renovás ni los descargás' },
+    kept: 'Siguen en Orary', keptHint: 'los números de cada recibo y la copia en tu dispositivo',
+    eyebrow: 'Tus recibos',
     cta: 'Ver mis recibos',
     footer: 'Recibís este email porque guardaste recibos en tu cuenta de Orary. Es sobre tus datos, por eso llega aunque hayas desactivado las novedades.',
   },
@@ -159,51 +159,51 @@ const COPY = {
       premium: 'Ton Premium a pris fin il y a un moment',
     },
     why: {
-      inactive: "Tu n'as pas ouvert Orary depuis plus de 6 mois. On ne garde pas les fichiers plus longtemps que nécessaire : les copies de tes bulletins enregistrées dans ton compte ({count}) seront supprimées le **{date}**.",
-      premium: 'Ton abonnement Premium a pris fin il y a plus de 90 jours. Les copies de tes bulletins enregistrées dans ton compte ({count}) font partie de Premium : elles seront supprimées le **{date}**.',
+      inactive: "Tu n'as pas ouvert Orary depuis plus de 6 mois. On ne garde pas les fichiers plus longtemps que nécessaire : les copies de tes bulletins enregistrées dans ton compte seront supprimées le **{date}**.",
+      premium: 'Ton abonnement Premium a pris fin il y a plus de 90 jours. Les copies de tes bulletins enregistrées dans ton compte font partie de Premium : elles seront supprimées le **{date}**.',
     },
     keep: {
       inactive: "Tu veux les garder ? Ouvre simplement Orary avant cette date et rien ne sera supprimé. Tu peux aussi télécharger chacune depuis Calculs.",
       premium: 'Tu veux les garder ? Télécharge chacune depuis Calculs avant cette date, ou renouvelle Premium et elles restent dans ton compte.',
     },
-    stays: "Seuls les fichiers sont supprimés. Les chiffres qu'Orary a lus sur chaque bulletin (période, heures, brut, impôt et super) restent, ainsi que la copie sur l'appareil où tu les as importés.",
+    files: 'Fichiers de bulletins', filesHint: 'enregistrés dans ton compte', date: 'Supprimés le',
+    dateHint: { inactive: 'sauf si tu ouvres Orary avant', premium: 'sauf si tu renouvelles ou les télécharges' },
+    kept: 'Restent dans Orary', keptHint: 'les chiffres de chaque bulletin et la copie sur ton appareil',
+    eyebrow: 'Tes bulletins',
     cta: 'Voir mes bulletins',
     footer: "Tu reçois cet e-mail parce que tu as enregistré des bulletins dans ton compte Orary. Il concerne tes données : il est envoyé même si tu as désactivé les actualités.",
   },
 };
 
-const para = (text) =>
-  `<p style="margin:0 0 16px;font-size:15px;color:#475569;line-height:1.65;">${escapeHtml(text)
-    .replace(/\*\*(.+?)\*\*/g, '<strong style="color:#1e293b;">$1</strong>')}</p>`;
-
-const ctaBlock = (label) =>
-  `<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:12px 0 8px;">
-        <a href="${VIEW_URL}" target="_blank" rel="noopener"
-          style="display:inline-block;background:linear-gradient(135deg,#EC4899,#db2777);color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:14px 32px;border-radius:8px;border:1px solid #db2777;">
-          ${escapeHtml(label)}
-        </a>
-      </td></tr></table>`;
+const DATE_SHORT = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' };
 
 /**
- * One person's warning or reminder.
- * @param {{ template: string, fill: Function, kind: 'warn'|'remind', reason: 'inactive'|'premium',
- *           deleteAt: number, fileCount: number, language?: string, displayName?: string }} p
+ * One person's warning or reminder, on the Orary layout (emailLayout.js).
+ * @param {{ kind: 'warn'|'remind', reason: 'inactive'|'premium', deleteAt: number,
+ *           fileCount: number, language?: string, displayName?: string }} p
  * @returns {{ subject: string, html: string, lang: string }}
  */
-function buildRetentionEmail({ template, fill, kind, reason, deleteAt, fileCount, language, displayName }) {
+function buildRetentionEmail({ kind, reason, deleteAt, fileCount, language, displayName }) {
   const lang = pickLang(language);
   const c = COPY[lang];
   const vars = (text) => text.replace('{date}', formatDate(deleteAt, lang)).replace('{count}', String(fileCount));
   const subject = vars(c.subject[kind]);
   const firstName = String(displayName || '').trim().split(/\s+/)[0] || '';
-  const html = fill(template, {
-    LANG: lang,
-    SUBJECT: escapeHtml(subject),
-    GREETING: escapeHtml(c.greeting(firstName)),
-    TITLE: escapeHtml(c.title[reason]),
-    BODY: [vars(c.why[reason]), c.keep[reason], c.stays].map(para).join('\n'),
-    CTA: ctaBlock(c.cta),
-    WHY: escapeHtml(c.footer),
+  const html = layout.renderEmail({
+    lang,
+    preheader: c.keep[reason],
+    eyebrow: c.eyebrow,
+    title: c.title[reason],
+    intro: layout.p(c.greeting(firstName)) + layout.p(vars(c.why[reason])),
+    facts: [
+      { label: c.files, hint: c.filesHint, value: String(fileCount) },
+      { label: c.date, hint: c.dateHint[reason], value: new Date(deleteAt).toLocaleDateString(DATE_LOCALE[lang], DATE_SHORT) },
+      { label: c.kept, hint: c.keptHint, value: '✓', dot: '#10B981' },
+    ],
+    cta: { label: c.cta, url: VIEW_URL },
+    note: layout.esc(c.keep[reason]),
+    signature: true,
+    why: c.footer,
   });
   return { subject, html, lang };
 }

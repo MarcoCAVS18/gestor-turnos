@@ -1182,12 +1182,10 @@ exports.adminSendAnnouncement = functions
       throw new functions.https.HttpsError('resource-exhausted', 'Too many requests. Please slow down.');
     }
 
-    const template = emailService.loadTemplate('announcement.html');
     const build = (r, lang) => {
       const unsubscribe = announcements.unsubscribeUrl(r.uid, secret, lang);
       const built = announcements.buildAnnouncement({
-        template, fill: emailService.fillTemplate, content,
-        language: lang, displayName: r.displayName, unsubscribe,
+        content, language: lang, displayName: r.displayName, unsubscribe,
       });
       return { to: r.email, subject: built.subject, html: built.html, headers: listUnsubscribeHeaders(unsubscribe) };
     };
@@ -1421,17 +1419,13 @@ exports.stripeWebhook = functions.https.onRequest(async (req, res) => {
         const userData = userDoc.data() || {};
         const userEmail = userData.email || (await getAuth().getUser(userDoc.id).catch(() => null))?.email;
         if (userEmail) {
-          const periodEndMs = getExpiryMillis(subscription);
-          const nextBillingDate = new Date(periodEndMs).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-          const currency = (invoice.currency || 'aud').toUpperCase();
-          const formattedAmount = invoice.amount_paid
-            ? `${(invoice.amount_paid / 100).toFixed(2)} ${currency} / month`
-            : 'Premium';
           emailService.sendSubscriptionConfirmationEmail({
             email: userEmail,
             displayName: userData.displayName || userData.name || '',
-            amount: formattedAmount,
-            nextBillingDate,
+            language: userData.settings?.language || 'en',
+            amountCents: invoice.amount_paid || 0,
+            currency: invoice.currency || 'aud',
+            renewsAt: getExpiryMillis(subscription),
             invoiceUrl: invoice.hosted_invoice_url || null,
           }).catch((err) => console.warn('Failed to send subscription confirmation email:', err.message));
         }
@@ -1797,6 +1791,18 @@ exports.cleanupDeletedUser = functions.auth.user().onDelete(async (user) => {
 
 const APP_URL = process.env.APP_URL || 'https://orary.app';
 
+/** The app language saved in Settings, else what the app sent, else English. */
+async function userLanguage(uid, fallback) {
+  const sent = typeof fallback === 'string' ? fallback.slice(0, 5) : null;
+  if (!uid) return sent || 'en';
+  try {
+    const snap = await db.collection('users').doc(uid).get();
+    return snap.get('settings.language') || sent || 'en';
+  } catch {
+    return sent || 'en';
+  }
+}
+
 /**
  * The Firebase link opens Firebase's generic page. Orary has its own
  * (/verify-email) that applies the same one-time code, so the email points
@@ -1843,6 +1849,7 @@ exports.sendVerificationEmail = functions.https.onCall(async (data, context) => 
       email: user.email,
       displayName: user.displayName || '',
       link,
+      language: await userLanguage(uid, data?.language),
     });
 
     return { success: true };
@@ -1876,7 +1883,8 @@ exports.sendPasswordResetEmailCustom = functions.https.onCall(async (data) => {
       url: `${APP_URL}/login`,
     });
 
-    await emailService.sendPasswordResetEmail({ email, link });
+    const owner = await getAuth().getUserByEmail(email).catch(() => null);
+    await emailService.sendPasswordResetEmail({ email, link, language: await userLanguage(owner?.uid, data.language) });
 
     return { success: true };
   } catch (err) {
@@ -1911,14 +1919,11 @@ exports.sendEmailChangeNotification = functions.https.onCall(async (data, contex
     const user = await getAuth().getUser(uid);
     const oldEmail = user.email;
 
-    // Generate a "revert" link pointing back to the old email (sign-in page)
-    const link = `${APP_URL}/login`;
-
     await emailService.sendEmailChangeNotification({
       oldEmail,
       newEmail,
       displayName: user.displayName || '',
-      link,
+      language: await userLanguage(uid, data?.language),
     });
 
     return { success: true };
@@ -1948,6 +1953,7 @@ exports.sendMFAEnrollmentNotification = functions.https.onCall(async (data, cont
     await emailService.sendMFAEnrollmentNotification({
       email: user.email,
       displayName: user.displayName || '',
+      language: await userLanguage(uid, data?.language),
     });
 
     return { success: true };

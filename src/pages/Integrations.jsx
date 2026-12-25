@@ -50,7 +50,7 @@ const FUNCTIONS_URL = process.env.REACT_APP_USE_EMULATOR === 'true'
   : `https://us-central1-${PROJECT_ID}.cloudfunctions.net`;
 
 const Integrations = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   // Desde el hub móvil "Más" el back vuelve ahí; desde cualquier otro lado, a Ajustes
   const cameFromMore = location.state?.from === '/more';
@@ -168,7 +168,8 @@ const Integrations = () => {
           const sendMFANotification = httpsCallable(functions, 'sendMFAEnrollmentNotification');
           await sendMFANotification({
             email: currentUser.email,
-            displayName: currentUser.displayName || currentUser.email
+            displayName: currentUser.displayName || currentUser.email,
+            language: i18n.language
           });
         } catch (emailErr) {
           // Silently fail - don't block UX if email fails
