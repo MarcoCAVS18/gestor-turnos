@@ -52,7 +52,7 @@ const DeliveryWorkCard = (props) => {
     <BaseWorkCard {...props} type="delivery">
       <Flex variant="between" className="text-sm">
         <Flex variant="center">
-          <Calendar size={14} style={{ color: workColor }} className="mr-2" />
+          <Calendar size={14} style={readableTextVars(workColor)} className="mr-2 text-readable" aria-hidden="true" />
           <span className="text-gray-600 dark:text-gray-400">{t('cards.deliveryWork.shifts')}</span>
         </Flex>
         <span className="font-bold text-base text-readable" style={readableTextVars(workColor)}>{shiftsCount}</span>
