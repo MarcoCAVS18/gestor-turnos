@@ -41,7 +41,7 @@ const LandingFinalCta = ({ lang, title, text, currentPath, launchBadge = false }
         ))}
       </nav>
       {launchBadge && (
-        <a href="https://fazier.com" target="_blank" rel="noopener" className="mt-8 inline-block">
+        <a href="https://fazier.com" target="_blank" rel="noopener noreferrer" className="mt-8 inline-block">
           <img src={FAZIER_BADGE} width={250} height={59} alt="Fazier badge" loading="lazy" />
         </a>
       )}
