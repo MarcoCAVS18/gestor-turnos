@@ -84,9 +84,13 @@ export const useLanguageLoaded = (lng) => {
   const [, setLoaded] = useState(0);
   useEffect(() => {
     if (!lng || i18n.hasResourceBundle(lng, 'translation')) return undefined;
-    let alive = true;
-    i18n.loadLanguages(lng).then(() => { if (alive) setLoaded((n) => n + 1); });
-    return () => { alive = false; };
+    // Re-render when the bundle is really in. Not only on loadLanguages'
+    // promise: a second call while the first is loading (StrictMode, a
+    // remount) resolves at once, before the data arrives.
+    const done = () => { if (i18n.hasResourceBundle(lng, 'translation')) setLoaded((n) => n + 1); };
+    i18n.on('loaded', done);
+    i18n.loadLanguages(lng).then(done);
+    return () => i18n.off('loaded', done);
   }, [lng]);
 };
 

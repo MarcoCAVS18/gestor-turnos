@@ -7,7 +7,7 @@ import { startsDark } from '../../../utils/sessionHint';
 
 const SplashLoader = () => {
   return (
-    <div style={{
+    <div data-splash role="status" aria-busy="true" style={{
       position: 'fixed',
       inset: 0,
       zIndex: 9999,

@@ -48,10 +48,16 @@ const functions = getFunctions(app, 'us-central1');
 // never touches production data. Enabled by REACT_APP_USE_EMULATOR=true (set by
 // the `dev` npm script). Web only — native devices can't reach the host's
 // localhost. See firebase.json "emulators" and `npm run dev` / `npm run seed`.
+// Ports default to firebase.json; overridable to run a second, isolated
+// emulator set (the e2e tester) without touching the usual one.
+const port = (name, fallback) => Number(process.env[`REACT_APP_EMULATOR_${name}_PORT`]) || fallback;
+
+// Base URL of the HTTP (non-callable) Cloud Functions: Stripe, parsePDF, calendar token.
+export const FUNCTIONS_URL = process.env.REACT_APP_USE_EMULATOR === 'true'
+  ? `http://localhost:${port('FUNCTIONS', 5001)}/${firebaseConfig.projectId || 'gestionturnos-7ec99'}/us-central1`
+  : `https://us-central1-${firebaseConfig.projectId || 'gestionturnos-7ec99'}.cloudfunctions.net`;
+
 if (process.env.REACT_APP_USE_EMULATOR === 'true' && !Capacitor.isNativePlatform()) {
-  // Ports default to firebase.json; overridable to run a second, isolated
-  // emulator set (e.g. for screenshots) without touching the usual one.
-  const port = (name, fallback) => Number(process.env[`REACT_APP_EMULATOR_${name}_PORT`]) || fallback;
   connectFirestoreEmulator(db, '127.0.0.1', port('FIRESTORE', 8080));
   connectAuthEmulator(auth, `http://127.0.0.1:${port('AUTH', 9099)}`, { disableWarnings: true });
   connectStorageEmulator(storage, '127.0.0.1', port('STORAGE', 9199));

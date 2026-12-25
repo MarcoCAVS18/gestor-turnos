@@ -6,7 +6,7 @@
 import { loadStripe } from '@stripe/stripe-js/pure';
 import { Capacitor } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
-import { auth } from './firebase';
+import { auth, FUNCTIONS_URL } from './firebase';
 import logger from '../utils/logger';
 import { AppError } from '../utils/userError';
 
@@ -39,14 +39,6 @@ export const getStripe = () => {
   return stripePromise;
 };
 
-// Cloud Functions base URL
-// In development: uses local emulator with test keys
-// In production: uses deployed functions with live keys
-const PROJECT_ID = process.env.REACT_APP_FIREBASE_PROJECT_ID || 'gestionturnos-7ec99';
-const FUNCTIONS_BASE_URL = process.env.REACT_APP_USE_EMULATOR === 'true'
-  ? `http://localhost:5001/${PROJECT_ID}/us-central1`
-  : `https://us-central1-${PROJECT_ID}.cloudfunctions.net`;
-
 /**
  * Get Firebase Auth token for API calls
  */
@@ -69,7 +61,7 @@ export const createSubscription = async (paymentMethodId, email, name, address) 
   try {
     const token = await getAuthToken();
 
-    const response = await fetch(`${FUNCTIONS_BASE_URL}/createSubscription`, {
+    const response = await fetch(`${FUNCTIONS_URL}/createSubscription`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -161,7 +153,7 @@ export const createSubscription = async (paymentMethodId, email, name, address) 
 const verifyAndActivateSubscription = async (subscriptionId) => {
   const token = await getAuthToken();
 
-  const response = await fetch(`${FUNCTIONS_BASE_URL}/verifyAndActivateSubscription`, {
+  const response = await fetch(`${FUNCTIONS_URL}/verifyAndActivateSubscription`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -187,7 +179,7 @@ const verifyAndActivateSubscription = async (subscriptionId) => {
 export const activateExistingSubscription = async () => {
   const token = await getAuthToken();
 
-  const response = await fetch(`${FUNCTIONS_BASE_URL}/activateExistingSubscription`, {
+  const response = await fetch(`${FUNCTIONS_URL}/activateExistingSubscription`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -211,7 +203,7 @@ export const cancelSubscription = async () => {
   try {
     const token = await getAuthToken();
 
-    const response = await fetch(`${FUNCTIONS_BASE_URL}/cancelSubscription`, {
+    const response = await fetch(`${FUNCTIONS_URL}/cancelSubscription`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -239,9 +231,9 @@ export const openBillingPortal = async () => {
   try {
     const token = await getAuthToken();
     
-    logger.info('[Stripe] Opening billing portal...', { url: `${FUNCTIONS_BASE_URL}/createBillingPortalSession` });
+    logger.info('[Stripe] Opening billing portal...', { url: `${FUNCTIONS_URL}/createBillingPortalSession` });
 
-    const response = await fetch(`${FUNCTIONS_BASE_URL}/createBillingPortalSession`, {
+    const response = await fetch(`${FUNCTIONS_URL}/createBillingPortalSession`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -297,7 +289,7 @@ export const getInvoices = async () => {
   try {
     const token = await getAuthToken();
 
-    const response = await fetch(`${FUNCTIONS_BASE_URL}/getInvoices`, {
+    const response = await fetch(`${FUNCTIONS_URL}/getInvoices`, {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${token}`,

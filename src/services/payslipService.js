@@ -4,15 +4,10 @@
 // impositivos de Australia (ATO), Nueva Zelanda (IRD), Reino Unido (HMRC) e
 // Irlanda (Revenue). Solo impuesto a la renta; no incluye NI/USC/PRSI/levies.
 
-import { auth } from './firebase';
+import { auth, FUNCTIONS_URL } from './firebase';
 import logger from '../utils/logger';
 import { createSafeDate, calculateShiftHours } from '../utils/time';
 import { localDateToISO } from '../utils/calendarUtils';
-
-const PROJECT_ID = process.env.REACT_APP_FIREBASE_PROJECT_ID || 'gestionturnos-7ec99';
-const FUNCTIONS_BASE_URL = process.env.REACT_APP_USE_EMULATOR === 'true'
-  ? `http://localhost:5001/${PROJECT_ID}/us-central1`
-  : `https://us-central1-${PROJECT_ID}.cloudfunctions.net`;
 
 // Tramos impositivos por país (anuales).
 // Cada tramo: { upTo: límite superior (null = infinito), rate: porcentaje en decimal }
@@ -547,7 +542,7 @@ export async function parsePayslipPDF(file) {
   formData.append('file', file);
 
   try {
-    const response = await fetch(`${FUNCTIONS_BASE_URL}/parsePDF`, {
+    const response = await fetch(`${FUNCTIONS_URL}/parsePDF`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,

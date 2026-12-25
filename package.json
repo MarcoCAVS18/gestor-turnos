@@ -69,7 +69,8 @@
     "postbuild": "node scripts/copy-404.js",
     "test:rules": "firebase emulators:exec --config firebase.rules-test.json --project demo-orary-rules --only firestore,storage 'node --test --test-concurrency=1 tests/rules/*.test.mjs'",
     "test:security": "node tests/functions/fake-env.mjs && firebase emulators:exec --config firebase.rules-test.json --project demo-orary-rules --only auth,firestore,functions 'node --test --test-concurrency=1 tests/functions/*.test.mjs'",
-    "audit:prod": "node scripts/security-audit.mjs"
+    "audit:prod": "node scripts/security-audit.mjs",
+    "test:e2e": "playwright test"
   },
   "eslintConfig": {
     "extends": [
@@ -90,7 +91,9 @@
     ]
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@firebase/rules-unit-testing": "^4.0.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.1.7",
     "@tesseract.js-data/eng": "1.0.0",
     "autoprefixer": "^10.4.21",
