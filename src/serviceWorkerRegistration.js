@@ -51,14 +51,24 @@ export const registerServiceWorker = () => {
   });
 };
 
-/** Activates the waiting version and reloads once it takes control. */
+/**
+ * Activates the waiting version and reloads once it takes control. Always
+ * reloads: when another tab already activated it, nothing is waiting any more
+ * and the button used to do nothing, leaving the old version running here.
+ */
 export const applyServiceWorkerUpdate = (registration) => {
-  if (!registration?.waiting) return;
   let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
+  const reload = () => {
     if (reloaded) return;
     reloaded = true;
     window.location.reload();
-  });
+  };
+  if (!registration?.waiting) {
+    reload();
+    return;
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', reload);
   registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+  // Should controllerchange never come, don't leave the old version open
+  setTimeout(reload, 3000);
 };
