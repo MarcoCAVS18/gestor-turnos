@@ -12,7 +12,7 @@ import { getFirestore, FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 
 const require = createRequire(import.meta.url);
-const { runPayslipFileRetention } = require('../../functions/fileRetentionJob.js');
+const { runPayslipFileRetention, cancelPendingNotices, automationsRef } = require('../../functions/fileRetentionJob.js');
 const { loadTemplate, fillTemplate } = require('../../functions/emailService.js');
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -79,6 +79,7 @@ beforeEach(async () => {
     nofiles: { subscription: grant, fileRetention: { reason: 'inactive', warnedAt: NOW - 10 * DAY, deleteAt: NOW + 20 * DAY } },
   };
   for (const [uid, data] of Object.entries(users)) await db.collection('users').doc(uid).set(data);
+  await automationsRef(db).set({ fileRetention: { enabled: true } });
   for (const uid of ['active', 'away', 'back', 'lapsed', 'mailfail', 'noemail']) {
     await bucket.file(`payslip-files/${uid}/0.pdf`).save(PDF, { contentType: 'application/pdf' });
   }
@@ -148,4 +149,37 @@ test('dry run sends nothing, writes nothing, deletes nothing', async () => {
   assert.strictEqual(sent.length, 0);
   assert.strictEqual(await retention('away'), undefined);
   assert.strictEqual(await files('away'), 2);
+});
+
+test('switched off in admin: nothing is sent, written or deleted', async () => {
+  await automationsRef(db).set({ fileRetention: { enabled: false } });
+  const summary = await run(NOW + 400 * DAY);
+  assert.strictEqual(summary.disabled, true);
+  assert.strictEqual(sent.length, 0);
+  assert.strictEqual(await retention('away'), undefined);
+  assert.strictEqual(await files('away'), 2);
+  await automationsRef(db).delete();
+  assert.strictEqual((await run(NOW + 400 * DAY)).disabled, true, 'off until switched on');
+});
+
+test('switching off cancels the notices in progress; back on starts them over', async () => {
+  await run(NOW);
+  assert.ok((await retention('away')).deleteAt);
+  const cancelled = await cancelPendingNotices({ db, FieldValue });
+  assert.strictEqual(cancelled, 2); // away and lapsed (back and nofiles were closed by the run)
+  assert.strictEqual(await retention('away'), undefined);
+  assert.ok((await retention('lapsed')).lapsedSince, 'the lapsed date is kept');
+  // Back on, long after the old date: a new 30-day notice, not a deletion
+  sent = [];
+  await run(NOW + 60 * DAY);
+  assert.strictEqual(await files('away'), 2);
+  assert.strictEqual((await retention('away')).deleteAt, NOW + 90 * DAY);
+});
+
+test('each run leaves its summary for the admin', async () => {
+  await run(NOW);
+  const lastRun = (await automationsRef(db).get()).get('fileRetention.lastRun');
+  assert.strictEqual(lastRun.at, NOW);
+  assert.strictEqual(lastRun.warned, 2);
+  assert.strictEqual((await automationsRef(db).get()).get('fileRetention.enabled'), true, 'the switch is kept');
 });

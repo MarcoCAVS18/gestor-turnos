@@ -3322,6 +3322,28 @@
           }
         }
       }
+    },
+    "automations": {
+      "title": "Emails automáticos",
+      "note": "Se revisan una vez por día (03:00, hora de Sídney). Tocá el nombre para prenderlo o apagarlo.",
+      "on": "Activo",
+      "off": "Apagado",
+      "onHint": "Apagado: no se manda ningún aviso y no se borra nada.",
+      "offHint": "Apagarlo cancela los avisos en curso; al volver a prenderlo, cada persona recibe un aviso nuevo con 30 días de plazo.",
+      "pending_one": "{{count}} aviso en curso",
+      "pending_other": "{{count}} avisos en curso",
+      "lastRun": "Última revisión: {{date}} · {{warned}} avisos, {{reminded}} recordatorios, {{deleted}} borrados",
+      "neverRun": "Todavía no se ejecutó.",
+      "failed_one": "· {{count}} falló",
+      "failed_other": "· {{count}} fallaron",
+      "changed": "Cambiado el {{date}} por {{by}}",
+      "cancelled_one": "Se canceló {{count}} aviso en curso.",
+      "cancelled_other": "Se cancelaron {{count}} avisos en curso.",
+      "error": "No se pudo cambiar: {{message}}",
+      "fileRetention": {
+        "name": "Borrado de archivos de recibos",
+        "description": "Avisa y, 30 días después, borra los archivos en la nube de quien no usa Orary hace 6 meses o lleva 90 días sin Premium."
+      }
     }
   },
   "notifications": {

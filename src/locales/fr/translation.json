@@ -3322,6 +3322,28 @@
           }
         }
       }
+    },
+    "automations": {
+      "title": "E-mails automatiques",
+      "note": "Vérifiés une fois par jour (03:00, heure de Sydney). Cliquez sur le nom pour l’activer ou le désactiver.",
+      "on": "Activé",
+      "off": "Désactivé",
+      "onHint": "Désactivé : aucun avis n’est envoyé et rien n’est supprimé.",
+      "offHint": "Le désactiver annule les avis en cours ; réactivé, chaque personne reçoit un nouvel avis avec 30 jours de délai.",
+      "pending_one": "{{count}} avis en cours",
+      "pending_other": "{{count}} avis en cours",
+      "lastRun": "Dernière vérification : {{date}} · {{warned}} avis, {{reminded}} rappels, {{deleted}} suppressions",
+      "neverRun": "Pas encore exécuté.",
+      "failed_one": "· {{count}} échec",
+      "failed_other": "· {{count}} échecs",
+      "changed": "Modifié le {{date}} par {{by}}",
+      "cancelled_one": "{{count}} avis en cours a été annulé.",
+      "cancelled_other": "{{count}} avis en cours ont été annulés.",
+      "error": "Impossible de le modifier : {{message}}",
+      "fileRetention": {
+        "name": "Suppression des fichiers de bulletins",
+        "description": "Prévient, puis supprime 30 jours plus tard les fichiers dans le cloud des personnes qui n’utilisent plus Orary depuis 6 mois ou sont sans Premium depuis 90 jours."
+      }
     }
   },
   "notifications": {

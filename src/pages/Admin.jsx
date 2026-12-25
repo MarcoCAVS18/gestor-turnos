@@ -33,6 +33,7 @@ import CohortTable from '../components/admin/CohortTable';
 import UsersTable from '../components/admin/UsersTable';
 import FeedbackModeration from '../components/admin/FeedbackModeration';
 import AnnouncementLog from '../components/admin/AnnouncementLog';
+import AutomationSwitch from '../components/admin/AutomationSwitch';
 import AdminAuditLog from '../components/admin/AdminAuditLog';
 
 const TABS = ['overview', 'users', 'usage', 'revenue', 'comms', 'audit'];
@@ -60,7 +61,7 @@ const Admin = () => {
   const [reAuthBusy, setReAuthBusy] = useState(false);
   const [reAuthError, setReAuthError] = useState(null);
 
-  const { report, userRows, feedbackItems, auditLog, loading, error, load, patchUser, patchFeedback } = useAdminReport();
+  const { report, automations, userRows, feedbackItems, auditLog, loading, error, load, patchUser, patchFeedback, patchAutomation } = useAdminReport();
   const [busyUserId, setBusyUserId] = useState(null);
   const [copied, setCopied] = useState(false);
   const [params, setParams] = useSearchParams();
@@ -331,6 +332,9 @@ const Admin = () => {
         <div className="grid items-start gap-4 xl:grid-cols-2">
           <div className="space-y-4">
             <AnnouncementComposer countryOptions={r.users.byCountry.map((c) => c.key)} />
+            <AdminPanel title={t('admin.automations.title')} note={t('admin.automations.note')}>
+              <AutomationSwitch automationKey="fileRetention" state={automations?.fileRetention} onChange={patchAutomation} />
+            </AdminPanel>
             <AdminPanel title={t('admin.report.emails.title')}>
               <AnnouncementLog items={r.announcements} />
             </AdminPanel>

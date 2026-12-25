@@ -3326,6 +3326,28 @@
           }
         }
       }
+    },
+    "automations": {
+      "title": "Automatic emails",
+      "note": "Checked once a day (03:00 Sydney time). Click the name to turn it on or off.",
+      "on": "On",
+      "off": "Off",
+      "onHint": "Off: no notice is sent and nothing is deleted.",
+      "offHint": "Turning it off cancels the notices in progress; turned back on, each person gets a new notice with 30 days to go.",
+      "pending_one": "{{count}} notice in progress",
+      "pending_other": "{{count}} notices in progress",
+      "lastRun": "Last check: {{date}} · {{warned}} notices, {{reminded}} reminders, {{deleted}} deleted",
+      "neverRun": "It hasn't run yet.",
+      "failed_one": "· {{count}} failed",
+      "failed_other": "· {{count}} failed",
+      "changed": "Changed on {{date}} by {{by}}",
+      "cancelled_one": "{{count}} notice in progress was cancelled.",
+      "cancelled_other": "{{count}} notices in progress were cancelled.",
+      "error": "Couldn't change it: {{message}}",
+      "fileRetention": {
+        "name": "Payslip file deletion",
+        "description": "Warns, then 30 days later deletes the cloud files of people who haven't used Orary for 6 months or have been 90 days without Premium."
+      }
     }
   },
   "notifications": {

@@ -34,8 +34,14 @@ const useAdminReport = () => {
     setData((prev) => prev && { ...prev, feedbackItems: prev.feedbackItems.map((f) => (f.id === id ? { ...f, ...patch } : f)) });
   }, []);
 
+  // After switching an automatic email (Admin → Comms)
+  const patchAutomation = useCallback((key, state) => {
+    setData((prev) => prev && { ...prev, automations: { ...(prev.automations || {}), [key]: state } });
+  }, []);
+
   return {
     report: data?.report || null,
+    automations: data?.automations || null,
     userRows: data?.userRows || [],
     feedbackItems: data?.feedbackItems || [],
     auditLog: data?.auditLog || [],
@@ -44,6 +50,7 @@ const useAdminReport = () => {
     load,
     patchUser,
     patchFeedback,
+    patchAutomation,
   };
 };
 

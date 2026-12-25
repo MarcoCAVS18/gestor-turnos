@@ -878,6 +878,14 @@ export const sendAdminAnnouncement = async (mode, content, segment) => {
   return result.data;
 };
 
+// Switch an automatic email on or off (adminSetAutomation). key: 'fileRetention'.
+// Returns the new state: { enabled, updatedAt, updatedBy, lastRun, pending, cancelled }.
+export const setAdminAutomation = async (key, enabled) => {
+  const fn = httpsCallable(functions, 'adminSetAutomation');
+  const result = await fn({ key, enabled });
+  return result.data;
+};
+
 // Full admin report (adminGetReport Cloud Function): { report, userRows }.
 // `report` is aggregates only (safe to share); `userRows` carry personal data.
 export const getAdminReport = async () => {

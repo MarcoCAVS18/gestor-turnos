@@ -15,6 +15,9 @@ const toMillis = (v) => {
   return Number.isNaN(t) ? null : t;
 };
 
+// config/automations: server-only (no rule matches it), written by adminSetAutomation
+const automationsRef = (db) => db.collection('config').doc('automations');
+
 const RETENTION_MAX_EMAILS = 300; // per run; the rest go the next day
 const lastActiveOf = (authUser) => Math.max(
   ...[authUser.metadata.lastRefreshTime, authUser.metadata.lastSignInTime, authUser.metadata.creationTime]
@@ -29,6 +32,14 @@ const lastActiveOf = (authUser) => Math.max(
  */
 async function runPayslipFileRetention({ db, bucket, auth, emailService, FieldValue, now = Date.now(), dryRun = process.env.FILE_RETENTION_DRY_RUN === 'true', pauseMs = 600 }) {
   const summary = { users: 0, warned: 0, reminded: 0, deleted: 0, cancelled: 0, skipped: 0, failed: 0, dryRun };
+
+  // The admin switch (Admin → Comms): off, nothing is sent or deleted
+  const configRef = automationsRef(db);
+  const config = (await configRef.get()).get('fileRetention') || {};
+  if (config.enabled !== true) {
+    console.log('payslipFileRetention: off (Admin → Comms)');
+    return { ...summary, disabled: true };
+  }
 
   // Who has files in the cloud, and how many
   const [files] = await bucket.getFiles({ prefix: 'payslip-files/' });
@@ -138,7 +149,27 @@ async function runPayslipFileRetention({ db, bucket, auth, emailService, FieldVa
   }
 
   console.log(`payslipFileRetention: ${JSON.stringify(summary)}`);
+  // Shown in Admin → Comms next to the switch
+  await configRef.set({ fileRetention: { lastRun: { at: now, ...summary } } }, { merge: true });
   return summary;
 }
 
-module.exports = { runPayslipFileRetention };
+/**
+ * Turning the job off cancels the notices in progress, so turning it back on
+ * starts everyone over with a fresh 30-day notice instead of deleting on a
+ * date that passed while it was off. Returns how many were cancelled.
+ */
+async function cancelPendingNotices({ db, FieldValue }) {
+  const snap = await db.collection('users').where('fileRetention.deleteAt', '>', 0).get();
+  for (let i = 0; i < snap.docs.length; i += 400) {
+    const batch = db.batch();
+    snap.docs.slice(i, i + 400).forEach((d) => {
+      const lapsedSince = d.get('fileRetention.lapsedSince');
+      batch.update(d.ref, { fileRetention: lapsedSince ? { lapsedSince } : FieldValue.delete() });
+    });
+    await batch.commit();
+  }
+  return snap.size;
+}
+
+module.exports = { runPayslipFileRetention, cancelPendingNotices, automationsRef };

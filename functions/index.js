@@ -13,7 +13,7 @@ const announcements = require('./announcements');
 const { buildAdminReport } = require('./adminReport');
 const { adminDenial } = require('./adminGuard');
 const segments = require('./announcementSegments');
-const { runPayslipFileRetention } = require('./fileRetentionJob');
+const { runPayslipFileRetention, cancelPendingNotices, automationsRef } = require('./fileRetentionJob');
 const {
   idOf,
   getExpiryMillis,
@@ -990,6 +990,7 @@ exports.adminGetReport = functions
       target: a.target || null,
       details: a.details || {},
     }));
+    result.automations = await soft('automations', getAutomationsState(), null);
     await logAdminAction(context, 'report.view', null, { durationMs: result.report.durationMs });
     return result;
   });
@@ -999,6 +1000,49 @@ exports.adminGetReport = functions
  * data: { feedbackId, status: 'approved' | 'rejected' | 'pending' }
  */
 const FEEDBACK_STATUSES = ['approved', 'rejected', 'pending'];
+
+// Automatic emails the admin can switch on and off (Admin → Comms).
+const AUTOMATIONS = ['fileRetention'];
+
+/** The switches and what they last did, for the admin report. */
+async function getAutomationsState() {
+  const snap = await automationsRef(db).get();
+  const ms = (v) => (v && typeof v.toMillis === 'function' ? v.toMillis() : (typeof v === 'number' ? v : null));
+  const fr = snap.get('fileRetention') || {};
+  const pending = await db.collection('users').where('fileRetention.deleteAt', '>', 0).count().get();
+  return {
+    fileRetention: {
+      enabled: fr.enabled === true,
+      updatedAt: ms(fr.updatedAt),
+      updatedBy: fr.updatedBy || null,
+      lastRun: fr.lastRun || null,
+      pending: pending.data().count,
+    },
+  };
+}
+
+/**
+ * adminSetAutomation — switches an automatic email on or off.
+ * data: { key: 'fileRetention', enabled: boolean }
+ * Off also cancels the notices in progress (see cancelPendingNotices).
+ */
+exports.adminSetAutomation = functions.https.onCall(async (data, context) => {
+  assertRecentAdmin(context);
+  const { key, enabled } = data || {};
+  if (!AUTOMATIONS.includes(key)) throw new functions.https.HttpsError('invalid-argument', 'Unknown automation.');
+  if (typeof enabled !== 'boolean') throw new functions.https.HttpsError('invalid-argument', 'enabled must be a boolean.');
+  if (!(await checkRateLimit(context.auth.uid, 'adminSetAutomation', 20, 10 * 60 * 1000))) {
+    throw new functions.https.HttpsError('resource-exhausted', 'Too many requests. Please slow down.');
+  }
+
+  await automationsRef(db).set({
+    [key]: { enabled, updatedAt: Timestamp.now(), updatedBy: context.auth.token.email || context.auth.uid },
+  }, { merge: true });
+  const cancelled = enabled ? 0 : await cancelPendingNotices({ db, FieldValue });
+
+  await logAdminAction(context, `automation.${key}`, null, { enabled, cancelled });
+  return { ...(await getAutomationsState())[key], cancelled };
+});
 
 exports.adminModerateFeedback = functions.https.onCall(async (data, context) => {
   assertRecentAdmin(context);
