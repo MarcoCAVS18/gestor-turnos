@@ -14,7 +14,8 @@ import { useConfigContext } from '../../../../contexts/ConfigContext';
 // Every card on the Works page has this height, whatever it shows: it fits
 // the fullest body (base rate plus the four penalty rates), so hourly and
 // delivery jobs line up. Placeholders use it too.
-export const WORK_CARD_HEIGHT = 'h-[140px]';
+// Header 72 px + body padding 24 + rate row 20 + gap 8 + rates grid 38 = 162.
+export const WORK_CARD_HEIGHT = 'h-[168px]';
 // The same small lift on hover for every card on the page
 export const WORK_CARD_HOVER = { scale: 1.02 };
 
