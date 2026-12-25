@@ -950,7 +950,8 @@
       "shiftsDays_other": "{{shifts}} turnos · {{days}} días trabajados",
       "empty": "Todavía no registraste turnos esta semana.",
       "goalReached": "Meta de {{goal}} h cumplida",
-      "goalLeft": "Faltan {{left}} h para tu meta de {{goal}} h"
+      "goalLeft": "Faltan {{left}} h para tu meta de {{goal}} h",
+      "untilToday": "{{start}} – hoy"
     },
     "liveMode": {
       "title": "Modo Live",

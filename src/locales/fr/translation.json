@@ -950,7 +950,8 @@
       "shiftsDays_other": "{{shifts}} quarts · {{days}} jours travaillés",
       "empty": "Aucun quart enregistré cette semaine.",
       "goalReached": "Objectif de {{goal}} h atteint",
-      "goalLeft": "Encore {{left}} h pour votre objectif de {{goal}} h"
+      "goalLeft": "Encore {{left}} h pour votre objectif de {{goal}} h",
+      "untilToday": "{{start}} – aujourd’hui"
     },
     "liveMode": {
       "title": "Mode Live",

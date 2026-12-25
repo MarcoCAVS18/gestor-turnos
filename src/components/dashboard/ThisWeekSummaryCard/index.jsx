@@ -29,16 +29,12 @@ const MOTIVATIONAL_PHRASES = [
   { good: 'dashboard.motivation.onTrack', excellent: 'dashboard.motivation.brilliant' },
 ];
 
-// "Dec 7 – 13" for the Monday-first week containing today
-const weekRangeLabel = (locale, now = new Date()) => {
+// "Dec 21 – today": the totals count what's been worked so far, not the
+// shifts still ahead this week (tester bug 5)
+const weekStartLabel = (locale, now = new Date()) => {
   const start = new Date(now);
   start.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-  const end = new Date(start);
-  end.setDate(start.getDate() + 6);
-  const fmt = (d, opts) => d.toLocaleDateString(locale, opts);
-  return start.getMonth() === end.getMonth()
-    ? `${fmt(start, { month: 'short', day: 'numeric' })} – ${end.getDate()}`
-    : `${fmt(start, { month: 'short', day: 'numeric' })} – ${fmt(end, { month: 'short', day: 'numeric' })}`;
+  return start.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
 };
 
 const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
@@ -71,7 +67,7 @@ const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
           {t('dashboard.thisWeek.title')}
         </h3>
         <span className="text-xs text-gray-500 dark:text-gray-400 tabular-nums">
-          {weekRangeLabel(getLocaleFromI18n(i18n.language))}
+          {t('dashboard.thisWeek.untilToday', { start: weekStartLabel(getLocaleFromI18n(i18n.language)) })}
         </span>
       </div>
 
