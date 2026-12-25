@@ -2830,7 +2830,7 @@
     "newTitle": "Nouveau bulletin",
     "title": "Bulletins et Registres",
     "subtitle": "Détectez les données de vos bulletins et enregistrez les shifts passés",
-    "upload": "Téléverser le bulletin PDF",
+    "upload": "Envoyer un bulletin",
     "uploadHint": "Nous essaierons de lire votre bulletin automatiquement. Sinon, vous pourrez saisir les valeurs manuellement.",
     "parsing": "Lecture du bulletin…",
     "verifyingTitle": "Un instant",
@@ -2845,7 +2845,7 @@
       "message": "Ce bulletin de paie indique un taux de {{implied}}%, mais vous avez {{configured}}% configuré.",
       "apply": "Mettre à jour à {{rate}}%"
     },
-    "parseError": "Impossible de lire ce PDF. Veuillez saisir les valeurs manuellement ci-dessous.",
+    "parseError": "Nous n'avons pas pu lire ce bulletin. Saisissez les valeurs ci-dessous.",
     "manualEntry": "Saisie manuelle",
     "previewTitle": "Valeurs détectées — vérifiez et confirmez",
     "confirm": "Calculer",
@@ -2936,11 +2936,12 @@
     "australia88No": "Non",
     "missingTimeFields": "Choisissez l'heure de début et de fin.",
     "dropzone": {
-      "title": "Déposez vos bulletins PDF ici",
+      "title": "Déposez vos bulletins ici, en PDF ou en photo",
       "subtitle": "ou cliquez pour choisir plusieurs fichiers",
       "addMore": "Ajouter",
-      "manualHint": "Pas de PDF ? Ajoutez un bulletin manuellement.",
-      "privacy": "Le PDF est lu sur votre appareil et y reste enregistré. Avec Premium, il est aussi enregistré dans votre compte pour le consulter sur tous vos appareils. Du bulletin, nous gardons la période, les heures, le brut, l'impôt et l'employeur."
+      "manualHint": "Vous n'avez pas le bulletin ? Saisissez-le à la main.",
+      "privacy": "Le bulletin est lu sur votre appareil et y reste enregistré. Avec Premium, il est aussi enregistré dans votre compte pour le consulter sur tous vos appareils. Du bulletin, nous gardons la période, les heures, le brut, l'impôt et l'employeur.",
+      "photoHint": "Une photo se lit moins bien qu’un PDF : vérifiez les valeurs."
     },
     "list": {
       "title": "Bulletins chargés",
@@ -2950,7 +2951,7 @@
       "edit": "Modifier",
       "duplicate": "Doublon ignoré",
       "overlap": "Chevauche un autre bulletin",
-      "removeWarning": "Le PDF enregistré est aussi supprimé, de cet appareil et de votre compte. Les quarts que vous avez générés restent."
+      "removeWarning": "Le fichier enregistré est aussi supprimé, de cet appareil et de votre compte. Les quarts que vous avez générés restent."
     },
     "addManual": "Manuel",
     "parseSummary": "{{ok}} sur {{total}} analysés automatiquement",
@@ -2991,7 +2992,17 @@
     "generateSuccess_one": "{{count}} quart créé.",
     "generateSuccess_other": "{{count}} quarts créés.",
     "shiftsTotal_one": "{{count}} quart sera créé sur {{periods}} périodes",
-    "shiftsTotal_other": "{{count}} quarts seront créés sur {{periods}} périodes"
+    "shiftsTotal_other": "{{count}} quarts seront créés sur {{periods}} périodes",
+    "uploadCheck": {
+      "rejected": {
+        "type_one": "{{names}} n'est ni un PDF ni une photo : il n'a été ni lu ni enregistré.",
+        "type_other": "{{count}} fichiers ne sont ni des PDF ni des photos ({{names}}) : ils n'ont été ni lus ni enregistrés.",
+        "size_one": "{{names}} est trop volumineux (2 Mo maximum en PDF, 10 Mo en photo).",
+        "size_other": "{{count}} fichiers sont trop volumineux (2 Mo maximum en PDF, 10 Mo en photo).",
+        "count_one": "Vous pouvez envoyer jusqu'à {{max}} bulletins à la fois.",
+        "count_other": "Vous pouvez envoyer jusqu'à {{max}} bulletins à la fois : {{count}} ont été laissés de côté."
+      }
+    }
   },
   "admin": {
     "title": "Admin",
@@ -3646,9 +3657,11 @@
     "close": "Fermer",
     "saveError": "Impossible d’enregistrer. Réessayez.",
     "missingTitle": "Ce qu’Orary a lu",
-    "missingBody": "Le PDF de ce bulletin n’est pas sur cet appareil. Importez-le pour le voir ici avec ce qui a été lu marqué.",
-    "upload": "Importer le PDF de ce bulletin",
-    "wrongPeriod": "Ce PDF correspond à une autre période. Choisissez celui de ces dates.",
-    "readError": "Ce PDF n’a pas pu être lu."
+    "missingBody": "Le fichier de ce bulletin n'est pas sur cet appareil. Envoyez-le pour le voir ici avec ce qui a été lu.",
+    "upload": "Envoyer ce bulletin (PDF ou photo)",
+    "wrongPeriod": "Ce bulletin est d'une autre période. Choisissez celui de ces dates.",
+    "readError": "Impossible de lire ce bulletin.",
+    "wrongType": "Uniquement un PDF ou une photo du bulletin.",
+    "tooLarge": "Le fichier est trop volumineux (2 Mo maximum en PDF, 10 Mo en photo)."
   }
 }

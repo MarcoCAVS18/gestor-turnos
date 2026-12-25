@@ -1,5 +1,5 @@
 // src/components/stats/PayslipCard/PayslipDropZone.jsx
-// Zona para arrastrar y soltar PDFs (o hacer click para elegir).
+// Zona para arrastrar y soltar recibos en PDF o foto (o hacer click para elegir).
 // Dos variantes:
 //   compact=false → bloque grande con ícono centrado (estado IDLE)
 //   compact=true  → "botón" con altura uniforme alineable al lado de Manual
@@ -17,9 +17,9 @@ const PayslipDropZone = ({ compact = false, onFiles, onClick }) => {
   const handleDrop = (e) => {
     e.preventDefault();
     setDragActive(false);
-    const files = Array.from(e.dataTransfer.files || []).filter(
-      (f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
-    );
+    // Everything goes to the byte check (payslipFileCheck), which says what
+    // it turned away instead of dropping files silently by name.
+    const files = Array.from(e.dataTransfer.files || []);
     if (files.length > 0 && onFiles) onFiles(files);
   };
 

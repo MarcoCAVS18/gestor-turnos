@@ -50,6 +50,8 @@ import { getPayslipBaseRate } from '../../../services/payslipPayCheck';
 import { getPayslipRates, newJobRates, applyRateChanges } from '../../../services/payslipRates';
 import { usePayslipRateOffer } from '../../../hooks/usePayslipRateOffer';
 import { savePayslipFile, removePayslipFile } from '../../../services/payslipFiles';
+import { sortPayslipFiles, PAYSLIP_ACCEPT, MAX_FILES_PER_UPLOAD } from '../../../services/payslipFileCheck';
+import { imageToPdf } from '../../../services/payslipImage';
 import { workNameFromEmployer } from '../../../utils/payslipMatch';
 
 const PayslipCard = ({ className = '', showCalculations = true }) => {
@@ -184,31 +186,62 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   const handleFilesSelected = async (files) => {
     if (!files || files.length === 0) return;
 
-    setView(VIEW.PARSING);
-    setConflictMessage(null);
+    // Only PDFs and photos, checked by their bytes (drag and drop skips the
+    // input's `accept`): anything else is turned away before reading or saving.
+    const { accepted, rejected } = await sortPayslipFiles(files);
+    const notices = [];
+    if (rejected.length > 0) {
+      const reason = rejected.some((r) => r.reason === 'count') ? 'count'
+        : rejected.every((r) => r.reason === 'size') ? 'size' : 'type';
+      notices.push(t(`payslip.uploadCheck.rejected.${reason}`, {
+        count: rejected.length,
+        names: rejected.map((r) => r.file.name).join(', '),
+        max: MAX_FILES_PER_UPLOAD,
+      }));
+    }
+    setConflictMessage(notices[0] || null);
     setGenerationStatus(null);
+    if (accepted.length === 0) {
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    setView(VIEW.PARSING);
 
     // Keep the loading modal up for a minimum time so it doesn't flash even when
     // parsing is near-instant (digital PDFs). Runs in parallel with the work.
     const minDelay = new Promise((r) => setTimeout(r, 4000));
 
-    const arr = Array.from(files);
+    const arr = accepted;
     const results = await Promise.all(
-      arr.map(async (file) => {
+      arr.map(async ({ file: original, kind }) => {
+        const fromPhoto = kind !== 'pdf';
+        // A photo becomes a one-page PDF, then follows the PDF path (OCR)
+        let file = original;
+        if (fromPhoto) {
+          try {
+            file = await imageToPdf(original);
+          } catch (err) {
+            logger.warn('imageToPdf failed', err);
+            return { original, file: null, fromPhoto, response: { success: false } };
+          }
+        }
         // 1) Free client-side parse first (no server/AI cost).
         try {
           const local = await parsePayslipClient(file);
-          if (local?.success) return { file, response: local };
+          if (local?.success) return { original, file, fromPhoto, response: local };
         } catch (err) {
           logger.warn('parsePayslipClient threw', err);
         }
-        // 2) Fallback to the Cloud Function (e.g. scanned PDFs / odd layouts).
+        // 2) Fallback to the Cloud Function for odd PDF layouts. It reads the
+        // text layer only, so a photo has nothing to give it.
+        if (fromPhoto) return { original, file, fromPhoto, response: { success: false } };
         try {
           const r = await parsePayslipPDF(file);
-          return { file, response: r };
+          return { original, file, fromPhoto, response: r };
         } catch (err) {
           logger.warn('parsePayslipPDF threw', err);
-          return { file, response: { success: false } };
+          return { original, file, fromPhoto, response: { success: false } };
         }
       })
     );
@@ -220,10 +253,11 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
     const inFlight = [];
     const createdDocs = [];
 
-    for (const { file, response } of results) {
+    for (const { original, file, fromPhoto, response } of results) {
       const base = emptyPayslip();
-      base.fileName = file.name;
+      base.fileName = original.name;
       base.source = 'pdf';
+      if (fromPhoto) base.fromPhoto = true;
 
       if (response?.success && response.data) {
         const d = response.data;
@@ -254,8 +288,8 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
           // earnings rows (for the pay check) and a cleaner employer name.
           const match = conflict.match;
           // Same PDF again: keep it, so Calculations can show it
-          const original = payslips.find((p) => p.id === match?.id);
-          if (original) await keepFile(original, file, [...payslips, ...createdDocs]);
+          const kept = payslips.find((p) => p.id === match?.id);
+          if (kept && file) await keepFile(kept, file, [...payslips, ...createdDocs]);
           const refresh = {};
           if (base.earnings && !match?.earnings) refresh.earnings = base.earnings;
           if (base.employer && base.employer !== match?.employer) refresh.employer = base.employer;
@@ -278,7 +312,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         try {
           const created = await firebaseService.addPayslip(currentUser.uid, base);
           createdDocs.push(created);
-          await keepFile(created, file, [...payslips, ...createdDocs]);
+          if (file) await keepFile(created, file, [...payslips, ...createdDocs]);
         } catch (err) {
           logger.error('PayslipCard: addPayslip failed', err);
         }
@@ -286,9 +320,8 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
     }
 
     setParseSummary({ ok: okCount, total: arr.length });
-    if (skippedConflicts > 0) {
-      setConflictMessage(t('payslip.list.duplicate'));
-    }
+    if (skippedConflicts > 0) notices.push(t('payslip.list.duplicate'));
+    setConflictMessage(notices.length > 0 ? notices.join(' ') : null);
 
     // UX: si entró un único PDF y no había otros previos, lo abrimos directo
     // en el form (inline en el slot del hero) para que el usuario revise sin
@@ -751,7 +784,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
       <input
         ref={fileInputRef}
         type="file"
-        accept="application/pdf"
+        accept={PAYSLIP_ACCEPT}
         multiple
         onChange={handleFileInput}
         className="hidden"

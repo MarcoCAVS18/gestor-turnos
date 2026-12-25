@@ -2355,7 +2355,10 @@ exports.parsePDF = functions.https.onRequest((req, res) => {
         return res.status(400).json({ success: false, error: 'Invalid upload' });
       }
 
-      if (parsed.mimeType && !parsed.mimeType.includes('pdf')) {
+      // The declared type is the client's word: the bytes must be a PDF too
+      const isPdfBytes = parsed.buffer && parsed.buffer.length > 5
+        && parsed.buffer.subarray(0, 5).toString('latin1') === '%PDF-';
+      if ((parsed.mimeType && !parsed.mimeType.includes('pdf')) || !isPdfBytes) {
         return res.status(400).json({ success: false, error: 'Invalid file type' });
       }
 

@@ -2834,7 +2834,7 @@
     "newTitle": "New payslip",
     "title": "Payslips & Records",
     "subtitle": "Auto-detect data from your payslips and log past shifts",
-    "upload": "Upload payslip PDF",
+    "upload": "Upload payslip",
     "uploadHint": "We will try to read your payslip automatically. If we can't, you can enter the values manually.",
     "parsing": "Reading payslip…",
     "verifyingTitle": "One moment",
@@ -2849,7 +2849,7 @@
       "message": "This payslip implies a {{implied}}% tax rate, but you have {{configured}}% configured.",
       "apply": "Update to {{rate}}%"
     },
-    "parseError": "We couldn't read this PDF. Please enter the values manually below.",
+    "parseError": "We couldn't read this payslip. Enter the values below.",
     "manualEntry": "Manual entry",
     "previewTitle": "Detected values — review and confirm",
     "confirm": "Calculate",
@@ -2940,11 +2940,12 @@
     "australia88No": "No",
     "missingTimeFields": "Please choose start and end time.",
     "dropzone": {
-      "title": "Drop payslip PDFs here",
+      "title": "Drop your payslips here, as PDF or photo",
       "subtitle": "or click to choose multiple files",
       "addMore": "Add more",
-      "manualHint": "Can't find the PDF? Add a payslip manually.",
-      "privacy": "The PDF is read on your device and stays saved there. With Premium it's also saved to your account, so you can open it on any device. From the payslip we keep the period, hours, gross, tax and employer."
+      "manualHint": "Don't have the payslip? Enter it by hand.",
+      "privacy": "The payslip is read on your device and stays saved there. With Premium it's also saved to your account, so you can open it on any device. From the payslip we keep the period, hours, gross, tax and employer.",
+      "photoHint": "A photo reads less reliably than a PDF: check the values."
     },
     "list": {
       "title": "Loaded payslips",
@@ -2954,7 +2955,7 @@
       "edit": "Edit",
       "duplicate": "Duplicate skipped",
       "overlap": "Overlaps with another payslip",
-      "removeWarning": "The saved PDF is deleted too, from this device and your account. Shifts you generated stay."
+      "removeWarning": "The saved file is deleted too, from this device and your account. Shifts you generated stay."
     },
     "addManual": "Manual",
     "parseSummary": "{{ok}} of {{total}} parsed automatically",
@@ -2995,7 +2996,17 @@
     "generateSuccess_one": "{{count}} shift created.",
     "generateSuccess_other": "{{count}} shifts created.",
     "shiftsTotal_one": "{{count}} shift will be created across {{periods}} periods",
-    "shiftsTotal_other": "{{count}} shifts will be created across {{periods}} periods"
+    "shiftsTotal_other": "{{count}} shifts will be created across {{periods}} periods",
+    "uploadCheck": {
+      "rejected": {
+        "type_one": "{{names}} isn't a PDF or a photo: it wasn't read or saved.",
+        "type_other": "{{count}} files aren't PDFs or photos ({{names}}): they weren't read or saved.",
+        "size_one": "{{names}} is too large (2 MB max for a PDF, 10 MB for a photo).",
+        "size_other": "{{count}} files are too large (2 MB max for a PDF, 10 MB for a photo).",
+        "count_one": "You can upload up to {{max}} payslips at a time.",
+        "count_other": "You can upload up to {{max}} payslips at a time: {{count}} were left out."
+      }
+    }
   },
   "admin": {
     "title": "Admin",
@@ -3650,9 +3661,11 @@
     "close": "Close",
     "saveError": "Couldn't save. Try again.",
     "missingTitle": "What Orary read",
-    "missingBody": "This payslip's PDF isn't on this device. Upload it to see it here with what was read marked.",
-    "upload": "Upload this payslip's PDF",
-    "wrongPeriod": "That PDF is for another pay period. Pick the one for these dates.",
-    "readError": "That PDF couldn't be read."
+    "missingBody": "This payslip's file isn't on this device. Upload it to see it here with what was read marked.",
+    "upload": "Upload this payslip (PDF or photo)",
+    "wrongPeriod": "That payslip is from another period. Choose the one for these dates.",
+    "readError": "Couldn't read that payslip.",
+    "wrongType": "Only a PDF or a photo of the payslip.",
+    "tooLarge": "The file is too large (2 MB max for a PDF, 10 MB for a photo)."
   }
 }

@@ -14,6 +14,7 @@ import Card from '../../ui/Card';
 import Button from '../../ui/Button';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { usePayslipPdf } from '../../../hooks/usePayslipPdf';
+import { PAYSLIP_ACCEPT } from '../../../services/payslipFileCheck';
 
 const COMPARED = new Set(['worked', 'penalty']);
 const MAX_PAGES = 3;
@@ -212,7 +213,7 @@ const ReadSummary = ({ payslip, formatMoney, onAdd }) => {
   return (
     <div className="space-y-4">
       <p className="text-sm text-gray-600 dark:text-slate-300">{t('payslipPdf.missingBody')}</p>
-      <input ref={inputRef} type="file" accept="application/pdf" className="hidden" onChange={pick} />
+      <input ref={inputRef} type="file" accept={PAYSLIP_ACCEPT} className="hidden" onChange={pick} />
       <Button themeColor={colors.primary} icon={Upload} iconPosition="left" onClick={() => inputRef.current?.click()} loading={busy} className="w-full">
         {t('payslipPdf.upload')}
       </Button>

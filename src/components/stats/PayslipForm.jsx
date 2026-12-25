@@ -99,7 +99,7 @@ const PayslipForm = ({
       {hasReview && (
         <div className="flex items-start gap-2 p-3 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-300 text-sm">
           <AlertCircle size={16} className="flex-shrink-0 mt-0.5" />
-          <span>{t('payslip.reviewHint')}</span>
+          <span>{t(values.fromPhoto ? 'payslip.dropzone.photoHint' : 'payslip.reviewHint')}</span>
         </div>
       )}
 

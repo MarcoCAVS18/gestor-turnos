@@ -636,6 +636,9 @@ export const addPayslip = async (userUid, payslipData) => {
     source: payslipData.source || 'manual',
     fileName: payslipData.fileName || null,
     parseStatus: payslipData.parseStatus || null,
+    // Read by OCR (scan or photo): the form asks to check the figures
+    lowConfidence: payslipData.lowConfidence === true,
+    fromPhoto: payslipData.fromPhoto === true,
     createdAt: new Date(),
     updatedAt: new Date(),
   };

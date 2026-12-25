@@ -10,6 +10,7 @@ import { usePremium } from '../contexts/PremiumContext';
 import { loadPayslipFile, savePayslipFile } from '../services/payslipFiles';
 import { locateMarks, readPayslipPdf } from '../services/payslipLocate';
 import { parsePayslipClient } from '../services/payslipParser';
+import { preparePayslipFile } from '../services/payslipImage';
 import * as firebaseService from '../services/firebaseService';
 import logger from '../utils/logger';
 
@@ -115,8 +116,11 @@ export function usePayslipPdf(payslip, payslips = []) {
    * Adds the PDF of this payslip from this device. Checks it is the same pay
    * period first. Resolves to null when done, or an error key.
    */
-  const addFile = useCallback(async (file) => {
-    if (!uid || !payslip || !file) return 'readError';
+  const addFile = useCallback(async (picked) => {
+    if (!uid || !payslip || !picked) return 'readError';
+    const prepared = await preparePayslipFile(picked);
+    if (prepared.problem) return prepared.problem;
+    const { file } = prepared;
     const parsed = await parsePayslipClient(file).catch(() => null);
     if (!parsed?.success) return 'readError';
     const d = parsed.data;

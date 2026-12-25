@@ -2830,7 +2830,7 @@
     "newTitle": "Nuevo recibo",
     "title": "Recibos y registros",
     "subtitle": "Detectá datos de tus recibos y cargá turnos pasados automáticamente",
-    "upload": "Subir recibo en PDF",
+    "upload": "Subir recibo",
     "uploadHint": "Vamos a intentar leer tu recibo automáticamente. Si no se puede, podés cargar los valores manualmente.",
     "parsing": "Leyendo recibo…",
     "verifyingTitle": "Un momento",
@@ -2845,7 +2845,7 @@
       "message": "Este recibo indica una tasa de descuento del {{implied}}%, pero tenés configurado {{configured}}%.",
       "apply": "Actualizar a {{rate}}%"
     },
-    "parseError": "No pudimos leer este PDF. Cargá los valores manualmente abajo.",
+    "parseError": "No pudimos leer este recibo. Cargá los valores a mano abajo.",
     "manualEntry": "Carga manual",
     "previewTitle": "Valores detectados — revisá y confirmá",
     "confirm": "Calcular",
@@ -2936,11 +2936,12 @@
     "australia88No": "No",
     "missingTimeFields": "Elegí hora de entrada y de salida.",
     "dropzone": {
-      "title": "Soltá tus recibos en PDF acá",
+      "title": "Soltá tus recibos acá, en PDF o foto",
       "subtitle": "o hacé click para elegir varios archivos",
       "addMore": "Agregar más",
-      "manualHint": "¿No tenés el PDF? Cargá un recibo a mano.",
-      "privacy": "El PDF se lee en tu dispositivo y queda guardado ahí. Con Premium también se guarda en tu cuenta, para verlo desde cualquier dispositivo. Del recibo guardamos el período, las horas, el bruto, el impuesto y el empleador."
+      "manualHint": "¿No tenés el recibo? Cargalo a mano.",
+      "privacy": "El recibo se lee en tu dispositivo y queda guardado ahí. Con Premium también se guarda en tu cuenta, para verlo desde cualquier dispositivo. Del recibo guardamos el período, las horas, el bruto, el impuesto y el empleador.",
+      "photoHint": "Una foto se lee peor que un PDF: revisá los valores."
     },
     "list": {
       "title": "Recibos cargados",
@@ -2950,7 +2951,7 @@
       "edit": "Editar",
       "duplicate": "Duplicado omitido",
       "overlap": "Se solapa con otro recibo",
-      "removeWarning": "El PDF guardado también se borra, de este dispositivo y de tu cuenta. Los turnos que generaste quedan."
+      "removeWarning": "El archivo guardado también se borra, de este dispositivo y de tu cuenta. Los turnos que generaste quedan."
     },
     "addManual": "Manual",
     "parseSummary": "{{ok}} de {{total}} parseados automáticamente",
@@ -2991,7 +2992,17 @@
     "generateSuccess_one": "Se creó {{count}} turno.",
     "generateSuccess_other": "Se crearon {{count}} turnos.",
     "shiftsTotal_one": "Se va a crear {{count}} turno en {{periods}} períodos",
-    "shiftsTotal_other": "Se van a crear {{count}} turnos en {{periods}} períodos"
+    "shiftsTotal_other": "Se van a crear {{count}} turnos en {{periods}} períodos",
+    "uploadCheck": {
+      "rejected": {
+        "type_one": "{{names}} no es un PDF ni una foto: no se leyó ni se guardó.",
+        "type_other": "{{count}} archivos no son PDF ni fotos ({{names}}): no se leyeron ni se guardaron.",
+        "size_one": "{{names}} es demasiado grande (máximo 2 MB en PDF, 10 MB en foto).",
+        "size_other": "{{count}} archivos son demasiado grandes (máximo 2 MB en PDF, 10 MB en foto).",
+        "count_one": "Podés subir hasta {{max}} recibos por vez.",
+        "count_other": "Podés subir hasta {{max}} recibos por vez: {{count}} quedaron afuera."
+      }
+    }
   },
   "admin": {
     "title": "Admin",
@@ -3646,9 +3657,11 @@
     "close": "Cerrar",
     "saveError": "No se pudo guardar. Probá de nuevo.",
     "missingTitle": "Lo que Orary leyó",
-    "missingBody": "El PDF de este recibo no está en este dispositivo. Subilo para verlo acá con lo que se leyó marcado.",
-    "upload": "Subir el PDF de este recibo",
-    "wrongPeriod": "Ese PDF es de otro período. Elegí el de estas fechas.",
-    "readError": "No se pudo leer ese PDF."
+    "missingBody": "El archivo de este recibo no está en este dispositivo. Subilo para verlo acá con lo que se leyó marcado.",
+    "upload": "Subir este recibo (PDF o foto)",
+    "wrongPeriod": "Ese recibo es de otro período. Elegí el de estas fechas.",
+    "readError": "No se pudo leer ese recibo.",
+    "wrongType": "Solo PDF o foto del recibo.",
+    "tooLarge": "El archivo es demasiado grande (máximo 2 MB en PDF, 10 MB en foto)."
   }
 }
