@@ -8,7 +8,11 @@ import Flex from '../../ui/Flex';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 
 // Titles per kind: the type used to be interpolated raw ("¿Eliminar work?").
-const TITLE_KEYS = { work: 'alerts.delete.titles.work', shift: 'alerts.delete.titles.shift' };
+const TITLE_KEYS = {
+  work: 'alerts.delete.titles.work',
+  shift: 'alerts.delete.titles.shift',
+  payslip: 'alerts.delete.titles.payslip',
+};
 
 /**
  * Confirmation before deleting something.

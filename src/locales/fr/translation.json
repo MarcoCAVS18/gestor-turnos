@@ -2071,7 +2071,8 @@
       "warning": "Cette action est irréversible.",
       "titles": {
         "work": "Supprimer le travail ?",
-        "shift": "Supprimer le quart ?"
+        "shift": "Supprimer le quart ?",
+        "payslip": "Supprimer le bulletin ?"
       },
       "baseRate": "Base",
       "shiftsGoing_one": "quart supprimé avec lui",
@@ -2914,7 +2915,8 @@
       "remove": "Supprimer",
       "edit": "Modifier",
       "duplicate": "Doublon ignoré",
-      "overlap": "Chevauche un autre bulletin"
+      "overlap": "Chevauche un autre bulletin",
+      "removeWarning": "Le PDF enregistré est aussi supprimé, de cet appareil et de votre compte. Les quarts que vous avez générés restent."
     },
     "addManual": "Manuel",
     "parseSummary": "{{ok}} sur {{total}} analysés automatiquement",

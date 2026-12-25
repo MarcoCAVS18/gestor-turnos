@@ -42,7 +42,10 @@ import PayslipShiftCoverage from './PayslipShiftCoverage';
 import PayslipTaxSuggestion from './PayslipTaxSuggestion';
 import PayslipUploadCard from './PayslipUploadCard';
 import PayslipNotesFooter from './PayslipNotesFooter';
-import { VIEW, emptyPayslip, toNumeric, isComplete } from './helpers';
+import { VIEW, emptyPayslip, toNumeric, isComplete, formatPeriodShort } from './helpers';
+import DeleteAlert from '../../alerts/DeleteAlert';
+import { useDeleteManager } from '../../../hooks/useDeleteManager';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 import { getPayslipBaseRate } from '../../../services/payslipPayCheck';
 import { getPayslipRates, newJobRates, applyRateChanges } from '../../../services/payslipRates';
 import { usePayslipRateOffer } from '../../../hooks/usePayslipRateOffer';
@@ -51,6 +54,7 @@ import { workNameFromEmployer } from '../../../utils/payslipMatch';
 
 const PayslipCard = ({ className = '', showCalculations = true }) => {
   const { t } = useTranslation();
+  const dateLocale = useDateLocale();
   const colors = useThemeColors();
   // En mobile (<1024px, mismo breakpoint que el grid lg) la edición/revisión de
   // un recibo se hace en un bottom-sheet enfocado en vez del grid de 3 columnas.
@@ -450,13 +454,14 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
   // ¿Estamos mostrando el form inline en el slot del hero?
   const isInlineFormOpen = creatingManual || editingId !== null;
 
-  const removePayslip = async (id) => {
+  // Deleting asks first, like works and shifts (tester bug 4).
+  const removePayslip = async (doomed) => {
     setGenerationStatus(null);
-    if (!currentUser?.uid) return;
+    if (!currentUser?.uid || !doomed) return;
+    const { id } = doomed;
     try {
-      const doomed = payslips.find((p) => p.id === id);
       await firebaseService.deletePayslip(currentUser.uid, id);
-      if (doomed) removePayslipFile({ uid: currentUser.uid, payslip: doomed });
+      removePayslipFile({ uid: currentUser.uid, payslip: doomed });
       setConflictMessage(null);
       // Si borraste el recibo activo, soltamos la edición: el efecto de
       // sincronización reselecciona el primero restante (o muestra el estado
@@ -469,6 +474,15 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
       logger.error('PayslipCard: deletePayslip failed', err);
     }
   };
+  const payslipDelete = useDeleteManager(removePayslip);
+  const askRemovePayslip = (id) => payslipDelete.startDeletion(payslips.find((p) => p.id === id));
+  const doomedPayslip = payslipDelete.itemToDelete;
+  const doomedDetails = doomedPayslip ? [
+    doomedPayslip.employer || doomedPayslip.fileName || t('payslip.manualEntry'),
+    isComplete(doomedPayslip)
+      ? `${formatPeriodShort(doomedPayslip.periodStart, doomedPayslip.periodEnd, dateLocale)} · ${formatMoney(doomedPayslip.gross)}`
+      : t('payslip.list.incomplete'),
+  ] : [];
 
   const handleFormSubmit = async () => {
     const grossNum = Number(formValues.gross);
@@ -661,7 +675,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
       selectedId={selectedId}
       onSelect={startEdit}
       onEdit={startEdit}
-      onRemove={removePayslip}
+      onRemove={askRemovePayslip}
       onManualAdd={startManualAdd}
       onManualCancel={cancelInlineForm}
       isManualOpen={manualOpen}
@@ -881,6 +895,16 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
           />
         )}
       </Modal>
+
+      <DeleteAlert
+        visible={payslipDelete.showDeleteModal}
+        onCancel={payslipDelete.cancelDeletion}
+        onConfirm={payslipDelete.confirmDeletion}
+        deleting={payslipDelete.deleting}
+        type="payslip"
+        details={doomedDetails}
+        warning={t('payslip.list.removeWarning')}
+      />
 
       <PayslipNotesFooter />
     </div>

@@ -2071,7 +2071,8 @@
       "warning": "Esta acción no se puede deshacer.",
       "titles": {
         "work": "¿Eliminar trabajo?",
-        "shift": "¿Eliminar turno?"
+        "shift": "¿Eliminar turno?",
+        "payslip": "¿Eliminar recibo?"
       },
       "baseRate": "Base",
       "shiftsGoing_one": "turno se elimina con él",
@@ -2914,7 +2915,8 @@
       "remove": "Eliminar",
       "edit": "Editar",
       "duplicate": "Duplicado omitido",
-      "overlap": "Se solapa con otro recibo"
+      "overlap": "Se solapa con otro recibo",
+      "removeWarning": "El PDF guardado también se borra, de este dispositivo y de tu cuenta. Los turnos que generaste quedan."
     },
     "addManual": "Manual",
     "parseSummary": "{{ok}} de {{total}} parseados automáticamente",

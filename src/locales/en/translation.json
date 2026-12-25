@@ -2136,7 +2136,8 @@
       "warning": "This can't be undone.",
       "titles": {
         "work": "Delete job?",
-        "shift": "Delete shift?"
+        "shift": "Delete shift?",
+        "payslip": "Delete payslip?"
       },
       "baseRate": "Base",
       "shiftsGoing_one": "shift goes with it",
@@ -2918,7 +2919,8 @@
       "remove": "Remove",
       "edit": "Edit",
       "duplicate": "Duplicate skipped",
-      "overlap": "Overlaps with another payslip"
+      "overlap": "Overlaps with another payslip",
+      "removeWarning": "The saved PDF is deleted too, from this device and your account. Shifts you generated stay."
     },
     "addManual": "Manual",
     "parseSummary": "{{ok}} of {{total}} parsed automatically",
