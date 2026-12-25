@@ -35,7 +35,7 @@ Object.entries(BUNDLES).forEach(([lng, docs]) => {
   if (!i18n.hasResourceBundle(lng, 'legal')) i18n.addResourceBundle(lng, 'legal', docs, true, true);
 });
 
-const LINK_CLASS = 'text-pink-600 dark:text-pink-400 hover:underline';
+const LINK_CLASS = 'text-pink-700 dark:text-pink-400 underline underline-offset-2 hover:no-underline';
 const TOKEN = /(<strong>[\s\S]*?<\/strong>|<code>[\s\S]*?<\/code>|\[\[[^\]]+\]\])/g;
 
 export const RichText = ({ text }) => (

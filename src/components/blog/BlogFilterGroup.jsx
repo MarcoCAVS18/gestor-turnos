@@ -18,7 +18,7 @@ const BlogFilterGroup = ({ label, options, value, allLabel, allCount, onChange }
 
   return (
     <div role="group" aria-label={label}>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</p>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
       <div className="relative">
       <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0">
         {items.map((it) => {
@@ -40,7 +40,7 @@ const BlogFilterGroup = ({ label, options, value, allLabel, allCount, onChange }
               }`}
             >
               <span>{it.label}</span>
-              <span className={`text-xs tabular-nums ${active ? 'text-white/70' : 'text-slate-400'}`}>{it.count}</span>
+              <span className={`text-xs tabular-nums ${active ? 'text-white/70' : 'text-slate-500'}`}>{it.count}</span>
             </button>
           );
         })}

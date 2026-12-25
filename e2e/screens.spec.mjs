@@ -45,6 +45,7 @@ async function check(page, seen, route, testInfo) {
   const axe = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa'])
     .disableRules(['region']) // landmarks: advisory
+    .exclude('[aria-hidden="true"]') // decorative mockups, hidden from screen readers
     .analyze();
   const serious = axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
   for (const v of serious) {

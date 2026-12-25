@@ -78,7 +78,7 @@ const SecondVisaRuleField = ({ className = '' }) => {
             >
               <span
                 className="w-11 h-11 rounded-xl flex flex-col items-center justify-center flex-shrink-0 leading-none"
-                style={{ backgroundColor: selected ? colors.primary : `${colors.primary}14`, color: selected ? '#fff' : colors.primary }}
+                style={{ backgroundColor: selected ? colors.primaryStrong : `${colors.primary}14`, color: selected ? '#fff' : colors.primaryText }}
               >
                 <span className="text-base font-bold tabular-nums">{opt.days}</span>
                 <span className="text-[9px] font-medium uppercase">{t('australia88.daysUnit')}</span>

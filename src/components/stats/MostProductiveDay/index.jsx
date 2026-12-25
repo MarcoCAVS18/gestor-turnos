@@ -74,7 +74,7 @@ const MostProductiveDay = ({ currentData, loading, thematicColors, className = '
           <div className="flex items-center gap-2">
             <Clock size={14} className="text-gray-400 flex-shrink-0" />
             <div>
-              <p className="text-xs text-gray-400 dark:text-gray-500 leading-none mb-0.5">
+              <p className="text-xs text-gray-500 dark:text-gray-500 leading-none mb-0.5">
                 {t('stats.mostProductiveDay.hours')}
               </p>
               <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
@@ -86,7 +86,7 @@ const MostProductiveDay = ({ currentData, loading, thematicColors, className = '
           <div className="flex items-center gap-2">
             <Repeat size={14} className="text-gray-400 flex-shrink-0" />
             <div>
-              <p className="text-xs text-gray-400 dark:text-gray-500 leading-none mb-0.5">
+              <p className="text-xs text-gray-500 dark:text-gray-500 leading-none mb-0.5">
                 {t('stats.mostProductiveDay.shifts')}
               </p>
               <p className="text-sm font-bold text-gray-700 dark:text-gray-200">

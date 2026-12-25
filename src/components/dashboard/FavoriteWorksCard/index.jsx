@@ -122,7 +122,7 @@ const FavoriteWorksCard = memo(({ favoriteWorks }) => {
             <div key={workInfo.work.id} className="space-y-2">
               <Flex variant="between">
                 <Flex variant="center" className="overflow-hidden">
-                  <span className="text-sm font-semibold text-gray-400 mr-3 flex-shrink-0">
+                  <span className="text-sm font-semibold text-gray-500 mr-3 flex-shrink-0">
                     #{index + 1}
                   </span>
 

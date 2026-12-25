@@ -7,6 +7,7 @@
 import { useTranslation } from 'react-i18next';
 import { Check, X } from 'lucide-react';
 import LandingSection from './LandingSection';
+import { ensureContrast } from '../../utils/colorUtils';
 import { PINK } from './landingFormat';
 import { AUD_PRICE } from '../../services/currencyService';
 
@@ -24,9 +25,9 @@ const LandingVsSheet = ({ lang }) => {
           <thead>
             <tr className="text-left">
               <th scope="col" className="px-4 py-3"><span className="sr-only">—</span></th>
-              <th scope="col" className="px-4 py-3 font-medium text-slate-400">{t('landing.vsSheet.sheet')}</th>
+              <th scope="col" className="px-4 py-3 font-medium text-slate-500">{t('landing.vsSheet.sheet')}</th>
               <th scope="col" className="px-4 py-3" style={{ backgroundColor: ORARY_TINT }}>
-                <span className="inline-flex items-center gap-2 font-bold" style={{ color: PINK }}>
+                <span className="inline-flex items-center gap-2 font-bold" style={{ color: ensureContrast(PINK, { against: '#fdf2f8' }) }}>
                   <img src="/assets/SVG/logo.svg" alt="" className="h-4 w-4" />
                   {t('landing.vsSheet.orary')}
                 </span>
@@ -37,7 +38,7 @@ const LandingVsSheet = ({ lang }) => {
             {Array.isArray(rows) && rows.map(([label, sheet, orary, tie]) => (
               <tr key={label}>
                 <th scope="row" className="px-4 py-3 text-left font-medium text-slate-800 align-top">{label}</th>
-                <td className="px-4 py-3 text-slate-400 align-top">
+                <td className="px-4 py-3 text-slate-500 align-top">
                   <span className="inline-flex items-start gap-1.5">
                     {tie ? null : <X size={14} className="mt-0.5 flex-shrink-0 text-slate-300" />}
                     {sheet}

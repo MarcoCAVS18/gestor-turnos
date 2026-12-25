@@ -59,7 +59,7 @@ const CalendarHeader = ({
         </h3>
         <button
           onClick={onGoToToday}
-          className="text-xs px-3 py-1 rounded-full mt-1 transition-colors bg-white bg-opacity-20 hover:bg-opacity-30"
+          className="text-xs px-3 py-1 rounded-full mt-1 transition-colors bg-black/20 hover:bg-black/30"
         >
           {getSelectedDayLabel()}
         </button>

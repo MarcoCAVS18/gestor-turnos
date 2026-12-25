@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ensureContrast } from '../../../utils/colorUtils';
+import { ensureContrast, readableTextVars } from '../../../utils/colorUtils';
 
 const PREMIUM_BTN_COLORS = {
   primary: '#D4A000',
@@ -48,8 +48,9 @@ const Button = ({
   const mainColor = themeColor || '#EC4899';
 
   // Filled buttons carry white text: darken the colour just enough to read it
-  // (pink-500 alone gives 3.5:1). Ghost and outline buttons keep the colour as
-  // is, since a darker text would lose contrast in dark mode.
+  // (pink-500 alone gives 3.5:1). Ghost and outline buttons have coloured text:
+  // .text-readable picks a darker shade in light mode and the colour itself
+  // (or lighter) in dark mode, so it reads on both (readableTextVars).
   let currentBgColor = ensureContrast(mainColor);
   let currentTextColor = 'white';
   let currentBorder = 'none';
@@ -84,11 +85,14 @@ const Button = ({
   // Otherwise, fall back to legacy layout="size" behaviour for non-collapsing buttons.
   const useExplicitWidth = Boolean(expandedWidth);
 
+  const readableText = (isGhost || isOutline) && !textColor;
+
   const staticStyles = {
     ...style,
+    ...(readableText ? readableTextVars(mainColor) : {}),
     height: currentHeight,
     backgroundColor: isPremiumGradient ? undefined : (bgColor || currentBgColor),
-    color: textColor || currentTextColor,
+    color: readableText ? undefined : (textColor || currentTextColor),
     border: currentBorder,
     overflow: useExplicitWidth ? 'hidden' : undefined,
     // Legacy path: instant padding/minWidth via style prop
@@ -154,6 +158,7 @@ const Button = ({
       transition={transitionProps}
       className={`relative flex items-center justify-center overflow-hidden
         ${currentFontSize} font-medium
+        ${readableText ? 'text-readable' : ''}
         ${(isGhost || isCancel) ? 'hover:bg-gray-500/10' : 'shadow-sm hover:shadow-md'}
         ${isPremium ? 'hover:scale-[1.02] hover:shadow-lg font-semibold' : ''}
         ${disabled || loading ? 'opacity-50 cursor-not-allowed' : ''}
@@ -196,7 +201,8 @@ const Button = ({
                       // On expand, wait for button to open before fading text in
                       opacity: { duration: 0.18, delay: !collapsed && useExplicitWidth ? 0.14 : 0 },
                     }}
-                    aria-hidden={collapsed || undefined}
+                    // Not aria-hidden when collapsed: the text, squeezed to 0 px,
+                    // still names the icon-only button for screen readers
                     className="whitespace-nowrap overflow-hidden"
                   >
                     {children}

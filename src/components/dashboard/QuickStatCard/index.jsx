@@ -119,7 +119,7 @@ const QuickStatCard = ({ icon: Icon, label, value, subtitle, details, color, typ
                   </div>
                 ))
               ) : (
-                <div className="text-gray-400 text-xs">{t('dashboard.quickStats.noData')}</div>
+                <div className="text-gray-500 text-xs">{t('dashboard.quickStats.noData')}</div>
               )}
             </div>
           </motion.div>

@@ -30,7 +30,7 @@ const Figure = ({ value, label, tone = 'text-gray-900 dark:text-white' }) => (
   </div>
 );
 
-const WARN = 'text-orange-600 dark:text-orange-400';
+const WARN = 'text-orange-700 dark:text-orange-400';
 
 // payCheck (F-10, optional): the money difference against the shifts, with a
 // link to Calculations. rateOffer (usePayslipRateOffer): the payslip's rates the
@@ -140,13 +140,13 @@ const PayslipShiftCoverage = ({ coverage, payCheck, rateOffer, formatMoney, onAd
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-lg bg-gray-50 dark:bg-slate-700/50 px-3 py-2">
-              <p className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500">
+              <p className="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-500">
                 {t('payslip.coverage.loggedHours')}
               </p>
               <p className="text-sm font-bold mt-0.5 text-gray-900 dark:text-white">{loggedHours} h</p>
             </div>
             <div className="rounded-lg bg-gray-50 dark:bg-slate-700/50 px-3 py-2">
-              <p className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500">
+              <p className="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-500">
                 {t('payslip.coverage.payslipHours')}
               </p>
               <p className="text-sm font-bold mt-0.5 text-gray-900 dark:text-white">{payslipHours} h</p>
@@ -170,7 +170,7 @@ const PayslipShiftCoverage = ({ coverage, payCheck, rateOffer, formatMoney, onAd
                 ) : (
                   <Link
                     to={`/calendar?date=${day.date}`}
-                    className="inline-flex items-center gap-1 text-gray-400 dark:text-slate-500 border border-dashed border-gray-300 dark:border-slate-600 rounded px-1.5 py-0.5 hover:border-gray-400 dark:hover:border-slate-500 hover:text-gray-600 dark:hover:text-slate-300 transition-colors"
+                    className="inline-flex items-center gap-1 text-gray-500 dark:text-slate-500 border border-dashed border-gray-300 dark:border-slate-600 rounded px-1.5 py-0.5 hover:border-gray-400 dark:hover:border-slate-500 hover:text-gray-600 dark:hover:text-slate-300 transition-colors"
                   >
                     <Plus size={12} />
                     {t('payslip.coverage.noShiftThisDay')}

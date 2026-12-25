@@ -85,7 +85,7 @@ const TaxYearCard = ({ fiscalSummary, country, currencyCode = 'AUD', formatMoney
               { label: t('payslip.fy.projectedTax'), value: summary.projectedAnnualTaxByBrackets },
             ].map((m) => (
               <div key={m.label} className="rounded-xl bg-gray-50 dark:bg-slate-800/60 px-3 py-2.5 min-w-0">
-                <p className="text-[10px] font-medium uppercase tracking-wide text-gray-400 dark:text-slate-500">{m.label}</p>
+                <p className="text-[10px] font-medium uppercase tracking-wide text-gray-500 dark:text-slate-500">{m.label}</p>
                 <p className="text-sm font-semibold mt-0.5 text-gray-900 dark:text-white truncate tabular-nums">{formatMoney(m.value)}</p>
               </div>
             ))}
@@ -95,7 +95,7 @@ const TaxYearCard = ({ fiscalSummary, country, currencyCode = 'AUD', formatMoney
 
       {country && (
         <div className="space-y-1.5 pt-1">
-          <p className="text-[11px] text-gray-400 dark:text-slate-500 italic leading-relaxed">
+          <p className="text-[11px] text-gray-500 dark:text-slate-500 italic leading-relaxed">
             {t(`payslip.fy.disclaimer${country}`)}
           </p>
           {FY_LINKS[country] && (

@@ -61,7 +61,7 @@ const DeltaRow = ({ label, current, previous, formatter }) => {
         <Icon size={15} />
         {formatter(Math.abs(delta))}
         {pct !== null && (
-          <span className="text-xs font-normal text-gray-400 dark:text-slate-500">
+          <span className="text-xs font-normal text-gray-500 dark:text-slate-500">
             ({pct > 0 ? '+' : pct < 0 ? '-' : ''}{Math.abs(pct).toFixed(0)}%)
           </span>
         )}

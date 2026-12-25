@@ -85,7 +85,7 @@ const ManageSubscriptionCard = ({ subscription, onOpenBillingPortal, portalLoadi
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{action.label}</p>
-              <p className="text-xs text-gray-400 dark:text-gray-500 truncate">{action.description}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-500 truncate">{action.description}</p>
             </div>
             <ChevronRight
               size={14}
@@ -182,7 +182,7 @@ const ManageSubscriptionCard = ({ subscription, onOpenBillingPortal, portalLoadi
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowCancelConfirm(true)}
-              className="w-full text-xs text-gray-400 dark:text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors py-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20"
+              className="w-full text-xs text-gray-500 dark:text-slate-500 hover:text-red-500 dark:hover:text-red-400 transition-colors py-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20"
             >
               {t('premium.cancelSubscription')}
             </motion.button>

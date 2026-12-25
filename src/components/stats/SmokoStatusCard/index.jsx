@@ -100,7 +100,7 @@ const SmokoStatusCard = ({
       </div>
 
       {/* Tap to edit hint */}
-      <p className="text-xs text-gray-400 text-center mt-3">{t('stats.smokoCard.tapHint')}</p>
+      <p className="text-xs text-gray-500 text-center mt-3">{t('stats.smokoCard.tapHint')}</p>
     </Card>
   );
 };

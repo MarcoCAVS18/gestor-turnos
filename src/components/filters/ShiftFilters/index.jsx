@@ -7,7 +7,7 @@ import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { getAvailableShiftTypes } from '../../../utils/shiftTypesConfig';
 import { getLocaleFromI18n } from '../../../utils/locale';
-import { readableTextVars } from '../../../utils/colorUtils';
+import { readableTextVars, ensureContrast, mixHex } from '../../../utils/colorUtils';
 
 const ShiftFilters = ({ onFiltersChange, activeFilters = {} }) => {
   const { t, i18n } = useTranslation();
@@ -114,7 +114,7 @@ const ShiftFilters = ({ onFiltersChange, activeFilters = {} }) => {
               className={`w-7 h-7 rounded-full text-[11px] font-semibold transition-all flex items-center justify-center border ${
                 isActive
                   ? 'text-white'
-                  : 'text-gray-400 dark:text-gray-500 border-gray-200 dark:border-slate-600'
+                  : 'text-gray-500 dark:text-gray-500 border-gray-200 dark:border-slate-600'
               }`}
               style={isActive ? {
                 backgroundColor: colors.primaryStrong,
@@ -146,6 +146,8 @@ const ShiftFilters = ({ onFiltersChange, activeFilters = {} }) => {
                 backgroundColor: `${type.color}18`,
                 borderColor: type.color,
                 ...readableTextVars(type.color),
+                // The bar is gray-100, not white: read against the tint on it
+                '--orary-readable-light': ensureContrast(type.color, { against: mixHex(type.color, '#f3f4f6', 1 - 0x18 / 255) }),
               } : undefined}
             >
               <Icon size={11} />
@@ -159,7 +161,7 @@ const ShiftFilters = ({ onFiltersChange, activeFilters = {} }) => {
       {hasActiveFilters && (
         <button
           onClick={clearAllFilters}
-          className="inline-flex items-center gap-1 text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors flex-shrink-0"
+          className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors flex-shrink-0"
         >
           <X size={12} />
           {t('shifts.filters.clear')}

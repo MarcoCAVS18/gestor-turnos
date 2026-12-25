@@ -77,11 +77,11 @@ const PayslipList = ({
                   )}
                 </div>
                 {complete ? (
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 truncate">
                     {formatPeriodShort(p.periodStart, p.periodEnd, locale)} · {formatMoney(p.gross)}
                   </p>
                 ) : (
-                  <p className="text-xs text-orange-600 dark:text-orange-400 mt-0.5 flex items-center gap-1">
+                  <p className="text-xs text-orange-700 dark:text-orange-400 mt-0.5 flex items-center gap-1">
                     <AlertCircle size={12} />
                     {t('payslip.list.incomplete')}
                   </p>

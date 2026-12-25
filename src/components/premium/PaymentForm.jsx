@@ -278,7 +278,7 @@ const PaymentForm = ({ onSuccess, onProcessingStart, onPaymentError, localPrice 
       </Button>
 
       {/* Security Note */}
-      <div className="flex items-center justify-center gap-2 text-xs text-gray-400 mt-3">
+      <div className="flex items-center justify-center gap-2 text-xs text-gray-500 mt-3">
         <Shield size={14} />
         <span>{t('premium.payment.securePayment')}</span>
       </div>

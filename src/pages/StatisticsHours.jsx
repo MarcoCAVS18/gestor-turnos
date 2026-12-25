@@ -15,6 +15,7 @@ import { useThemeColors } from '../hooks/useThemeColors';
 import { createSafeDate } from '../utils/time';
 import { useDateLocale } from '../hooks/useDateLocale';
 import { useFormatHours } from '../hooks/useFormatHours';
+import { readableTextVars, readableOnLight } from '../utils/colorUtils';
 
 const GREEN = '#10B981';
 const RED = '#EF4444';
@@ -112,10 +113,10 @@ const StatisticsHours = () => {
               <p className="text-sm text-gray-500 dark:text-slate-400">
                 {t('yourHours.prevMonth')}
               </p>
-              <p className="text-xs text-gray-400 dark:text-slate-500">{prevRange}</p>
+              <p className="text-xs text-gray-500 dark:text-slate-500">{prevRange}</p>
             </div>
             <div className="text-right">
-              <p className="text-lg font-semibold flex items-center justify-end gap-1.5" style={{ color: diffColor }}>
+              <p className="text-lg font-semibold flex items-center justify-end gap-1.5 text-readable" style={readableTextVars(diffColor)}>
                 <DiffIcon size={17} />
                 {diff > 0 ? '+' : diff < 0 ? '-' : ''}{formatHM(Math.abs(diff))}
               </p>
@@ -151,7 +152,7 @@ const StatisticsHours = () => {
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium"
                 style={
                   goalMet
-                    ? { backgroundColor: `${GREEN}1A`, color: GREEN }
+                    ? { backgroundColor: `${GREEN}1A`, color: readableOnLight(GREEN) }
                     : { backgroundColor: colors.transparent10, color: colors.primaryText }
                 }
               >
@@ -187,7 +188,7 @@ const StatisticsHours = () => {
                     {formatDay(week.start)} – {formatDay(week.end)}
                   </p>
                   {week.isPartial && (
-                    <p className="text-xs text-gray-400 dark:text-slate-500">
+                    <p className="text-xs text-gray-500 dark:text-slate-500">
                       {t('yourHours.partial')}
                     </p>
                   )}
@@ -195,7 +196,7 @@ const StatisticsHours = () => {
                 <p className="text-sm text-gray-600 dark:text-slate-300 whitespace-nowrap">
                   <span className="font-semibold">{fmtHours(week.totalHours)}h</span>
                   {week.goal !== null && (
-                    <span className="text-gray-400 dark:text-slate-500"> / {week.goal.toFixed(0)}h</span>
+                    <span className="text-gray-500 dark:text-slate-500"> / {week.goal.toFixed(0)}h</span>
                   )}
                 </p>
                 {week.goalMet !== null && (
@@ -211,7 +212,7 @@ const StatisticsHours = () => {
         </motion.div>
 
         {/* Nota explicativa */}
-        <p className="px-1 text-[11px] text-gray-400 dark:text-gray-500 italic leading-relaxed">
+        <p className="px-1 text-[11px] text-gray-500 dark:text-gray-500 italic leading-relaxed">
           {t('yourHours.note')}
         </p>
       </div>

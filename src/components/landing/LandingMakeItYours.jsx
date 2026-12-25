@@ -5,6 +5,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ensureContrast } from '../../utils/colorUtils';
 import { Calendar, Check, Sparkles } from 'lucide-react';
 import StatTile from '../ui/StatTile';
 import ProgressBar from '../ui/ProgressBar';
@@ -58,7 +59,7 @@ const LandingMakeItYours = ({ lang }) => {
                 aria-pressed={dark === isDark}
                 onClick={() => setDark(isDark)}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${dark === isDark ? 'text-white' : 'text-slate-600 hover:text-slate-900'}`}
-                style={dark === isDark ? { backgroundColor: accent } : undefined}
+                style={dark === isDark ? { backgroundColor: ensureContrast(accent) } : undefined}
               >
                 {t(isDark ? 'landing.makeItYours.dark' : 'landing.makeItYours.light')}
               </button>

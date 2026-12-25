@@ -751,7 +751,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
 
       {country && (
         <div className="space-y-1.5 px-1 mt-3">
-          <p className="text-[11px] text-gray-400 dark:text-gray-500 italic leading-relaxed">
+          <p className="text-[11px] text-gray-500 dark:text-gray-500 italic leading-relaxed">
             {t(`payslip.fy.disclaimer${country}`)}
           </p>
           <a

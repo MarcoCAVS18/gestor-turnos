@@ -392,7 +392,7 @@ const BlogPost = ({ lang = 'en' }) => {
         <div className="max-w-4xl pb-6 pt-10">
           <BlogPostMeta post={L} lang={lang} minLabel={ui.minRead} />
           <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">{L.title}</h1>
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-slate-500">
             {formatDate(post.date)}
             {post.updated && <> · {ui.updated} {formatDate(post.updated)}</>}
           </p>
@@ -412,7 +412,7 @@ const BlogPost = ({ lang = 'en' }) => {
             </div>
             {relatedPosts.length > 0 && (
               <div>
-                <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{ui.keepReading}</h2>
+                <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">{ui.keepReading}</h2>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                   {relatedPosts.map((rp) => {
                     const rl = getLocalizedPost(rp.slug, lang);
@@ -433,7 +433,7 @@ const BlogPost = ({ lang = 'en' }) => {
           </aside>
         </div>
 
-        <div className="mt-8 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
+        <div className="mt-8 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-500">
           <Link to={blogPath(lang)} className="hover:text-slate-700 transition-colors">{ui.allArticles}</Link>
           <Link to="/australia-88" className="hover:text-slate-700 transition-colors">{tl('legal.footer.visa88')}</Link>
           <Link to="/faq" className="hover:text-slate-700 transition-colors">{tl('legal.footer.faq')}</Link>

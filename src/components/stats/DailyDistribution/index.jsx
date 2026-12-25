@@ -132,7 +132,7 @@ const DailyDistribution = ({ currentData, loading, thematicColors }) => {
                           {data.shifts} shift{data.shifts !== 1 ? 's' : ''}
                         </div>
                         {data.hours > 0 && (
-                          <div className="text-gray-400 dark:text-gray-500 ml-auto">
+                          <div className="text-gray-500 dark:text-gray-500 ml-auto">
                             {formatCurrency(data.earnings / data.hours)}/h
                           </div>
                         )}

@@ -179,7 +179,7 @@ const Blog = ({ lang = 'en' }) => {
               >
                 <p className="mb-3 text-xs font-semibold uppercase tracking-wide" style={{ color: BLOG_ACCENT }}>
                   {ui.latest}
-                  <span className="ml-2 font-normal normal-case tracking-normal text-slate-400">
+                  <span className="ml-2 font-normal normal-case tracking-normal text-slate-500">
                     {featured.updated ? `${ui.updated} ${formatDate(featured.updated)}` : formatDate(featured.date)}
                   </span>
                 </p>
@@ -220,7 +220,7 @@ const Blog = ({ lang = 'en' }) => {
       </main>
 
       <footer className="border-t border-slate-200 px-5 py-6 xl:px-10">
-        <div className="mx-auto flex max-w-screen-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+        <div className="mx-auto flex max-w-screen-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
           <Link to="/australia-88" className="transition-colors hover:text-slate-600">{tl('legal.footer.visa88')}</Link>
           <Link to="/faq" className="transition-colors hover:text-slate-600">{tl('legal.footer.faq')}</Link>
           <Link to="/terms" className="transition-colors hover:text-slate-600">{tl('legal.footer.terms')}</Link>

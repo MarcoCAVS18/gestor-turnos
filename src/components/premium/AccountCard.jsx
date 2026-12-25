@@ -31,7 +31,7 @@ const AccountCard = ({ currentUser, profilePhotoURL, isPremium = true, membershi
           <p className="font-medium text-gray-900">{currentUser?.displayName}</p>
           <p className="text-sm text-gray-500 mb-3">{currentUser?.email}</p>
           {membershipDuration && (
-            <div className="flex items-center gap-1.5 text-xs text-gray-400">
+            <div className="flex items-center gap-1.5 text-xs text-gray-500">
               <CalendarDays size={12} />
               <span>{t('premium.premiumFor', { duration: membershipDuration })}</span>
             </div>
@@ -57,7 +57,7 @@ const AccountCard = ({ currentUser, profilePhotoURL, isPremium = true, membershi
         <Mail size={12} />
         {currentUser?.email}
       </p>
-      <p className="text-xs text-gray-400 mt-3">{t('premium.freePlan')}</p>
+      <p className="text-xs text-gray-500 mt-3">{t('premium.freePlan')}</p>
     </Card>
   );
 };

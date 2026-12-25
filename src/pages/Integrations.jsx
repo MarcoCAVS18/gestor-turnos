@@ -339,7 +339,7 @@ const Integrations = () => {
               color={colors.primary}
               title={t('integrations.notifications.title')}
               description={notificationsBlocked
-                ? <span className="text-amber-600 dark:text-amber-400">{t('integrations.notifications.blockedHelp')}</span>
+                ? <span className="text-amber-700 dark:text-amber-400">{t('integrations.notifications.blockedHelp')}</span>
                 : t('integrations.notifications.description')}
               control={(
                 <Switch
@@ -358,7 +358,7 @@ const Integrations = () => {
                 <>
                   {t('integrations.reminders.description')}
                   {!isNative && (
-                    <span className="mt-1 flex items-center gap-1.5 text-xs text-gray-400">
+                    <span className="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
                       <Smartphone size={12} /> {t('integrations.reminders.nativeOnly')}
                     </span>
                   )}
@@ -400,7 +400,7 @@ const Integrations = () => {
               color="#6366F1"
               title={t('integrations.biometric.title')}
               description={biometric.supported === false
-                ? <span className="text-amber-600 dark:text-amber-400">{t('integrations.biometric.notSupported')}</span>
+                ? <span className="text-amber-700 dark:text-amber-400">{t('integrations.biometric.notSupported')}</span>
                 : t('integrations.biometric.description')}
               control={biometric.supported === false ? null : (
                 <Switch

@@ -104,7 +104,7 @@ const T = {
 const STATUS_STYLE = {
   all: { dot: 'bg-pink-500', text: 'text-pink-700', icon: Check },
   regional: { dot: 'bg-slate-500', text: 'text-slate-600', icon: MapPin },
-  none: { dot: 'bg-slate-300', text: 'text-slate-400', icon: X },
+  none: { dot: 'bg-slate-300', text: 'text-slate-500', icon: X },
 };
 
 // `bare` drops the card frame and title, for pages that already give it one.

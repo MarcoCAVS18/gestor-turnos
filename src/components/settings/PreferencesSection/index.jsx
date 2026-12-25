@@ -70,7 +70,7 @@ const PreferencesSection = () => {
         <li>{t('settings.preferences.taxPopover.socialSecurity')}</li>
         <li>{t('settings.preferences.taxPopover.otherDeductions')}</li>
       </ul>
-      <p className="text-xs text-gray-400 dark:text-slate-500 mt-3 border-t border-gray-100 dark:border-slate-600 pt-2">
+      <p className="text-xs text-gray-500 dark:text-slate-500 mt-3 border-t border-gray-100 dark:border-slate-600 pt-2">
         {t('settings.preferences.taxPopover.note')}
       </p>
     </div>

@@ -95,7 +95,7 @@ const WeekBooster = ({ week, colors, t }) => {
           {t('australia88.finishLine.week.title')}
         </p>
         <p className="text-xs text-gray-600 dark:text-slate-300 mt-0.5">{message}</p>
-        <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1">
+        <p className="text-[11px] text-gray-500 dark:text-slate-500 mt-1">
           {t('australia88.finishLine.week.sofar', { days: week.visaDays })}
         </p>
       </div>
@@ -156,7 +156,7 @@ const Australia88FinishLine = () => {
 
       <WeekBooster week={currentWeek} colors={colors} t={t} />
 
-      <p className="text-[11px] text-gray-400 dark:text-slate-500 leading-relaxed">{t('australia88.finishLine.footnote')}</p>
+      <p className="text-[11px] text-gray-500 dark:text-slate-500 leading-relaxed">{t('australia88.finishLine.footnote')}</p>
     </Card>
   );
 };

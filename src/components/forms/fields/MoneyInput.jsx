@@ -22,7 +22,7 @@ const MoneyInput = ({ id, label, value, onChange, prefix = getCurrencySymbol(), 
         } ${error ? 'border-red-400' : 'border-gray-200 dark:border-slate-700'}`}
         style={{ '--tw-ring-color': colors.primary }}
       >
-        {prefix && <span className={`text-gray-400 ${lg ? 'text-xl' : 'text-sm'}`}>{prefix}</span>}
+        {prefix && <span className={`text-gray-500 ${lg ? 'text-xl' : 'text-sm'}`}>{prefix}</span>}
         <input
           id={id}
           type="text"
@@ -36,7 +36,7 @@ const MoneyInput = ({ id, label, value, onChange, prefix = getCurrencySymbol(), 
             lg ? 'text-2xl font-semibold' : 'text-base font-medium'
           }`}
         />
-        {suffix && <span className={`text-gray-400 ${lg ? 'text-base' : 'text-xs'}`}>{suffix}</span>}
+        {suffix && <span className={`text-gray-500 ${lg ? 'text-base' : 'text-xs'}`}>{suffix}</span>}
       </div>
       {error && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>}
     </div>

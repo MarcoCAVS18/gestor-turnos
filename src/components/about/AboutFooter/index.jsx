@@ -56,12 +56,12 @@ const AboutFooter = ({ colors }) => {
         <p className="text-xs flex items-center justify-center gap-1" style={{ color: colors.textSecondary, opacity: 0.7 }}>
           {t('about.footer.developed')} <Heart size={12} className="text-red-400 fill-red-400" /> {t('about.footer.by')}
         </p>
-        <p className="text-xs" style={{ color: colors.textSecondary, opacity: 0.5 }}>
+        <p className="text-xs" style={{ color: colors.textSecondary, opacity: 0.6 }}>
           {t('about.footer.copyright', { year: new Date().getFullYear() })}
         </p>
 
         {/* Public SEO pages */}
-        <p className="text-xs pt-1" style={{ color: colors.textSecondary, opacity: 0.4 }}>
+        <p className="text-xs pt-1" style={{ color: colors.textSecondary, opacity: 0.6 }}>
           <Link to="/australia-88" className="hover:opacity-80 transition-opacity">
             {t('legal.footer.visa88')}
           </Link>

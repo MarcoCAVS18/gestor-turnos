@@ -67,7 +67,7 @@ const LandingCalculator = ({ lang }) => {
                     style={active ? { backgroundColor: PINK, borderColor: PINK } : undefined}
                   >
                     {t(`landing.calculator.days.${d.key}`)}
-                    {d.mult !== 1 && <span className={active ? 'text-white/80' : 'text-slate-400'}> ×{d.mult}</span>}
+                    {d.mult !== 1 && <span className={active ? 'text-white' : 'text-slate-500'}> ×{d.mult}</span>}
                   </button>
                 );
               })}

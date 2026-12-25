@@ -57,7 +57,7 @@ const SpecifiedWorkCheck = ({ postcode, industry, className = '' }) => {
           </p>
         );
       })}
-      <p className="text-[11px] text-gray-400 dark:text-gray-500">
+      <p className="text-[11px] text-gray-500 dark:text-gray-500">
         {t('australia88.check.source', { date: POSTCODES_CHECKED })}
       </p>
     </div>

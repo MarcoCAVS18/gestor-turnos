@@ -79,7 +79,7 @@ const RecentInvoices = () => {
             <FileText size={20} style={{ color: PREMIUM_COLORS.primary }} />
           </div>
           <p className="text-sm text-gray-500">{t('premium.invoices.noInvoices')}</p>
-          <p className="text-xs text-gray-400 mt-1">{t('premium.invoices.noInvoicesDesc')}</p>
+          <p className="text-xs text-gray-500 mt-1">{t('premium.invoices.noInvoicesDesc')}</p>
         </div>
       </Card>
     );

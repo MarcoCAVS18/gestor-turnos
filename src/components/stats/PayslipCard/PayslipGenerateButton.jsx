@@ -74,7 +74,7 @@ const PayslipGenerateButton = ({
           className={`text-xs flex items-start gap-1 ${
             allPeriodsHaveShifts || noWorks
               ? 'text-gray-500 dark:text-gray-400'
-              : 'text-orange-600 dark:text-orange-400'
+              : 'text-orange-700 dark:text-orange-400'
           }`}
         >
           {allPeriodsHaveShifts && <Calendar size={12} className="mt-0.5 flex-shrink-0" />}

@@ -29,7 +29,7 @@ const PayCheckDays = ({ isOpen, onClose, days, formatMoney }) => {
           </li>
         ))}
       </ul>
-      <p className="text-xs text-gray-400 dark:text-slate-500 mt-3">{t('payslipCalc.check.daysNote')}</p>
+      <p className="text-xs text-gray-500 dark:text-slate-500 mt-3">{t('payslipCalc.check.daysNote')}</p>
     </Modal>
   );
 };

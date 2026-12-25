@@ -212,7 +212,7 @@ const NZWorkingHolidayFinder = ({ lang = 'en' }) => {
             </p>
           </motion.div>
         ) : (
-          <p className="text-sm text-slate-400 mt-4">{t.pick}</p>
+          <p className="text-sm text-slate-500 mt-4">{t.pick}</p>
         )}
       </AnimatePresence>
 

@@ -42,7 +42,7 @@ const CustomTooltip = ({ active, payload }) => {
   return (
     <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3 shadow-lg text-xs min-w-[130px]">
       {d.date && <p className="font-semibold text-gray-700 dark:text-gray-200 mb-1">{d.date}</p>}
-      {d.platform && <p className="text-gray-400 dark:text-gray-500 mb-2">{d.platform}</p>}
+      {d.platform && <p className="text-gray-500 dark:text-gray-500 mb-2">{d.platform}</p>}
       <div className="space-y-1">
         <div className="flex justify-between gap-4">
           <span className="text-gray-500 dark:text-gray-400">{t('stats.fuelEfficiency.earnings')}</span>
@@ -133,7 +133,7 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
       <div style={{ height: 200 }}>
         {!hasChart ? (
           <div className="flex items-center justify-center" style={{ height: 200 }}>
-            <p className="text-xs text-gray-400 dark:text-gray-500 text-center leading-relaxed max-w-[180px]">
+            <p className="text-xs text-gray-500 dark:text-gray-500 text-center leading-relaxed max-w-[180px]">
               {scatterData.length === 0
                 ? t('stats.fuelEfficiency.emptyText')
                 : t('stats.fuelEfficiency.emptyMin')}
@@ -209,7 +209,7 @@ const FuelEfficiency = ({ deliveryStats, shifts = [], className = '' }) => {
               <span className="text-[10px] text-gray-500 dark:text-gray-400">{label}</span>
             </div>
           ))}
-          <span className="text-[10px] text-gray-400 dark:text-gray-500">{t('stats.fuelEfficiency.fuelEarnings')}</span>
+          <span className="text-[10px] text-gray-500 dark:text-gray-500">{t('stats.fuelEfficiency.fuelEarnings')}</span>
         </div>
       )}
       </div>

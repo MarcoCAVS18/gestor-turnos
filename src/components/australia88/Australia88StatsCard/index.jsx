@@ -175,10 +175,10 @@ const Australia88StatsCard = ({ className = '' }) => {
 
           {/* Ledger header */}
           <Flex variant="between" className="mb-2 px-1">
-            <span className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 font-medium">
+            <span className="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-500 font-medium">
               {t('australia88.statsCard.recentWeeks')}
             </span>
-            <span className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 font-medium">
+            <span className="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-500 font-medium">
               {t('australia88.statsCard.hoursDays')}
             </span>
           </Flex>

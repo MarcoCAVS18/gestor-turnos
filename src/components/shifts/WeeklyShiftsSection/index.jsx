@@ -95,7 +95,7 @@ const WeeklyShiftsSection = ({
                 {t('calendar.upcoming')}
               </span>
             )}
-            <span className="text-xs text-gray-400 dark:text-gray-500">
+            <span className="text-xs text-gray-500 dark:text-gray-500">
               {totalShifts} {totalShifts === 1 ? t('common.shift') : t('common.shifts')} · {fmtHours(totalHours)}h
             </span>
           </div>
@@ -130,7 +130,7 @@ const WeeklyShiftsSection = ({
                     <div
                       className={`flex items-center gap-3 px-4 ${idx === 0 ? 'pt-3' : 'pt-4'} pb-2`}
                     >
-                      <span className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider whitespace-nowrap">
+                      <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-500 uppercase tracking-wider whitespace-nowrap">
                         {dayLabel}
                       </span>
                       <div className="flex-1 h-px bg-gray-100 dark:bg-slate-700" />

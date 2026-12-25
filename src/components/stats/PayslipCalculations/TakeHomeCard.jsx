@@ -70,14 +70,13 @@ const TakeHomeCard = ({ data, currencyCode = 'AUD' }) => {
           { label: t('payslip.tax'), value: tax },
           { label: t('payslipCalc.hero.perHour'), value: perHour ?? '—', hint: perHour === null ? t('payslipCalc.hero.noHours') : null },
         ].map((m) => (
-          <div key={m.label} className="px-4 py-2.5">
-            <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-xs text-gray-500 dark:text-slate-400">{m.label}</dt>
-              <dd>
-                <AnimatedNumber value={m.value} format={money(currencyCode, 2)} className="text-sm font-semibold text-gray-900 dark:text-white tabular-nums" />
-              </dd>
-            </div>
-            {m.hint && <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-0.5">{m.hint}</p>}
+          // dt/dd sit directly in the row (a dl allows only one wrapper level)
+          <div key={m.label} className="px-4 py-2.5 flex flex-wrap items-baseline justify-between gap-x-3">
+            <dt className="text-xs text-gray-500 dark:text-slate-400">{m.label}</dt>
+            <dd>
+              <AnimatedNumber value={m.value} format={money(currencyCode, 2)} className="text-sm font-semibold text-gray-900 dark:text-white tabular-nums" />
+            </dd>
+            {m.hint && <dd className="basis-full text-[11px] text-gray-500 dark:text-slate-500 mt-0.5">{m.hint}</dd>}
           </div>
         ))}
       </dl>

@@ -22,7 +22,7 @@ import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const TONE = {
   match: 'text-emerald-700 dark:text-emerald-400',
-  under: 'text-orange-600 dark:text-orange-400',
+  under: 'text-orange-700 dark:text-orange-400',
 };
 const NEUTRAL = 'text-gray-900 dark:text-white';
 const GREY_BAR = '#9CA3AF';

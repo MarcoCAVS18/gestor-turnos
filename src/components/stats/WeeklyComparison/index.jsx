@@ -147,7 +147,7 @@ const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
       <h3 className="font-semibold mb-4 flex items-center gap-2 text-gray-800 dark:text-gray-100">
         <BarChart3 size={20} style={{ color: thematicColors?.base }} />
         {t('stats.weeklyComparison.title')}
-        <span className="text-xs font-normal text-gray-400 dark:text-gray-500 ml-auto">
+        <span className="text-xs font-normal text-gray-500 dark:text-gray-500 ml-auto">
           {isPartial
             ? t('stats.weeklyComparison.vsLastWeekRange', { range: partialRange })
             : t('stats.weeklyComparison.vsLastWeek')}
@@ -236,7 +236,7 @@ const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
                   >
                     <div className="px-3 pb-3 pt-2 bg-white dark:bg-gray-900/40 flex gap-3">
                       <div className="flex-1 rounded-lg p-2.5 bg-gray-50 dark:bg-gray-800/60 text-center">
-                        <p className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-0.5">
+                        <p className="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-500 mb-0.5">
                           {t('stats.weeklyComparison.thisWeek')}
                         </p>
                         <p className="text-sm font-bold text-gray-800 dark:text-gray-100">
@@ -245,10 +245,10 @@ const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
                       </div>
                       <div className="flex items-center text-gray-300 dark:text-gray-600">→</div>
                       <div className="flex-1 rounded-lg p-2.5 bg-gray-50 dark:bg-gray-800/60 text-center">
-                        <p className="text-[10px] uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-0.5">
+                        <p className="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-500 mb-0.5">
                           {t('stats.weeklyComparison.lastWeek')}
                         </p>
-                        <p className="text-sm font-bold text-gray-400 dark:text-gray-500">
+                        <p className="text-sm font-bold text-gray-500 dark:text-gray-500">
                           {comp.previous}
                         </p>
                       </div>
@@ -261,7 +261,7 @@ const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
         })}
       </div>
 
-      <p className="text-[10px] text-gray-400 dark:text-gray-600 text-center mt-3">
+      <p className="text-[10px] text-gray-500 dark:text-gray-600 text-center mt-3">
         {isPartial && `${t('stats.weeklyComparison.partialHint')} `}
         {t('stats.weeklyComparison.tapHint')}
       </p>

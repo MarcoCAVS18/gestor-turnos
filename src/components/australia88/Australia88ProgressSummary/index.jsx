@@ -30,12 +30,12 @@ const StatBox = ({ icon: Icon, label, value, highlight, colors }) => (
       <Icon size={11} style={{ color: highlight ? colors.primary : undefined }} className={highlight ? '' : 'text-gray-400'} />
       <p
         className="text-[10px] uppercase tracking-wide font-medium"
-        style={{ color: highlight ? colors.primary : undefined }}
+        style={{ color: highlight ? colors.primaryText : undefined }}
       >
         {label}
       </p>
     </div>
-    <p className="text-lg font-bold" style={{ color: highlight ? colors.primary : undefined }}>
+    <p className="text-lg font-bold" style={{ color: highlight ? colors.primaryText : undefined }}>
       {value}
     </p>
   </div>

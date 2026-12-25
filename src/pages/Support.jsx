@@ -7,13 +7,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Send, CheckCircle, Crown, MessageSquare, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useThemeColors } from '../hooks/useThemeColors';
-import { usePremium } from '../contexts/PremiumContext';
+import { usePremium, PREMIUM_COLORS } from '../contexts/PremiumContext';
+import { ensureContrast } from '../utils/colorUtils';
 import { useAuth } from '../contexts/AuthContext';
 import { sendSupportRequest } from '../services/supportService';
 import BackLink from '../components/ui/BackLink';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import AboutFooter from '../components/about/AboutFooter';
+
+// The gold darkened to read on its cream (2.1:1 before); in dark mode the
+// cream becomes a gold tint and the plain gold reads fine.
+const PREMIUM_BADGE_TEXT = {
+  '--orary-readable-light': ensureContrast(PREMIUM_COLORS.primary, { against: PREMIUM_COLORS.lighter }),
+  '--orary-readable-dark': PREMIUM_COLORS.primary,
+};
 
 const SUBJECT_MAX = 120;
 const MESSAGE_MAX = 3000;
@@ -114,8 +122,8 @@ const Support = () => {
       {/* Premium badge */}
       {isPremium && (
         <motion.div
-          className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium"
-          style={{ backgroundColor: '#FFF3CD', color: '#D4A000' }}
+          className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-readable premium-bg-light"
+          style={{ backgroundColor: PREMIUM_COLORS.lighter, ...PREMIUM_BADGE_TEXT }}
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}

@@ -80,7 +80,7 @@ const VisaCalculator = () => {
                 <div className="flex items-center gap-2">
                   {visaDays !== null && (
                     <span
-                      className={`px-2.5 py-1 rounded-lg text-xs font-bold ${visaDays > 0 ? 'bg-pink-50' : 'bg-slate-100 text-slate-400'}`}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold ${visaDays > 0 ? 'bg-pink-50' : 'bg-slate-100 text-slate-500'}`}
                       style={visaDays > 0 ? { color: PINK } : undefined}
                     >
                       +{visaDays} {visaDays === 1 ? t('australia88Page.demo.visaDays') : t('australia88Page.demo.visaDaysPlural')}

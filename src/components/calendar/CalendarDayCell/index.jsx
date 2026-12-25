@@ -20,7 +20,7 @@ const CalendarDayCell = ({
         p-2 text-center relative 
         hover:bg-gray-50 
         flex flex-col justify-center items-center
-        ${!day.currentMonth ? 'text-gray-400' : 'text-gray-800'}
+        ${!day.currentMonth ? 'text-gray-500' : 'text-gray-800'}
       `}
       style={{
         backgroundColor: isSelected

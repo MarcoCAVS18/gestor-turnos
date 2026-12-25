@@ -199,7 +199,7 @@ const DeliveryHourlyAnalysis = ({ shifts = [], className = "" }) => {
             >
               <div />
               {Array.from({ length: 24 }).map((_, i) => (
-                <div key={i} className="text-[10px] text-gray-400 dark:text-gray-500 text-center pb-1">
+                <div key={i} className="text-[10px] text-gray-500 dark:text-gray-500 text-center pb-1">
                   {i % 3 === 0 ? `${i}h` : ''}
                 </div>
               ))}
@@ -270,7 +270,7 @@ const DeliveryHourlyAnalysis = ({ shifts = [], className = "" }) => {
             {bestPeriod && (
               <p>{k('insights.bestPeriod', { period: k(`insights.periods.${bestPeriod.key}`), amount: money(bestPeriod.rate) })}</p>
             )}
-            <p className="text-xs text-gray-400 dark:text-gray-500 pt-2 border-t border-gray-100 dark:border-slate-600">
+            <p className="text-xs text-gray-500 dark:text-gray-500 pt-2 border-t border-gray-100 dark:border-slate-600">
               {k('insights.basis', { count: summary.activeDays, hours: summary.totalHours.toFixed(1), min: MIN_HOURS })}
             </p>
           </div>

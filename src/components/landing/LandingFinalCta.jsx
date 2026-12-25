@@ -35,7 +35,7 @@ const LandingFinalCta = ({ lang, title, text, currentPath }) => {
           <Link key={l.to} to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
         ))}
       </nav>
-      <p className="mt-4 text-xs text-slate-500">© {new Date().getFullYear()} Orary</p>
+      <p className="mt-4 text-xs text-slate-400">© {new Date().getFullYear()} Orary</p>
     </footer>
   );
 };

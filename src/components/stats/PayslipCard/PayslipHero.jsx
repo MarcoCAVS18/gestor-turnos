@@ -62,7 +62,7 @@ const PayslipHero = ({ aggregate, latestPayslip, formatMoney, mode, onToggle, ca
           <span className="font-semibold" style={{ color: colors.primaryText }}>
             {isDetail ? t('payslip.dashboard.modeDetail') : t('payslip.dashboard.modeTotal')}
           </span>
-          <span className="text-gray-400 dark:text-gray-500 normal-case tracking-normal">
+          <span className="text-gray-500 dark:text-gray-500 normal-case tracking-normal">
             {t('payslip.dashboard.tapToToggle')}
           </span>
         </div>
@@ -100,7 +100,7 @@ const PayslipHero = ({ aggregate, latestPayslip, formatMoney, mode, onToggle, ca
               {t('payslip.gross')}: {formatMoney(data.totalGross)}
             </p>
             <p
-              className="text-[11px] text-gray-400 dark:text-gray-500 mt-1"
+              className="text-[11px] text-gray-500 dark:text-gray-500 mt-1"
               style={{ visibility: periodLabel ? 'visible' : 'hidden' }}
               aria-hidden={!periodLabel}
             >

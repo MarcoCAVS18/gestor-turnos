@@ -123,7 +123,7 @@ const RecentActivityCard = memo(({ stats, allWorks, allShifts, calculatePayment 
       </div>
 
       {/* ~3 shifts visible; the rest scroll within the card */}
-      <div className="space-y-3 overflow-y-auto pr-1 max-h-48">
+      <div className="space-y-3 overflow-y-auto pr-1 max-h-48" tabIndex={0} role="region" aria-label={t('dashboard.recentActivity.title')}>
         {recentShifts.map((shift, index) => {
           const work = getWork(shift.workId);
           const earnings = calculateShiftEarnings(shift);

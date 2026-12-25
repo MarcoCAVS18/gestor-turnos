@@ -18,7 +18,7 @@ const DeletedShiftCard = ({ shift }) => {
         <div>
           <p className="text-base font-semibold text-gray-500 dark:text-gray-400">{t('shifts.jobDeleted')}</p>
           {shift?.startTime && shift?.endTime && (
-            <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+            <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">
               {shift.startTime} – {shift.endTime}
             </p>
           )}

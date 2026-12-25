@@ -270,7 +270,7 @@ const Landing = ({ lang }) => {
                   <div className="w-full border-t border-gray-200" />
                 </div>
                 <div className="relative flex justify-center">
-                  <span className="bg-white px-3 text-gray-400 text-xs">
+                  <span className="bg-white px-3 text-gray-500 text-xs">
                     {t('landing.alreadyHaveAccount')}
                   </span>
                 </div>

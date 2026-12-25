@@ -29,7 +29,7 @@ const NavMainLinks = memo(({
       ? (currentPath === '/statistics/weekly' || currentPath === '/statistics')
       : currentPath === path;
     return {
-      color: isActive ? colors.primary : '#6B7280',
+      color: isActive ? colors.primaryText : '#6B7280',
       backgroundColor: isActive ? `${colors.primary}15` : 'transparent',
     };
   };

@@ -26,7 +26,7 @@ const TableOfContents = ({ items, title, accent = '#EC4899' }) => {
 
   return (
     <nav aria-label={title}>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{title}</p>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</p>
       <ul className="space-y-0.5 border-l border-slate-200 dark:border-slate-700">
         {items.map(({ id, label }) => {
           const isActive = id === active;

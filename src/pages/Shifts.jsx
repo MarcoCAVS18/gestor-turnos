@@ -227,7 +227,7 @@ const Shifts = () => {
               <p className="text-gray-500 font-medium">
                 {t('shifts.noMatchingFilters')}
               </p>
-              <p className="text-sm text-gray-400 mt-1">
+              <p className="text-sm text-gray-500 mt-1">
                 {t('shifts.noMatchingFiltersDesc')}
               </p>
               <button

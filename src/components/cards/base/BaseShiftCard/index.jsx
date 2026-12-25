@@ -182,7 +182,7 @@ const BaseShiftCard = ({
         </div>
 
         {earningValue !== undefined && (
-          <span className="text-sm font-bold text-green-600 dark:text-green-400 tabular-nums flex-shrink-0">
+          <span className="text-sm font-bold text-green-700 dark:text-green-400 tabular-nums flex-shrink-0">
             {formatCurrency(earningValue, currencySymbol)}
           </span>
         )}
@@ -208,7 +208,7 @@ const BaseShiftCard = ({
               </Badge>
               {/* Time & Schedule */}
               <Card variant="surface" padding="sm" className="space-y-1.5">
-                <div className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">{t('shifts.schedule')}</div>
+                <div className="text-[10px] font-bold text-gray-500 dark:text-gray-500 uppercase tracking-wider mb-1">{t('shifts.schedule')}</div>
                 <Flex variant="between" className="text-xs">
                   <Flex variant="center" className="text-gray-600 dark:text-gray-400">
                     <Clock size={12} className="mr-1.5" style={{ color: avatarColor }} />
@@ -234,7 +234,7 @@ const BaseShiftCard = ({
               {/* Earnings Breakdown */}
               {earningValue !== undefined && (
                 <Card variant="surface" padding="sm">
-                  <div className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1.5">{t('common.earnings')}</div>
+                  <div className="text-[10px] font-bold text-gray-500 dark:text-gray-500 uppercase tracking-wider mb-1.5">{t('common.earnings')}</div>
                   <Flex variant="between" className="items-center mb-2">
                     <Flex variant="center">
                       <DollarSign size={14} className="text-green-600 dark:text-green-400 mr-1" />
@@ -286,7 +286,7 @@ const BaseShiftCard = ({
               {/* Additional Info - Children stats (delivery: km, orders, fuel) */}
               {children?.desktopStats && (
                 <Card variant="surface" padding="sm">
-                  <div className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1.5">
+                  <div className="text-[10px] font-bold text-gray-500 dark:text-gray-500 uppercase tracking-wider mb-1.5">
                     {type === 'delivery' ? t('shifts.deliveryInfo') : t('shifts.additionalInfo')}
                   </div>
                   {children.desktopStats}
@@ -296,7 +296,7 @@ const BaseShiftCard = ({
               {/* Notes */}
               {shift.notes && (
                 <Card variant="surface" padding="sm">
-                  <div className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">{t('forms.shift.notes')}</div>
+                  <div className="text-[10px] font-bold text-gray-500 dark:text-gray-500 uppercase tracking-wider mb-1">{t('forms.shift.notes')}</div>
                   <p className="text-xs text-gray-700 dark:text-gray-300 italic leading-relaxed">{shift.notes}</p>
                 </Card>
               )}

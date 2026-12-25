@@ -13,7 +13,7 @@ import PayslipShiftCoverage from './PayslipShiftCoverage';
 
 const Metric = ({ label, value, accentColor }) => (
   <div className="rounded-xl bg-gray-50 dark:bg-slate-700/50 px-3 py-2.5">
-    <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">{label}</p>
+    <p className="text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-500">{label}</p>
     <p className="text-base font-bold mt-0.5" style={accentColor ? { color: accentColor } : undefined}>{value}</p>
   </div>
 );
@@ -21,7 +21,7 @@ const Metric = ({ label, value, accentColor }) => (
 const InfoRow = ({ icon: Icon, label, value, accentColor }) => (
   <div className="flex items-center gap-2 min-w-0">
     <Icon size={14} className="flex-shrink-0" style={{ color: accentColor }} />
-    <span className="text-[11px] uppercase tracking-wide text-gray-400 dark:text-gray-500 shrink-0">{label}</span>
+    <span className="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-500 shrink-0">{label}</span>
     <span className="text-xs font-medium text-gray-800 dark:text-gray-100 truncate ml-auto text-right">{value}</span>
   </div>
 );

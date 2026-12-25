@@ -64,7 +64,7 @@ const CalendarFeedCard = ({ feed, onSubscribe, onCopy }) => {
             </Button>
           )}
           {feed.error && <p className="text-xs text-red-600 dark:text-red-400 text-center">{t('integrations.calendar.error')}</p>}
-          <p className="text-xs text-gray-400 text-center">{t('integrations.calendar.note')}</p>
+          <p className="text-xs text-gray-500 text-center">{t('integrations.calendar.note')}</p>
         </div>
       </Card>
     </section>

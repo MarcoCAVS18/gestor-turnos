@@ -152,7 +152,7 @@ const More = () => {
                 <span className="flex-1 font-medium text-gray-900 dark:text-white">{label}</span>
                 <ChevronDown
                   size={18}
-                  className={`text-gray-400 dark:text-slate-500 transition-transform duration-200 ${openGroup === key ? 'rotate-180' : ''}`}
+                  className={`text-gray-500 dark:text-slate-500 transition-transform duration-200 ${openGroup === key ? 'rotate-180' : ''}`}
                 />
               </button>
               <AnimatePresence>

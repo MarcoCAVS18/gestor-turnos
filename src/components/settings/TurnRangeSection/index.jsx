@@ -121,12 +121,12 @@ const TurnRangeSection = () => {
                 {end ? (
                   <HourSelect label={`${t(label)} · ${t('settings.rows.end')}`} value={ranges[end]} onChange={set(end)} disabled={isLiveModeActive} />
                 ) : (
-                  <span className="px-2 text-sm tabular-nums text-gray-400">{hh(ranges.dayStart)}</span>
+                  <span className="px-2 text-sm tabular-nums text-gray-500">{hh(ranges.dayStart)}</span>
                 )}
               </Fragment>
             ))}
           </div>
-          <p className="text-xs text-gray-400 dark:text-gray-500">{t('settings.turnRange.nightNote')}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-500">{t('settings.turnRange.nightNote')}</p>
         </div>
       )}
     />
