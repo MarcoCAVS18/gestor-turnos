@@ -6,7 +6,6 @@ import {
   localDateToISO,
   dateIsToday
 } from '../utils/calendarUtils';
-import { addDaysToDateKey } from '../utils/time';
 
 // `initialDate` (opcional) abre el calendario directo en ese mes/día — usado
 // por deep links como /calendar?date=... (ej. desde el detector de cobertura
@@ -34,40 +33,11 @@ export const useCalendarState = (shifts, onSelectedDay, initialDate = null) => {
     return () => clearInterval(interval);
   }, [currentDate]);
 
-  // Get shifts of the day considering night shifts
+  // Shifts that start on the day (an overnight one is not repeated on the
+  // next day, so the grid matches the day summary and the Shifts page)
   const getShiftsOfDay = (date, allShifts) => {
     const dateStr = localDateToISO(date);
-    
-    return allShifts.filter(shift => {
-      // Check main date
-      const mainDate = shift.startDate || shift.date;
-      if (mainDate === dateStr) {
-        return true;
-      }
-      
-      // Check if it is a night shift ending on this date
-      const isNightShift = shift.crossesMidnight || 
-        (shift.startTime && shift.endTime && 
-         shift.startTime.split(':')[0] > shift.endTime.split(':')[0]);
-      
-      if (isNightShift) {
-        // If it has explicit endDate, use it
-        if (shift.endDate && shift.endDate === dateStr) {
-          return true;
-        }
-        
-        // If it doesn't have endDate but is night shift, calculate if it ends today
-        if (!shift.endDate && mainDate) {
-          const endDateStr = addDaysToDateKey(mainDate, 1);
-          
-          if (endDateStr === dateStr) {
-            return true;
-          }
-        }
-      }
-      
-      return false;
-    });
+    return allShifts.filter((shift) => (shift.startDate || shift.date) === dateStr);
   };
 
   // Get days of the month considering night shifts

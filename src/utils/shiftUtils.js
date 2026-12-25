@@ -179,14 +179,16 @@ export const getSuggestedShiftTimes = (shifts = [], workId) => {
 };
 
 /**
- * The calendar map lists an overnight shift on both days it touches. Lists and
- * totals need it once, on the day it starts.
+ * Shifts keyed by the day they start. An overnight shift belongs to its start
+ * day only, so Calendar, Shifts and Statistics count it once (tester bug 1:
+ * Calendar showed it whole on the arrival day too).
  */
-export const keepStartDayOnly = (shiftsByDate = {}) => {
+export const groupShiftsByStartDate = (shifts = []) => {
   const out = {};
-  Object.entries(shiftsByDate || {}).forEach(([date, shifts]) => {
-    const own = (shifts || []).filter((s) => (s.startDate || s.date) === date);
-    if (own.length) out[date] = own;
+  (shifts || []).forEach((shift) => {
+    const date = shift.startDate || shift.date;
+    if (!date) return;
+    (out[date] = out[date] || []).push(shift);
   });
   return out;
 };

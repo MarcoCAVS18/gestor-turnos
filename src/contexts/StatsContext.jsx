@@ -6,7 +6,7 @@ import { useDataContext } from './DataContext';
 import { useDeliveryContext } from './DeliveryContext';
 import { useConfigContext } from './ConfigContext';
 import * as calculationService from '../services/calculationService';
-import { addDaysToDateKey } from '../utils/time';
+import { groupShiftsByStartDate } from '../utils/shiftUtils';
 import { useHolidaysVersion } from '../services/holidayService';
 
 const StatsContext = createContext();
@@ -115,37 +115,8 @@ export const StatsProvider = ({ children }) => {
   }, [shifts, deliveryShifts, allWork, calculatePayment, shiftRanges, t]);
 
 
-  // Memoized `shiftsByDate` (existing logic)
-  const shiftsByDate = useMemo(() => {
-    const shiftsMap = {};
-    allShifts.forEach(shift => {
-      const mainDate = shift.startDate || shift.date;
-      if (mainDate) {
-        if (!shiftsMap[mainDate]) {
-          shiftsMap[mainDate] = [];
-        }
-        shiftsMap[mainDate].push(shift);
-      }
-
-      const isNight = shift.crossesMidnight || (shift.startTime && shift.endTime && shift.startTime.split(':')[0] > shift.endTime.split(':')[0]);
-
-      if (isNight && mainDate) {
-        let endDate = shift.endDate;
-        if (!endDate) {
-          endDate = addDaysToDateKey(mainDate, 1);
-        }
-        if (endDate && endDate !== mainDate) {
-          if (!shiftsMap[endDate]) {
-            shiftsMap[endDate] = [];
-          }
-          if (!shiftsMap[endDate].some(s => s.id === shift.id)) {
-            shiftsMap[endDate].push(shift);
-          }
-        }
-      }
-    });
-    return shiftsMap;
-  }, [allShifts]);
+  // One entry per shift, on the day it starts
+  const shiftsByDate = useMemo(() => groupShiftsByStartDate(allShifts), [allShifts]);
   
   // Memoized function to calculate monthly stats (existing logic)
   const calculateMonthlyStats = useCallback((year, month) => {

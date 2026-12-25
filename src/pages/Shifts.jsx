@@ -8,7 +8,6 @@ import { useTurnManager } from '../hooks/useTurnManager';
 import { useDeleteManager } from '../hooks/useDeleteManager';
 import { useShiftFilters } from '../hooks/useFilterTurnos';
 import { createSafeDate } from '../utils/time';
-import { keepStartDayOnly } from '../utils/shiftUtils';
 import PageHeader from '../components/layout/PageHeader';
 import { SHIFTS_QUERY_LIMIT } from '../services/firebaseService';
 import { List, Plus, Search } from 'lucide-react';
@@ -30,14 +29,13 @@ const Shifts = () => {
     deleteShift,
     deleteDeliveryShift,
     thematicColors,
-    shiftsByDate: calendarShiftsByDate,
+    shiftsByDate,
     works,
     deliveryWork,
     shiftsLimitReached
   } = useApp();
 
   // One entry per shift: overnight shifts only on the day they start.
-  const shiftsByDate = useMemo(() => keepStartDayOnly(calendarShiftsByDate), [calendarShiftsByDate]);
 
   // Hook for filter management
   const {

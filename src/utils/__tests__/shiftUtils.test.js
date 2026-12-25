@@ -116,18 +116,18 @@ describe('quick add defaults (F-5)', () => {
   });
 });
 
-describe('keepStartDayOnly', () => {
-  const { keepStartDayOnly } = require('../shiftUtils');
+describe('groupShiftsByStartDate', () => {
+  const { groupShiftsByStartDate } = require('../shiftUtils');
   it('keeps an overnight shift only on its start day', () => {
-    const night = { id: 'n', startDate: '2026-12-21', startTime: '22:00', endTime: '06:00' };
+    const night = { id: 'n', startDate: '2026-12-21', endDate: '2026-12-22', startTime: '22:00', endTime: '06:00', crossesMidnight: true };
     const day = { id: 'd', startDate: '2026-12-22', startTime: '09:00', endTime: '17:00' };
-    const out = keepStartDayOnly({ '2026-12-21': [night], '2026-12-22': [night, day] });
+    const out = groupShiftsByStartDate([night, day]);
     expect(out['2026-12-21']).toEqual([night]);
     expect(out['2026-12-22']).toEqual([day]);
   });
-  it('drops dates left empty and accepts legacy date field', () => {
+  it('accepts the legacy date field and skips shifts without a date', () => {
     const night = { id: 'n', date: '2026-12-21', startTime: '22:00', endTime: '06:00' };
-    expect(keepStartDayOnly({ '2026-12-21': [night], '2026-12-22': [night] })).toEqual({ '2026-12-21': [night] });
+    expect(groupShiftsByStartDate([night, { id: 'x' }])).toEqual({ '2026-12-21': [night] });
   });
 });
 
