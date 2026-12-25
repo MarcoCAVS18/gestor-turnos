@@ -89,7 +89,8 @@
       "Sun": "Dom"
     },
     "actions": "Acciones",
-    "openApp": "Abrir Orary"
+    "openApp": "Abrir Orary",
+    "invalidDate": "Fecha inválida"
   },
   "nav": {
     "home": "Inicio",
@@ -110,7 +111,8 @@
     "share": "Compartir",
     "more": "Más",
     "goToDashboard": "Ir al inicio",
-    "goToSettings": "Ir a ajustes"
+    "goToSettings": "Ir a ajustes",
+    "delivery": "Delivery"
   },
   "more": {
     "title": "Más",
@@ -340,8 +342,10 @@
       "thisWeek": "Esta semana",
       "lastWeek": "Semana pasada",
       "nextWeek": "Próxima semana",
-      "inWeeks": "En {{count}} semanas",
-      "weeksAgo": "Hace {{count}} semanas"
+      "inWeeks_one": "En {{count}} semana",
+      "inWeeks_other": "En {{count}} semanas",
+      "weeksAgo_one": "Hace {{count}} semana",
+      "weeksAgo_other": "Hace {{count}} semanas"
     },
     "subscription": {
       "title": "Suscripción",
@@ -381,7 +385,8 @@
       "slowText": "Puede que el pago todavía se esté procesando. Revisá tu email: si te llegó la confirmación, ya está todo listo.",
       "noDoubleCharge": "Tranquilo, no se te va a cobrar dos veces.",
       "goBack": "Volver"
-    }
+    },
+    "restoreAccess": "¿Ya tenés Premium? Restaurá el acceso"
   },
   "auth": {
     "login": {
@@ -1607,7 +1612,8 @@
           "Sat": "Sáb",
           "Sun": "Dom"
         }
-      }
+      },
+      "shift": "Turno"
     },
     "work": {
       "companyName": "Nombre de la empresa",
@@ -1683,6 +1689,23 @@
       "orders": "Pedidos",
       "fuel": "Combustible",
       "overlap": "Se superpone con otro turno: {{job}}, {{start}}–{{end}}. Podés guardarlo igual."
+    },
+    "validation": {
+      "nameRequired": "Poné un nombre",
+      "selectPlatform": "Elegí una plataforma",
+      "selectVehicle": "Elegí un vehículo",
+      "required": "Completá este campo",
+      "invalidEmail": "Correo inválido",
+      "minLength_one": "Mínimo {{count}} carácter",
+      "minLength_other": "Mínimo {{count}} caracteres",
+      "maxLength_one": "Máximo {{count}} carácter",
+      "maxLength_other": "Máximo {{count}} caracteres",
+      "positiveNumber": "Tiene que ser un número mayor que 0",
+      "invalidTime": "Hora inválida (HH:MM)",
+      "invalidDate": "Fecha inválida",
+      "passwordRequired": "Poné una contraseña",
+      "passwordLetter": "Tiene que tener al menos una letra",
+      "passwordWeak": "Contraseña demasiado débil"
     }
   },
   "modals": {
@@ -1743,6 +1766,15 @@
       "includeTips": "Incluir propinas",
       "trackFuel": "Seguimiento de combustible",
       "noFuelNeeded": "No se requiere combustible para este vehículo"
+    },
+    "duplicateWarning": {
+      "title": "Turnos repetidos",
+      "existsMessage": "{{duplicate}} de {{total}} turnos ya existen",
+      "existsDescription": "Ya hay un turno de este trabajo en esas fechas y horarios.",
+      "uniqueCanCreate_one": "Podés crear {{count}} turno nuevo",
+      "uniqueCanCreate_other": "Podés crear {{count}} turnos nuevos",
+      "clickHint": "Los repetidos se saltean.",
+      "createUnique": "Crear solo los nuevos"
     }
   },
   "cards": {
@@ -1792,7 +1824,6 @@
       "pageSubtitle": "Seguí tu progreso hacia la extensión de tu Working Holiday Visa",
       "year1Label": "Año 1",
       "weeklyTitle": "Días por semana",
-      "weeklySubtitle": "Últimas {{count}} semanas",
       "monthlyTitle": "Días por mes",
       "monthlySubtitle": "Historial completo",
       "daysShort": "Días",
@@ -1804,7 +1835,9 @@
       "learnTrackDesc": "Entendé el método oficial detrás de este contador.",
       "learnApplyTitle": "¿Listo para aplicar a tu próxima visa?",
       "learnApplyDesc": "Guía paso a paso para tu Segunda o Tercera Working Holiday Visa.",
-      "readArticle": "Leer el artículo"
+      "readArticle": "Leer el artículo",
+      "weeklySubtitle_one": "Última semana",
+      "weeklySubtitle_other": "Últimas {{count}} semanas"
     },
     "finishLine": {
       "title": "Línea de meta",
@@ -1908,7 +1941,6 @@
       "closedNote": "La segunda visa ahora pide {{days}} días de trabajo especificado."
     },
     "fullTimeDaysLabel": "Días de jornada completa por semana",
-    "fullTimeDaysDefault": "Predeterminado ({{count}} días)",
     "fullTimeDaysOption_one": "{{count}} día",
     "fullTimeDaysOption_other": "{{count}} días",
     "subclass": {
@@ -1970,7 +2002,6 @@
       "year2": "Para la tercera visa",
       "download": "Descargar PDF",
       "preparing": "Preparando…",
-      "summary": "{{days}} de {{goal}} días · {{weeks}} semanas",
       "empty": "Todavía no hay qué poner: cargá los turnos que trabajaste.",
       "error": "No se pudo crear el PDF. Probá de nuevo.",
       "editJobs": "Completalos en Trabajos",
@@ -1981,7 +2012,9 @@
         "missingAbn": "Sin ABN: {{employers}}.",
         "noPayslip": "Sin payslip cargado: {{employers}}.",
         "manualDays": "Incluye {{days}} días que cargaste a mano, sin turnos que los respalden."
-      }
+      },
+      "summary_one": "{{days}} de {{goal}} días · {{count}} semana",
+      "summary_other": "{{days}} de {{goal}} días · {{count}} semanas"
     },
     "statsCard": {
       "year": "Año {{year}}",
@@ -1992,7 +2025,9 @@
       "hoursDays": "Horas · Días",
       "daysSuffix": "d",
       "daysValue": "{{count}} d"
-    }
+    },
+    "fullTimeDaysDefault_one": "Predeterminado ({{count}} día)",
+    "fullTimeDaysDefault_other": "Predeterminado ({{count}} días)"
   },
   "about": {
     "hero": {
@@ -2364,7 +2399,7 @@
     "addShift": "Agregar turno"
   },
   "calendar": {
-    "subtitle": "Visualiza y gestiona tus turnos por fecha",
+    "subtitle": "Visualizá y gestioná tus turnos por fecha",
     "noWorksMessage": "Para usar el calendario, primero necesitás crear al menos un trabajo en la sección \"Trabajos\".",
     "todayDate": "Hoy, {{date}}",
     "yesterdayDate": "Ayer, {{date}}",
@@ -2374,7 +2409,7 @@
     "startTracking": "Iniciar seguimiento",
     "selectWorkDesc": "Seleccioná tu trabajo y comenzá a registrar tu turno en tiempo real",
     "noWorksAvailable": "No hay trabajos disponibles",
-    "createWorkFirst": "Primero crea un trabajo",
+    "createWorkFirst": "Primero creá un trabajo",
     "liveMode": "Modo Live",
     "liveActive": "Live activo",
     "paused": "Pausado",
@@ -2388,7 +2423,8 @@
     "starting": "Iniciando...",
     "startLive": "Iniciar Live",
     "now": "AHORA",
-    "upcoming": "Próximos"
+    "upcoming": "Próximos",
+    "yesterday": "Ayer"
   },
   "shared": {
     "workPreview": {
@@ -2869,7 +2905,6 @@
       "seeCalculations": "ver Cálculos"
     },
     "fillGapsTitle": "Completar turnos faltantes",
-    "fillGapsHint": "Se van a completar solo los {{count}} día(s) faltantes, usando el mismo patrón de días y horario de abajo.",
     "generateShifts": "Generar turnos desde este recibo",
     "shiftsExist": "Ya hay turnos cargados en este período — generación omitida.",
     "selectWork": "Seleccioná un trabajo",
@@ -2890,12 +2925,10 @@
     },
     "startTime": "Hora de entrada",
     "endTime": "Hora de salida",
-    "shiftsPreview": "Se van a generar {{count}} turnos de ~{{hours}}h cada uno",
     "shiftsPreviewAdjusted": "El último turno se ajusta a {{lastHours}}h para llegar a {{total}}h totales",
     "shiftsPreviewEmpty": "Seleccioná al menos un día para ver el preview.",
     "confirmGenerate": "Crear turnos",
     "generating": "Creando turnos…",
-    "generateSuccess": "Se crearon {{count}} turnos correctamente.",
     "generateError": "No se pudieron crear los turnos. Intentá de nuevo.",
     "australia88Question": "¿Este trabajo aplica para la extensión de Working Holiday Visa (trabajo especificado)?",
     "australia88Yes": "Sí",
@@ -2922,7 +2955,6 @@
     "parseSummary": "{{ok}} de {{total}} parseados automáticamente",
     "totalsLabel": "Totales agregados de todos los recibos",
     "coveredDays": "Días cubiertos",
-    "shiftsTotal": "Se van a crear {{count}} turnos en {{periods}} períodos",
     "noPeriods": "Algunos recibos no tienen período — se omiten al generar turnos.",
     "fy": {
       "title": "Resumen del año fiscal",
@@ -2950,7 +2982,15 @@
       "informal": "Estimación informal",
       "fyView": "Vista por año fiscal"
     },
-    "newWorkTitle": "Trabajo nuevo"
+    "newWorkTitle": "Trabajo nuevo",
+    "fillGapsHint_one": "Se va a completar solo el día faltante, usando el mismo patrón de días y horario de abajo.",
+    "fillGapsHint_other": "Se van a completar solo los {{count}} días faltantes, usando el mismo patrón de días y horario de abajo.",
+    "shiftsPreview_one": "Se va a generar {{count}} turno de ~{{hours}}h",
+    "shiftsPreview_other": "Se van a generar {{count}} turnos de ~{{hours}}h cada uno",
+    "generateSuccess_one": "Se creó {{count}} turno.",
+    "generateSuccess_other": "Se crearon {{count}} turnos.",
+    "shiftsTotal_one": "Se va a crear {{count}} turno en {{periods}} períodos",
+    "shiftsTotal_other": "Se van a crear {{count}} turnos en {{periods}} períodos"
   },
   "admin": {
     "title": "Admin",

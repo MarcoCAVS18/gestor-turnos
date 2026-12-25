@@ -89,7 +89,8 @@
       "Sun": "Dim"
     },
     "actions": "Actions",
-    "openApp": "Ouvrir Orary"
+    "openApp": "Ouvrir Orary",
+    "invalidDate": "Date invalide"
   },
   "nav": {
     "home": "Accueil",
@@ -110,7 +111,8 @@
     "share": "Partager",
     "more": "Plus",
     "goToDashboard": "Aller au tableau de bord",
-    "goToSettings": "Aller aux paramètres"
+    "goToSettings": "Aller aux paramètres",
+    "delivery": "Livraison"
   },
   "more": {
     "title": "Plus",
@@ -340,8 +342,10 @@
       "thisWeek": "Cette semaine",
       "lastWeek": "Semaine dernière",
       "nextWeek": "Semaine prochaine",
-      "inWeeks": "Dans {{count}} semaines",
-      "weeksAgo": "Il y a {{count}} semaines"
+      "inWeeks_one": "Dans {{count}} semaine",
+      "inWeeks_other": "Dans {{count}} semaines",
+      "weeksAgo_one": "Il y a {{count}} semaine",
+      "weeksAgo_other": "Il y a {{count}} semaines"
     },
     "subscription": {
       "title": "Abonnement",
@@ -381,7 +385,8 @@
       "slowText": "Votre paiement est peut-être encore en cours. Vérifiez vos e-mails : si vous avez reçu une confirmation, tout est en ordre.",
       "noDoubleCharge": "Pas d'inquiétude, vous ne serez pas débité deux fois.",
       "goBack": "Retour"
-    }
+    },
+    "restoreAccess": "Déjà abonné ? Restaurez l’accès"
   },
   "auth": {
     "login": {
@@ -1607,7 +1612,8 @@
           "Sat": "Sam",
           "Sun": "Dim"
         }
-      }
+      },
+      "shift": "Quart"
     },
     "work": {
       "companyName": "Nom de l'entreprise",
@@ -1683,6 +1689,23 @@
       "orders": "Commandes",
       "fuel": "Carburant",
       "overlap": "Ce créneau chevauche un autre quart : {{job}}, {{start}}–{{end}}. Vous pouvez quand même l'enregistrer."
+    },
+    "validation": {
+      "nameRequired": "Indiquez un nom",
+      "selectPlatform": "Choisissez une plateforme",
+      "selectVehicle": "Choisissez un véhicule",
+      "required": "Remplissez ce champ",
+      "invalidEmail": "E-mail invalide",
+      "minLength_one": "Minimum {{count}} caractère",
+      "minLength_other": "Minimum {{count}} caractères",
+      "maxLength_one": "Maximum {{count}} caractère",
+      "maxLength_other": "Maximum {{count}} caractères",
+      "positiveNumber": "Doit être un nombre supérieur à 0",
+      "invalidTime": "Heure invalide (HH:MM)",
+      "invalidDate": "Date invalide",
+      "passwordRequired": "Saisissez un mot de passe",
+      "passwordLetter": "Doit contenir au moins une lettre",
+      "passwordWeak": "Mot de passe trop faible"
     }
   },
   "modals": {
@@ -1743,6 +1766,15 @@
       "includeTips": "Inclure les pourboires",
       "trackFuel": "Suivre le carburant",
       "noFuelNeeded": "Pas de carburant nécessaire pour ce véhicule"
+    },
+    "duplicateWarning": {
+      "title": "Quarts en double",
+      "existsMessage": "{{duplicate}} quarts sur {{total}} existent déjà",
+      "existsDescription": "Un quart de ce travail existe déjà à ces dates et horaires.",
+      "uniqueCanCreate_one": "Vous pouvez créer {{count}} nouveau quart",
+      "uniqueCanCreate_other": "Vous pouvez créer {{count}} nouveaux quarts",
+      "clickHint": "Les doublons sont ignorés.",
+      "createUnique": "Créer seulement les nouveaux"
     }
   },
   "cards": {
@@ -1792,7 +1824,6 @@
       "pageSubtitle": "Suivez votre progression vers l'extension de votre Working Holiday Visa",
       "year1Label": "Année 1",
       "weeklyTitle": "Jours par semaine",
-      "weeklySubtitle": "{{count}} dernières semaines",
       "monthlyTitle": "Jours par mois",
       "monthlySubtitle": "Historique complet",
       "daysShort": "Jours",
@@ -1804,7 +1835,9 @@
       "learnTrackDesc": "Comprenez la méthode officielle derrière ce suivi.",
       "learnApplyTitle": "Prêt à demander votre prochain visa ?",
       "learnApplyDesc": "Un guide étape par étape pour votre Deuxième ou Troisième Working Holiday Visa.",
-      "readArticle": "Lire l'article"
+      "readArticle": "Lire l'article",
+      "weeklySubtitle_one": "Dernière semaine",
+      "weeklySubtitle_other": "{{count}} dernières semaines"
     },
     "finishLine": {
       "title": "Ligne d'arrivée",
@@ -1908,7 +1941,6 @@
       "closedNote": "Un deuxième visa demande désormais {{days}} jours de travail spécifié."
     },
     "fullTimeDaysLabel": "Jours à temps plein par semaine",
-    "fullTimeDaysDefault": "Par défaut ({{count}} jours)",
     "fullTimeDaysOption_one": "{{count}} jour",
     "fullTimeDaysOption_other": "{{count}} jours",
     "subclass": {
@@ -1970,7 +2002,6 @@
       "year2": "Pour le troisième visa",
       "download": "Télécharger le PDF",
       "preparing": "Préparation…",
-      "summary": "{{days}} sur {{goal}} jours · {{weeks}} semaines",
       "empty": "Rien à y mettre pour l'instant : enregistrez les services effectués.",
       "error": "Le PDF n'a pas pu être créé. Réessayez.",
       "editJobs": "Complétez-les dans Travaux",
@@ -1981,7 +2012,9 @@
         "missingAbn": "Sans ABN : {{employers}}.",
         "noPayslip": "Aucune fiche de paie pour : {{employers}}.",
         "manualDays": "Il inclut {{days}} jours saisis à la main, sans services pour les justifier."
-      }
+      },
+      "summary_one": "{{days}} sur {{goal}} jours · {{count}} semaine",
+      "summary_other": "{{days}} sur {{goal}} jours · {{count}} semaines"
     },
     "statsCard": {
       "year": "Année {{year}}",
@@ -1992,7 +2025,9 @@
       "hoursDays": "Heures · Jours",
       "daysSuffix": "j",
       "daysValue": "{{count}} j"
-    }
+    },
+    "fullTimeDaysDefault_one": "Par défaut ({{count}} jour)",
+    "fullTimeDaysDefault_other": "Par défaut ({{count}} jours)"
   },
   "about": {
     "hero": {
@@ -2388,7 +2423,8 @@
     "starting": "Démarrage...",
     "startLive": "Démarrer Live",
     "now": "MAINTENANT",
-    "upcoming": "À venir"
+    "upcoming": "À venir",
+    "yesterday": "Hier"
   },
   "shared": {
     "workPreview": {
@@ -2869,7 +2905,6 @@
       "seeCalculations": "voir Calculs"
     },
     "fillGapsTitle": "Compléter les shifts manquants",
-    "fillGapsHint": "Seuls les {{count}} jour(s) manquant(s) seront complétés, avec le même horaire et jours de la semaine ci-dessous.",
     "generateShifts": "Générer des shifts à partir de ce bulletin",
     "shiftsExist": "Des shifts existent déjà sur cette période — génération ignorée.",
     "selectWork": "Sélectionnez un emploi",
@@ -2890,12 +2925,10 @@
     },
     "startTime": "Heure de début",
     "endTime": "Heure de fin",
-    "shiftsPreview": "{{count}} shifts seront générés, ~{{hours}}h chacun",
     "shiftsPreviewAdjusted": "Le dernier shift est ajusté à {{lastHours}}h pour atteindre {{total}}h au total",
     "shiftsPreviewEmpty": "Sélectionnez au moins un jour pour voir l'aperçu.",
     "confirmGenerate": "Créer les shifts",
     "generating": "Création des shifts…",
-    "generateSuccess": "{{count}} shifts créés avec succès.",
     "generateError": "Impossible de créer les shifts. Réessayez.",
     "australia88Question": "Cet emploi compte-t-il pour l'extension Working Holiday Visa (travail spécifié) ?",
     "australia88Yes": "Oui",
@@ -2922,7 +2955,6 @@
     "parseSummary": "{{ok}} sur {{total}} analysés automatiquement",
     "totalsLabel": "Totaux agrégés de tous les bulletins",
     "coveredDays": "Jours couverts",
-    "shiftsTotal": "{{count}} shifts seront créés sur {{periods}} périodes",
     "noPeriods": "Certains bulletins n'ont pas de période — ils seront ignorés.",
     "fy": {
       "title": "Résumé de l'année fiscale",
@@ -2950,7 +2982,15 @@
       "informal": "Estimation informelle",
       "fyView": "Vue par année fiscale"
     },
-    "newWorkTitle": "Nouveau travail"
+    "newWorkTitle": "Nouveau travail",
+    "fillGapsHint_one": "Seul le jour manquant sera complété, avec les mêmes jours et horaires ci-dessous.",
+    "fillGapsHint_other": "Seuls les {{count}} jours manquants seront complétés, avec les mêmes jours et horaires ci-dessous.",
+    "shiftsPreview_one": "{{count}} quart sera généré, ~{{hours}}h",
+    "shiftsPreview_other": "{{count}} quarts seront générés, ~{{hours}}h chacun",
+    "generateSuccess_one": "{{count}} quart créé.",
+    "generateSuccess_other": "{{count}} quarts créés.",
+    "shiftsTotal_one": "{{count}} quart sera créé sur {{periods}} périodes",
+    "shiftsTotal_other": "{{count}} quarts seront créés sur {{periods}} périodes"
   },
   "admin": {
     "title": "Admin",

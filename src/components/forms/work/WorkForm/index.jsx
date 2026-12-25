@@ -222,7 +222,6 @@ const WorkForm = ({
           className={`rounded-xl ${isMobile ? 'p-3 text-base' : 'px-3 py-2.5 text-base'} ${errors.name ? 'border-red-500' : ''}`}
           placeholder={t('forms.work.namePlaceholder')}
           autoComplete="organization"
-          required
         />
         <FormError error={errors.name} size="sm" />
       </FormSection>
@@ -243,7 +242,6 @@ const WorkForm = ({
           suffix={t('cards.work.perHour')}
           error={errors.baseRate}
           size="lg"
-          required
         />
         {isAdditionalWork && (
           <p className="mt-2 flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400">

@@ -69,7 +69,7 @@ const Australia88VisaRecord = () => {
           {k('download')}
         </Button>
         <span className="text-xs text-gray-500 dark:text-gray-400">
-          {empty ? k('empty') : k('summary', { days: dossier.totalDays, goal: dossier.goal, weeks: dossier.weeks.length })}
+          {empty ? k('empty') : k('summary', { days: dossier.totalDays, goal: dossier.goal, count: dossier.weeks.length })}
         </span>
       </div>
       {status.state === 'error' && <p className="text-xs text-red-600 dark:text-red-400" role="alert">{k('error')}</p>}

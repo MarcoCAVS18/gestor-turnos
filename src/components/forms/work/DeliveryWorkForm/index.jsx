@@ -90,7 +90,6 @@ const DeliveryWorkForm = ({ id, work, onSubmit, isMobile }) => {
           onChange={(e) => setField('name', e.target.value)}
           className={`rounded-xl ${isMobile ? 'p-3 text-base' : 'px-3 py-2.5 text-base'} ${errors.name ? 'border-red-500' : ''}`}
           placeholder={t('forms.work.delivery.namePlaceholder')}
-          required
         />
         <FormError error={errors.name} size="sm" />
       </FormSection>
