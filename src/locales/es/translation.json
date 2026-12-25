@@ -3704,7 +3704,18 @@
     "newWorkTitle": "Usar las tarifas del recibo",
     "generatorOfferTitle": "Actualizar {{name}} con las tarifas del recibo",
     "updateRates": "Actualizar tarifas",
-    "missingRates": "A {{name}} le faltan tarifas del recibo"
+    "missingRates": "A {{name}} le faltan tarifas del recibo",
+    "weekendFix": {
+      "action": "Ajustar al recibo",
+      "title": "Ajustar tus turnos al recibo",
+      "intro": "El recibo paga {{hours}} de fin de semana. Orary las pasa a los sábados y domingos libres del período, así tus turnos suman igual que el recibo.",
+      "added": "Turnos nuevos",
+      "shortened": "Turnos más cortos",
+      "note": "No cambia nada hasta que confirmes. Después podés editar cualquiera de estos turnos en el calendario.",
+      "confirm": "Ajustar turnos",
+      "applying": "Ajustando…",
+      "error": "No se pudieron guardar los cambios. Probá de nuevo."
+    }
   },
   "payslipPdf": {
     "title": "El recibo",

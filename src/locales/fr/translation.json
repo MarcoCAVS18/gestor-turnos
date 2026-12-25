@@ -3704,7 +3704,18 @@
     "newWorkTitle": "Utiliser les taux du bulletin",
     "generatorOfferTitle": "Mettre à jour {{name}} avec les taux du bulletin",
     "updateRates": "Mettre à jour les taux",
-    "missingRates": "Il manque à {{name}} des taux du bulletin"
+    "missingRates": "Il manque à {{name}} des taux du bulletin",
+    "weekendFix": {
+      "action": "Aligner sur le bulletin",
+      "title": "Aligner vos quarts sur le bulletin",
+      "intro": "Le bulletin paie {{hours}} de week-end. Orary les place sur les samedis et dimanches libres de la période, pour que vos quarts correspondent au bulletin.",
+      "added": "Nouveaux quarts",
+      "shortened": "Quarts raccourcis",
+      "note": "Rien ne change tant que vous ne confirmez pas. Vous pourrez modifier ces quarts ensuite dans le calendrier.",
+      "confirm": "Ajuster les quarts",
+      "applying": "Ajustement…",
+      "error": "Impossible d'enregistrer les modifications. Réessayez."
+    }
   },
   "payslipPdf": {
     "title": "Le bulletin",

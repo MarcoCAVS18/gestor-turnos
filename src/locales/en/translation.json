@@ -3708,7 +3708,18 @@
     "newWorkTitle": "Use the payslip rates",
     "generatorOfferTitle": "Update {{name}} with the payslip rates",
     "updateRates": "Update rates",
-    "missingRates": "{{name}} is missing rates from the payslip"
+    "missingRates": "{{name}} is missing rates from the payslip",
+    "weekendFix": {
+      "action": "Match the payslip",
+      "title": "Match your shifts to the payslip",
+      "intro": "The payslip pays {{hours}} on the weekend. Orary moves them to the free Saturdays and Sundays of the period, so your shifts add up like the payslip.",
+      "added": "New shifts",
+      "shortened": "Shorter shifts",
+      "note": "Nothing changes until you confirm. You can edit any of these shifts later in the calendar.",
+      "confirm": "Adjust shifts",
+      "applying": "Adjusting…",
+      "error": "Couldn't save the changes. Try again."
+    }
   },
   "payslipPdf": {
     "title": "The payslip",

@@ -3,7 +3,8 @@
 // the shifts say? Kept to what a user needs at a glance:
 //   1. the verdict, big ("You were paid $747.02 more")
 //   2. two bars: what the payslip paid and what the shifts add up to
-//   3. one line on why, with the fix ("Update rates" opens a Modal)
+//   3. one line on why, with the fix ("Update rates" or "Match the payslip"
+//      opens a Modal)
 //   4. day by day and the summary to claim
 // What the payslip pays besides the work (leave, allowances) folds into one
 // line that opens.
@@ -17,6 +18,7 @@ import Button from '../../ui/Button';
 import ProgressBar from '../../ui/ProgressBar';
 import PayCheckDays from './PayCheckDays';
 import PayslipRatesAction from '../PayslipRatesAction';
+import PayslipWeekendFix from '../PayslipWeekendFix';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useDateLocale } from '../../../hooks/useDateLocale';
 
@@ -113,23 +115,30 @@ const PayCheckCard = ({ check, payslip, formatMoney, onDownload, downloadState, 
         </div>
       )}
 
-      {/* Why, in one or two lines, with the fix */}
+      {/* Why, in one or two lines, with the fix. Divs, not p: the fixes
+          render their Modal in place */}
       {differs && (why.rateOffer || why.weekend) && (
         <div className="space-y-1 text-sm text-gray-700 dark:text-slate-200">
           {why.rateOffer && (
-            <p>
+            <div>
               {t('payslipRates.missingRates', { name: why.rateOffer.workName })}
               {' · '}
               <PayslipRatesAction offer={why.rateOffer} formatMoney={formatMoney} />
-            </p>
+            </div>
           )}
           {why.weekend && (
-            <p>
+            <div>
               {t('payslipRates.weekendMissing', {
                 payslip: hoursText(why.weekend.payslip, locale),
                 shifts: hoursText(why.weekend.shifts, locale),
               })}
-            </p>
+              {why.weekend.fix && (
+                <>
+                  {' · '}
+                  <PayslipWeekendFix fix={why.weekend.fix} />
+                </>
+              )}
+            </div>
           )}
         </div>
       )}

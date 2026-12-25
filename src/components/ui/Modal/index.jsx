@@ -1,6 +1,6 @@
 // src/components/ui/Modal/index.jsx
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '../../../hooks/useIsMobile';
@@ -17,6 +17,7 @@ const Modal = ({
   showCloseButton = true,
   mobileFullScreen = false
 }) => {
+  const titleId = useId();
   const isMobile = useIsMobile();
   const { t } = useTranslation();
 
@@ -80,8 +81,13 @@ const Modal = ({
         onClick={onClose}
       />
       
-      {/* Modal */}
-      <div className={`${getModalClasses()} ${getSizeClasses()} ${className}`}>
+      {/* Modal: announced as a dialog, named by its title */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
+        className={`${getModalClasses()} ${getSizeClasses()} ${className}`}
+      >
         {/* Header */}
         {(title || showCloseButton) && (
           <Flex variant="between" className={`
@@ -91,7 +97,7 @@ const Modal = ({
           `}>
             <div className="flex items-center flex-1">
               {title && (
-                <h2 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white truncate">
+                <h2 id={titleId} className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white truncate">
                   {title}
                 </h2>
               )}
