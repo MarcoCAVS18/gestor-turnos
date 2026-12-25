@@ -7,9 +7,11 @@ import { useThemeColors } from '../../../hooks/useThemeColors';
 import { formatCurrency } from '../../../utils/currency';
 import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 const TopWorkCard = memo(({ mostProfitableWork, className = '' }) => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const colors = useThemeColors();
 
   // Empty state
@@ -49,7 +51,7 @@ const TopWorkCard = memo(({ mostProfitableWork, className = '' }) => {
               {mostProfitableWork.work.name}
             </p>
             <p className="text-sm text-gray-600 dark:text-gray-400 truncate">
-              {mostProfitableWork.shifts} {t('common.shifts').toLowerCase()} • {mostProfitableWork.hours.toFixed(1)}h
+              {mostProfitableWork.shifts} {t('common.shifts').toLowerCase()} • {fmtHours(mostProfitableWork.hours)}h
             </p>
           </div>
         </div>

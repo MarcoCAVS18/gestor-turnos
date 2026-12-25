@@ -5,12 +5,14 @@ import { Zap } from 'lucide-react';
 import { TURN_TYPE_COLORS } from '../../../constants/colors';
 import { formatShiftsCount } from '../../../utils/pluralization';
 import BaseStatsCard from '../../cards/base/BaseStatsCard';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 // Columns per number of shift types (1–6)
 const COLS = { 1: 1, 2: 2, 3: 3, 4: 2, 5: 3, 6: 3 };
 
 const ShiftTypeStats = ({ currentData, loading, className = '' }) => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const { shiftTypes } = currentData;
 
   const validTypes = shiftTypes && typeof shiftTypes === 'object' && !Array.isArray(shiftTypes) ? shiftTypes : {};
@@ -94,7 +96,7 @@ const ShiftTypeStats = ({ currentData, loading, className = '' }) => {
                 className="text-gray-500 dark:text-gray-400 leading-tight"
                 style={{ fontSize: count <= 2 ? '0.8rem' : '0.7rem' }}
               >
-                {safeData.hours.toFixed(1)}h
+                {fmtHours(safeData.hours)}h
               </p>
             </div>
           );

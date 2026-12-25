@@ -28,6 +28,7 @@ import { useThemeColors } from '../hooks/useThemeColors';
 import { formatCurrency } from '../utils/currency';
 import AnimatedNumber from '../components/ui/AnimatedNumber';
 import { useDateLocale } from '../hooks/useDateLocale';
+import { useFormatHours } from '../hooks/useFormatHours';
 
 const StatCard = ({ icon: Icon, label, value, colors, delay = 0 }) => (
   <motion.div
@@ -71,6 +72,7 @@ const DeltaRow = ({ label, current, previous, formatter }) => {
 
 const StatisticsMonthly = () => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const colors = useThemeColors();
   const { isPremium } = usePremium();
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
@@ -211,7 +213,7 @@ const StatisticsMonthly = () => {
                 label={t('monthlySummary.hours')}
                 current={monthlyData?.totalHours || 0}
                 previous={previousMonthData?.totalHours || 0}
-                formatter={(v) => `${v.toFixed(1)}h`}
+                formatter={(v) => `${fmtHours(v)}h`}
               />
               <DeltaRow
                 label={t('monthlySummary.earnings')}

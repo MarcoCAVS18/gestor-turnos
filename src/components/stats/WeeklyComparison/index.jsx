@@ -6,6 +6,7 @@ import { BarChart3, ChevronDown, DollarSign, Clock, TrendingUp, CalendarDays, Ca
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatCurrency } from '../../../utils/currency';
 import Card from '../../ui/Card';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 // Short weekday name of weekStart + n days, in the UI language ("Mon", "lun.")
 const weekdayName = (weekStart, n, lang) => {
@@ -21,6 +22,7 @@ const weekdayName = (weekStart, n, lang) => {
  */
 const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
   const { t, i18n } = useTranslation();
+  const fmtHours = useFormatHours();
   const currentData = comparison?.current;
   const previousData = comparison?.previous;
   const throughDay = comparison?.throughDay ?? null;
@@ -68,9 +70,9 @@ const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
       label: t('stats.weeklyComparison.hoursWorked'),
       icon: Clock,
       change: calculateChange(hoursCurrent, hoursPrevious),
-      current: `${hoursCurrent.toFixed(1)}h`,
-      previous: `${hoursPrevious.toFixed(1)}h`,
-      delta: `${hoursCurrent >= hoursPrevious ? '+' : ''}${(hoursCurrent - hoursPrevious).toFixed(1)}h`
+      current: `${fmtHours(hoursCurrent)}h`,
+      previous: `${fmtHours(hoursPrevious)}h`,
+      delta: `${hoursCurrent >= hoursPrevious ? '+' : ''}${fmtHours(hoursCurrent - hoursPrevious)}h`
     },
     {
       label: t('stats.weeklyComparison.avgPerHour'),

@@ -10,9 +10,11 @@ import Flex from '../../ui/Flex';
 import ProgressBar from '../../ui/ProgressBar';
 import SetWeeklyGoalLink from '../../shared/SetWeeklyGoalLink';
 import { readableTextVars } from '../../../utils/colorUtils';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 const StatsProgressBar = ({ className = '', currentData, weeklyHoursGoal }) => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const { hoursWorked, totalEarned } = currentData;
   const colors = useThemeColors();
 
@@ -54,7 +56,7 @@ const StatsProgressBar = ({ className = '', currentData, weeklyHoursGoal }) => {
               <Clock size={16} className="text-blue-500 mr-2 flex-shrink-0" />
               <div>
                 <p className="text-xs text-gray-500 dark:text-gray-400">{t('stats.progressBar.worked')}</p>
-                <p className="font-medium dark:text-white">{hoursWorked.toFixed(1)}h</p>
+                <p className="font-medium dark:text-white">{fmtHours(hoursWorked)}h</p>
               </div>
             </Flex>
             <Flex>
@@ -126,7 +128,7 @@ const StatsProgressBar = ({ className = '', currentData, weeklyHoursGoal }) => {
             <div>
               <p className="text-xs text-gray-500 dark:text-gray-400">{t('stats.progressBar.remaining')}</p>
               <p className="font-medium dark:text-white">
-                {Math.max(0, goalHours - hoursWorked).toFixed(1)}h
+                {fmtHours(Math.max(0, goalHours - hoursWorked))}h
               </p>
             </div>
           </Flex>

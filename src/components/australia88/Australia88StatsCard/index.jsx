@@ -28,6 +28,7 @@ import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
 import VisaDots from '../VisaDots';
 import { YEAR2_TARGET_DAYS } from '../../../services/australia88Service';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
@@ -69,6 +70,7 @@ const StatBox = ({ icon: Icon, label, value, suffix, color, highlight }) => (
 
 const Australia88StatsCard = ({ className = '' }) => {
   const { t, i18n } = useTranslation();
+  const fmtHours = useFormatHours();
   const colors = useThemeColors();
   const isMobile = useIsMobile();
   const {
@@ -200,7 +202,7 @@ const Australia88StatsCard = ({ className = '' }) => {
 
                   {/* Hours worked */}
                   <span className="text-xs font-medium text-gray-600 dark:text-gray-300 w-12 flex-shrink-0 tabular-nums">
-                    {week.hours.toFixed(1)}h
+                    {fmtHours(week.hours)}h
                   </span>
 
                   {/* Dot grid — the visual centerpiece of the ledger */}

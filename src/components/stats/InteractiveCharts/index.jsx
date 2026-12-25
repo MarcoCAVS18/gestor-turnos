@@ -10,9 +10,11 @@ import { formatCurrency } from '../../../utils/currency';
 import { getRechartsConfig, CHART_CONFIGS as staticChartConfigs, PIE_CHART_COLORS } from '../../../config/chartConfig';
 import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 const InteractiveCharts = () => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const { currentData, weeklyEvolutionData, thematicColors } = useStats();
   const [currentChartIndex, setCurrentChartIndex] = useState(0);
   const isMobile = useIsMobile();
@@ -97,7 +99,7 @@ const InteractiveCharts = () => {
             dataKeys={[{ key: 'hours', name: t('stats.charts.hours'), stroke: chartConfigs.area.stroke, fill: chartConfigs.area.fill }]}
             nameKey="day"
             valueFormatter={(value) => `${value}h`}
-            tooltipFormatter={(value) => [`${value.toFixed(1)}h`, t('stats.charts.hours')]}
+            tooltipFormatter={(value) => [`${fmtHours(value)}h`, t('stats.charts.hours')]}
             config={{ area: chartConfigs.area, grid: chartConfigs.grid, axis: chartConfigs.axis, tooltip: chartConfigs.tooltip }}
           />
         );

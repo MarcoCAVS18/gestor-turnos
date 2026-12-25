@@ -14,11 +14,13 @@ import { formatWeekRange } from '../../../services/australia88Service';
 import Card from '../../ui/Card';
 import BaseChart from '../../charts/BaseChart';
 import VisaDots from '../VisaDots';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 const RECENT_WEEKS_IN_CHART = 12;
 
 const Australia88WeeklyChart = () => {
   const { t, i18n } = useTranslation();
+  const fmtHours = useFormatHours();
   const colors = useThemeColors();
   const { year2Active, year1WeeklyBreakdown, year2WeeklyBreakdown } = useAustralia88();
 
@@ -109,7 +111,7 @@ const Australia88WeeklyChart = () => {
                     {formatWeekRange(week.weekStart, week.weekEnd, i18n.language)}
                   </span>
                   <span className="text-xs font-medium text-gray-600 dark:text-gray-300 w-12 flex-shrink-0 tabular-nums">
-                    {week.hours.toFixed(1)}h
+                    {fmtHours(week.hours)}h
                   </span>
                   <VisaDots days={week.visaDays} color={colors.primary} />
                   <span

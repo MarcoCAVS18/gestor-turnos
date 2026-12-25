@@ -14,6 +14,7 @@ import { useMonthlyStats } from '../hooks/useMonthlyStats';
 import { useThemeColors } from '../hooks/useThemeColors';
 import { createSafeDate } from '../utils/time';
 import { useDateLocale } from '../hooks/useDateLocale';
+import { useFormatHours } from '../hooks/useFormatHours';
 
 const GREEN = '#10B981';
 const RED = '#EF4444';
@@ -28,6 +29,7 @@ const formatHM = (hours) => {
 
 const StatisticsHours = () => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const colors = useThemeColors();
   const {
     monthOffset,
@@ -191,7 +193,7 @@ const StatisticsHours = () => {
                   )}
                 </div>
                 <p className="text-sm text-gray-600 dark:text-slate-300 whitespace-nowrap">
-                  <span className="font-semibold">{week.totalHours.toFixed(1)}h</span>
+                  <span className="font-semibold">{fmtHours(week.totalHours)}h</span>
                   {week.goal !== null && (
                     <span className="text-gray-400 dark:text-slate-500"> / {week.goal.toFixed(0)}h</span>
                   )}

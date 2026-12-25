@@ -15,9 +15,11 @@ import { useThemeColors } from '../../../hooks/useThemeColors';
 import { DonutChart, MiniStat } from './ui';
 import { formatPeriodShort } from './helpers';
 import { useDateLocale } from '../../../hooks/useDateLocale';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 const PayslipHero = ({ aggregate, latestPayslip, formatMoney, mode, onToggle, canToggle }) => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const locale = useDateLocale();
   const colors = useThemeColors();
 
@@ -111,7 +113,7 @@ const PayslipHero = ({ aggregate, latestPayslip, formatMoney, mode, onToggle, ca
             <MiniStat label={t('payslip.tax')} value={formatMoney(data.totalTax)} />
             <MiniStat
               label={t('payslip.hours')}
-              value={data.totalHours > 0 ? `${data.totalHours.toFixed(1)}h` : '—'}
+              value={data.totalHours > 0 ? `${fmtHours(data.totalHours)}h` : '—'}
             />
             <MiniStat label={t('payslip.dashboard.effectiveRate')} value={effectiveRate} />
           </div>

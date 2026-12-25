@@ -32,9 +32,11 @@ import Button from '../../ui/Button';
 import Flex from '../../ui/Flex';
 import ProgressBar from '../../ui/ProgressBar';
 import Australia88DashboardCard from '../../australia88/Australia88DashboardCard';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 const FavoriteWorksCard = memo(({ favoriteWorks }) => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const colors = useThemeColors();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -134,7 +136,7 @@ const FavoriteWorksCard = memo(({ favoriteWorks }) => {
                       {workInfo.work.name}
                     </p>
                     <p className="text-xs text-gray-500">
-                      {workInfo.shifts} {t('common.shifts')} • {workInfo.hours.toFixed(1)}h
+                      {workInfo.shifts} {t('common.shifts')} • {fmtHours(workInfo.hours)}h
                     </p>
                   </div>
                 </Flex>

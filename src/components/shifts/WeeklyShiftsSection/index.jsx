@@ -13,6 +13,7 @@ import { createSafeDate } from '../../../utils/time';
 import { getLocaleFromI18n } from '../../../utils/locale';
 import { ensureContrast } from '../../../utils/colorUtils';
 import { ACCENT_TEXT } from '../../../utils/colorUtils';
+import { useFormatHours } from '../../../hooks/useFormatHours';
 
 const WeeklyShiftsSection = ({
   weekRange,
@@ -29,6 +30,7 @@ const WeeklyShiftsSection = ({
   thematicColors,
 }) => {
   const { t, i18n } = useTranslation();
+  const fmtHours = useFormatHours();
   // Sort dates chronologically (Monday → Sunday) within the week
   const dates = Object.keys(shifts || {}).sort((a, b) =>
     new Date(a) - new Date(b)
@@ -94,7 +96,7 @@ const WeeklyShiftsSection = ({
               </span>
             )}
             <span className="text-xs text-gray-400 dark:text-gray-500">
-              {totalShifts} {totalShifts === 1 ? t('common.shift') : t('common.shifts')} · {totalHours.toFixed(1)}h
+              {totalShifts} {totalShifts === 1 ? t('common.shift') : t('common.shifts')} · {fmtHours(totalHours)}h
             </span>
           </div>
         </div>

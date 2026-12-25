@@ -9,9 +9,11 @@ import { useApp } from '../../../../contexts/AppContext';
 import { formatCurrencyExact } from '../../../../utils/currency';
 import Flex from '../../../ui/Flex';
 import { useThemeColors } from '../../../../hooks/useThemeColors';
+import { useFormatHours } from '../../../../hooks/useFormatHours';
 
 const ShiftCard = (props) => {
   const { t } = useTranslation();
+  const fmtHours = useFormatHours();
   const { shift, work } = props;
   const { calculatePayment, smokoEnabled, currencySymbol, defaultDiscount } = useApp();
   const colors = useThemeColors();
@@ -137,7 +139,7 @@ const ShiftCard = (props) => {
               {calculationBreakdown.rateItems && calculationBreakdown.rateItems.map((item) => (
                 <Flex key={item.type} variant="between">
                   <span style={{ color: colors.textSecondary }}>
-                    {item.hours.toFixed(1)}h × {formatCurrencyExact(item.rate, currencySymbol)}/{t('common.perHour')} ({item.label})
+                    {fmtHours(item.hours)}h × {formatCurrencyExact(item.rate, currencySymbol)}/{t('common.perHour')} ({item.label})
                   </span>
                   <span className="font-medium" style={{ color: colors.text }}>
                     {formatCurrencyExact(item.amount, currencySymbol)}
@@ -195,7 +197,7 @@ const ShiftCard = (props) => {
               {calculationBreakdown.rateItems && calculationBreakdown.rateItems.map((item) => (
                 <Flex key={item.type} variant="between">
                   <span style={{ color: colors.textSecondary }}>
-                    {item.hours.toFixed(1)}h × {formatCurrencyExact(item.rate, currencySymbol)}/{t('common.perHour')} ({item.label})
+                    {fmtHours(item.hours)}h × {formatCurrencyExact(item.rate, currencySymbol)}/{t('common.perHour')} ({item.label})
                   </span>
                   <span className="font-medium" style={{ color: colors.text }}>
                     {formatCurrencyExact(item.amount, currencySymbol)}
