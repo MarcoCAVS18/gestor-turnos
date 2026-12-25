@@ -19,6 +19,888 @@
 
 export const BLOG_POSTS = [
   {
+    slug: "superannuation-working-holiday-makers",
+    title: "Superannuation for Working Holiday Makers: How Much, Which Jobs, and How to Check It",
+    description: "Your employer pays 12% super on top of your wages, even on a Working Holiday visa. How much it should be, which jobs pay it (and which don't), how to choose a fund and how to check every payslip.",
+    date: "2026-12-25",
+    readingTime: 7,
+    topic: "earnings",
+    countries: ["AU"],
+    content: [
+      {
+        type: "p",
+        text: "Most people arrive in Australia knowing about the hourly rate and the 88 or 120 days for a second visa, and almost nothing about **super**. It's money your employer pays on top of your wages, it adds up to thousands of dollars over a year, and a part of it comes back to you when you leave. Here's how it works on a Working Holiday visa and how to make sure you're getting it.",
+      },
+      {
+        type: "h2",
+        text: "What super is",
+      },
+      {
+        type: "p",
+        text: "Superannuation is Australia's retirement savings system. Your employer pays a percentage of your earnings into a **super fund** in your name. It is **not taken from your pay**: it goes on top of it. Working holiday makers (417 and 462) get it like everyone else.",
+      },
+      {
+        type: "h2",
+        text: "How much it should be",
+      },
+      {
+        type: "table",
+        headers: ["Paid on or after", "Super guarantee rate"],
+        rows: [
+          ["1 July 2025", "12% (the last scheduled rise)"],
+          ["1 July 2024", "11.5%"],
+          ["1 July 2023", "11%"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The rate applies to your **ordinary time earnings**: your ordinary hours, casual loading and shift or weekend penalties for those hours, and paid leave. **Overtime** generally doesn't count. There's no minimum anymore: since July 2022 you get super from the first dollar, whatever you earn in a month (under 18s need to work more than 30 hours a week).",
+      },
+      {
+        type: "note",
+        text: "Since **1 July 2026** employers have to pay super **with every pay** (Payday Super), and it must reach your fund within 7 business days. So every payslip should now show the super for that pay.",
+      },
+      {
+        type: "h2",
+        text: "Which jobs pay super, and which don't",
+      },
+      {
+        type: "table",
+        headers: ["Work", "Usually", "What to watch"],
+        rows: [
+          [
+            "Farm and harvest (often specified work)",
+            "Employee, casual: super on top",
+            "Piece rates still need super. Cash in hand means no super and no record for your visa.",
+          ],
+          [
+            "Hospitality and tourism",
+            "Employee, casual: super on top",
+            "Penalty rates for ordinary hours count toward super.",
+          ],
+          [
+            "Construction, mining, regional labour",
+            "Employee: super on top",
+            "Overtime is common and usually doesn't add super.",
+          ],
+          [
+            "Labour hire, cleaning, warehouses",
+            "Employee of the agency",
+            "The agency pays your super, not the site.",
+          ],
+          [
+            "Delivery and rideshare apps",
+            "Contractor with an ABN: no super",
+            "Nobody pays super for you. Put some of what you earn aside yourself.",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        text: "If a job gives you an ABN but treats you like an employee (sets your shifts, your uniform, your hours), that can be **sham contracting**, and you may be owed super. Fair Work and the ATO both explain how to check.",
+      },
+      {
+        type: "h2",
+        text: "Choosing a fund",
+      },
+      {
+        type: "ul",
+        items: [
+          "**You can choose.** Give your employer the fund's details (the Standard Choice form). If you don't, they use a fund you already have (your \"stapled\" fund) or their default one.",
+          "**Keep one fund.** Every new job can open a new account, and each account charges fees. Use the same fund for every job and merge old accounts in myGov or ATO online.",
+          "**Look at fees and insurance.** Many funds add life and income protection insurance by default, paid from your balance. On a one or two year visa you may not need it: you can turn it off with the fund.",
+          "**Compare.** The ATO's YourSuper comparison tool ranks MySuper products by fees and returns.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "How to check you're getting it",
+      },
+      {
+        type: "steps",
+        items: [
+          {
+            title: "Read the super line on each payslip",
+            text: "It should show the amount and the fund. Compare it with 12% of your ordinary earnings for that pay.",
+          },
+          {
+            title: "Check your fund",
+            text: "The fund's app or statement shows each contribution and when it arrived. Since July 2026 it should arrive every pay.",
+          },
+          {
+            title: "Ask, then report",
+            text: "If it's missing, ask your employer first. If it's still not paid, you can report unpaid super to the ATO through ATO online services or the ATO app.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Orary does the comparison for you: upload a payslip (PDF or a photo) and it reads the super, checks it against the 12% minimum, and adds up your super by employer on the visa page, with an estimate of what you'd get back when you leave.",
+      },
+      {
+        type: "cta",
+        text: "Check the super on every payslip, and see how much you have.",
+        label: "Start tracking free",
+        to: "/register",
+      },
+      {
+        type: "sources",
+        title: "Sources",
+        items: [
+          {
+            label: "ATO — Super guarantee rates",
+            url: "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
+          },
+          {
+            label: "ATO — Payday Super payment deadlines",
+            url: "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super",
+          },
+          {
+            label: "ATO — Departing Australia superannuation payment (DASP)",
+            url: "https://www.ato.gov.au/dasp",
+          },
+        ],
+      },
+      {
+        type: "note",
+        text: "Last checked 25 December 2026. General information, not financial advice: rules change, so confirm at ato.gov.au or with your fund.",
+      },
+    ],
+    related: [
+      "claim-super-dasp-working-holiday",
+      "working-holiday-maker-tax-refund-australia",
+      "understand-australian-payslip",
+    ],
+    translations: {
+      es: {
+        title: "Superannuation para Working Holiday: cuánto te corresponde, en qué trabajos y cómo controlarlo",
+        description: "Tu empleador te paga un 12 % de super además del sueldo, también con Working Holiday. Cuánto debería ser, qué trabajos lo pagan (y cuáles no), cómo elegir un fondo y cómo controlarlo en cada recibo.",
+        content: [
+          {
+            type: "p",
+            text: "La mayoría llega a Australia sabiendo cuánto paga la hora y que la segunda visa pide 88 o 120 días, y casi nada del **super**. Es dinero que tu empleador paga además de tu sueldo, en un año suma miles de dólares y una parte vuelve a vos cuando te vas. Acá va cómo funciona con la Working Holiday y cómo asegurarte de que te lo paguen.",
+          },
+          {
+            type: "h2",
+            text: "Qué es el super",
+          },
+          {
+            type: "p",
+            text: "El superannuation es el sistema de ahorro jubilatorio de Australia. Tu empleador deposita un porcentaje de lo que ganás en un **fondo de super** a tu nombre. **No se descuenta de tu pago**: va aparte. Los working holiday makers (417 y 462) lo reciben como cualquier otro trabajador.",
+          },
+          {
+            type: "h2",
+            text: "Cuánto debería ser",
+          },
+          {
+            type: "table",
+            headers: ["Pagado desde", "Tasa del super guarantee"],
+            rows: [
+              ["1 de julio de 2025", "12 % (la última suba prevista)"],
+              ["1 de julio de 2024", "11,5 %"],
+              ["1 de julio de 2023", "11 %"],
+            ],
+          },
+          {
+            type: "p",
+            text: "La tasa se aplica a tus **ingresos de horas ordinarias**: tus horas normales, el casual loading y los recargos de turno o fin de semana de esas horas, y las licencias pagas. Las **horas extra**, en general, no cuentan. Ya no hay mínimo: desde julio de 2022 recibís super desde el primer dólar, ganes lo que ganes en el mes (los menores de 18 tienen que trabajar más de 30 horas por semana).",
+          },
+          {
+            type: "note",
+            text: "Desde el **1 de julio de 2026** los empleadores tienen que pagar el super **con cada sueldo** (Payday Super), y tiene que llegar a tu fondo en 7 días hábiles. Así que cada recibo ya debería mostrar el super de ese pago.",
+          },
+          {
+            type: "h2",
+            text: "Qué trabajos pagan super y cuáles no",
+          },
+          {
+            type: "table",
+            headers: ["Trabajo", "Lo habitual", "A qué prestarle atención"],
+            rows: [
+              [
+                "Campo y cosecha (muchas veces trabajo especificado)",
+                "Empleado casual: super aparte",
+                "Pagar por bin o por kilo también lleva super. En negro no hay super ni registro para tu visa.",
+              ],
+              [
+                "Hostelería y turismo",
+                "Empleado casual: super aparte",
+                "Los recargos de horas ordinarias suman para el super.",
+              ],
+              [
+                "Construcción, minería, trabajo regional",
+                "Empleado: super aparte",
+                "Hay muchas horas extra, y en general no suman super.",
+              ],
+              [
+                "Agencias, limpieza, depósitos",
+                "Empleado de la agencia",
+                "El super lo paga la agencia, no el lugar donde trabajás.",
+              ],
+              [
+                "Apps de delivery y viajes",
+                "Contratista con ABN: sin super",
+                "Nadie te paga super. Guardá vos una parte de lo que ganás.",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Si un trabajo te pide ABN pero te trata como empleado (te pone los turnos, el uniforme, el horario), puede ser **sham contracting** y quizás te deban super. Fair Work y la ATO explican cómo revisarlo.",
+          },
+          {
+            type: "h2",
+            text: "Cómo elegir un fondo",
+          },
+          {
+            type: "ul",
+            items: [
+              "**Podés elegir.** Pasale a tu empleador los datos del fondo (el formulario Standard Choice). Si no lo hacés, usa un fondo que ya tengas (tu fondo \"stapled\") o el suyo por defecto.",
+              "**Quedate con un solo fondo.** Cada trabajo nuevo puede abrirte una cuenta nueva, y cada cuenta cobra comisiones. Usá el mismo fondo en todos los trabajos y uní las cuentas viejas en myGov o en ATO online.",
+              "**Mirá comisiones y seguros.** Muchos fondos agregan por defecto un seguro de vida y de ingresos que se paga con tu saldo. Con una visa de uno o dos años quizás no lo necesites: lo podés dar de baja en el fondo.",
+              "**Compará.** La herramienta YourSuper de la ATO ordena los productos MySuper por comisiones y rendimiento.",
+            ],
+          },
+          {
+            type: "h2",
+            text: "Cómo controlar que te lo paguen",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Mirá la línea de super de cada recibo",
+                text: "Tiene que mostrar el monto y el fondo. Comparalo con el 12 % de tus ingresos ordinarios de ese pago.",
+              },
+              {
+                title: "Revisá tu fondo",
+                text: "La app o el resumen del fondo muestran cada aporte y cuándo llegó. Desde julio de 2026 tiene que llegar con cada sueldo.",
+              },
+              {
+                title: "Preguntá y, si hace falta, denunciá",
+                text: "Si falta, preguntale primero a tu empleador. Si sigue sin pagarse, podés reportar el super impago a la ATO desde ATO online o la app de la ATO.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "Orary hace la comparación por vos: subí un recibo (en PDF o una foto) y lee el super, lo compara con el mínimo del 12 % y en la página de la visa suma tu super por empleador, con una estimación de lo que te devolverían al irte.",
+          },
+          {
+            type: "cta",
+            text: "Controlá el super de cada recibo y mirá cuánto llevás juntado.",
+            label: "Empezá gratis",
+            to: "/register",
+          },
+          {
+            type: "sources",
+            title: "Fuentes",
+            items: [
+              {
+                label: "ATO — Super guarantee rates",
+                url: "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
+              },
+              {
+                label: "ATO — Payday Super payment deadlines",
+                url: "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super",
+              },
+              {
+                label: "ATO — Departing Australia superannuation payment (DASP)",
+                url: "https://www.ato.gov.au/dasp",
+              },
+            ],
+          },
+          {
+            type: "note",
+            text: "Revisado el 25 de diciembre de 2026. Información general, no asesoramiento financiero: las reglas cambian, confirmalo en ato.gov.au o con tu fondo.",
+          },
+        ],
+      },
+      fr: {
+        title: "La superannuation en Working Holiday : combien, dans quels jobs et comment la vérifier",
+        description: "Ton employeur verse 12 % de super en plus de ton salaire, même en Working Holiday. Combien ça doit faire, quels jobs la versent (et lesquels non), comment choisir un fonds et comment la vérifier sur chaque fiche de paie.",
+        content: [
+          {
+            type: "p",
+            text: "La plupart des gens arrivent en Australie en connaissant le taux horaire et les 88 ou 120 jours pour un deuxième visa, et presque rien de la **super**. C'est de l'argent que ton employeur verse en plus de ton salaire, ça représente des milliers de dollars sur une année, et une partie te revient quand tu pars. Voici comment ça marche en Working Holiday et comment t'assurer que tu la touches.",
+          },
+          {
+            type: "h2",
+            text: "C'est quoi, la super",
+          },
+          {
+            type: "p",
+            text: "La superannuation est le système d'épargne retraite australien. Ton employeur verse un pourcentage de ce que tu gagnes sur un **fonds de super** à ton nom. Ce n'est **pas retenu sur ta paie** : c'est en plus. Les working holiday makers (417 et 462) y ont droit comme tout le monde.",
+          },
+          {
+            type: "h2",
+            text: "Combien ça doit faire",
+          },
+          {
+            type: "table",
+            headers: ["Payé à partir du", "Taux de super guarantee"],
+            rows: [
+              ["1er juillet 2025", "12 % (la dernière hausse prévue)"],
+              ["1er juillet 2024", "11,5 %"],
+              ["1er juillet 2023", "11 %"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Le taux s'applique à tes **revenus d'heures ordinaires** : tes heures normales, la casual loading et les majorations de soir ou de week-end sur ces heures, et les congés payés. Les **heures supplémentaires**, en général, ne comptent pas. Il n'y a plus de minimum : depuis juillet 2022, tu as de la super dès le premier dollar, quoi que tu gagnes dans le mois (les moins de 18 ans doivent travailler plus de 30 heures par semaine).",
+          },
+          {
+            type: "note",
+            text: "Depuis le **1er juillet 2026**, les employeurs doivent verser la super **à chaque paie** (Payday Super), et elle doit arriver sur ton fonds sous 7 jours ouvrés. Chaque fiche de paie devrait donc montrer la super de cette paie.",
+          },
+          {
+            type: "h2",
+            text: "Quels jobs versent la super, et lesquels non",
+          },
+          {
+            type: "table",
+            headers: ["Travail", "En général", "À surveiller"],
+            rows: [
+              [
+                "Ferme et récolte (souvent du travail spécifié)",
+                "Salarié casual : super en plus",
+                "Le paiement à la pièce donne aussi droit à la super. Payé au noir, pas de super et rien pour ton visa.",
+              ],
+              [
+                "Hôtellerie-restauration et tourisme",
+                "Salarié casual : super en plus",
+                "Les majorations des heures ordinaires comptent pour la super.",
+              ],
+              [
+                "BTP, mines, travail en région",
+                "Salarié : super en plus",
+                "Beaucoup d'heures sup, qui en général n'ajoutent pas de super.",
+              ],
+              [
+                "Agences d'intérim, ménage, entrepôts",
+                "Salarié de l'agence",
+                "C'est l'agence qui verse ta super, pas le site.",
+              ],
+              [
+                "Applis de livraison et de VTC",
+                "Indépendant avec ABN : pas de super",
+                "Personne ne te verse de super. Mets toi-même une partie de côté.",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Si un job te demande un ABN mais te traite comme un salarié (il fixe tes horaires, ton uniforme, tes shifts), ça peut être du **sham contracting**, et on te doit peut-être de la super. Fair Work et l'ATO expliquent comment vérifier.",
+          },
+          {
+            type: "h2",
+            text: "Choisir un fonds",
+          },
+          {
+            type: "ul",
+            items: [
+              "**Tu peux choisir.** Donne à ton employeur les coordonnées du fonds (le formulaire Standard Choice). Sinon, il utilise un fonds que tu as déjà (ton fonds \"stapled\") ou le sien par défaut.",
+              "**Garde un seul fonds.** Chaque nouveau job peut t'ouvrir un nouveau compte, et chaque compte prend des frais. Utilise le même fonds partout et regroupe les anciens comptes sur myGov ou ATO online.",
+              "**Regarde les frais et l'assurance.** Beaucoup de fonds ajoutent par défaut une assurance vie et invalidité, payée sur ton solde. Avec un visa d'un ou deux ans, tu n'en as peut-être pas besoin : tu peux la résilier auprès du fonds.",
+              "**Compare.** L'outil YourSuper de l'ATO classe les produits MySuper par frais et rendement.",
+            ],
+          },
+          {
+            type: "h2",
+            text: "Comment vérifier que tu la touches",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Lis la ligne super de chaque fiche de paie",
+                text: "Elle doit indiquer le montant et le fonds. Compare-la à 12 % de tes revenus ordinaires sur cette paie.",
+              },
+              {
+                title: "Vérifie ton fonds",
+                text: "L'appli ou le relevé du fonds montre chaque versement et sa date. Depuis juillet 2026, il doit arriver à chaque paie.",
+              },
+              {
+                title: "Demande, puis signale",
+                text: "S'il manque, demande d'abord à ton employeur. Si ce n'est toujours pas payé, tu peux signaler la super impayée à l'ATO via ATO online ou l'appli de l'ATO.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "Orary fait la comparaison pour toi : envoie une fiche de paie (en PDF ou en photo), il lit la super, la compare au minimum de 12 % et, sur la page visa, additionne ta super par employeur, avec une estimation de ce qu'on te rendrait en partant.",
+          },
+          {
+            type: "cta",
+            text: "Vérifie la super de chaque fiche de paie et vois combien tu as accumulé.",
+            label: "Commence gratuitement",
+            to: "/register",
+          },
+          {
+            type: "sources",
+            title: "Sources",
+            items: [
+              {
+                label: "ATO — Super guarantee rates",
+                url: "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee",
+              },
+              {
+                label: "ATO — Payday Super payment deadlines",
+                url: "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super",
+              },
+              {
+                label: "ATO — Departing Australia superannuation payment (DASP)",
+                url: "https://www.ato.gov.au/dasp",
+              },
+            ],
+          },
+          {
+            type: "note",
+            text: "Vérifié le 25 décembre 2026. Information générale, pas un conseil financier : les règles changent, vérifie sur ato.gov.au ou auprès de ton fonds.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "claim-super-dasp-working-holiday",
+    title: "Getting Your Super Back When You Leave Australia: The DASP on a Working Holiday Visa",
+    description: "When your Working Holiday visa ends and you leave Australia you can claim your super back with the DASP. How much you really get (about 35%), the online and paper options, the documents and what to expect after you apply.",
+    date: "2026-12-25",
+    readingTime: 7,
+    topic: "tax",
+    countries: ["AU"],
+    content: [
+      {
+        type: "p",
+        text: "All the super your employers paid while you were in Australia doesn't have to stay there. Once your visa is over and you've left, you can claim it with the **Departing Australia Superannuation Payment (DASP)**. It's not the full amount, and the process takes some patience, but it's your money and it's worth claiming.",
+      },
+      {
+        type: "h2",
+        text: "Who can claim",
+      },
+      {
+        type: "ul",
+        items: [
+          "You held a **temporary visa**, like the 417 or 462 Working Holiday visa.",
+          "That visa has **ceased** (expired or cancelled) and you've **left Australia**.",
+          "You're not an Australian or New Zealand citizen or a permanent resident.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you come back on another visa before claiming, you have to wait until that one ends too. If you're applying for another Australian visa, think twice before claiming.",
+      },
+      {
+        type: "h2",
+        text: "How much you get back: about 35%",
+      },
+      {
+        type: "p",
+        text: "The DASP is taxed, and Working Holiday makers pay the highest rate: **65%** of the taxed part of super earned on a 417 or 462 visa. So you get back roughly **35%**, minus whatever fees the fund has charged along the way. The tax is final: it doesn't go in a tax return and you can't get it back.",
+      },
+      {
+        type: "table",
+        headers: ["Example", "Amount"],
+        rows: [
+          ["Super in your fund", "$5,000"],
+          ["DASP tax (65%)", "−$3,250"],
+          ["What you receive", "≈ $1,750"],
+        ],
+      },
+      {
+        type: "note",
+        text: "You'll hear \"you get 30% back\" a lot. With the 65% rate it's closer to 35% of the balance; the real figure ends up a bit lower once fund fees and insurance premiums come off.",
+      },
+      {
+        type: "h2",
+        text: "Two ways to apply",
+      },
+      {
+        type: "table",
+        headers: ["", "Online (DASP application system)", "Paper form"],
+        rows: [
+          ["Where", "On the ATO website", "Form NAT 7204, printed and posted to each fund"],
+          ["When", "You can start it in Australia and submit it once you've left", "After you've left"],
+          [
+            "Documents",
+            "Passport, visa and fund details; the fund may still ask for certified copies",
+            "Certified copies of the documents the form lists",
+          ],
+          ["One claim for", "All your funds at once", "One form per fund"],
+        ],
+      },
+      {
+        type: "p",
+        text: "**Certified copies** have to be signed by someone authorised. Inside Australia that includes people like a doctor, a barrister or a judge; outside Australia, staff at an Australian embassy or consulate. The form lists exactly who can certify.",
+      },
+      {
+        type: "h2",
+        text: "How I did it",
+      },
+      {
+        type: "p",
+        text: "I didn't use the online system: I printed the paper form, filled it in and sent it with my documents. A while after sending it they asked me for some **extra verifications** to confirm who I was. I sent what they asked for, and the money arrived. It takes longer than doing it online, but it works fine. If you go the paper route, keep copies of everything you send and check your email, including the spam folder.",
+      },
+      {
+        type: "h2",
+        text: "If your super went to the ATO",
+      },
+      {
+        type: "p",
+        text: "If you don't claim it, your fund can transfer your super to the ATO **six months** after you've left and your visa has ended. It isn't lost: you claim it from the ATO instead of the fund, with the same online system or the ATO's own paper form (NAT 74880).",
+      },
+      {
+        type: "h2",
+        text: "Before you leave Australia",
+      },
+      {
+        type: "steps",
+        items: [
+          {
+            title: "Find all your funds",
+            text: "In myGov (ATO online services) you can see every super account in your name, including ones opened by jobs you'd forgotten.",
+          },
+          {
+            title: "Merge them into one",
+            text: "Fewer accounts means fewer fees, fewer claims and fewer forms.",
+          },
+          {
+            title: "Make sure everything's been paid",
+            text: "Check your last payslips and your fund. Since July 2026, super is paid with every pay, so it should arrive soon after your last shift.",
+          },
+          {
+            title: "Save your details",
+            text: "Fund names and member numbers, your tax file number, passport and visa details. Keep an Australian bank account open if you can, or have an overseas one ready.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Orary adds up the super on your payslips by employer and shows an estimate of what the DASP would give back on the Working Holiday visa page, so you know what to expect before you claim.",
+      },
+      {
+        type: "cta",
+        text: "See how much super you've built up, and what you'd get back.",
+        label: "Start tracking free",
+        to: "/register",
+      },
+      {
+        type: "sources",
+        title: "Sources",
+        items: [
+          {
+            label: "ATO — Departing Australia superannuation payment (DASP)",
+            url: "https://www.ato.gov.au/dasp",
+          },
+          {
+            label: "ATO — DASP application (NAT 7204): completing the form",
+            url: "https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form",
+          },
+          {
+            label: "ATO — DASP withholding rates",
+            url: "https://www.ato.gov.au/tax-and-super-professionals/for-superannuation-professionals/apra-regulated-funds/paying-benefits/departing-australia-superannuation-payment/dasp-withholding-and-reporting",
+          },
+        ],
+      },
+      {
+        type: "note",
+        text: "Last checked 25 December 2026. General information, not tax or financial advice: confirm the current rules at ato.gov.au/dasp or with your fund.",
+      },
+    ],
+    related: [
+      "superannuation-working-holiday-makers",
+      "working-holiday-maker-tax-refund-australia",
+      "working-holiday-visa-mistakes",
+    ],
+    translations: {
+      es: {
+        title: "Recuperar el super al irte de Australia: el DASP con la Working Holiday",
+        description: "Cuando termina tu visa Working Holiday y te vas de Australia podés pedir tu super con el DASP. Cuánto te devuelven de verdad (alrededor del 35 %), las opciones online y en papel, los documentos y qué esperar después.",
+        content: [
+          {
+            type: "p",
+            text: "Todo el super que te pagaron tus empleadores en Australia no tiene por qué quedarse ahí. Cuando tu visa termina y ya te fuiste, lo podés pedir con el **Departing Australia Superannuation Payment (DASP)**. No es el total y el trámite pide algo de paciencia, pero es tu dinero y vale la pena reclamarlo.",
+          },
+          {
+            type: "h2",
+            text: "Quién lo puede pedir",
+          },
+          {
+            type: "ul",
+            items: [
+              "Tuviste una **visa temporal**, como la Working Holiday 417 o 462.",
+              "Esa visa **terminó** (venció o se canceló) y **te fuiste de Australia**.",
+              "No sos ciudadano australiano ni neozelandés, ni residente permanente.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Si volvés con otra visa antes de pedirlo, tenés que esperar a que esa también termine. Si estás tramitando otra visa australiana, pensalo bien antes de reclamarlo.",
+          },
+          {
+            type: "h2",
+            text: "Cuánto te devuelven: alrededor del 35 %",
+          },
+          {
+            type: "p",
+            text: "El DASP paga impuesto, y los working holiday makers pagan la tasa más alta: **65 %** sobre la parte gravada del super ganado con la visa 417 o 462. Así que te devuelven más o menos el **35 %**, menos las comisiones que haya cobrado el fondo. El impuesto es definitivo: no va en la declaración de impuestos y no se recupera.",
+          },
+          {
+            type: "table",
+            headers: ["Ejemplo", "Monto"],
+            rows: [
+              ["Super en tu fondo", "$5.000"],
+              ["Impuesto del DASP (65 %)", "−$3.250"],
+              ["Lo que recibís", "≈ $1.750"],
+            ],
+          },
+          {
+            type: "note",
+            text: "Vas a escuchar mucho que \"te devuelven el 30 %\". Con la tasa del 65 % se acerca más al 35 % del saldo; la cifra real queda un poco más baja cuando se descuentan las comisiones y los seguros del fondo.",
+          },
+          {
+            type: "h2",
+            text: "Dos formas de pedirlo",
+          },
+          {
+            type: "table",
+            headers: ["", "Online (sistema DASP)", "Formulario en papel"],
+            rows: [
+              ["Dónde", "En la web de la ATO", "Formulario NAT 7204, impreso y enviado por correo a cada fondo"],
+              ["Cuándo", "Lo podés empezar en Australia y enviarlo cuando ya te fuiste", "Después de irte"],
+              [
+                "Documentos",
+                "Pasaporte, visa y datos del fondo; el fondo igual puede pedir copias certificadas",
+                "Copias certificadas de los documentos que pide el formulario",
+              ],
+              ["Un pedido para", "Todos tus fondos juntos", "Un formulario por fondo"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Las **copias certificadas** las tiene que firmar alguien autorizado. En Australia, por ejemplo, un médico, un abogado (barrister) o un juez; fuera de Australia, el personal de una embajada o consulado australiano. El formulario dice exactamente quién puede certificar.",
+          },
+          {
+            type: "h2",
+            text: "Cómo lo hice yo",
+          },
+          {
+            type: "p",
+            text: "No usé el sistema online: imprimí el formulario en papel, lo completé y lo mandé con mis documentos. Un tiempo después me pidieron algunas **verificaciones extra** para confirmar mi identidad. Mandé lo que me pidieron y el dinero llegó. Tarda más que hacerlo online, pero funciona bien. Si vas por el papel, guardá copia de todo lo que mandás y revisá tu correo, también la carpeta de spam.",
+          },
+          {
+            type: "h2",
+            text: "Si tu super pasó a la ATO",
+          },
+          {
+            type: "p",
+            text: "Si no lo reclamás, tu fondo puede pasar tu super a la ATO **seis meses** después de que te fuiste y terminó tu visa. No se pierde: lo pedís a la ATO en lugar del fondo, con el mismo sistema online o con el formulario en papel de la ATO (NAT 74880).",
+          },
+          {
+            type: "h2",
+            text: "Antes de irte de Australia",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Encontrá todos tus fondos",
+                text: "En myGov (servicios online de la ATO) ves todas las cuentas de super a tu nombre, también las que abrieron trabajos que ya olvidaste.",
+              },
+              {
+                title: "Juntalos en uno",
+                text: "Menos cuentas es menos comisiones, menos pedidos y menos formularios.",
+              },
+              {
+                title: "Fijate que esté todo pagado",
+                text: "Revisá tus últimos recibos y tu fondo. Desde julio de 2026 el super se paga con cada sueldo, así que debería llegar poco después de tu último turno.",
+              },
+              {
+                title: "Guardá tus datos",
+                text: "Nombre de cada fondo y número de miembro, tu tax file number, pasaporte y visa. Si podés, dejá abierta una cuenta bancaria australiana, o tené lista una del exterior.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "Orary suma el super de tus recibos por empleador y en la página de la visa Working Holiday muestra una estimación de lo que te devolvería el DASP, para que sepas qué esperar antes de pedirlo.",
+          },
+          {
+            type: "cta",
+            text: "Mirá cuánto super juntaste y cuánto te devolverían.",
+            label: "Empezá gratis",
+            to: "/register",
+          },
+          {
+            type: "sources",
+            title: "Fuentes",
+            items: [
+              {
+                label: "ATO — Departing Australia superannuation payment (DASP)",
+                url: "https://www.ato.gov.au/dasp",
+              },
+              {
+                label: "ATO — DASP application (NAT 7204): completing the form",
+                url: "https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form",
+              },
+              {
+                label: "ATO — DASP withholding rates",
+                url: "https://www.ato.gov.au/tax-and-super-professionals/for-superannuation-professionals/apra-regulated-funds/paying-benefits/departing-australia-superannuation-payment/dasp-withholding-and-reporting",
+              },
+            ],
+          },
+          {
+            type: "note",
+            text: "Revisado el 25 de diciembre de 2026. Información general, no asesoramiento impositivo ni financiero: confirmá las reglas vigentes en ato.gov.au/dasp o con tu fondo.",
+          },
+        ],
+      },
+      fr: {
+        title: "Récupérer ta super en quittant l'Australie : le DASP en Working Holiday",
+        description: "Quand ton visa Working Holiday prend fin et que tu quittes l'Australie, tu peux récupérer ta super avec le DASP. Combien tu touches vraiment (environ 35 %), les options en ligne et papier, les documents et ce qui t'attend ensuite.",
+        content: [
+          {
+            type: "p",
+            text: "Toute la super que tes employeurs ont versée pendant ton séjour en Australie n'a pas à y rester. Une fois ton visa terminé et l'Australie quittée, tu peux la demander avec le **Departing Australia Superannuation Payment (DASP)**. Ce n'est pas le montant total, et la démarche demande un peu de patience, mais c'est ton argent et ça vaut le coup.",
+          },
+          {
+            type: "h2",
+            text: "Qui peut la demander",
+          },
+          {
+            type: "ul",
+            items: [
+              "Tu avais un **visa temporaire**, comme le Working Holiday 417 ou 462.",
+              "Ce visa a **pris fin** (expiré ou annulé) et tu as **quitté l'Australie**.",
+              "Tu n'es ni citoyen australien ou néo-zélandais, ni résident permanent.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Si tu reviens avec un autre visa avant de la demander, tu dois attendre que celui-ci prenne fin aussi. Si tu prépares un autre visa australien, réfléchis bien avant de faire la demande.",
+          },
+          {
+            type: "h2",
+            text: "Combien tu récupères : environ 35 %",
+          },
+          {
+            type: "p",
+            text: "Le DASP est imposé, et les working holiday makers paient le taux le plus élevé : **65 %** sur la part imposable de la super gagnée avec un visa 417 ou 462. Tu récupères donc environ **35 %**, moins les frais prélevés par le fonds. L'impôt est définitif : il ne passe pas dans la déclaration d'impôts et ne se récupère pas.",
+          },
+          {
+            type: "table",
+            headers: ["Exemple", "Montant"],
+            rows: [
+              ["Super sur ton fonds", "5 000 $"],
+              ["Impôt du DASP (65 %)", "−3 250 $"],
+              ["Ce que tu reçois", "≈ 1 750 $"],
+            ],
+          },
+          {
+            type: "note",
+            text: "Tu entendras souvent qu'« on te rend 30 % ». Avec le taux de 65 %, c'est plutôt 35 % du solde ; le chiffre réel est un peu plus bas une fois les frais et les assurances du fonds déduits.",
+          },
+          {
+            type: "h2",
+            text: "Deux façons de faire la demande",
+          },
+          {
+            type: "table",
+            headers: ["", "En ligne (système DASP)", "Formulaire papier"],
+            rows: [
+              ["Où", "Sur le site de l'ATO", "Formulaire NAT 7204, imprimé et envoyé par courrier à chaque fonds"],
+              ["Quand", "Tu peux la commencer en Australie et l'envoyer une fois parti", "Après ton départ"],
+              [
+                "Documents",
+                "Passeport, visa et infos du fonds ; le fonds peut quand même demander des copies certifiées",
+                "Copies certifiées des documents listés sur le formulaire",
+              ],
+              ["Une demande pour", "Tous tes fonds d'un coup", "Un formulaire par fonds"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Les **copies certifiées** doivent être signées par une personne habilitée. En Australie, par exemple un médecin, un avocat (barrister) ou un juge ; hors d'Australie, le personnel d'une ambassade ou d'un consulat australien. Le formulaire indique précisément qui peut certifier.",
+          },
+          {
+            type: "h2",
+            text: "Comment je l'ai fait",
+          },
+          {
+            type: "p",
+            text: "Je n'ai pas utilisé le système en ligne : j'ai imprimé le formulaire papier, je l'ai rempli et envoyé avec mes documents. Quelque temps après, on m'a demandé quelques **vérifications supplémentaires** pour confirmer mon identité. J'ai envoyé ce qu'on me demandait, et l'argent est arrivé. C'est plus long qu'en ligne, mais ça marche bien. Si tu passes par le papier, garde une copie de tout ce que tu envoies et surveille tes e-mails, spams compris.",
+          },
+          {
+            type: "h2",
+            text: "Si ta super est passée à l'ATO",
+          },
+          {
+            type: "p",
+            text: "Si tu ne la réclames pas, ton fonds peut transférer ta super à l'ATO **six mois** après ton départ et la fin de ton visa. Elle n'est pas perdue : tu la demandes à l'ATO au lieu du fonds, avec le même système en ligne ou le formulaire papier de l'ATO (NAT 74880).",
+          },
+          {
+            type: "h2",
+            text: "Avant de quitter l'Australie",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Retrouve tous tes fonds",
+                text: "Sur myGov (services en ligne de l'ATO), tu vois tous les comptes de super à ton nom, y compris ceux ouverts par des jobs que tu avais oubliés.",
+              },
+              {
+                title: "Regroupe-les",
+                text: "Moins de comptes, c'est moins de frais, moins de demandes et moins de formulaires.",
+              },
+              {
+                title: "Vérifie que tout a été versé",
+                text: "Regarde tes dernières fiches de paie et ton fonds. Depuis juillet 2026, la super est versée à chaque paie, elle devrait donc arriver peu après ton dernier shift.",
+              },
+              {
+                title: "Garde tes infos",
+                text: "Nom de chaque fonds et numéro de membre, ton tax file number, passeport et visa. Si tu peux, garde un compte bancaire australien ouvert, ou prépare un compte à l'étranger.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "Orary additionne la super de tes fiches de paie par employeur et, sur la page du visa Working Holiday, affiche une estimation de ce que le DASP te rendrait, pour que tu saches à quoi t'attendre avant de faire la demande.",
+          },
+          {
+            type: "cta",
+            text: "Vois combien de super tu as accumulé, et combien on te rendrait.",
+            label: "Commence gratuitement",
+            to: "/register",
+          },
+          {
+            type: "sources",
+            title: "Sources",
+            items: [
+              {
+                label: "ATO — Departing Australia superannuation payment (DASP)",
+                url: "https://www.ato.gov.au/dasp",
+              },
+              {
+                label: "ATO — DASP application (NAT 7204): completing the form",
+                url: "https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form",
+              },
+              {
+                label: "ATO — DASP withholding rates",
+                url: "https://www.ato.gov.au/tax-and-super-professionals/for-superannuation-professionals/apra-regulated-funds/paying-benefits/departing-australia-superannuation-payment/dasp-withholding-and-reporting",
+              },
+            ],
+          },
+          {
+            type: "note",
+            text: "Vérifié le 25 décembre 2026. Information générale, pas un conseil fiscal ou financier : vérifie les règles en vigueur sur ato.gov.au/dasp ou auprès de ton fonds.",
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'working-holiday-visa-ballot-second-third-year',
     title: 'Second and Third Working Holiday Visas in 2027: 120 Days, Registration and the Ballot',
     description:
