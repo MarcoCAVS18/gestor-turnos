@@ -91,7 +91,8 @@
     "actions": "Actions",
     "openApp": "Open Orary",
     "invalidDate": "Invalid date",
-    "untilToday": "{{start}} – today"
+    "untilToday": "{{start}} – today",
+    "showSlide": "Show: {{label}}"
   },
   "nav": {
     "home": "Home",
@@ -2116,17 +2117,23 @@
     "fullTimeDaysDefault_other": "Default ({{count}} days)",
     "super": {
       "title": "Your super",
-      "text": "What your employers paid into your fund, from your payslips.",
       "saved_one": "on {{count}} payslip",
       "saved_other": "on {{count}} payslips",
       "back": "back from the DASP when you leave ({{tax}}% withheld)",
       "noEmployer": "No employer",
-      "without_one": "{{count}} payslip doesn't show super: enter it for a complete total.",
-      "without_other": "{{count}} payslips don't show super: enter it for a complete total.",
+      "without_one": "payslip doesn't show super: enter it for a complete total.",
+      "without_other": "payslips don't show super: enter it for a complete total.",
       "empty": "Add your payslips to see how much super you have",
       "note": "An estimate. The real amount is what your fund holds (fees and interest included). You claim the DASP once you have left Australia and your visa has ended.",
       "howTo": "How to claim the DASP",
-      "ato": "DASP at the ATO"
+      "ato": "DASP at the ATO",
+      "slides": {
+        "total": "Total",
+        "back": "What comes back",
+        "employers": "By employer",
+        "without": "Payslips without super",
+        "note": "Estimate"
+      }
     }
   },
   "about": {

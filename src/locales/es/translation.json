@@ -91,7 +91,8 @@
     "actions": "Acciones",
     "openApp": "Abrir Orary",
     "invalidDate": "Fecha inválida",
-    "untilToday": "{{start}} – hoy"
+    "untilToday": "{{start}} – hoy",
+    "showSlide": "Ver: {{label}}"
   },
   "nav": {
     "home": "Inicio",
@@ -2050,17 +2051,23 @@
     "fullTimeDaysDefault_other": "Predeterminado ({{count}} días)",
     "super": {
       "title": "Tu super",
-      "text": "Lo que tus empleadores aportaron a tu fondo, según tus recibos.",
       "saved_one": "en {{count}} recibo",
       "saved_other": "en {{count}} recibos",
       "back": "te devolvería la DASP al irte (se retiene el {{tax}} %)",
       "noEmployer": "Sin empleador",
-      "without_one": "{{count}} recibo no muestra super: cargalo para que el total sea completo.",
-      "without_other": "{{count}} recibos no muestran super: cargalos para que el total sea completo.",
+      "without_one": "recibo no muestra super: cargalo para que el total sea completo.",
+      "without_other": "recibos no muestran super: cargalos para que el total sea completo.",
       "empty": "Cargá tus recibos para ver cuánto super llevás juntado",
       "note": "Estimación. El monto real es lo que tenga tu fondo (con sus comisiones e intereses). La DASP se pide cuando dejaste Australia y tu visa terminó.",
       "howTo": "Cómo pedir la DASP",
-      "ato": "DASP en la ATO"
+      "ato": "DASP en la ATO",
+      "slides": {
+        "total": "Total",
+        "back": "Lo que vuelve",
+        "employers": "Por empleador",
+        "without": "Recibos sin super",
+        "note": "Estimación"
+      }
     }
   },
   "about": {

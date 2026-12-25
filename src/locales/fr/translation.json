@@ -91,7 +91,8 @@
     "actions": "Actions",
     "openApp": "Ouvrir Orary",
     "invalidDate": "Date invalide",
-    "untilToday": "{{start}} – aujourd’hui"
+    "untilToday": "{{start}} – aujourd’hui",
+    "showSlide": "Voir : {{label}}"
   },
   "nav": {
     "home": "Accueil",
@@ -2050,17 +2051,23 @@
     "fullTimeDaysDefault_other": "Par défaut ({{count}} jours)",
     "super": {
       "title": "Votre super",
-      "text": "Ce que vos employeurs ont versé à votre fonds, d’après vos bulletins.",
       "saved_one": "sur {{count}} bulletin",
       "saved_other": "sur {{count}} bulletins",
       "back": "que la DASP vous rendrait en partant ({{tax}} % retenus)",
       "noEmployer": "Sans employeur",
-      "without_one": "{{count}} bulletin ne montre pas de super : saisissez-la pour un total complet.",
-      "without_other": "{{count}} bulletins ne montrent pas de super : saisissez-la pour un total complet.",
+      "without_one": "bulletin n'indique pas de super : saisissez-la pour un total complet.",
+      "without_other": "bulletins n'indiquent pas de super : saisissez-la pour un total complet.",
       "empty": "Ajoutez vos bulletins pour voir combien de super vous avez accumulé",
       "note": "Estimation. Le montant réel est celui de votre fonds (frais et intérêts compris). La DASP se demande une fois que vous avez quitté l’Australie et que votre visa a pris fin.",
       "howTo": "Comment demander la DASP",
-      "ato": "La DASP sur le site de l’ATO"
+      "ato": "La DASP sur le site de l’ATO",
+      "slides": {
+        "total": "Total",
+        "back": "Ce qui revient",
+        "employers": "Par employeur",
+        "without": "Bulletins sans super",
+        "note": "Estimation"
+      }
     }
   },
   "about": {
