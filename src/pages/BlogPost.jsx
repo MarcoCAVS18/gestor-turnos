@@ -311,8 +311,10 @@ const BlogPost = ({ lang = 'en' }) => {
   const dateLocale = lang === 'en' ? 'en-US' : lang;
   const formatDate = (d) => new Date(d).toLocaleDateString(dateLocale, { month: 'long', day: 'numeric', year: 'numeric' });
 
-  const relatedPosts = (post.related || []).map(getPost).filter(Boolean);
-  const relHref = (rp) => (lang !== 'en' && rp.translations?.[lang] ? blogPath(lang, rp.slug) : `/blog/${rp.slug}`);
+  // Only posts that exist in this language: an English title in "Seguí
+  // leyendo" sent Spanish and French readers to an article they can't read
+  const relatedPosts = (post.related || []).map(getPost).filter((rp) => rp && (lang === 'en' || rp.translations?.[lang]));
+  const relHref = (rp) => blogPath(lang, rp.slug);
 
   const articleJsonLd = JSON.stringify({
     '@context': 'https://schema.org',
