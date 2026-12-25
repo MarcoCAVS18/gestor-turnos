@@ -24,7 +24,7 @@ export const DELIVERY_PLATFORMS_AUSTRALIA = [
   {
     id: 'pedidos_ya',
     name: 'Pedidos Ya',
-    color: '#af2d2dff'
+    color: '#af2d2d'
   },
   {
     id: 'didi',

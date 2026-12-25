@@ -89,6 +89,24 @@ export const hexToRgb = (hex) => {
    */
   export const readableOnLight = (hex) => ensureContrast(hex, { against: mixHex(hex, '#ffffff', 0.88) });
 
+  // Dark cards (slate-800) and their tinted headers
+  const DARK_SURFACE = '#1e293b';
+
+  /**
+   * Coloured text on a dark card: the colour itself, or lightened just enough
+   * to read at 4.5:1. A near-black job colour (Uber Eats) used to vanish.
+   * @param {string} hex
+   * @returns {string} hex
+   */
+  export const readableOnDark = (hex) => {
+    if (!hexToRgb(hex) || contrastRatio(hex, DARK_SURFACE) >= MIN_TEXT_CONTRAST) return hex;
+    for (let step = 1; step <= 100; step += 1) {
+      const candidate = mixHex(hex, '#ffffff', step / 100);
+      if (contrastRatio(candidate, DARK_SURFACE) >= MIN_TEXT_CONTRAST) return candidate;
+    }
+    return '#ffffff';
+  };
+
   // Coloured text that follows the theme: the darker accent in light mode,
   // the accent itself in dark mode (it already reads at 5:1 on slate-900).
   // ConfigContext keeps the two CSS variables up to date; index.css switches.
@@ -103,7 +121,7 @@ export const hexToRgb = (hex) => {
    */
   export const readableTextVars = (hex) => ({
     '--orary-readable-light': readableOnLight(hex),
-    '--orary-readable-dark': hex,
+    '--orary-readable-dark': readableOnDark(hex),
   });
 
   /**

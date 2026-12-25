@@ -1,6 +1,6 @@
 import {
   contrastRatio, ensureContrast, generateColorVariations, MIN_TEXT_CONTRAST,
-  mixHex, readableOnLight, readableTextVars,
+  mixHex, readableOnLight, readableOnDark, readableTextVars,
 } from '../colorUtils';
 import { PREDEFINED_COLORS, DEFAULT_THEME_COLOR } from '../../constants/colors';
 
@@ -70,6 +70,17 @@ describe('readable text on light pages', () => {
 
   it('exposes the text variant of the accent', () => {
     expect(generateColorVariations(DEFAULT_THEME_COLOR).text).toBe(readableOnLight(DEFAULT_THEME_COLOR));
+  });
+});
+
+describe('readableOnDark', () => {
+  it('lightens a near-black job colour until it reads on a dark card', () => {
+    const out = readableOnDark('#121212'); // Uber Eats
+    expect(out).not.toBe('#121212');
+    expect(contrastRatio(out, '#1e293b')).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+  });
+  it('keeps a colour that already reads', () => {
+    expect(readableOnDark('#10B981')).toBe('#10B981');
   });
 });
 
