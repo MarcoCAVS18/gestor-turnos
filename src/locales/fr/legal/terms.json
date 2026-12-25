@@ -97,7 +97,7 @@
         {
           "ul": [
             "Avec Premium, le PDF de chaque bulletin de paie que vous importez est aussi conservé dans votre compte pour que vous le voyiez sur tous vos appareils, dans la limite de 52 bulletins par compte et de 2 Mo par fichier. Sans Premium, le PDF reste uniquement sur l’appareil depuis lequel vous l’avez importé.",
-            "Si votre abonnement prend fin, vous pouvez encore voir et supprimer les PDF déjà dans le cloud, mais les nouveaux restent uniquement sur votre appareil.",
+            "Si votre abonnement prend fin, vous pouvez encore voir et supprimer les PDF déjà dans le cloud, mais les nouveaux restent uniquement sur votre appareil. La copie dans le cloud est supprimée si vous n’utilisez pas Orary pendant 6 mois, ou 90 jours après la fin de Premium, toujours avec un avis par e-mail 30 jours avant ; utiliser de nouveau Orary ou renouveler Premium avant cette date l’évite. Les données lues sur chaque bulletin et la copie sur votre appareil ne sont pas supprimées.",
             "Nous pouvons modifier ces limites en vous prévenant à l’avance."
           ]
         }

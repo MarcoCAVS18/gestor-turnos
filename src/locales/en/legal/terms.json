@@ -97,7 +97,7 @@
         {
           "ul": [
             "With Premium, the PDF of each payslip you upload is also kept in your account so you can see it on all your devices, up to 52 payslips per account and 2 MB per file. Without Premium, the PDF stays only on the device you uploaded it from.",
-            "If your subscription ends, you can still view and delete the PDFs already in the cloud, but new ones stay only on your device.",
+            "If your subscription ends, you can still view and delete the PDFs already in the cloud, but new ones stay only on your device. The cloud copy is deleted if you don't use Orary for 6 months, or 90 days after Premium ends, always with an email notice 30 days before; using Orary again or renewing Premium before that date prevents it. The figures read from each payslip and the copy on your device are not deleted.",
             "We may change these limits with notice in advance."
           ]
         }

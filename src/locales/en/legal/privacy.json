@@ -305,7 +305,7 @@
             "<strong>Deleted Accounts:</strong> When you delete your account, all data is permanently removed within 30 days.",
             "<strong>Backup Copies:</strong> Backup copies may persist for up to 90 days for disaster recovery purposes, after which they are permanently deleted.",
             "<strong>Legal Requirements:</strong> We may retain certain data longer if required by law (e.g., billing records for tax purposes).",
-            "<strong>Payslip PDFs:</strong> kept until you delete the payslip or your account. If your Premium subscription ends, the cloud copy stays available to you and you can delete it at any time, but no new copies are kept in the cloud."
+            "<strong>Payslip PDFs:</strong> kept until you delete the payslip or your account. If your Premium subscription ends, the cloud copy stays available to you and you can delete it at any time, but no new copies are kept in the cloud. So that they are not kept longer than needed, if you don't use Orary for 6 months, or 90 days after your Premium ends, we email you and delete the cloud copy 30 days later (with a reminder a week before). If you use Orary again or renew Premium before that date, nothing is deleted. The figures read from each payslip and the copy on your device are kept, and you can download each file from Calculations."
           ]
         }
       ]

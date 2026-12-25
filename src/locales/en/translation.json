@@ -3715,6 +3715,8 @@
     "wrongPeriod": "That payslip is from another period. Choose the one for these dates.",
     "readError": "Couldn't read that payslip.",
     "wrongType": "Only a PDF or a photo of the payslip.",
-    "tooLarge": "The file is too large (2 MB max for a PDF, 10 MB for a photo)."
+    "tooLarge": "The file is too large (2 MB max for a PDF, 10 MB for a photo).",
+    "download": "Download",
+    "downloadError": "The file couldn't be downloaded. Try again."
   }
 }

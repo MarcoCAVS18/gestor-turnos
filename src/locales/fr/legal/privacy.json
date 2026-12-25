@@ -305,7 +305,7 @@
             "<strong>Comptes supprimés :</strong> lorsque vous supprimez votre compte, toutes les données sont définitivement effacées sous 30 jours.",
             "<strong>Copies de sauvegarde :</strong> des copies de sauvegarde peuvent être conservées jusqu’à 90 jours pour la reprise après sinistre, puis elles sont définitivement supprimées.",
             "<strong>Obligations légales :</strong> nous pouvons conserver certaines données plus longtemps si la loi l’exige (par ex. les registres de facturation à des fins fiscales).",
-            "<strong>PDF de bulletins :</strong> conservés jusqu’à ce que vous supprimiez le bulletin ou votre compte. Si votre abonnement Premium prend fin, la copie dans le cloud reste disponible pour vous et vous pouvez la supprimer à tout moment, mais aucune nouvelle copie n’est conservée dans le cloud."
+            "<strong>PDF de bulletins :</strong> conservés jusqu’à ce que vous supprimiez le bulletin ou votre compte. Si votre abonnement Premium prend fin, la copie dans le cloud reste disponible pour vous et vous pouvez la supprimer à tout moment, mais aucune nouvelle copie n’est conservée dans le cloud. Pour ne pas les garder plus longtemps que nécessaire, si vous n’utilisez pas Orary pendant 6 mois, ou 90 jours après la fin de votre Premium, nous vous prévenons par e-mail et supprimons la copie dans le cloud 30 jours plus tard (avec un rappel une semaine avant). Si vous utilisez de nouveau Orary ou renouvelez Premium avant cette date, rien n’est supprimé. Les données lues sur chaque bulletin et la copie sur votre appareil sont conservées, et vous pouvez télécharger chaque fichier depuis Calculs."
           ]
         }
       ]

@@ -3711,6 +3711,8 @@
     "wrongPeriod": "Ese recibo es de otro período. Elegí el de estas fechas.",
     "readError": "No se pudo leer ese recibo.",
     "wrongType": "Solo PDF o foto del recibo.",
-    "tooLarge": "El archivo es demasiado grande (máximo 2 MB en PDF, 10 MB en foto)."
+    "tooLarge": "El archivo es demasiado grande (máximo 2 MB en PDF, 10 MB en foto).",
+    "download": "Descargar",
+    "downloadError": "No se pudo descargar el archivo. Probá de nuevo."
   }
 }

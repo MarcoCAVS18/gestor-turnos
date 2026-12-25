@@ -12,6 +12,7 @@ import { locateMarks, readPayslipPdf } from '../services/payslipLocate';
 import { parsePayslipClient } from '../services/payslipParser';
 import { preparePayslipFile } from '../services/payslipImage';
 import * as firebaseService from '../services/firebaseService';
+import { downloadFile } from '../utils/downloadFile';
 import logger from '../utils/logger';
 
 const round2 = (n) => Math.round(n * 100) / 100;
@@ -134,11 +135,27 @@ export function usePayslipPdf(payslip, payslips = []) {
     return null;
   }, [uid, payslip, isPremium, payslips, saveSlot]);
 
+  /**
+   * Saves this payslip's file to the device (share sheet in the native app),
+   * named after the original. Resolves to false when it isn't available.
+   */
+  const download = useCallback(async () => {
+    if (!uid || !payslip) return false;
+    const blob = await loadPayslipFile({ uid, payslip: { id: payslipId, fileSlot } });
+    if (!blob) return false;
+    // A photo was kept as a PDF: "slip.png" downloads as "slip.pdf"
+    const base = String(payslip.fileName || '').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]+/g, '-').trim()
+      || `payslip-${payslip.periodEnd || payslipId}`;
+    await downloadFile(new Blob([blob], { type: 'application/pdf' }), `${base}.pdf`);
+    return true;
+  }, [uid, payslip, payslipId, fileSlot]);
+
   return {
     status: state.status,
     pdf: state.pdf,
     marks,
     saveFix,
     addFile,
+    download,
   };
 }

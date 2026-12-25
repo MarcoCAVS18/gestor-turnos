@@ -305,7 +305,7 @@
             "<strong>Cuentas eliminadas:</strong> cuando eliminas tu cuenta, todos los datos se borran de forma permanente en un plazo de 30 días.",
             "<strong>Copias de seguridad:</strong> las copias de seguridad pueden conservarse hasta 90 días para recuperación ante desastres y luego se eliminan definitivamente.",
             "<strong>Obligaciones legales:</strong> podemos conservar algunos datos por más tiempo si la ley lo exige (p. ej. registros de facturación por motivos fiscales).",
-            "<strong>PDF de recibos:</strong> se conservan hasta que borras el recibo o tu cuenta. Si tu suscripción Premium termina, la copia en la nube sigue disponible para ti y puedes borrarla cuando quieras, pero no se guardan copias nuevas en la nube."
+            "<strong>PDF de recibos:</strong> se conservan hasta que borras el recibo o tu cuenta. Si tu suscripción Premium termina, la copia en la nube sigue disponible para ti y puedes borrarla cuando quieras, pero no se guardan copias nuevas en la nube. Para no guardarlas más tiempo del necesario, si no usas Orary durante 6 meses, o 90 días después de que termina tu Premium, te avisamos por email y borramos la copia en la nube 30 días después (con un recordatorio una semana antes). Si vuelves a usar Orary o renuevas Premium antes de esa fecha, no se borra nada. Los datos leídos de cada recibo y la copia en tu dispositivo se conservan, y puedes descargar cada archivo desde Cálculos."
           ]
         }
       ]

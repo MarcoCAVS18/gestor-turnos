@@ -9,7 +9,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, Upload } from 'lucide-react';
+import { FileText, Upload, Download } from 'lucide-react';
 import Card from '../../ui/Card';
 import Button from '../../ui/Button';
 import { useThemeColors } from '../../../hooks/useThemeColors';
@@ -261,6 +261,20 @@ const PayslipPdfView = ({ payslip, payslips, formatMoney, className = '' }) => {
 
   useEffect(() => setSelectedId(null), [payslip?.id]);
 
+  const [downloading, setDownloading] = useState(false);
+  const [downloadFailed, setDownloadFailed] = useState(false);
+  const handleDownload = async () => {
+    setDownloading(true);
+    setDownloadFailed(false);
+    try {
+      if (!(await view.download())) setDownloadFailed(true);
+    } catch {
+      setDownloadFailed(true);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   if (!payslip) return null;
   const selected = view.marks.find((m) => m.id === selectedId) || null;
   const pages = view.pdf ? Math.min(view.pdf.numPages, MAX_PAGES) : 0;
@@ -270,8 +284,14 @@ const PayslipPdfView = ({ payslip, payslips, formatMoney, className = '' }) => {
     <Card variant="transparent" padding="none" className={`space-y-3 ${className}`}>
       <div className="flex items-center gap-2">
         <FileText size={16} style={{ color: colors.primary }} className="shrink-0" />
-        <p className="text-sm font-semibold text-gray-900 dark:text-white">{t('payslipPdf.title')}</p>
+        <p className="text-sm font-semibold text-gray-900 dark:text-white flex-1 min-w-0">{t('payslipPdf.title')}</p>
+        {view.status === 'ready' && (
+          <Button size="sm" variant="outline" themeColor={colors.primary} icon={Download} iconPosition="left" onClick={handleDownload} loading={downloading}>
+            {t('payslipPdf.download')}
+          </Button>
+        )}
       </div>
+      {downloadFailed && <p className="text-xs text-orange-600 dark:text-orange-400" role="alert">{t('payslipPdf.downloadError')}</p>}
 
       {view.status === 'loading' && <p className="text-sm text-gray-500 dark:text-slate-400">{t('payslipPdf.loading')}</p>}
       {(view.status === 'missing' || view.status === 'error') && (

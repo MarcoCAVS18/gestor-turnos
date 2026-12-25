@@ -3711,6 +3711,8 @@
     "wrongPeriod": "Ce bulletin est d'une autre période. Choisissez celui de ces dates.",
     "readError": "Impossible de lire ce bulletin.",
     "wrongType": "Uniquement un PDF ou une photo du bulletin.",
-    "tooLarge": "Le fichier est trop volumineux (2 Mo maximum en PDF, 10 Mo en photo)."
+    "tooLarge": "Le fichier est trop volumineux (2 Mo maximum en PDF, 10 Mo en photo).",
+    "download": "Télécharger",
+    "downloadError": "Le fichier n'a pas pu être téléchargé. Réessayez."
   }
 }
