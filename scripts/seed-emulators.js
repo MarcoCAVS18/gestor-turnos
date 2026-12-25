@@ -72,16 +72,18 @@ async function grantPremium(uid) {
   console.log('• Premium granted until', expiry.toISOString().slice(0, 10));
 }
 
-async function grantAdmin(uid) {
-  await auth.setCustomUserClaims(uid, { admin: true });
-  console.log('• Admin custom claim set');
+// The test account is never an admin: no admin entry in its footer, no /admin.
+// It also clears a claim left by earlier versions of this script.
+async function clearAdmin(uid) {
+  await auth.setCustomUserClaims(uid, null);
+  console.log('• No admin claim (test account)');
 }
 
 (async () => {
   try {
     const user = await ensureUser();
     await grantPremium(user.uid);
-    await grantAdmin(user.uid);
+    await clearAdmin(user.uid);
     console.log('\n✅ Seed complete.');
     console.log('   Email:    ' + TEST_EMAIL);
     console.log('   Password: ' + TEST_PASSWORD);
