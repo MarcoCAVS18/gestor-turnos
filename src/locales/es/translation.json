@@ -199,6 +199,21 @@
       "downloadError": "No se pudo crear el PDF. Probá de nuevo.",
       "paidLabel": "Cobraste",
       "shiftsLabel": "Según tus turnos"
+    },
+    "super": {
+      "title": "Super de este recibo",
+      "paid": "Pagado",
+      "minimum": "Mínimo por ley ({{rate}})",
+      "verdict": {
+        "ok": "Cubre el mínimo de super.",
+        "low": "Parece {{diff}} menos que el mínimo.",
+        "missing": "Este recibo no muestra super."
+      },
+      "basisRows": "Mínimo: {{rate}} de {{base}} (horas, recargos y licencias; sin horas extra ni asignaciones).",
+      "basisGross": "Mínimo estimado: {{rate}} de {{base}} de bruto (sin el detalle del recibo).",
+      "note": "Lo que cuenta depende de tu award: si no te cierra, preguntale a tu empleador o mirá tu fondo.",
+      "missingHint": "Desde julio de 2026 el super se paga con cada sueldo: si no aparece, cargalo a mano o preguntale a tu empleador.",
+      "add": "Cargar el super del recibo"
     }
   },
   "yourHours": {
@@ -2032,7 +2047,21 @@
       "daysValue": "{{count}} d"
     },
     "fullTimeDaysDefault_one": "Predeterminado ({{count}} día)",
-    "fullTimeDaysDefault_other": "Predeterminado ({{count}} días)"
+    "fullTimeDaysDefault_other": "Predeterminado ({{count}} días)",
+    "super": {
+      "title": "Tu super",
+      "text": "Lo que tus empleadores aportaron a tu fondo, según tus recibos.",
+      "saved_one": "en {{count}} recibo",
+      "saved_other": "en {{count}} recibos",
+      "back": "te devolvería la DASP al irte (se retiene el {{tax}} %)",
+      "noEmployer": "Sin empleador",
+      "without_one": "{{count}} recibo no muestra super: cargalo para que el total sea completo.",
+      "without_other": "{{count}} recibos no muestran super: cargalos para que el total sea completo.",
+      "empty": "Cargá tus recibos para ver cuánto super llevás juntado",
+      "note": "Estimación. El monto real es lo que tenga tu fondo (con sus comisiones e intereses). La DASP se pide cuando dejaste Australia y tu visa terminó.",
+      "howTo": "Cómo pedir la DASP",
+      "ato": "DASP en la ATO"
+    }
   },
   "about": {
     "hero": {
@@ -3010,7 +3039,9 @@
         "count_one": "Podés subir hasta {{max}} recibos por vez.",
         "count_other": "Podés subir hasta {{max}} recibos por vez: {{count}} quedaron afuera."
       }
-    }
+    },
+    "superannuation": "Super (lo aporta tu empleador)",
+    "superannuationHint": "Opcional. No se descuenta de tu pago: va a tu fondo de super."
   },
   "admin": {
     "title": "Admin",

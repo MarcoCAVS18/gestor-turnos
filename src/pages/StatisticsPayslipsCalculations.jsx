@@ -4,7 +4,8 @@
 //   1. PeriodPicker  - previous / next payslip, or jump to any of them
 //   2. PayCheckCard  - F-10: was the work paid what the shifts say?
 //   3. TakeHomeCard  - take-home, gross split, take-home per hour
-//   4. TaxYearCard   - refund / owing estimate for the current tax year
+//   4. SuperCheckCard - AU: was the super guarantee paid on this payslip?
+//   5. TaxYearCard   - refund / owing estimate for the current tax year
 // Payslips are added and edited in /statistics/payslips (Documents), the only
 // upload screen: with no complete payslip this page redirects there.
 
@@ -20,6 +21,7 @@ import PeriodPicker from '../components/stats/PayslipCalculations/PeriodPicker';
 import PayCheckCard from '../components/stats/PayslipCalculations/PayCheckCard';
 import TakeHomeCard from '../components/stats/PayslipCalculations/TakeHomeCard';
 import TaxYearCard from '../components/stats/PayslipCalculations/TaxYearCard';
+import SuperCheckCard from '../components/stats/PayslipCalculations/SuperCheckCard';
 import { usePayslipsData } from '../hooks/usePayslipsData';
 import { usePayCheckPdf } from '../hooks/usePayCheckPdf';
 import { useThemeColors } from '../hooks/useThemeColors';
@@ -127,6 +129,8 @@ const StatisticsPayslipsCalculations = () => {
                       data={{ gross: selected.gross, tax: selected.tax, net: selected.gross - selected.tax, hours: paidHours(selected) }}
                       currencyCode={currencyCode}
                     />
+                    {/* Super guarantee: Australian payslips only */}
+                    {country === 'AU' && <SuperCheckCard payslip={selected} formatMoney={formatMoney} />}
                   </motion.div>
                 </AnimatePresence>
 

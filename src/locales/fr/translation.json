@@ -199,6 +199,21 @@
       "downloadError": "Le PDF n’a pas pu être créé. Réessayez.",
       "paidLabel": "Vous avez reçu",
       "shiftsLabel": "Selon vos quarts"
+    },
+    "super": {
+      "title": "Super de ce bulletin",
+      "paid": "Versée",
+      "minimum": "Minimum légal ({{rate}})",
+      "verdict": {
+        "ok": "Le minimum de super est atteint.",
+        "low": "Il semble manquer {{diff}} par rapport au minimum.",
+        "missing": "Ce bulletin ne montre pas de super."
+      },
+      "basisRows": "Minimum : {{rate}} de {{base}} (heures, majorations et congés ; sans heures supplémentaires ni indemnités).",
+      "basisGross": "Minimum estimé : {{rate}} de {{base}} brut (sans le détail du bulletin).",
+      "note": "Ce qui compte dépend de votre award : en cas de doute, demandez à votre employeur ou consultez votre fonds.",
+      "missingHint": "Depuis juillet 2026, la super est versée à chaque paie : si elle n'apparaît pas, saisissez-la ou demandez à votre employeur.",
+      "add": "Saisir la super du bulletin"
     }
   },
   "yourHours": {
@@ -2032,7 +2047,21 @@
       "daysValue": "{{count}} j"
     },
     "fullTimeDaysDefault_one": "Par défaut ({{count}} jour)",
-    "fullTimeDaysDefault_other": "Par défaut ({{count}} jours)"
+    "fullTimeDaysDefault_other": "Par défaut ({{count}} jours)",
+    "super": {
+      "title": "Votre super",
+      "text": "Ce que vos employeurs ont versé à votre fonds, d’après vos bulletins.",
+      "saved_one": "sur {{count}} bulletin",
+      "saved_other": "sur {{count}} bulletins",
+      "back": "que la DASP vous rendrait en partant ({{tax}} % retenus)",
+      "noEmployer": "Sans employeur",
+      "without_one": "{{count}} bulletin ne montre pas de super : saisissez-la pour un total complet.",
+      "without_other": "{{count}} bulletins ne montrent pas de super : saisissez-la pour un total complet.",
+      "empty": "Ajoutez vos bulletins pour voir combien de super vous avez accumulé",
+      "note": "Estimation. Le montant réel est celui de votre fonds (frais et intérêts compris). La DASP se demande une fois que vous avez quitté l’Australie et que votre visa a pris fin.",
+      "howTo": "Comment demander la DASP",
+      "ato": "La DASP sur le site de l’ATO"
+    }
   },
   "about": {
     "hero": {
@@ -3010,7 +3039,9 @@
         "count_one": "Vous pouvez envoyer jusqu'à {{max}} bulletins à la fois.",
         "count_other": "Vous pouvez envoyer jusqu'à {{max}} bulletins à la fois : {{count}} ont été laissés de côté."
       }
-    }
+    },
+    "superannuation": "Super (versée par votre employeur)",
+    "superannuationHint": "Facultatif. Ce n'est pas retenu sur votre paie : c'est versé à votre fonds de super."
   },
   "admin": {
     "title": "Admin",

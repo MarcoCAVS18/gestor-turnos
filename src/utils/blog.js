@@ -17,6 +17,9 @@ export const toBlogLang = (language) => {
 // The guide to the 2027 Working Holiday Maker changes (120 days, registration
 // and invitation). Linked from the app, the visa settings and announcement emails.
 export const WHM_RULES_POST_SLUG = 'working-holiday-visa-ballot-second-third-year';
+// How to claim super back when leaving (linked from the visa page)
+export const DASP_POST_SLUG = 'claim-super-dasp-working-holiday';
+export const SUPER_POST_SLUG = 'superannuation-working-holiday-makers';
 
 // The one accent the blog uses (Orary pink). Articles no longer carry their own colour.
 // pink-600, like the landing: 4.6:1 on white, so it works as text and under

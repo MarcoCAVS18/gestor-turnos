@@ -49,3 +49,9 @@ describe('extractFields — Compass Group payslip', () => {
     expect(workNameFromEmployer('Employee Name: Ana Maria SAMPLE Employer: Compass Group')).toBe('Compass Group');
   });
 });
+
+describe('extractFields — Compass super', () => {
+  it('reads the super paid from the fund table, not the YTD Super Guarantee', () => {
+    expect(data.superannuation).toBe(287.16);
+  });
+});

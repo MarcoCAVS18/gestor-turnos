@@ -162,6 +162,17 @@ const PayslipForm = ({
           warning={needsReview('tax', true)}
           helperText={reviewHelper('tax', true)}
         />
+        <Input
+          label={t('payslip.superannuation')}
+          type="number"
+          inputMode="decimal"
+          step="0.01"
+          min="0"
+          value={toInputString(values.superannuation)}
+          onChange={setField('superannuation')}
+          focusColor={colors.primary}
+          helperText={t('payslip.superannuationHint')}
+        />
       </div>
 
         {taxSuggestion}

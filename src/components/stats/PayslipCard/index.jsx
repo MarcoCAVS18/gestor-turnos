@@ -266,6 +266,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         if (d.hours !== null && d.hours !== undefined) base.hours = String(d.hours);
         if (d.gross !== null && d.gross !== undefined) base.gross = String(d.gross);
         if (d.tax !== null && d.tax !== undefined) base.tax = String(d.tax);
+        if (d.superannuation !== null && d.superannuation !== undefined) base.superannuation = String(d.superannuation);
         if (d.employer) base.employer = d.employer;
         if (d.employee) base.employee = d.employee;
         if (d.location) base.location = d.location;
@@ -293,6 +294,8 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
           const refresh = {};
           if (base.earnings && !match?.earnings) refresh.earnings = base.earnings;
           if (base.employer && base.employer !== match?.employer) refresh.employer = base.employer;
+          // Payslips saved before super was read get it from the same PDF
+          if (base.superannuation && (match?.superannuation === null || match?.superannuation === undefined)) refresh.superannuation = base.superannuation;
           if (match?.id && Object.keys(refresh).length > 0 && currentUser?.uid) {
             try {
               await firebaseService.updatePayslip(currentUser.uid, match.id, refresh);
@@ -338,6 +341,7 @@ const PayslipCard = ({ className = '', showCalculations = true }) => {
         gross: onlyOne.gross != null ? String(onlyOne.gross) : '',
         tax: onlyOne.tax != null ? String(onlyOne.tax) : '',
         hours: onlyOne.hours != null ? String(onlyOne.hours) : '',
+        superannuation: onlyOne.superannuation != null ? String(onlyOne.superannuation) : '',
       });
       setFormError(null);
     }

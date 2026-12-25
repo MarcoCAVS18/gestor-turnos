@@ -619,6 +619,9 @@ export const subscribeToPayslips = (userUid, { setPayslips, setError }) => {
 /**
  * Crea un payslip en Firestore. Devuelve el doc con su id.
  */
+// Employer super of a payslip: a positive number, or null when not known
+const toSuper = (v) => (v === '' || v === null || v === undefined || !(Number(v) > 0) ? null : Number(v));
+
 export const addPayslip = async (userUid, payslipData) => {
   const { payslipsRef } = getCollections();
   const data = {
@@ -628,6 +631,7 @@ export const addPayslip = async (userUid, payslipData) => {
     hours: Number(payslipData.hours) || 0,
     gross: Number(payslipData.gross) || 0,
     tax: Number(payslipData.tax) || 0,
+    superannuation: toSuper(payslipData.superannuation),
     // Read from the PDF; links the payslip to a job (visa record, report)
     employer: payslipData.employer || null,
     // Earnings rows read from the PDF (rate × hours = amount, with what each
@@ -660,6 +664,7 @@ export const updatePayslip = async (userUid, payslipId, updates) => {
   if (updates.gross !== undefined) data.gross = Number(updates.gross) || 0;
   if (updates.tax !== undefined) data.tax = Number(updates.tax) || 0;
   if (updates.hours !== undefined) data.hours = Number(updates.hours) || 0;
+  if (updates.superannuation !== undefined) data.superannuation = toSuper(updates.superannuation);
   await updateDoc(ref, data);
   return { id: payslipId, ...data };
 };

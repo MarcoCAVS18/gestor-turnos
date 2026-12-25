@@ -127,6 +127,10 @@ describe('extractFields — payslip YHA (AU, fortnightly, tabular)', () => {
   test('employer desde el pie', () => {
     expect(data.employer).toBe('YHA LTD');
   });
+
+  test('super: la fila con asterisco de la columna de deducciones (230.45)', () => {
+    expect(data.superannuation).toBe(230.45);
+  });
 });
 
 describe('extractFields — regresión: formato simple de una línea', () => {
@@ -148,5 +152,33 @@ describe('extractFields — regresión: formato simple de una línea', () => {
     expect(data.tax).toBe(200);
     expect(data.hours).toBe(60);
     expect(data.employer).toBe('ACME Pty Ltd');
+  });
+});
+
+describe('extractFields — super en texto (OCR de una foto)', () => {
+  const fixture = (superLine) => buildFixture([
+    L(1, 900, [['Sunny Test Farm Pty Ltd', 40]]),
+    L(1, 880, [['Pay Period: 14/12/2026 - 20/12/2026', 40]]),
+    L(1, 860, [['Gross Pay: $1,000.00', 40]]),
+    L(1, 840, [['PAYG Tax: $150.00', 40]]),
+    L(1, 820, [['Net Pay: $850.00', 40]]),
+    L(1, 810, [['Super Fund: AustralianSuper Member 12345678', 40]]),
+    ...(superLine ? [L(1, 800, [[superLine, 40]])] : []),
+  ]);
+  const read = (superLine) => {
+    const { lines, fullText } = fixture(superLine);
+    return extractFields(lines, fullText).data.superannuation;
+  };
+
+  test('ignora el 12 % y toma el monto', () => {
+    expect(read('Superannuation (SGC 12%): $120.00')).toBe(120);
+  });
+
+  test('sin monto de super: null (el número de socio no cuenta)', () => {
+    expect(read(null)).toBeNull();
+  });
+
+  test('un acumulado anual más grande que el 20 % del bruto no pasa', () => {
+    expect(read('Super Guarantee 1,687.95')).toBeNull();
   });
 });

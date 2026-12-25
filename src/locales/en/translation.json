@@ -199,6 +199,21 @@
       "downloadError": "The PDF couldn't be created. Try again.",
       "paidLabel": "You were paid",
       "shiftsLabel": "Your shifts say"
+    },
+    "super": {
+      "title": "Super on this payslip",
+      "paid": "Paid",
+      "minimum": "Legal minimum ({{rate}})",
+      "verdict": {
+        "ok": "It covers the minimum super.",
+        "low": "It looks {{diff}} short of the minimum.",
+        "missing": "This payslip doesn't show super."
+      },
+      "basisRows": "Minimum: {{rate}} of {{base}} (hours, penalties and leave; no overtime or allowances).",
+      "basisGross": "Estimated minimum: {{rate}} of {{base}} gross (without the payslip lines).",
+      "note": "What counts depends on your award: if it doesn't add up, ask your employer or check your fund.",
+      "missingHint": "Since July 2026 super is paid with every pay: if it's not there, enter it or ask your employer.",
+      "add": "Enter the payslip's super"
     }
   },
   "yourHours": {
@@ -2098,7 +2113,21 @@
       "daysValue": "{{count}}d"
     },
     "fullTimeDaysDefault_one": "Default ({{count}} day)",
-    "fullTimeDaysDefault_other": "Default ({{count}} days)"
+    "fullTimeDaysDefault_other": "Default ({{count}} days)",
+    "super": {
+      "title": "Your super",
+      "text": "What your employers paid into your fund, from your payslips.",
+      "saved_one": "on {{count}} payslip",
+      "saved_other": "on {{count}} payslips",
+      "back": "back from the DASP when you leave ({{tax}}% withheld)",
+      "noEmployer": "No employer",
+      "without_one": "{{count}} payslip doesn't show super: enter it for a complete total.",
+      "without_other": "{{count}} payslips don't show super: enter it for a complete total.",
+      "empty": "Add your payslips to see how much super you have",
+      "note": "An estimate. The real amount is what your fund holds (fees and interest included). You claim the DASP once you have left Australia and your visa has ended.",
+      "howTo": "How to claim the DASP",
+      "ato": "DASP at the ATO"
+    }
   },
   "about": {
     "hero": {
@@ -3014,7 +3043,9 @@
         "count_one": "You can upload up to {{max}} payslips at a time.",
         "count_other": "You can upload up to {{max}} payslips at a time: {{count}} were left out."
       }
-    }
+    },
+    "superannuation": "Super (paid by your employer)",
+    "superannuationHint": "Optional. It isn't taken from your pay: it goes to your super fund."
   },
   "admin": {
     "title": "Admin",

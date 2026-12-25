@@ -19,6 +19,8 @@ export const emptyPayslip = () => ({
   hours: '',
   gross: '',
   tax: '',
+  // Employer super for the period (not taken from the pay): optional
+  superannuation: '',
   source: 'manual',  // 'manual' | 'pdf'
   fileName: null,
   // parseStatus: 'ok'    -> el parser detectó al menos gross y tax

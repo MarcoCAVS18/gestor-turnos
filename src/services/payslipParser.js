@@ -682,6 +682,58 @@ const NEXT_LABEL_RE = /\s+(?:(?:pay|job|employee|employer|payment|tax|base|award
 const cutAtNextLabel = (text) => String(text || '').replace(NEXT_LABEL_RE, '').trim();
 const afterLastLabel = (text) => String(text || '').replace(/^.*\b[A-Za-z][A-Za-z.()/&' -]{0,30}:\s*/, '').trim();
 
+// ---------- Superannuation (employer contribution) ----------
+// Three layouts seen on real payslips:
+//  1) A starred row in the deductions column ("*AustralianSuper E 230.45")
+//     with the footnote "* Employer Superannuation Contribution".
+//  2) A super fund table ("Host Plus Super Fund  000000000  287.16").
+//  3) A labelled amount ("Superannuation (SGC 12%): $120.00"), also in OCR text.
+// The amount must look like money (cents), so the 12 of "12%" or a member
+// number never pass, and it must be at most 20% of gross, so a YTD total on
+// the same row (Compass "Super Guarantee 1,687.95") is not taken.
+const SUPER_LABEL_RE = /super(?:annuation)?\s*guarantee|\bsgc\b|employer\s*super(?:annuation)?(?:\s*contribution)?|super(?:annuation)?\s*contribution|\bsuperannuation\b|\bsuper\b|jubilaci[oó]n|retraite/i;
+const SUPER_FUND_RE = /super\s*fund|superannuation\s*fund|\bsuper\b.*\bfund\b/i;
+const CENTS_RE = /^\$?\s*(?:\d{1,3}(?:,\d{3})+|\d+)?\.\d{2}$/;
+
+const centsItemsRightOf = (line, x) => (line.items || [])
+  .filter((it) => it.x > x && CENTS_RE.test(it.str.trim()))
+  .sort((a, b) => a.x - b.x);
+
+function extractSuper(lines, fullText, gross) {
+  const plausible = (v) => v !== null && v > 0 && (gross === null || v <= gross * 0.2);
+  const candidates = [];
+
+  // 1) starred employer contribution row
+  if (/\*\s*employer\s*super/i.test(fullText)) {
+    for (const line of lines) {
+      if (YTD_RE.test(line.text) || !line.items) continue;
+      const star = line.items.find((it) => /^\*\s*\S/.test(it.str.trim()));
+      if (!star) continue;
+      const [first] = centsItemsRightOf(line, star.x);
+      if (first) candidates.push(parseMoney(first.str));
+    }
+  }
+  // 2) super fund table: the right-most amount on the fund's row
+  for (const line of lines) {
+    if (YTD_RE.test(line.text) || !line.items || !SUPER_FUND_RE.test(line.text)) continue;
+    const label = line.items.find((it) => SUPER_FUND_RE.test(it.str)) || line.items[0];
+    const amounts = centsItemsRightOf(line, label.x);
+    if (amounts.length) candidates.push(parseMoney(amounts[amounts.length - 1].str));
+  }
+  // 3) labelled amount on the same line (also OCR text, which has no items)
+  for (const line of lines) {
+    if (YTD_RE.test(line.text)) continue;
+    const m = SUPER_LABEL_RE.exec(line.text);
+    if (!m) continue;
+    const after = line.text.slice(m.index + m[0].length).replace(/\d+(?:[.,]\d+)?\s*%/g, ' ');
+    const tok = (after.match(/\$?\s*(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2}\b/) || [])[0];
+    if (tok) candidates.push(parseMoney(tok.replace(/[$\s]/g, '')));
+  }
+
+  const found = candidates.find(plausible);
+  return found === undefined ? null : found;
+}
+
 function cleanEmployer(raw) {
   if (!raw) return null;
   // Cut off ABN/tax-id and anything after a big number block.
@@ -827,8 +879,9 @@ export function extractFields(lines, fullText) {
   const employer = extractEmployer(lines);
   const employee = extractEmployee(lines);
   const location = extractLocation(lines);
+  const superannuation = extractSuper(lines, normalized, gross);
 
-  return { data: { gross, tax, hours, periodStart, periodEnd, frequency, employer, employee, location, earnings: earnings.length > 0 ? earnings : null }, guessed };
+  return { data: { gross, tax, hours, superannuation, periodStart, periodEnd, frequency, employer, employee, location, earnings: earnings.length > 0 ? earnings : null }, guessed };
 }
 
 // Render up to `maxPages` pages to images and OCR them (scanned PDFs).

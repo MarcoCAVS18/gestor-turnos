@@ -19,6 +19,7 @@ import Australia88MonthlyChart from '../components/australia88/Australia88Monthl
 import Australia88LearnMore from '../components/australia88/Australia88LearnMore';
 import SpecifiedWorkWarning from '../components/australia88/SpecifiedWorkWarning';
 import Australia88VisaRecord from '../components/australia88/Australia88VisaRecord';
+import Australia88SuperCard from '../components/australia88/Australia88SuperCard';
 
 const StatisticsAustralia88 = () => {
   const { t } = useTranslation();
@@ -51,7 +52,10 @@ const StatisticsAustralia88 = () => {
           <Australia88MonthlyChart />
         </div>
 
-        <Australia88VisaRecord />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:items-start">
+          <Australia88VisaRecord />
+          <Australia88SuperCard />
+        </div>
 
         <div>
           <h2 className="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-3">
