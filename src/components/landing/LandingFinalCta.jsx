@@ -1,7 +1,9 @@
 // src/components/landing/LandingFinalCta.jsx
 // Last call to sign up, and the page footer with the public links. Other
 // public pages reuse it with their own title/text; the current page's own
-// link is left out.
+// link is left out. The landing (en/es/fr) passes launchBadge: the Fazier
+// launch badge, in the static HTML the prerender writes so Fazier's check
+// finds it without running JavaScript.
 
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +11,10 @@ import GetStartedLink from '../ui/GetStartedLink';
 import { PINK } from './landingFormat';
 import { blogPath } from '../../utils/blog';
 
-const LandingFinalCta = ({ lang, title, text, currentPath }) => {
+// Fazier's own embed (featured, dark theme): 182×43 SVG shown at 250 px wide
+const FAZIER_BADGE = 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=dark';
+
+const LandingFinalCta = ({ lang, title, text, currentPath, launchBadge = false }) => {
   const { t } = useTranslation();
   const links = [
     { to: '/australia-88', label: t('legal.footer.visa88') },
@@ -35,6 +40,11 @@ const LandingFinalCta = ({ lang, title, text, currentPath }) => {
           <Link key={l.to} to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
         ))}
       </nav>
+      {launchBadge && (
+        <a href="https://fazier.com" target="_blank" rel="noopener" className="mt-8 inline-block">
+          <img src={FAZIER_BADGE} width={250} height={59} alt="Fazier badge" loading="lazy" />
+        </a>
+      )}
       <p className="mt-4 text-xs text-slate-400">© {new Date().getFullYear()} Orary</p>
     </footer>
   );

@@ -21,7 +21,7 @@ const LandingSections = ({ lang }) => (
     <LandingPricing lang={lang} />
     <LandingMakeItYours lang={lang} />
     <LandingReadAndAsk lang={lang} />
-    <LandingFinalCta lang={lang} />
+    <LandingFinalCta lang={lang} launchBadge />
   </>
 );
 
