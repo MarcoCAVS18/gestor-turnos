@@ -68,7 +68,8 @@
     "cap:sync": "npm run native:version && npx cap sync",
     "postbuild": "node scripts/copy-404.js",
     "test:rules": "firebase emulators:exec --config firebase.rules-test.json --project demo-orary-rules --only firestore,storage 'node --test --test-concurrency=1 tests/rules/*.test.mjs'",
-    "test:security": "node tests/functions/fake-env.mjs && firebase emulators:exec --config firebase.rules-test.json --project demo-orary-rules --only auth,firestore,functions 'node --test --test-concurrency=1 tests/functions/*.test.mjs'"
+    "test:security": "node tests/functions/fake-env.mjs && firebase emulators:exec --config firebase.rules-test.json --project demo-orary-rules --only auth,firestore,functions 'node --test --test-concurrency=1 tests/functions/*.test.mjs'",
+    "audit:prod": "node scripts/security-audit.mjs"
   },
   "eslintConfig": {
     "extends": [
