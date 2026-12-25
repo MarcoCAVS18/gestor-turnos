@@ -14,6 +14,7 @@ const { buildAdminReport } = require('./adminReport');
 const { adminDenial } = require('./adminGuard');
 const segments = require('./announcementSegments');
 const { runPayslipFileRetention, cancelPendingNotices, automationsRef } = require('./fileRetentionJob');
+const { isPremiumValid } = require('./fileRetention');
 const {
   idOf,
   getExpiryMillis,
@@ -34,7 +35,7 @@ const allowedOrigins = [
   'https://localhost',     // Android Capacitor 5+
   'http://localhost',      // Android Capacitor older / fallback
 ];
-const cors = require('cors')({
+const corsMiddleware = require('cors')({
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
@@ -43,6 +44,16 @@ const cors = require('cors')({
     }
   },
 });
+// The cors package still runs the handler for a refused origin (it only
+// leaves the headers out). Stop the request there instead.
+const cors = (req, res, next) => corsMiddleware(req, res, (err) => {
+  if (err) return res.status(403).json({ error: 'Origin not allowed' });
+  return next();
+});
+
+// A bad, expired or forged ID token is a 401, never a 500 with the internal
+// error message. Returns the decoded token or null.
+const verifyBearer = (authHeader) => getAuth().verifyIdToken(authHeader.slice('Bearer '.length)).catch(() => null);
 require('dotenv').config();
 
 // Initialize Stripe
@@ -245,8 +256,8 @@ exports.createSubscription = functions.https.onRequest((req, res) => {
         return res.status(401).json({ error: 'Unauthorized' });
       }
 
-      const idToken = authHeader.split('Bearer ')[1];
-      const decodedToken = await getAuth().verifyIdToken(idToken);
+      const decodedToken = await verifyBearer(authHeader);
+      if (!decodedToken) return res.status(401).json({ error: 'Invalid token' });
       const userId = decodedToken.uid;
 
       // Rate limiting: max 5 subscription attempts per minute
@@ -495,8 +506,8 @@ exports.activateExistingSubscription = functions.https.onRequest((req, res) => {
         return res.status(401).json({ error: 'Unauthorized' });
       }
 
-      const idToken = authHeader.split('Bearer ')[1];
-      const decodedToken = await getAuth().verifyIdToken(idToken);
+      const decodedToken = await verifyBearer(authHeader);
+      if (!decodedToken) return res.status(401).json({ error: 'Invalid token' });
       const userId = decodedToken.uid;
       const email = decodedToken.email;
 
@@ -533,8 +544,8 @@ exports.cancelSubscription = functions.https.onRequest((req, res) => {
         return res.status(401).json({ error: 'Unauthorized' });
       }
 
-      const idToken = authHeader.split('Bearer ')[1];
-      const decodedToken = await getAuth().verifyIdToken(idToken);
+      const decodedToken = await verifyBearer(authHeader);
+      if (!decodedToken) return res.status(401).json({ error: 'Invalid token' });
       const userId = decodedToken.uid;
 
       // Rate limiting: max 5 cancel attempts per minute
@@ -651,8 +662,8 @@ exports.verifyAndActivateSubscription = functions.https.onRequest((req, res) => 
         return res.status(401).json({ error: 'Unauthorized' });
       }
 
-      const idToken = authHeader.split('Bearer ')[1];
-      const decodedToken = await getAuth().verifyIdToken(idToken);
+      const decodedToken = await verifyBearer(authHeader);
+      if (!decodedToken) return res.status(401).json({ error: 'Invalid token' });
       const userId = decodedToken.uid;
 
       const { subscriptionId } = req.body;
@@ -706,8 +717,8 @@ exports.createBillingPortalSession = functions.https.onRequest((req, res) => {
         return res.status(401).json({ error: 'Unauthorized' });
       }
 
-      const idToken = authHeader.split('Bearer ')[1];
-      const decodedToken = await getAuth().verifyIdToken(idToken);
+      const decodedToken = await verifyBearer(authHeader);
+      if (!decodedToken) return res.status(401).json({ error: 'Invalid token' });
       const userId = decodedToken.uid;
 
       // Rate limiting: max 10 portal requests per minute
@@ -1305,8 +1316,8 @@ exports.getInvoices = functions.https.onRequest((req, res) => {
         return res.status(401).json({ error: 'Unauthorized' });
       }
 
-      const idToken = authHeader.split('Bearer ')[1];
-      const decodedToken = await getAuth().verifyIdToken(idToken);
+      const decodedToken = await verifyBearer(authHeader);
+      if (!decodedToken) return res.status(401).json({ error: 'Invalid token' });
       const userId = decodedToken.uid;
 
       // Rate limiting: 10 requests per minute
@@ -2003,9 +2014,9 @@ exports.sendSupportRequest = functions.https.onCall(async (data, context) => {
   try {
     const userDoc = await db.collection('users').doc(uid).get();
     const userData = userDoc.data();
-    isPremium =
-      ['active', 'trialing', 'cancelling'].includes(userData?.subscription?.status) ||
-      userData?.isPremiumTest === true;
+    // Same check as everywhere on the server: status alone can be written by
+    // the client (with isPremium false), so it never counts on its own.
+    isPremium = isPremiumValid(userData?.subscription, Date.now()) || userData?.isPremiumTest === true;
   } catch (err) {
     console.error('sendSupportRequest: failed to read user doc:', err);
     // Non-fatal — treat as free user if Firestore fails
@@ -2406,8 +2417,8 @@ exports.parsePDF = functions.https.onRequest((req, res) => {
         return res.status(401).json({ error: 'Unauthorized' });
       }
 
-      const idToken = authHeader.split('Bearer ')[1];
-      const decodedToken = await getAuth().verifyIdToken(idToken);
+      const decodedToken = await verifyBearer(authHeader);
+      if (!decodedToken) return res.status(401).json({ error: 'Invalid token' });
       const userId = decodedToken.uid;
 
       // Rate limit: 10 parseos por minuto

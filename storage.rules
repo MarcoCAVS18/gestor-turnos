@@ -10,12 +10,12 @@ service firebase.storage {
       allow create: if request.auth != null
                     && request.auth.uid == userId
                     && request.resource.size < 5 * 1024 * 1024 // Max 5MB
-                    && request.resource.contentType.matches('image/.*') // Only images
+                    && request.resource.contentType.matches('image/(jpeg|png|gif|webp)') // Same list as the app; no SVG (it can carry script)
                     && fileName.matches('^[a-zA-Z0-9._-]{1,100}\\.(jpg|jpeg|png|gif|webp)$'); // Valid extensions, no path traversal
       allow update: if request.auth != null
                     && request.auth.uid == userId
                     && request.resource.size < 5 * 1024 * 1024
-                    && request.resource.contentType.matches('image/.*')
+                    && request.resource.contentType.matches('image/(jpeg|png|gif|webp)')
                     && fileName.matches('^[a-zA-Z0-9._-]{1,100}\\.(jpg|jpeg|png|gif|webp)$');
       allow delete: if request.auth != null && request.auth.uid == userId;
     }
