@@ -90,7 +90,8 @@
     },
     "actions": "Actions",
     "openApp": "Open Orary",
-    "invalidDate": "Invalid date"
+    "invalidDate": "Invalid date",
+    "untilToday": "{{start}} – today"
   },
   "nav": {
     "home": "Home",
@@ -386,7 +387,11 @@
       "noDoubleCharge": "Don't worry, you won't be charged twice.",
       "goBack": "Go back"
     },
-    "restoreAccess": "Already subscribed? Restore access"
+    "restoreAccess": "Already subscribed? Restore access",
+    "granted": {
+      "title": "Premium granted by Orary",
+      "body": "There's no card or payment on this account: you won't be charged."
+    }
   },
   "notFound": {
     "title": "Page Not Found",
@@ -504,8 +509,7 @@
       "shiftsDays_other": "{{shifts}} shifts · {{days}} days worked",
       "empty": "No shifts logged this week yet.",
       "goalReached": "Goal of {{goal}}h reached",
-      "goalLeft": "{{left}}h left for your {{goal}}h goal",
-      "untilToday": "{{start}} – today"
+      "goalLeft": "{{left}}h left for your {{goal}}h goal"
     },
     "common": {
       "noDataYet": "No data yet",
@@ -2209,18 +2213,21 @@
       "avgPerHour": "Avg per hour",
       "shifts": "Shifts",
       "daysWorked": "Days worked",
-      "shiftsUnit": "shifts",
-      "daysUnit": "days",
       "thisWeek": "This week",
       "lastWeek": "Last week",
       "tapHint": "Tap any row to see current vs last week",
-      "partialHint": "Same days of both weeks."
+      "partialHint": "Same days of both weeks.",
+      "shiftsUnit_one": "shift",
+      "shiftsUnit_other": "shifts",
+      "daysUnit_one": "day",
+      "daysUnit_other": "days"
     },
     "dailyDistribution": {
       "title": "Weekly Distribution",
       "empty": "No earnings data this week.",
-      "activeDays": "active days",
-      "total": "Total:"
+      "total": "Total:",
+      "activeDays_one": "{{count}} active day",
+      "activeDays_other": "{{count}} active days"
     },
     "mostProductiveDay": {
       "title": "Most Productive Day",
@@ -2439,13 +2446,14 @@
         "bestDay": "Best-paid day: {{day}}, at {{amount}} per hour.",
         "worstDay": "Lowest-paid day: {{day}}, at {{amount}} per hour.",
         "bestPeriod": "Best time of day: {{period}}, at {{amount}} per hour.",
-        "basis": "Based on {{hours}} h over {{count}} days of the week. Times with less than {{min}} h worked aren't used for these tips.",
         "periods": {
           "morning": "the morning (6–12h)",
           "afternoon": "midday (12–16h)",
           "evening": "late afternoon (16–20h)",
           "night": "the night (20–6h)"
-        }
+        },
+        "basis_one": "Based on {{hours}} h on {{count}} day of the week. Times with less than {{min}} h worked aren't used for these tips.",
+        "basis_other": "Based on {{hours}} h over {{count}} days of the week. Times with less than {{min}} h worked aren't used for these tips."
       }
     },
     "monthlyProjection": {

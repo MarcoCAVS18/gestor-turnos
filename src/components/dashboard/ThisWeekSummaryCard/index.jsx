@@ -67,7 +67,7 @@ const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
           {t('dashboard.thisWeek.title')}
         </h3>
         <span className="text-xs text-gray-500 dark:text-gray-400 tabular-nums">
-          {t('dashboard.thisWeek.untilToday', { start: weekStartLabel(getLocaleFromI18n(i18n.language)) })}
+          {t('common.untilToday', { start: weekStartLabel(getLocaleFromI18n(i18n.language)) })}
         </span>
       </div>
 

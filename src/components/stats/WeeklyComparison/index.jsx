@@ -49,8 +49,9 @@ const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
     return ((current - previous) / previous) * 100;
   };
 
-  const shiftsUnit = t('stats.weeklyComparison.shiftsUnit');
-  const daysUnit = t('stats.weeklyComparison.daysUnit');
+  // "1 turno", "2 turnos": the unit follows each number
+  const shiftsUnit = (n) => t('stats.weeklyComparison.shiftsUnit', { count: Math.abs(n) });
+  const daysUnit = (n) => t('stats.weeklyComparison.daysUnit', { count: Math.abs(n) });
 
   const comparisons = [
     {
@@ -85,17 +86,17 @@ const WeeklyComparison = ({ comparison, thematicColors, className = '' }) => {
       label: t('stats.weeklyComparison.shifts'),
       icon: CalendarDays,
       change: calculateChange(shiftsCurrent, shiftsPrevious),
-      current: `${shiftsCurrent} ${shiftsUnit}`,
-      previous: `${shiftsPrevious} ${shiftsUnit}`,
-      delta: `${shiftsCurrent >= shiftsPrevious ? '+' : ''}${shiftsCurrent - shiftsPrevious} ${shiftsUnit}`
+      current: `${shiftsCurrent} ${shiftsUnit(shiftsCurrent)}`,
+      previous: `${shiftsPrevious} ${shiftsUnit(shiftsPrevious)}`,
+      delta: `${shiftsCurrent >= shiftsPrevious ? '+' : ''}${shiftsCurrent - shiftsPrevious} ${shiftsUnit(shiftsCurrent - shiftsPrevious)}`
     },
     {
       label: t('stats.weeklyComparison.daysWorked'),
       icon: CalendarCheck,
       change: calculateChange(daysCurrent, daysPrevious),
-      current: `${daysCurrent} ${daysUnit}`,
-      previous: `${daysPrevious} ${daysUnit}`,
-      delta: `${daysCurrent >= daysPrevious ? '+' : ''}${daysCurrent - daysPrevious} ${daysUnit}`
+      current: `${daysCurrent} ${daysUnit(daysCurrent)}`,
+      previous: `${daysPrevious} ${daysUnit(daysPrevious)}`,
+      delta: `${daysCurrent >= daysPrevious ? '+' : ''}${daysCurrent - daysPrevious} ${daysUnit(daysCurrent - daysPrevious)}`
     }
   ];
 

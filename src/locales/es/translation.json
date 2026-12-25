@@ -90,7 +90,8 @@
     },
     "actions": "Acciones",
     "openApp": "Abrir Orary",
-    "invalidDate": "Fecha inválida"
+    "invalidDate": "Fecha inválida",
+    "untilToday": "{{start}} – hoy"
   },
   "nav": {
     "home": "Inicio",
@@ -386,7 +387,11 @@
       "noDoubleCharge": "Tranquilo, no se te va a cobrar dos veces.",
       "goBack": "Volver"
     },
-    "restoreAccess": "¿Ya tenés Premium? Restaurá el acceso"
+    "restoreAccess": "¿Ya tenés Premium? Restaurá el acceso",
+    "granted": {
+      "title": "Premium otorgado por Orary",
+      "body": "No hay tarjeta ni pagos en esta cuenta: no se te va a cobrar nada."
+    }
   },
   "auth": {
     "login": {
@@ -950,8 +955,7 @@
       "shiftsDays_other": "{{shifts}} turnos · {{days}} días trabajados",
       "empty": "Todavía no registraste turnos esta semana.",
       "goalReached": "Meta de {{goal}} h cumplida",
-      "goalLeft": "Faltan {{left}} h para tu meta de {{goal}} h",
-      "untilToday": "{{start}} – hoy"
+      "goalLeft": "Faltan {{left}} h para tu meta de {{goal}} h"
     },
     "liveMode": {
       "title": "Modo Live",
@@ -2137,18 +2141,21 @@
       "avgPerHour": "Prom. por hora",
       "shifts": "Turnos",
       "daysWorked": "Días trabajados",
-      "shiftsUnit": "turnos",
-      "daysUnit": "días",
       "thisWeek": "Esta semana",
       "lastWeek": "Semana pasada",
       "tapHint": "Tocá una fila para ver esta semana vs la anterior",
-      "partialHint": "Mismos días de ambas semanas."
+      "partialHint": "Mismos días de ambas semanas.",
+      "shiftsUnit_one": "turno",
+      "shiftsUnit_other": "turnos",
+      "daysUnit_one": "día",
+      "daysUnit_other": "días"
     },
     "dailyDistribution": {
       "title": "Distribución semanal",
       "empty": "Sin datos de ganancias esta semana.",
-      "activeDays": "días activos",
-      "total": "Total:"
+      "total": "Total:",
+      "activeDays_one": "{{count}} día activo",
+      "activeDays_other": "{{count}} días activos"
     },
     "mostProductiveDay": {
       "title": "Día más Productivo",
@@ -2339,13 +2346,14 @@
         "bestDay": "Día mejor pago: {{day}}, a {{amount}} por hora.",
         "worstDay": "Día peor pago: {{day}}, a {{amount}} por hora.",
         "bestPeriod": "Mejor momento del día: {{period}}, a {{amount}} por hora.",
-        "basis": "Con {{hours}} h en {{count}} días de la semana. Los horarios con menos de {{min}} h trabajada no se usan para estas conclusiones.",
         "periods": {
           "morning": "la mañana (6–12h)",
           "afternoon": "el mediodía (12–16h)",
           "evening": "la tarde (16–20h)",
           "night": "la noche (20–6h)"
-        }
+        },
+        "basis_one": "Con {{hours}} h en {{count}} día de la semana. Los horarios con menos de {{min}} h trabajada no se usan para estas conclusiones.",
+        "basis_other": "Con {{hours}} h en {{count}} días de la semana. Los horarios con menos de {{min}} h trabajada no se usan para estas conclusiones."
       }
     },
     "monthlyProjection": {

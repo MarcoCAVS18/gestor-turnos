@@ -34,11 +34,11 @@ const PERIODS = [
   { id: 'year', labelKey: 'statistics.delivery.periods.year' },
 ];
 
-// "2026-09-16".."2026-12-14" → "16 Sep – 14 Dec" (a single date for today)
-const formatRange = ({ start, end }, locale) => {
-  const toDate = (key) => new Date(`${key}T00:00:00`);
-  const fmt = (key) => toDate(key).toLocaleDateString(locale, { month: 'short', day: 'numeric' });
-  return start === end ? fmt(start) : `${fmt(start)} – ${fmt(end)}`;
+// Every period ends today (getDeliveryPeriodRange), so shifts after today are
+// left out and the label says so: "16 Sep – today" (a single date for today)
+const formatRange = ({ start, end }, locale, t) => {
+  const fmt = (key) => new Date(`${key}T00:00:00`).toLocaleDateString(locale, { month: 'short', day: 'numeric' });
+  return start === end ? fmt(start) : t('common.untilToday', { start: fmt(start) });
 };
 
 const EmptyState = ({ icon: Icon, title, text }) => {
@@ -97,7 +97,7 @@ const StatisticsDelivery = () => {
 
   const hasAnyShift = (deliveryShifts || []).length > 0;
   const hasPeriodData = periodShifts.length > 0;
-  const rangeLabel = formatRange(range, getLocaleFromI18n(i18n.language));
+  const rangeLabel = formatRange(range, getLocaleFromI18n(i18n.language), t);
 
   return (
     <>

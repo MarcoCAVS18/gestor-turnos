@@ -150,7 +150,7 @@ const DailyDistribution = ({ currentData, loading, thematicColors }) => {
       {days.length > 0 && (
         <div className="mt-3 pt-3 border-t border-gray-100 dark:border-slate-700">
           <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-            <span>{days.filter(([, d]) => d.shifts > 0).length} {t('stats.dailyDistribution.activeDays')}</span>
+            <span>{t('stats.dailyDistribution.activeDays', { count: days.filter(([, d]) => d.shifts > 0).length })}</span>
             <span>{t('stats.dailyDistribution.total')} <strong className="dark:text-white" style={{ color: ACCENT_TEXT }}>{formatCurrency(totalEarned)}</strong></span>
           </div>
         </div>

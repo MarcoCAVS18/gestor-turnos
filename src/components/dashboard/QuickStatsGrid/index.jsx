@@ -1,6 +1,6 @@
 // src/components/dashboard/QuickStatsGrid/index.jsx
 
-import { useMemo, memo } from 'react';
+import { useMemo, useCallback, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Briefcase, Calendar, Clock, Target,
@@ -11,10 +11,14 @@ import {
 import { useApp } from '../../../contexts/AppContext';
 import QuickStatCard from '../QuickStatCard';
 import { formatCurrencyExact, formatCurrency } from '../../../utils/currency';
+import { useDateLocale } from '../../../hooks/useDateLocale';
 
 const QuickStatsGrid = memo(({ stats, className }) => {
   const { t } = useTranslation();
   const { thematicColors, works, deliveryWork } = useApp();
+  const locale = useDateLocale();
+  // Same one decimal everywhere: "22,5" here and in "This week", never "23"
+  const fmtHours = useCallback((h) => (h || 0).toLocaleString(locale, { maximumFractionDigits: 1 }), [locale]);
 
   const totalWorks = (works?.length || 0) + (deliveryWork?.length || 0);
 
@@ -39,15 +43,15 @@ const QuickStatsGrid = memo(({ stats, className }) => {
         { label: t('dashboard.quickStats.thisMonth'), value: currentMonth?.totalShifts || 0, icon: CalendarRange, iconColor: '#8b5cf6' }
       ],
       hours: [
-        { label: t('dashboard.quickStats.currentWeek'), value: `${(currentWeek?.hoursWorked || 0).toFixed(1)}h`, icon: Timer, iconColor: '#10b981' },
-        { label: t('dashboard.quickStats.currentMonth'), value: `${(currentMonth?.hoursWorked || 0).toFixed(1)}h`, icon: History, iconColor: '#f59e0b' }
+        { label: t('dashboard.quickStats.currentWeek'), value: `${fmtHours(currentWeek?.hoursWorked)}h`, icon: Timer, iconColor: '#10b981' },
+        { label: t('dashboard.quickStats.currentMonth'), value: `${fmtHours(currentMonth?.hoursWorked)}h`, icon: History, iconColor: '#f59e0b' }
       ],
       average: [
         { label: t('dashboard.quickStats.perHour'), value: formatCurrencyExact(stats.averagePerHour), icon: Clock, iconColor: '#6366f1' },
         { label: t('dashboard.quickStats.weekEarnings'), value: formatCurrency(currentWeek?.totalEarned || 0), icon: TrendingUp, iconColor: '#ec4899' }
       ]
     };
-  }, [stats, works, deliveryWork, t]);
+  }, [stats, works, deliveryWork, t, fmtHours]);
 
   const cardsData = [
     {
@@ -73,7 +77,7 @@ const QuickStatsGrid = memo(({ stats, className }) => {
       type: 'general',
       icon: Clock,
       label: t('dashboard.quickStats.hours'),
-      value: stats.hoursWorked.toFixed(0),
+      value: fmtHours(stats.hoursWorked),
       subtitle: t('dashboard.quickStats.worked'),
       details: detailedData.hours
     },
