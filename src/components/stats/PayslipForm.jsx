@@ -73,7 +73,7 @@ const PayslipForm = ({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h3 className="text-base font-semibold text-gray-900 dark:text-white">
-              {t('payslip.previewTitle')}
+              {t(source === 'manual' ? 'payslip.formTitle' : 'payslip.previewTitle')}
             </h3>
             <p className="mt-0.5 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 min-w-0">
               <FileText size={12} className="flex-shrink-0" />

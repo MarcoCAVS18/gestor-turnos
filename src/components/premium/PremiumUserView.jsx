@@ -101,7 +101,7 @@ const PremiumUserView = () => {
         {/* Row 1: Subscription (3/5) + Account (2/5) */}
         <div className="grid grid-cols-5 gap-6 items-start">
           <motion.div className="col-span-3" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-            <SubscriptionStatusCard subscription={subscription} />
+            <SubscriptionStatusCard subscription={subscription} granted={isGranted} />
           </motion.div>
           <motion.div className="col-span-2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
             <AccountCard
@@ -165,7 +165,7 @@ const PremiumUserView = () => {
           />
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-          <SubscriptionStatusCard subscription={subscription} />
+          <SubscriptionStatusCard subscription={subscription} granted={isGranted} />
         </motion.div>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <BenefitsRow isPremium={true} />

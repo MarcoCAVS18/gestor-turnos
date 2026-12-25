@@ -180,12 +180,12 @@
           "body": "Notez vos quarts de ces dates pour les comparer au bulletin."
         },
         "noLines": {
-          "title": "Importez de nouveau ce PDF pour comparer la paie",
-          "body": "Ce bulletin a été enregistré avant qu’Orary lise ses lignes. Importez le même PDF dans Documents : il se complète, sans doublon."
+          "title": "Importez de nouveau ce bulletin pour comparer la paie",
+          "body": "Ce bulletin a été enregistré avant qu’Orary lise ses lignes. Importez le même fichier (PDF ou photo) dans Documents : il se complète, sans doublon."
         },
         "manual": {
           "title": "Seules les heures peuvent être comparées",
-          "body": "Ce bulletin a été saisi à la main, Orary ne sait donc pas quelle partie paie le travail. Importez le PDF pour comparer la paie."
+          "body": "Ce bulletin a été saisi à la main, Orary ne sait donc pas quelle partie paie le travail. Importez le bulletin (PDF ou photo) pour comparer la paie."
         }
       },
       "addShifts": "Ajouter les quarts dans Documents",
@@ -406,7 +406,8 @@
     "restoreAccess": "Déjà abonné ? Restaurez l’accès",
     "granted": {
       "title": "Premium offert par Orary",
-      "body": "Aucune carte ni aucun paiement sur ce compte : rien ne vous sera facturé."
+      "body": "Aucune carte ni aucun paiement sur ce compte : rien ne vous sera facturé.",
+      "price": "Sans frais"
     }
   },
   "auth": {
@@ -726,7 +727,7 @@
       "privacy": {
         "title": "Tes données t'appartiennent",
         "items": [
-          "Tes fiches de paie sont lues sur ton appareil ; le PDF n'est enregistré dans ton compte qu'avec Premium, et toi seul y as accès",
+          "Tes fiches de paie sont lues sur ton appareil ; le fichier n'est enregistré dans ton compte qu'avec Premium, et toi seul y as accès",
           "Télécharge toutes tes données ou supprime ton compte quand tu veux, gratuitement",
           "On ne vend pas tes données personnelles"
         ]
@@ -2031,7 +2032,7 @@
         "missingLocation": "Exclus jusqu'à ce que vous ajoutiez le code postal et le type de travail : {{employers}}.",
         "noSubclass": "Exclus jusqu'à ce que vous choisissiez votre visa (417 ou 462) dans les Réglages, car ils ne comptent que pour l'un des deux : {{employers}}.",
         "missingAbn": "Sans ABN : {{employers}}.",
-        "noPayslip": "Aucune fiche de paie pour : {{employers}}.",
+        "noPayslip": "Aucun bulletin ne couvre les jours comptés chez : {{employers}}.",
         "manualDays": "Il inclut {{days}} jours saisis à la main, sans services pour les justifier."
       },
       "summary_one": "{{days}} sur {{goal}} jours · {{count}} semaine",
@@ -2984,7 +2985,7 @@
       "subtitle": "ou cliquez pour choisir plusieurs fichiers",
       "addMore": "Ajouter",
       "manualHint": "Vous n'avez pas le bulletin ? Saisissez-le à la main.",
-      "privacy": "Le bulletin est lu sur votre appareil et y reste enregistré. Avec Premium, il est aussi enregistré dans votre compte pour le consulter sur tous vos appareils. Du bulletin, nous gardons la période, les heures, le brut, l'impôt et l'employeur.",
+      "privacy": "Le bulletin est lu sur votre appareil et y reste enregistré. Avec Premium, il est aussi enregistré dans votre compte pour le consulter sur tous vos appareils. Du bulletin, nous gardons la période, les heures, le brut, l'impôt, la super et l'employeur.",
       "photoHint": "Une photo se lit moins bien qu’un PDF : vérifiez les valeurs."
     },
     "list": {
@@ -2995,7 +2996,8 @@
       "edit": "Modifier",
       "duplicate": "Doublon ignoré",
       "overlap": "Chevauche un autre bulletin",
-      "removeWarning": "Le fichier enregistré est aussi supprimé, de cet appareil et de votre compte. Les quarts que vous avez générés restent."
+      "removeWarning": "Le fichier enregistré est aussi supprimé, de cet appareil et de votre compte. Les quarts que vous avez générés restent.",
+      "complete": "Complet"
     },
     "addManual": "Manuel",
     "parseSummary": "{{ok}} sur {{total}} analysés automatiquement",
@@ -3048,7 +3050,8 @@
       }
     },
     "superannuation": "Super (versée par votre employeur)",
-    "superannuationHint": "Facultatif. Ce n'est pas retenu sur votre paie : c'est versé à votre fonds de super."
+    "superannuationHint": "Facultatif. Ce n'est pas retenu sur votre paie : c'est versé à votre fonds de super.",
+    "formTitle": "Détails du bulletin — complétez et confirmez"
   },
   "admin": {
     "title": "Admin",

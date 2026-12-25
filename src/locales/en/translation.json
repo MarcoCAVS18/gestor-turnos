@@ -180,12 +180,12 @@
           "body": "Log your shifts for these dates to compare them with the payslip."
         },
         "noLines": {
-          "title": "Upload this PDF again to compare the pay",
-          "body": "This payslip was saved before Orary read its lines. Upload the same PDF in Documents: it fills in, without a duplicate."
+          "title": "Upload this payslip again to compare the pay",
+          "body": "This payslip was saved before Orary read its lines. Upload the same file (PDF or photo) in Documents: it fills in, without a duplicate."
         },
         "manual": {
           "title": "Only the hours can be compared",
-          "body": "This payslip was typed in by hand, so Orary doesn't know which part pays for work. Upload the PDF to compare the pay."
+          "body": "This payslip was typed in by hand, so Orary doesn't know which part pays for work. Upload the payslip (PDF or photo) to compare the pay."
         }
       },
       "addShifts": "Add the shifts in Documents",
@@ -406,7 +406,8 @@
     "restoreAccess": "Already subscribed? Restore access",
     "granted": {
       "title": "Premium granted by Orary",
-      "body": "There's no card or payment on this account: you won't be charged."
+      "body": "There's no card or payment on this account: you won't be charged.",
+      "price": "No charge"
     }
   },
   "notFound": {
@@ -1087,7 +1088,7 @@
       "privacy": {
         "title": "Your data is yours",
         "items": [
-          "Payslips are read on your device; the PDF is saved to your account only with Premium, and only you can see it",
+          "Payslips are read on your device; the file is saved to your account only with Premium, and only you can see it",
           "Download all your data or delete your account anytime, for free",
           "We don't sell your personal data"
         ]
@@ -2097,7 +2098,7 @@
         "missingLocation": "Left out until you add the postcode and type of work: {{employers}}.",
         "noSubclass": "Left out until you choose your visa (417 or 462) in Settings, because they count for only one of them: {{employers}}.",
         "missingAbn": "Without an ABN: {{employers}}.",
-        "noPayslip": "No payslip uploaded for: {{employers}}.",
+        "noPayslip": "No payslip covers the counted days with: {{employers}}.",
         "manualDays": "It includes {{days}} days you entered by hand, which have no shifts behind them."
       },
       "summary_one": "{{days}} of {{goal}} days · {{count}} week",
@@ -2988,7 +2989,7 @@
       "subtitle": "or click to choose multiple files",
       "addMore": "Add more",
       "manualHint": "Don't have the payslip? Enter it by hand.",
-      "privacy": "The payslip is read on your device and stays saved there. With Premium it's also saved to your account, so you can open it on any device. From the payslip we keep the period, hours, gross, tax and employer.",
+      "privacy": "The payslip is read on your device and stays saved there. With Premium it's also saved to your account, so you can open it on any device. From the payslip we keep the period, hours, gross, tax, super and employer.",
       "photoHint": "A photo reads less reliably than a PDF: check the values."
     },
     "list": {
@@ -2999,7 +3000,8 @@
       "edit": "Edit",
       "duplicate": "Duplicate skipped",
       "overlap": "Overlaps with another payslip",
-      "removeWarning": "The saved file is deleted too, from this device and your account. Shifts you generated stay."
+      "removeWarning": "The saved file is deleted too, from this device and your account. Shifts you generated stay.",
+      "complete": "Complete"
     },
     "addManual": "Manual",
     "parseSummary": "{{ok}} of {{total}} parsed automatically",
@@ -3052,7 +3054,8 @@
       }
     },
     "superannuation": "Super (paid by your employer)",
-    "superannuationHint": "Optional. It isn't taken from your pay: it goes to your super fund."
+    "superannuationHint": "Optional. It isn't taken from your pay: it goes to your super fund.",
+    "formTitle": "Payslip details — fill in and confirm"
   },
   "admin": {
     "title": "Admin",

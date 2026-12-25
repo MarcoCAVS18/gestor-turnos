@@ -9,7 +9,8 @@ import Card from '../ui/Card';
 import { formatDate, STATUS_CONFIG } from './constants';
 import { formatMoneyIn } from '../../utils/currency';
 
-const SubscriptionStatusCard = ({ subscription }) => {
+// granted: Premium given by Orary (manualGrant, no Stripe): nothing is billed
+const SubscriptionStatusCard = ({ subscription, granted = false }) => {
   const { t, i18n } = useTranslation();
   const { language } = i18n;
   const currentStatus = STATUS_CONFIG[subscription?.status] || STATUS_CONFIG.active;
@@ -37,7 +38,7 @@ const SubscriptionStatusCard = ({ subscription }) => {
           <div>
             <p className="font-medium text-gray-900">{t('premium.subscription.planName')}</p>
             <p className="text-sm text-gray-500">
-              {isTrialing ? t('premium.subscription.freeDuringTrial') : `${formatMoneyIn(AUD_PRICE, 'AUD')}/${t('premium.hero.month')}`}
+              {granted ? t('premium.granted.price') : isTrialing ? t('premium.subscription.freeDuringTrial') : `${formatMoneyIn(AUD_PRICE, 'AUD')}/${t('premium.hero.month')}`}
             </p>
           </div>
         </div>
@@ -47,14 +48,16 @@ const SubscriptionStatusCard = ({ subscription }) => {
             <span className="text-gray-500">{t('premium.subscription.memberSince')}</span>
             <span className="font-medium text-gray-900">{formatDate(subscription?.startDate, language)}</span>
           </div>
+          {!(granted && !subscription?.expiryDate) && (
           <div className="flex justify-between">
             <span className="text-gray-500">
-              {isTrialing ? t('premium.subscription.trialEnds') : isCancelling ? t('premium.subscription.accessUntil') : t('premium.subscription.nextBilling')}
+              {granted ? t('premium.subscription.accessUntil') : isTrialing ? t('premium.subscription.trialEnds') : isCancelling ? t('premium.subscription.accessUntil') : t('premium.subscription.nextBilling')}
             </span>
             <span className={`font-medium ${isCancelling ? 'text-amber-600' : isTrialing ? 'text-blue-600' : 'text-gray-900'}`}>
               {isTrialing ? formatDate(subscription?.trialEnd, language) : formatDate(subscription?.expiryDate, language)}
             </span>
           </div>
+          )}
         </div>
 
         {isTrialing && (

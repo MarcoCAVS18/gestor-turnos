@@ -46,7 +46,7 @@ const PayslipSummaryCard = ({ payslip, formatMoney, coverage, className = '' }) 
           {payslip.fileName || t('payslip.manualEntry')}
         </p>
         <Badge variant={needsReview ? 'warning' : 'success'} size="sm">
-          {needsReview ? t('payslip.list.incomplete') : t('payslip.previewTitle')}
+          {needsReview ? t('payslip.list.incomplete') : t('payslip.list.complete')}
         </Badge>
       </div>
       <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">

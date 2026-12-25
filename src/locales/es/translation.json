@@ -180,12 +180,12 @@
           "body": "Registrá tus turnos de estas fechas para compararlos con el recibo."
         },
         "noLines": {
-          "title": "Volvé a subir este PDF para comparar el pago",
-          "body": "Este recibo se guardó antes de que Orary leyera sus líneas. Subí el mismo PDF en Documentos: se completa solo, sin duplicarse."
+          "title": "Volvé a subir este recibo para comparar el pago",
+          "body": "Este recibo se guardó antes de que Orary leyera sus líneas. Subí el mismo archivo (PDF o foto) en Documentos: se completa solo, sin duplicarse."
         },
         "manual": {
           "title": "Solo se pueden comparar las horas",
-          "body": "Este recibo se cargó a mano, así que Orary no sabe qué parte paga el trabajo. Subí el PDF para comparar el pago."
+          "body": "Este recibo se cargó a mano, así que Orary no sabe qué parte paga el trabajo. Subí el recibo (PDF o foto) para comparar el pago."
         }
       },
       "addShifts": "Agregar los turnos en Documentos",
@@ -406,7 +406,8 @@
     "restoreAccess": "¿Ya tenés Premium? Restaurá el acceso",
     "granted": {
       "title": "Premium otorgado por Orary",
-      "body": "No hay tarjeta ni pagos en esta cuenta: no se te va a cobrar nada."
+      "body": "No hay tarjeta ni pagos en esta cuenta: no se te va a cobrar nada.",
+      "price": "Sin cargo"
     }
   },
   "auth": {
@@ -726,7 +727,7 @@
       "privacy": {
         "title": "Tus datos son tuyos",
         "items": [
-          "Tus payslips se leen en tu dispositivo; el PDF se guarda en tu cuenta solo con Premium, y solo lo ves vos",
+          "Tus payslips se leen en tu dispositivo; el archivo se guarda en tu cuenta solo con Premium, y solo lo ves vos",
           "Descargás todos tus datos o borrás tu cuenta cuando quieras, gratis",
           "No vendemos tus datos personales"
         ]
@@ -2031,7 +2032,7 @@
         "missingLocation": "Quedan afuera hasta que agregues el postcode y el tipo de trabajo: {{employers}}.",
         "noSubclass": "Quedan afuera hasta que elijas tu visa (417 o 462) en Ajustes, porque cuentan solo para una de las dos: {{employers}}.",
         "missingAbn": "Sin ABN: {{employers}}.",
-        "noPayslip": "Sin payslip cargado: {{employers}}.",
+        "noPayslip": "Ningún recibo cubre los días que cuentan con: {{employers}}.",
         "manualDays": "Incluye {{days}} días que cargaste a mano, sin turnos que los respalden."
       },
       "summary_one": "{{days}} de {{goal}} días · {{count}} semana",
@@ -2984,7 +2985,7 @@
       "subtitle": "o hacé click para elegir varios archivos",
       "addMore": "Agregar más",
       "manualHint": "¿No tenés el recibo? Cargalo a mano.",
-      "privacy": "El recibo se lee en tu dispositivo y queda guardado ahí. Con Premium también se guarda en tu cuenta, para verlo desde cualquier dispositivo. Del recibo guardamos el período, las horas, el bruto, el impuesto y el empleador.",
+      "privacy": "El recibo se lee en tu dispositivo y queda guardado ahí. Con Premium también se guarda en tu cuenta, para verlo desde cualquier dispositivo. Del recibo guardamos el período, las horas, el bruto, el impuesto, el super y el empleador.",
       "photoHint": "Una foto se lee peor que un PDF: revisá los valores."
     },
     "list": {
@@ -2995,7 +2996,8 @@
       "edit": "Editar",
       "duplicate": "Duplicado omitido",
       "overlap": "Se solapa con otro recibo",
-      "removeWarning": "El archivo guardado también se borra, de este dispositivo y de tu cuenta. Los turnos que generaste quedan."
+      "removeWarning": "El archivo guardado también se borra, de este dispositivo y de tu cuenta. Los turnos que generaste quedan.",
+      "complete": "Completo"
     },
     "addManual": "Manual",
     "parseSummary": "{{ok}} de {{total}} parseados automáticamente",
@@ -3048,7 +3050,8 @@
       }
     },
     "superannuation": "Super (lo aporta tu empleador)",
-    "superannuationHint": "Opcional. No se descuenta de tu pago: va a tu fondo de super."
+    "superannuationHint": "Opcional. No se descuenta de tu pago: va a tu fondo de super.",
+    "formTitle": "Datos del recibo — completá y confirmá"
   },
   "admin": {
     "title": "Admin",
