@@ -1,6 +1,10 @@
 // e2e/helpers.mjs — what every e2e test uses: sign in, watch the page for
 // errors and injected code, and the checks that apply to every screen.
+import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
+
+// Console messages already explained in known-issues.json (_console / _consoleWhy)
+const KNOWN_CONSOLE = JSON.parse(readFileSync(new URL('./known-issues.json', import.meta.url), 'utf8'))._console || [];
 
 /** Accept cookies before any page script runs, so the banner never covers the UI. */
 export async function prepare(page) {
@@ -21,6 +25,7 @@ export function watch(page) {
     const text = m.text();
     // Noise that is not ours: dev-server and emulator warnings, blocked trackers
     if (/Download the React DevTools|emulator|ERR_BLOCKED_BY_CLIENT|googletagmanager|recaptcha|favicon|Failed to load resource: the server responded with a status of 404/i.test(text)) return;
+    if (KNOWN_CONSOLE.some((m) => text.includes(m))) return;
     problems.errors.push(`console: ${text.slice(0, 300)}`);
   });
   page.on('dialog', async (d) => { problems.dialogs.push(d.message()); await d.dismiss(); });

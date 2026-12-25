@@ -8,22 +8,28 @@
 // docs/audit-tools/ocr-csp-check.js). Serving them same-origin also avoids
 // loading third-party code. Runs before start/build (see package.json).
 // Output is gitignored; it is regenerated from node_modules on every build.
+//
+// Also copies pdf.js's worker to public/pdf.worker.min.mjs (payslipParser.js
+// points workerSrc there), so the worker always matches the installed
+// pdfjs-dist instead of a copy that falls behind on upgrades.
 
 const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const outDir = path.join(root, 'public', 'tesseract');
+const outDir = path.join(root, 'public');
 const files = [
-  ['node_modules/tesseract.js/dist/worker.min.js', 'worker.min.js'],
+  // pdf.js worker, legacy build like the library itself (older Safari)
+  ['node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs', 'pdf.worker.min.mjs'],
+  ['node_modules/tesseract.js/dist/worker.min.js', 'tesseract/worker.min.js'],
   // LSTM-only cores (tesseract.js 7 default engine): SIMD for modern devices, plain as fallback
-  ['node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js', 'tesseract-core-simd-lstm.wasm.js'],
-  ['node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js', 'tesseract-core-lstm.wasm.js'],
+  ['node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js', 'tesseract/tesseract-core-simd-lstm.wasm.js'],
+  ['node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js', 'tesseract/tesseract-core-lstm.wasm.js'],
   // same model tesseract.js would fetch from the CDN for LSTM-only mode
-  ['node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz', 'eng.traineddata.gz'],
+  ['node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz', 'tesseract/eng.traineddata.gz'],
 ];
 
-fs.mkdirSync(outDir, { recursive: true });
+fs.mkdirSync(path.join(outDir, 'tesseract'), { recursive: true });
 let copied = 0;
 for (const [from, to] of files) {
   const src = path.join(root, from);
@@ -37,4 +43,4 @@ for (const [from, to] of files) {
   fs.copyFileSync(src, dest);
   copied++;
 }
-console.log(`[copy-ocr-assets] public/tesseract ready (${copied} file(s) updated)`);
+console.log(`[copy-ocr-assets] public/tesseract and pdf.js worker ready (${copied} file(s) updated)`);

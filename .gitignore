@@ -74,3 +74,4 @@ DMARC/
 # e2e tester output
 e2e/.results/
 e2e/.report/
+/public/pdf.worker.min.mjs

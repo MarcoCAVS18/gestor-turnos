@@ -42,8 +42,23 @@ const tx = async (mode, run) => {
 };
 
 const localKey = (uid, payslipId) => `${uid}/${payslipId}`;
-const putLocal = (uid, id, blob) => tx('readwrite', (s) => s.put(blob, localKey(uid, id)));
-const getLocal = (uid, id) => tx('readonly', (s) => s.get(localKey(uid, id)));
+// Stored as bytes, not as the Blob/File itself: WebKit (Safari, and the iOS
+// app's WKWebView) fails to put a Blob into IndexedDB ("Error preparing
+// Blob/File data"), so on iPhone the device copy was never saved. Copies
+// saved as a Blob before this change still read back as they are.
+export const toStored = async (blob) => ({ bytes: await blob.arrayBuffer(), type: blob.type || 'application/pdf', name: blob.name || null });
+export const fromStored = (value) => {
+  if (!value || typeof Blob === 'undefined' || value instanceof Blob) return value || null;
+  if (!value.bytes) return null;
+  return value.name && typeof File !== 'undefined'
+    ? new File([value.bytes], value.name, { type: value.type })
+    : new Blob([value.bytes], { type: value.type });
+};
+const putLocal = async (uid, id, blob) => {
+  const stored = await toStored(blob); // read before the transaction: it closes on an await
+  return tx('readwrite', (s) => s.put(stored, localKey(uid, id)));
+};
+const getLocal = async (uid, id) => fromStored(await tx('readonly', (s) => s.get(localKey(uid, id))));
 const deleteLocal = (uid, id) => tx('readwrite', (s) => s.delete(localKey(uid, id)));
 const clearLocal = (uid) =>
   tx('readwrite', (s) => s.delete(IDBKeyRange.bound(`${uid}/`, `${uid}/￿`)));

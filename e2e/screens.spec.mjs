@@ -21,7 +21,6 @@ const APP = [
 // of failing; anything new on a screen fails. Remove an entry once it's fixed.
 const KNOWN = JSON.parse(readFileSync(new URL('./known-issues.json', import.meta.url), 'utf8'));
 const isKnown = (route, problem) => {
-  if (problem.startsWith('console:') && (KNOWN._console || []).some((m) => problem.includes(m))) return true;
   const rule = (problem.match(/^axe ([\w-]+):/) || [])[1];
   return Boolean(rule && (KNOWN[route] || []).includes(rule));
 };

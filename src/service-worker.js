@@ -37,7 +37,7 @@ registerRoute(
 );
 
 registerRoute(
-  ({ url }) => sameOrigin(url) && (url.pathname.startsWith('/tesseract/') || url.pathname === '/pdf.worker.min.js'),
+  ({ url }) => sameOrigin(url) && (url.pathname.startsWith('/tesseract/') || url.pathname === '/pdf.worker.min.mjs'),
   new CacheFirst({
     cacheName: 'orary-ocr',
     plugins: [new ExpirationPlugin({ maxEntries: 10 })],

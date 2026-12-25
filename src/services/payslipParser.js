@@ -15,8 +15,10 @@
 let _pdfjs = null;
 async function getPdfjs() {
   if (_pdfjs) return _pdfjs;
-  const lib = await import('pdfjs-dist/build/pdf');
-  lib.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL || ''}/pdf.worker.min.js`;
+  // legacy build: same API, transpiled for older Safari / WebViews
+  const lib = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  // copied from node_modules by scripts/copy-ocr-assets.js, same version as the library
+  lib.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL || ''}/pdf.worker.min.mjs`;
   _pdfjs = lib;
   return lib;
 }
@@ -26,10 +28,10 @@ export async function loadPdf(file) {
   const buf = await file.arrayBuffer();
   // verbosity 0 = errors only — silences noisy font warnings like
   // "Required 'glyf' table is not found" (pdf.js recovers on its own).
-  // isEvalSupported: false — users upload arbitrary PDFs. pdf.js <= 4.1 compiles
-  // font glyph programs with `new Function`, which lets a crafted PDF run
-  // JavaScript in the page (GHSA-wgrm-67xf-hhpq). Disabling eval closes that
-  // path at a small rendering-speed cost; keep it until pdfjs-dist is >= 4.2.67.
+  // isEvalSupported: false — users upload arbitrary PDFs. pdf.js <= 4.1 compiled
+  // font glyph programs with `new Function`, which let a crafted PDF run
+  // JavaScript in the page (GHSA-wgrm-67xf-hhpq). Fixed in 4.2.67 (we're on 4.10);
+  // kept off anyway as defence in depth: the CSP has no unsafe-eval either.
   return pdfjsLib.getDocument({ data: buf, verbosity: 0, isEvalSupported: false }).promise;
 }
 

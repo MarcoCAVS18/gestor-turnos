@@ -92,6 +92,12 @@
         ]
       },
       {
+        "source": "**/*.mjs",
+        "headers": [
+          { "key": "Content-Type", "value": "text/javascript; charset=utf-8" }
+        ]
+      },
+      {
         "source": "**/*.woff2",
         "headers": [
           {
