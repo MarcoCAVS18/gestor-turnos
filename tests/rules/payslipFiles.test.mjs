@@ -115,3 +115,11 @@ test('the owner reads, lists and deletes, also after Premium lapses', async () =
   await assertFails(put('expired', 'payslip-files/expired/3.pdf')); // but no replacing
   await assertSucceeds(storageOf('expired').ref('payslip-files/expired/3.pdf').delete());
 });
+
+test('nobody can write their own file-deletion notice (server-only)', async () => {
+  const db = env.authenticatedContext('alice').firestore();
+  await assertFails(updateDoc(doc(db, 'users', 'alice'), { 'fileRetention.deleteAt': Date.now() + 365 * DAY }));
+  await assertFails(updateDoc(doc(db, 'users', 'alice'), { fileRetention: null }));
+  await assertFails(setDoc(doc(env.authenticatedContext('newbie').firestore(), 'users', 'newbie'), { fileRetention: {} }));
+  await assertSucceeds(updateDoc(doc(db, 'users', 'alice'), { displayName: 'Alice' }));
+});

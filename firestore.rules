@@ -51,7 +51,7 @@ service cloud.firestore {
                         || request.resource.data.subscription.isPremium == false)
                     && (!('liveModeUsage' in request.resource.data)
                         || request.resource.data.liveModeUsage.monthlyCount == 0)
-                    && !request.resource.data.keys().hasAny(['isPremiumTest', 'calendarToken'])
+                    && !request.resource.data.keys().hasAny(['isPremiumTest', 'calendarToken', 'fileRetention'])
                     // email is the Firebase Auth email (announcements are sent to it)
                     && (!('email' in request.resource.data)
                         || request.resource.data.email == request.auth.token.get('email', null));
@@ -61,7 +61,8 @@ service cloud.firestore {
       allow update: if request.auth != null
                     && request.auth.uid == userId
                     && !request.resource.data.diff(resource.data).affectedKeys()
-                        .hasAny(['isPremiumTest', 'calendarToken', 'email'])
+                        // fileRetention: the payslip-file deletion notice (functions/fileRetention.js)
+                        .hasAny(['isPremiumTest', 'calendarToken', 'email', 'fileRetention'])
                     && (
                       !request.resource.data.diff(resource.data).affectedKeys().hasAny(['subscription'])
                       || request.resource.data.subscription.isPremium == false

@@ -13,6 +13,7 @@ const announcements = require('./announcements');
 const { buildAdminReport } = require('./adminReport');
 const { adminDenial } = require('./adminGuard');
 const segments = require('./announcementSegments');
+const { runPayslipFileRetention } = require('./fileRetentionJob');
 const {
   idOf,
   getExpiryMillis,
@@ -1649,6 +1650,26 @@ exports.scheduledCleanExpiredShares = functions.pubsub
       console.log(`Scheduled cleanup: deleted ${totalDeleted} expired shared works`);
     } catch (error) {
       console.error('Scheduled cleanup error:', error.message);
+    }
+    return null;
+  });
+
+
+// ============================================
+// PAYSLIP FILES - retention (see fileRetention.js for the rules)
+// ============================================
+
+exports.scheduledPayslipFileRetention = functions
+  .runWith({ timeoutSeconds: 540, memory: '512MB' })
+  .pubsub.schedule('every day 03:00')
+  .timeZone('Australia/Sydney')
+  .onRun(async () => {
+    try {
+      await runPayslipFileRetention({
+        db, bucket: getStorage().bucket(), auth: getAuth(), emailService, FieldValue,
+      });
+    } catch (error) {
+      console.error('payslipFileRetention error:', error.message);
     }
     return null;
   });
