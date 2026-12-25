@@ -700,7 +700,7 @@
       "privacy": {
         "title": "Tus datos son tuyos",
         "items": [
-          "Tus payslips se leen en tu dispositivo: el PDF no se sube a ningún servidor",
+          "Tus payslips se leen en tu dispositivo; el PDF se guarda en tu cuenta solo con Premium, y solo lo ves vos",
           "Descargás todos tus datos o borrás tu cuenta cuando quieras, gratis",
           "No vendemos tus datos personales"
         ]
@@ -2905,7 +2905,7 @@
       "subtitle": "o hacé click para elegir varios archivos",
       "addMore": "Agregar más",
       "manualHint": "¿No tenés el PDF? Cargá un recibo a mano.",
-      "privacy": "El PDF se lee en tu dispositivo y no se sube. Guardamos solo el período, las horas, el bruto, el impuesto y el empleador."
+      "privacy": "El PDF se lee en tu dispositivo y queda guardado ahí. Con Premium también se guarda en tu cuenta, para verlo desde cualquier dispositivo. Del recibo guardamos el período, las horas, el bruto, el impuesto y el empleador."
     },
     "list": {
       "title": "Recibos cargados",

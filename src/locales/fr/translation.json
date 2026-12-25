@@ -700,7 +700,7 @@
       "privacy": {
         "title": "Tes données t'appartiennent",
         "items": [
-          "Tes fiches de paie sont lues sur ton appareil : le PDF n'est jamais envoyé",
+          "Tes fiches de paie sont lues sur ton appareil ; le PDF n'est enregistré dans ton compte qu'avec Premium, et toi seul y as accès",
           "Télécharge toutes tes données ou supprime ton compte quand tu veux, gratuitement",
           "On ne vend pas tes données personnelles"
         ]
@@ -2905,7 +2905,7 @@
       "subtitle": "ou cliquez pour choisir plusieurs fichiers",
       "addMore": "Ajouter",
       "manualHint": "Pas de PDF ? Ajoutez un bulletin manuellement.",
-      "privacy": "Le PDF est lu sur votre appareil et n'est jamais envoyé. Nous gardons seulement la période, les heures, le brut, l'impôt et l'employeur."
+      "privacy": "Le PDF est lu sur votre appareil et y reste enregistré. Avec Premium, il est aussi enregistré dans votre compte pour le consulter sur tous vos appareils. Du bulletin, nous gardons la période, les heures, le brut, l'impôt et l'employeur."
     },
     "list": {
       "title": "Bulletins chargés",

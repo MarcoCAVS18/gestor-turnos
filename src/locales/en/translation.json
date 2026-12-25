@@ -1060,7 +1060,7 @@
       "privacy": {
         "title": "Your data is yours",
         "items": [
-          "Payslips are read on your device: the PDF is never uploaded",
+          "Payslips are read on your device; the PDF is saved to your account only with Premium, and only you can see it",
           "Download all your data or delete your account anytime, for free",
           "We don't sell your personal data"
         ]
@@ -2909,7 +2909,7 @@
       "subtitle": "or click to choose multiple files",
       "addMore": "Add more",
       "manualHint": "Can't find the PDF? Add a payslip manually.",
-      "privacy": "The PDF is read on your device and never uploaded. We only keep the period, hours, gross, tax and employer."
+      "privacy": "The PDF is read on your device and stays saved there. With Premium it's also saved to your account, so you can open it on any device. From the payslip we keep the period, hours, gross, tax and employer."
     },
     "list": {
       "title": "Loaded payslips",
