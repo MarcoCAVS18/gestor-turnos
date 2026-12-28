@@ -1,4 +1,4 @@
-import { getPostcodeAreas, checkSpecifiedWork, parsePostcode, getSpecifiedWorkIssues, getSpecifiedWorkStatus, getCountingVisaWorks } from '../specifiedWorkPostcodes';
+import { getPostcodeAreas, checkSpecifiedWork, parsePostcode, getSpecifiedWorkIssues, getSpecifiedWorkStatus, getCountingVisaWorks } from '../specifiedWork';
 
 describe('specified work postcodes (Home Affairs tables, 2026-12-14)', () => {
   test('parses 4-digit postcodes only', () => {

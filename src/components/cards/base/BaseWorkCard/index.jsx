@@ -10,6 +10,7 @@ import ActionsMenu from '../../../ui/ActionsMenu';
 import Badge from '../../../ui/Badge';
 import { DELIVERY_VEHICLES, DELIVERY_PLATFORMS_AUSTRALIA } from '../../../../constants/delivery';
 import { useConfigContext } from '../../../../contexts/ConfigContext';
+import { isAustralianVisaCountry } from '../../../../services/visaProfile';
 
 // Every card on the Works page has this height, whatever it shows: it fits
 // the fullest body (base rate plus the four penalty rates), so hourly and
@@ -33,7 +34,7 @@ const BaseWorkCard = ({
 }) => {
   const { t } = useTranslation();
   const { holidayCountry } = useConfigContext();
-  const isAustraliaMode = holidayCountry === 'AU';
+  const isAustraliaMode = isAustralianVisaCountry(holidayCountry);
 
   // Defensive validation
   if (!work) {

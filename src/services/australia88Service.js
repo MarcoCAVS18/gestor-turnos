@@ -3,26 +3,18 @@
 // (specified work for a 2nd and 3rd visa; still called "88 days" in the code).
 // No React dependencies — safe to import anywhere.
 
+import { AU_NEXT_VISA } from '../data/visas/au/programs';
 import { calculateShiftHours } from '../utils/time';
 import { createSafeDate, toLocalDateKey, addDaysToDateKey } from '../utils/time';
 import { isShiftCompleted } from '../utils/shiftUtils';
 
-// Official Home Affairs definitions of specified work, in calendar days:
-//   • 2nd WHM visa (work done during the 1st): "three months" = 88 days until
-//     28 Feb 2027; "four months" = 120 days from 1 March 2027 (Migration
-//     Amendment (Ballots for Second and Third Working Holiday Maker
-//     Applications and Other Measures) Regulations 2026, F2026L01609).
-//     Transition: whoever completes 88 days AND lodges by 28 Feb 2027 is
-//     assessed under the old rule. Work done before 1 March 2027 still counts
-//     toward the 120.
-//   • 3rd visa (work done during the 2nd): "six months" = 179 days, unchanged.
-// The counting method itself (full-time weeks = 7 days, etc.) is unchanged.
-// Single source of truth — never hardcode these numbers elsewhere; read the
-// active Year 1 goal through getYear1TargetDays (the app: useAustralia88).
-export const SECOND_VISA_DAYS_LEGACY = 88;
-export const SECOND_VISA_DAYS = 120;
-export const SECOND_VISA_TRANSITION_DEADLINE = '2027-02-28';
-export const YEAR2_TARGET_DAYS = 179;
+// The rules (days, dates) are data: data/visas/au/programs.js explains them.
+// Read the active Year 1 goal through getYear1TargetDays (the app: useAustralia88).
+const { second, third, fullTimeWeek } = AU_NEXT_VISA;
+export const SECOND_VISA_DAYS_LEGACY = second.transition.days;
+export const SECOND_VISA_DAYS = second.days;
+export const SECOND_VISA_TRANSITION_DEADLINE = second.transition.lodgeBy;
+export const YEAR2_TARGET_DAYS = third.days;
 
 // User choice in Settings: apply under the old 88-day rule (only possible
 // while the transition is open) or work toward the new 120 days (default).
@@ -67,9 +59,9 @@ export const needsVisaRegistration = ({ rule, year2Active = false }, todayKey = 
 // Until 2026-11 Orary used an hours→days table (overcounted); until 2026-12 a
 // 38 h full-time threshold with one day = one visa day (undercounted
 // part-time work). Audit item V88-1.
-export const DEFAULT_FULL_TIME_DAYS = 5;
-export const DEFAULT_STANDARD_DAY_HOURS = 7.6;
-export const FULL_TIME_WEEK_VISA_DAYS = 7;
+export const DEFAULT_FULL_TIME_DAYS = fullTimeWeek.days;
+export const DEFAULT_STANDARD_DAY_HOURS = fullTimeWeek.dayHours;
+export const FULL_TIME_WEEK_VISA_DAYS = fullTimeWeek.countsAsDays;
 
 /** Rounds a day count to one decimal, the precision shown in the UI. */
 export const roundVisaDays = (n) => Math.round((Number(n) || 0) * 10) / 10;

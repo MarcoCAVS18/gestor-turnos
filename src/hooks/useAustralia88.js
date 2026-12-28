@@ -16,7 +16,8 @@ import {
   YEAR2_TARGET_DAYS,
 } from '../services/australia88Service';
 import { toLocalDateKey } from '../utils/time';
-import { getCountingVisaWorks } from '../data/specifiedWorkPostcodes';
+import { getCountingVisaWorks } from '../services/specifiedWork';
+import { isAustralianVisaCountry } from '../services/visaProfile';
 
 /**
  * Provides all Australia 88-day visa tracking data to UI components.
@@ -49,7 +50,7 @@ export const useAustralia88 = () => {
   const getShiftHours = useVisaShiftHours();
 
   // Australia mode is on when the user's location is set to Australia
-  const isAustraliaMode = holidayCountry === 'AU';
+  const isAustraliaMode = isAustralianVisaCountry(holidayCountry);
 
   // The tracker activates as soon as any work is marked eligible —
   // not just when AU mode is on. This allows the UI to react to the
@@ -61,7 +62,7 @@ export const useAustralia88 = () => {
 
   // Only jobs verified as specified work count: marked for the 88 AND with a
   // postcode + industry that qualify for the user's subclass (F-3). Marked
-  // jobs that fail or can't be checked are flagged by the notices (data/notices/au.js).
+  // jobs that fail or can't be checked are flagged by the notices (data/visas/au/notices.js).
   const countingWorks = useMemo(
     () => getCountingVisaWorks(works, australia88Subclass),
     [works, australia88Subclass]

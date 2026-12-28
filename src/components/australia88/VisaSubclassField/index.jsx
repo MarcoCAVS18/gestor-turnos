@@ -7,7 +7,7 @@
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
-import { SUBCLASSES } from '../../../data/specifiedWorkPostcodes';
+import { SUBCLASSES } from '../../../data/visas/au/programs';
 import logger from '../../../utils/logger';
 
 const VisaSubclassField = ({ className = '' }) => {

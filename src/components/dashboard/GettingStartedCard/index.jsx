@@ -13,6 +13,7 @@ import { Briefcase, Timer, MapPin, Globe2, Check, ArrowRight, Rocket, X } from '
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useBlogLink } from '../../../hooks/useBlogLink';
 import { useSpecifiedWorkIssues } from '../../../hooks/useSpecifiedWorkIssues';
+import { isAustralianVisaCountry } from '../../../services/visaProfile';
 import { useApp } from '../../../contexts/AppContext';
 import Card from '../../ui/Card';
 
@@ -81,7 +82,7 @@ const GettingStartedCard = memo(({ hasWorks, hasShifts, onNewWork, onNewShift, c
     },
     { key: 'work', icon: Briefcase, title: 'work', desc: 'workDesc', done: hasWorks, onClick: onNewWork },
     { key: 'shift', icon: Timer, title: 'shift', desc: 'shiftDesc', done: hasShifts, disabled: !hasWorks, onClick: onNewShift },
-    holidayCountry === 'AU' && missingData.length > 0 && {
+    isAustralianVisaCountry(holidayCountry) && missingData.length > 0 && {
       key: 'visa', icon: MapPin, title: 'visa', desc: 'visaDesc', onClick: () => navigate('/works'),
     },
   ].filter(Boolean);

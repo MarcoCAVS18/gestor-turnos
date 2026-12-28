@@ -4,7 +4,7 @@
 
 import { useMemo } from 'react';
 import { useApp } from '../contexts/AppContext';
-import { getSpecifiedWorkIssues } from '../data/specifiedWorkPostcodes';
+import { getSpecifiedWorkIssues } from '../services/specifiedWork';
 
 export const useSpecifiedWorkIssues = () => {
   const { works, australia88Subclass } = useApp();

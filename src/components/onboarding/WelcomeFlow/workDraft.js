@@ -4,7 +4,7 @@
 // equal to the base rate; they can be changed later in the work form.
 
 import { parseDecimal } from '../../../utils/currency';
-import { normalizePostcode } from '../../../data/specifiedWorkPostcodes';
+import { normalizePostcode } from '../../../services/specifiedWork';
 import { getDefaultDeliveryConfig } from '../../../utils/deliveryUtils';
 
 export const EMPTY_WORK_DRAFT = {

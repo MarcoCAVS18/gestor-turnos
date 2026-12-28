@@ -1,15 +1,15 @@
-// src/data/notices/au.js
+// src/data/visas/au/notices.js
 // Notices for users whose country is Australia. See services/notices.js for
 // what each field does. Only for people with a job marked for the visa days.
 
-import { getSpecifiedWorkIssues } from '../specifiedWorkPostcodes';
+import { AU_NEXT_VISA } from './programs';
+import { getSpecifiedWorkIssues } from '../../../services/specifiedWork';
 import {
   SECOND_VISA_TRANSITION_DEADLINE, getYear1TargetDays, SECOND_VISA_DAYS_LEGACY, needsVisaRegistration,
-} from '../../services/australia88Service';
-import { WHM_RULES_POST_SLUG } from '../../utils/blog';
+} from '../../../services/australia88Service';
+import { WHM_RULES_POST_SLUG } from '../../../utils/blog';
 
-// Registration for the 2026–27 program year closes on this day (Home Affairs)
-export const WHM_REGISTRATION_DEADLINE = '2027-06-30';
+const REGISTRATION_DEADLINE = AU_NEXT_VISA.registration.deadline;
 
 const guide = { type: 'post', slug: WHM_RULES_POST_SLUG };
 
@@ -52,11 +52,11 @@ const auNotices = ({ works, visaYear, secondVisaRule, subclass, todayKey }) => {
       action: guide,
     },
     needsRegistration && {
-      id: `au-registration-${WHM_REGISTRATION_DEADLINE}`,
+      id: `au-registration-${REGISTRATION_DEADLINE}`,
       key: 'auRegistrationDeadline',
       urgent: true,
       dismissible: true,
-      deadline: { date: WHM_REGISTRATION_DEADLINE, showDaysBefore: 30, remindDaysBefore: [14, 3] },
+      deadline: { date: REGISTRATION_DEADLINE, showDaysBefore: 30, remindDaysBefore: [14, 3] },
       action: guide,
     },
     needsRegistration && {

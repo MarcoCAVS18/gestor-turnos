@@ -1,15 +1,15 @@
 // src/components/australia88/SpecifiedWorkCheck/index.jsx
 // F-3: does this job's postcode + industry count as specified work for the
-// user's visa? Uses the Home Affairs tables in data/specifiedWorkPostcodes.
+// user's visa? Uses the Home Affairs tables in data/visas/au/postcodes.
 // Without a chosen subclass it shows the result for both 417 and 462 (the
 // job form then offers VisaSubclassField right above it).
 
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, AlertTriangle, Info } from 'lucide-react';
 import { useApp } from '../../../contexts/AppContext';
-import {
-  checkSpecifiedWork, INDUSTRY_AREAS, SUBCLASSES, POSTCODES_CHECKED, parsePostcode,
-} from '../../../data/specifiedWorkPostcodes';
+import { INDUSTRY_AREAS, POSTCODES_CHECKED } from '../../../data/visas/au/postcodes';
+import { SUBCLASSES } from '../../../data/visas/au/programs';
+import { checkSpecifiedWork, parsePostcode } from '../../../services/specifiedWork';
 
 const TONES = {
   ok: { box: 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-800 dark:text-emerald-300', Icon: CheckCircle2 },

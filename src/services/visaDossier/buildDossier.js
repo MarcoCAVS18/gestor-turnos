@@ -7,7 +7,8 @@
 // and the card says which. Pure: no Firebase.
 
 import { calculateTotalVisaDays, roundVisaDays, getMondayOfWeek } from '../australia88Service';
-import { checkSpecifiedWork, getSpecifiedWorkStatus, isCountingVisaWork, SUBCLASSES } from '../../data/specifiedWorkPostcodes';
+import { SUBCLASSES } from '../../data/visas/au/programs';
+import { checkSpecifiedWork, getSpecifiedWorkStatus, isCountingVisaWork } from '../specifiedWork';
 import { isShiftCompleted } from '../../utils/shiftUtils';
 import { toLocalDateKey } from '../../utils/time';
 import { matchPayslipWork } from '../../utils/payslipMatch';

@@ -12,6 +12,7 @@ import SegmentedControl from '../../ui/SegmentedControl';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useWelcomeFlow } from '../../../hooks/useWelcomeFlow';
 import { isCountrySupported, useHolidaysVersion } from '../../../services/holidayService';
+import { isAustralianVisaCountry } from '../../../services/visaProfile';
 import { guessDeviceCountry } from '../../../utils/guessCountry';
 import { trackActivation } from '../../../utils/analytics';
 import PurposeStep from './PurposeStep';
@@ -41,7 +42,7 @@ const WelcomeFlow = () => {
   const [kindChoice, setKindChoice] = useState(null);
 
   const step = STEPS[stepIndex];
-  const withVisa = purposes.includes('visa') && location.country === 'AU';
+  const withVisa = purposes.includes('visa') && isAustralianVisaCountry(location.country);
 
   // First job kind: delivery only when delivery was picked without hourly
   // shifts; with both, the user switches between the two forms.

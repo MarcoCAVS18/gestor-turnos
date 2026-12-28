@@ -1,7 +1,7 @@
 // src/data/updates.js
 // What's new in the app, shown in the notices (src/data/notices/app.js) for a
 // month. Never sent to the phone. Changes to visa rules go in the country's own
-// file (src/data/notices/au.js).
+// file (src/data/visas/au/notices.js).
 //
 // To add one: put it first. Title and text are localized here, one short line
 // each. `to` is the page where the change is; `country` limits it to users of

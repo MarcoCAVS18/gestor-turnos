@@ -99,7 +99,7 @@ test('a session left running is urgent, unread and stays until it ends', () => {
 });
 
 test('every notice has its texts in the three languages', () => {
-  const src = fs.readFileSync(path.join(__dirname, '../../data/notices/au.js'), 'utf8');
+  const src = fs.readFileSync(path.join(__dirname, '../../data/visas/au/notices.js'), 'utf8');
   const used = [...new Set(src.match(/\bau[A-Z]\w+/g))].filter((k) => k !== 'auNotices');
   expect(used).toHaveLength(7);
   ['en', 'es', 'fr'].forEach((lang) => {

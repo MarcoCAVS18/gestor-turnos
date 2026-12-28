@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useIsMobile } from '../../../hooks/useIsMobile';
-import { INDUSTRIES } from '../../../data/specifiedWorkPostcodes';
+import { INDUSTRIES } from '../../../data/visas/au/postcodes';
 import { FormGrid, FormField, getInputClasses } from '../../forms/base/BaseForm';
 import SpecifiedWorkCheck from '../SpecifiedWorkCheck';
 import VisaSubclassField from '../VisaSubclassField';

@@ -19,7 +19,8 @@ import WorkAvatar from '../../../work/WorkAvatar';
 import { formatCurrencyExact, parseDecimal } from '../../../../utils/currency';
 import { DEFAULT_FULL_TIME_DAYS, DEFAULT_STANDARD_DAY_HOURS, getWorkVisaThresholds } from '../../../../services/australia88Service';
 import SpecifiedWorkFields from '../../../australia88/SpecifiedWorkFields';
-import { normalizePostcode } from '../../../../data/specifiedWorkPostcodes';
+import { normalizePostcode } from '../../../../services/specifiedWork';
+import { isAustralianVisaCountry } from '../../../../services/visaProfile';
 import { isValidAbn, normalizeAbn, formatAbn } from '../../../../utils/abn';
 
 const WorkForm = ({
@@ -32,7 +33,7 @@ const WorkForm = ({
   const colors = useThemeColors();
   const { holidayCountry } = useConfigContext();
   const { works } = useApp();
-  const isAustraliaMode = holidayCountry === 'AU';
+  const isAustraliaMode = isAustralianVisaCountry(holidayCountry);
   // Creating (not editing) a second-or-later traditional work — the exact
   // moment a "this job has different taxes" question becomes relevant.
   const isAdditionalWork = !work && (works || []).filter(w => w.type === 'regular').length >= 1;
