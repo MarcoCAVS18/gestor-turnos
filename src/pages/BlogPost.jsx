@@ -11,6 +11,9 @@ import { ArrowRight, ArrowLeft, Check, X, ExternalLink } from 'lucide-react';
 import { getPost, getLocalizedPost, postLangs } from '../data/blogPosts';
 import NZWorkingHolidayFinder from '../components/blog/NZWorkingHolidayFinder';
 import AURegionExplorer from '../components/blog/AURegionExplorer';
+import EvidenceMatch from '../components/blog/evidence/EvidenceMatch';
+import EmployerLetterTemplate from '../components/blog/evidence/EmployerLetterTemplate';
+import WeekSheet from '../components/blog/WeekSheet';
 import Accordion from '../components/ui/Accordion';
 import BlogHeader from '../components/blog/BlogHeader';
 import BlogPostMeta from '../components/blog/BlogPostMeta';
@@ -26,6 +29,9 @@ import { ogImageUrl } from '../utils/ogImage';
 const EMBEDS = {
   nzWorkingHolidayFinder: NZWorkingHolidayFinder,
   auRegionExplorer: AURegionExplorer,
+  evidenceMatch: EvidenceMatch,
+  employerLetterTemplate: EmployerLetterTemplate,
+  weekSheet: WeekSheet,
 };
 
 const BASE = 'https://orary.app';
@@ -156,7 +162,13 @@ const Block = ({ block, lang, isLast }) => {
       );
     case 'table':
       return (
-        <div className="my-5 overflow-x-auto">
+        // Focusable so a wide table can be scrolled with the keyboard on a phone
+        <div
+          className="my-5 overflow-x-auto rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+          role="region"
+          aria-label={block.headers.join(', ')}
+          tabIndex={0}
+        >
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr>

@@ -9,7 +9,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { USERS } from './env.mjs';
 import { prepare, watch, signIn, settle, visibleTextProblems, overflow } from './helpers.mjs';
 
-const PUBLIC = ['/', '/es', '/fr', '/login', '/register', '/forgot-password', '/faq', '/australia-88', '/blog', '/es/blog', '/privacy', '/terms'];
+const PUBLIC = ['/', '/es', '/fr', '/login', '/register', '/forgot-password', '/faq', '/australia-88', '/blog', '/es/blog', '/es/blog/working-holiday-visa-evidence-payslips', '/es/blog/track-88-days-working-holiday-visa', '/privacy', '/terms'];
 const APP = [
   '/dashboard', '/works', '/shifts', '/calendar', '/statistics', '/statistics/hours', '/statistics/weekly', '/statistics/monthly',
   '/statistics/payslips', '/statistics/payslips/calculations', '/statistics/australia88', '/more', '/settings', '/integrations',
