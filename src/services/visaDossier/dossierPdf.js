@@ -10,6 +10,8 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 // "6 Jul 2026" in the text, "06/07/2026" (Australian order) in the tables
 const date = (iso) => (iso ? `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : '—');
 const short = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : '—');
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const weekday = (iso) => WEEKDAYS[new Date(`${iso}T12:00:00`).getDay()];
 const num = (n, digits = 1) => new Intl.NumberFormat('en-AU', { maximumFractionDigits: digits }).format(n || 0);
 const money = (n) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(n || 0);
 // Home Affairs' own names for the specified work industries
@@ -98,7 +100,23 @@ export const createVisaDossierPdf = (dossier, { holderName = '' } = {}) => {
   // ── How the days are counted ─────────────────────────────────────────────
   heading('How the days are counted');
   paragraph('Following the Home Affairs guidance on specified work, each Monday–Sunday week is counted on its own. Each day worked counts as one normal work day at most, in proportion to the normal day set for the job (7.6 hours unless set otherwise). Normal days convert to calendar days at the rate of a full-time week for the role (5 days by default, so 7 ÷ 5 = 1.4 each, weekend included). A full-time week counts 7 days and no week counts more than 7. Only shifts already worked are counted, using paid hours (unpaid breaks deducted).');
-  note('This record was prepared by the visa holder with Orary (orary.app) from their own shift records. It is not an official document and does not replace payslips, bank statements or the Form 1263 signed by each employer. Requirements can change: check immi.homeaffairs.gov.au.');
+  note('This record was prepared by the visa holder with Orary (orary.app) from their own shift records. It is not an official document and does not replace payslips, bank statements or a letter signed by each employer. Requirements can change: check immi.homeaffairs.gov.au.');
+
+  // ── Shifts ───────────────────────────────────────────────────────────────
+  // Last, because it's the long one: the detail behind the weeks above
+  heading('Shift by shift');
+  table(
+    [
+      { label: 'Date', width: 32 }, { label: 'Start', width: 16 }, { label: 'Finish', width: 28 },
+      { label: 'Employer', width: 58 }, { label: 'Postcode', width: 18 }, { label: 'Paid hours', width: 22, align: 'right' },
+    ],
+    dossier.shifts.map((s) => [
+      `${weekday(s.date)} ${short(s.date)}`, s.startTime || '—', s.endTime ? `${s.endTime}${s.endsNextDay ? ' (next day)' : ''}` : '—',
+      s.employer, s.postcode || '—', num(s.hours, 2),
+    ]),
+    { totals: [`${dossier.shifts.length} ${dossier.shifts.length === 1 ? 'shift' : 'shifts'}`, '', '', '', '', num(totalHours, 2)] }
+  );
+  note('Paid hours leave out unpaid breaks, so they can be less than the time between start and finish. Visa days are worked out per week, not per shift: see Week by week.');
 
   return pdf.toBlob();
 };

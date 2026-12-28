@@ -9,7 +9,7 @@
 import { calculateTotalVisaDays, roundVisaDays, getMondayOfWeek } from '../australia88Service';
 import { SUBCLASSES } from '../../data/visas/au/programs';
 import { checkSpecifiedWork, getSpecifiedWorkStatus, isCountingVisaWork } from '../specifiedWork';
-import { isShiftCompleted } from '../../utils/shiftUtils';
+import { isShiftCompleted, shiftCrossesMidnight } from '../../utils/shiftUtils';
 import { toLocalDateKey } from '../../utils/time';
 import { matchPayslipWork } from '../../utils/payslipMatch';
 
@@ -51,7 +51,7 @@ export const buildVisaDossier = ({
 
   const counted = yearShifts
     .filter((s) => eligible.has(s.workId))
-    .sort((a, b) => shiftDate(a).localeCompare(shiftDate(b)));
+    .sort((a, b) => shiftDate(a).localeCompare(shiftDate(b)) || (a.startTime || '').localeCompare(b.startTime || ''));
   // Marked jobs with shifts this year that stay out of the record
   const leftOut = (codes) => visaWorks
     .filter((w) => codes.includes(status.get(w.id)) && yearShifts.some((s) => s.workId === w.id))
@@ -109,6 +109,17 @@ export const buildVisaDossier = ({
     };
   });
 
+  // Every counted shift, as it was logged
+  const shiftRows = counted.map((s) => ({
+    date: shiftDate(s),
+    startTime: s.startTime || null,
+    endTime: s.endTime || null,
+    endsNextDay: shiftCrossesMidnight(s),
+    employer: nameOf.get(s.workId),
+    postcode: eligible.get(s.workId).australia88Postcode || null,
+    hours: Math.round((getShiftHours(s) || 0) * 100) / 100,
+  }));
+
   const firstDate = counted[0] ? shiftDate(counted[0]) : null;
   const lastDate = counted.length ? shiftDate(counted[counted.length - 1]) : null;
 
@@ -149,6 +160,7 @@ export const buildVisaDossier = ({
     lastDate,
     employers,
     weeks,
+    shifts: shiftRows,
     payslips: recordPayslips,
     warnings,
     generatedAt: toLocalDateKey(now),

@@ -54,6 +54,23 @@ describe('buildVisaDossier', () => {
     ]);
   });
 
+  it('lists every counted shift in order, with its times and employer', () => {
+    expect(dossier.shifts).toHaveLength(6);
+    expect(dossier.shifts[0]).toEqual({
+      date: '2026-11-02', startTime: '08:00', endTime: '16:00', endsNextDay: false,
+      employer: 'Sunrise Farms Pty Ltd', postcode: '4870', hours: 8,
+    });
+    expect(dossier.shifts.reduce((sum, s) => sum + s.hours, 0)).toBe(dossier.employers[0].hours);
+  });
+
+  it('orders two shifts on one date by start time and flags the overnight one', () => {
+    const { shifts: rows } = buildVisaDossier({
+      shifts: [shift('farm', '2026-11-02', '22:00', '02:00'), shift('farm', '2026-11-02', '08:00', '12:00')],
+      works, goal: 88, subclass: '417', getShiftHours: () => 4, now,
+    });
+    expect(rows.map((s) => [s.startTime, s.endsNextDay])).toEqual([['08:00', false], ['22:00', true]]);
+  });
+
   it('keeps only overlapping payslips, matched by name, and says what was left out', () => {
     expect(dossier.payslips).toEqual([expect.objectContaining({ employer: 'Sunrise Farms Pty Ltd', workId: 'farm' })]);
     expect(dossier.warnings).toEqual([

@@ -1,7 +1,7 @@
 // src/utils/abn.js
 // Australian Business Number: 11 digits with a checksum (ABR algorithm:
 // subtract 1 from the first digit, weight the digits, the sum divides by 89).
-// Employers' ABNs go on the visa record (F-2) and on Form 1263.
+// Employers' ABNs go on the visa record (F-2).
 
 const WEIGHTS = [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
 
