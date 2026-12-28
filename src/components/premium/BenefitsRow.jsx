@@ -24,20 +24,11 @@ const BenefitsRow = ({ isPremium = true }) => {
             transition={{ delay: index * 0.05 }}
             className="flex items-center gap-2 p-3 bg-gray-50 rounded-xl"
           >
-            <div
-              className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0${isPremium ? ' premium-bg-light' : ''}`}
-              style={{
-                backgroundColor: isPremium
-                  ? PREMIUM_COLORS.lighter
-                  : colors.transparent10,
-              }}
-            >
-              {isPremium ? (
-                <Check size={14} style={{ color: PREMIUM_COLORS.gold }} />
-              ) : (
-                <Icon size={14} style={{ color: colors.primary }} />
-              )}
-            </div>
+            {isPremium ? (
+              <Check size={18} strokeWidth={2.5} className="flex-shrink-0" style={{ color: PREMIUM_COLORS.primary }} aria-hidden="true" />
+            ) : (
+              <Icon size={18} className="flex-shrink-0" style={{ color: colors.primary }} aria-hidden="true" />
+            )}
             <div>
               <p className="text-sm font-medium text-gray-900">{t(`premium.benefits.${benefit.key}`)}</p>
               <p className="text-xs text-gray-500 hidden lg:block">{t(`premium.benefits.${benefit.key}Desc`)}</p>

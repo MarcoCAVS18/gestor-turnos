@@ -75,3 +75,6 @@ DMARC/
 e2e/.results/
 e2e/.report/
 /public/pdf.worker.min.mjs
+
+# Third-party Claude skills installed locally (anthropics/claude-plugins-official)
+/.claude/skills/

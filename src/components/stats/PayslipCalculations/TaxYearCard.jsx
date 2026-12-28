@@ -5,7 +5,7 @@
 // Renders nothing when the country isn't supported (fiscalSummary null).
 
 import { useTranslation } from 'react-i18next';
-import { TrendingUp, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import Card from '../../ui/Card';
 import AnimatedNumber from '../../ui/AnimatedNumber';
 import { useThemeColors } from '../../../hooks/useThemeColors';
@@ -29,14 +29,9 @@ const TaxYearCard = ({ fiscalSummary, country, currencyCode = 'AUD', formatMoney
 
   return (
     <Card className="p-5 space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: colors.transparent10 }}>
-          <TrendingUp size={15} style={{ color: colors.primary }} />
-        </div>
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-gray-900 dark:text-white">{t('payslip.fy.title')}</p>
-          <p className="text-xs text-gray-500 dark:text-slate-400">{currentFY.label}</p>
-        </div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+        <p className="text-sm font-semibold text-gray-900 dark:text-white">{t('payslip.fy.title')}</p>
+        <p className="text-xs text-gray-500 dark:text-slate-400">{currentFY.label}</p>
       </div>
 
       {!summary ? (

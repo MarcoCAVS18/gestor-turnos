@@ -146,18 +146,17 @@ export const LiveModeProvider = ({ children }) => {
     return { rate, type };
   }, [selectedWork, shiftRanges, isHolidayDate]);
 
-  // Calculate earnings by walking from startedAt → now, applying the correct
+  // Calculate earnings by walking from startedAt → `until` (now by default), applying the correct
   // rate for each time segment (day / afternoon / night / saturday / sunday).
   // Pauses are handled by scaling with (elapsedActive / totalSpan).
-  const calculateEarnings = useCallback(() => {
+  const calculateEarnings = useCallback((until = new Date()) => {
     if (!selectedWork?.rates || !liveSession?.startedAt) return 0;
 
     const startTime = liveSession.startedAt instanceof Date
       ? liveSession.startedAt
       : new Date(liveSession.startedAt);
 
-    const now = new Date();
-    if (startTime >= now) return 0;
+    if (startTime >= until) return 0;
 
     const ranges = shiftRanges || {
       dayStart: 6, dayEnd: 14,
@@ -167,11 +166,11 @@ export const LiveModeProvider = ({ children }) => {
     // Rate boundary hours within a weekday
     const rateHours = [ranges.dayStart, ranges.dayEnd, ranges.afternoonStart, ranges.afternoonEnd];
 
-    // Walk through the clock from startedAt to now, segment by segment
+    // Walk through the clock from startedAt to `until`, segment by segment
     let grossEarnings = 0;
     let current = new Date(startTime);
 
-    while (current < now) {
+    while (current < until) {
       const dayOfWeek = current.getDay();
       const h = current.getHours();
       const holidayRate = selectedWork.rates.holidays && isHolidayDate(current) ? selectedWork.rates.holidays : 0;
@@ -190,7 +189,7 @@ export const LiveModeProvider = ({ children }) => {
         }
       }
 
-      const segmentEnd = nextBoundary < now ? nextBoundary : now;
+      const segmentEnd = nextBoundary < until ? nextBoundary : until;
       const segmentHours = (segmentEnd.getTime() - current.getTime()) / (1000 * 60 * 60);
 
       let rate = 0;
@@ -206,8 +205,8 @@ export const LiveModeProvider = ({ children }) => {
     }
 
     // Scale by active fraction to account for pauses (proportional approximation)
-    const totalSpanMs = now.getTime() - startTime.getTime();
-    const elapsedActiveMs = liveSessionService.calculateElapsedTime(liveSession);
+    const totalSpanMs = until.getTime() - startTime.getTime();
+    const elapsedActiveMs = liveSessionService.calculateElapsedTime(liveSession, until);
     if (totalSpanMs > 0 && elapsedActiveMs < totalSpanMs) {
       grossEarnings *= elapsedActiveMs / totalSpanMs;
     }
@@ -674,6 +673,7 @@ export const LiveModeProvider = ({ children }) => {
     cancelSession,
 
     // Utilities
+    estimateEarnings: calculateEarnings,
     requestNotificationPermission: requestNotificationPermissionFn,
     refreshLiveModeUsage,
   };

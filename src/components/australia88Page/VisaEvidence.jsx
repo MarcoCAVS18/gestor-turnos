@@ -29,7 +29,7 @@ const VisaEvidence = ({ id, lang }) => {
           </li>
         ))}
       </ul>
-      <div className="mt-5 border-l-2 border-pink-500 pl-4">
+      <div className="mt-6">
         <h3 className="font-semibold text-slate-900">{t('australia88Page.evidence.cashTitle')}</h3>
         <p className="mt-1 text-sm text-slate-600 leading-relaxed">{t('australia88Page.evidence.cashText')}</p>
       </div>

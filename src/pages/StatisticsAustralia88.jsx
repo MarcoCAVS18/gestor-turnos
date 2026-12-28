@@ -52,7 +52,7 @@ const StatisticsAustralia88 = () => {
           <Australia88MonthlyChart />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Australia88VisaRecord />
           <Australia88SuperCard />
         </div>

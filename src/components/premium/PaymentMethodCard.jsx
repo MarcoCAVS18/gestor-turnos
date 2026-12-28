@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CreditCard, FileText, History, DollarSign } from 'lucide-react';
-import { PREMIUM_COLORS } from '../../contexts/PremiumContext';
+import { FileText, History } from 'lucide-react';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import Card from '../ui/Card';
 
@@ -16,28 +15,18 @@ const PaymentMethodCard = ({ subscription, totalInvested, onOpenBillingPortal, p
       <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('premium.payment.title')}</h2>
       <div className="space-y-3">
         {/* Payment method */}
-        <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
-          <div className="w-10 h-10 rounded-lg bg-gray-200 flex items-center justify-center">
-            <CreditCard size={20} className="text-gray-600" />
-          </div>
-          <div className="flex-1">
-            <p className="font-medium text-gray-900 text-sm">
-              {subscription?.paymentMethod || t('premium.payment.cardOnFile')}
-            </p>
-            <p className="text-xs text-gray-500">{t('premium.payment.defaultMethod')}</p>
-          </div>
+        <div>
+          <p className="font-medium text-gray-900 dark:text-gray-100">
+            {subscription?.paymentMethod || t('premium.payment.cardOnFile')}
+          </p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">{t('premium.payment.defaultMethod')}</p>
         </div>
 
         {/* Total invested */}
         {totalInvested && (
-          <div className="premium-bg-light flex items-center gap-3 p-3 rounded-xl" style={{ backgroundColor: `${PREMIUM_COLORS.lighter}50` }}>
-            <div className="premium-bg-light w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: PREMIUM_COLORS.lighter }}>
-              <DollarSign size={20} style={{ color: PREMIUM_COLORS.gold }} />
-            </div>
-            <div>
-              <p className="font-medium text-gray-900 text-sm">{totalInvested}</p>
-              <p className="text-xs text-gray-500">{t('premium.payment.totalInvested')}</p>
-            </div>
+          <div className="border-t border-gray-200 pt-3 dark:border-slate-700">
+            <p className="font-medium tabular-nums text-gray-900 dark:text-gray-100">{totalInvested}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{t('premium.payment.totalInvested')}</p>
           </div>
         )}
 

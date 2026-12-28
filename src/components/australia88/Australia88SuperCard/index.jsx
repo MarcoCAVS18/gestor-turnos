@@ -8,7 +8,7 @@
 
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PiggyBank, ExternalLink, ChevronRight } from 'lucide-react';
+import { ExternalLink, ChevronRight } from 'lucide-react';
 import Card from '../../ui/Card';
 import RotatingSlides from '../../ui/RotatingSlides';
 import { useThemeColors } from '../../../hooks/useThemeColors';
@@ -90,12 +90,7 @@ const Australia88SuperCard = () => {
 
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.transparent10 }}>
-          <PiggyBank size={18} style={{ color: colors.primary }} aria-hidden="true" />
-        </span>
-        <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">{k('title')}</h2>
-      </div>
+      <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">{k('title')}</h2>
 
       {hasSuper ? (
         <RotatingSlides slides={slides} color={colors.primary} />
@@ -109,7 +104,7 @@ const Australia88SuperCard = () => {
         </>
       )}
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+      <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
         <Link to={blogLink(DASP_POST_SLUG)} className="inline-flex items-center gap-1 hover:underline" style={{ color: colors.primaryText }}>
           {k('howTo')}
           <ChevronRight size={15} aria-hidden="true" />

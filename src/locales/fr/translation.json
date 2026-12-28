@@ -1104,10 +1104,6 @@
       "personalizeDesc": "Personnalisez votre profil avec une photo.",
       "removePhoto": "Supprimer la photo",
       "avatar": "Avatar utilisateur",
-      "deletePhoto": "Supprimer la Photo de Profil",
-      "currentProfile": "Photo de profil actuelle",
-      "defaultLogo": "Logo par défaut",
-      "deletePhotoConfirm": "Êtes-vous sûr de vouloir supprimer votre photo de profil? Elle sera remplacée par le logo par défaut.",
       "verify": {
         "notVerified": "E-mail non vérifié",
         "cta": "Envoyer l'e-mail de vérification",
@@ -2478,8 +2474,7 @@
       "vehicle": "Véhicule",
       "jobType": "Type de travail",
       "variableEarnings": "Gains variables par livraison",
-      "baseRate": "Taux de base",
-      "specialRates": "Taux spéciaux :"
+      "baseRate": "Taux de base"
     },
     "weeklyGoal": {
       "none": "Vous n'avez pas encore d'objectif hebdomadaire",
@@ -3386,12 +3381,17 @@
     },
     "forgotten": {
       "title": "Avez-vous oublié de terminer votre service ?",
-      "body": "Votre session en direct chez {{work}} a commencé le {{start}} et est toujours ouverte ({{hours}} h). À quelle heure avez-vous vraiment terminé ?",
-      "endLabel": "Fin du service",
+      "body": "Votre session chez {{work}} est ouverte depuis {{hours}} h.",
+      "endLabel": "À quelle heure avez-vous terminé ?",
       "save": "Enregistrer le service",
-      "keep": "La laisser ouverte",
+      "keep": "Je travaille encore",
       "discard": "Supprimer cette session",
-      "invalid": "Choisissez une heure après le début, pas dans le futur et sous 24 heures."
+      "invalid": "Choisissez une heure déjà passée et différente de l'heure de début.",
+      "started": "Début",
+      "ended": "Fin",
+      "durationLabel": "Ou choisissez la durée travaillée",
+      "discardConfirm": "Supprimer la session ? Aucun service ne sera enregistré.",
+      "discardYes": "Oui, supprimer"
     },
     "tooShort": "Moins d’une minute : cette session ne sera pas enregistrée comme service.",
     "discardShort": "Supprimer"

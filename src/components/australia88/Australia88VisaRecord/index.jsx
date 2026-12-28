@@ -5,7 +5,7 @@
 
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FileText, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import Card from '../../ui/Card';
 import Button from '../../ui/Button';
 import SegmentedControl from '../../ui/SegmentedControl';
@@ -21,14 +21,9 @@ const Australia88VisaRecord = () => {
 
   return (
     <Card className="flex flex-col gap-3">
-      <div className="flex items-start gap-3">
-        <span className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.transparent10 }}>
-          <FileText size={18} style={{ color: colors.primary }} />
-        </span>
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">{k('title')}</h2>
-          <p className="text-sm text-gray-600 dark:text-gray-300 mt-0.5">{k('text')}</p>
-        </div>
+      <div>
+        <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">{k('title')}</h2>
+        <p className="text-sm text-gray-600 dark:text-gray-300 mt-0.5">{k('text')}</p>
       </div>
 
       {canChooseYear && (
@@ -55,7 +50,7 @@ const Australia88VisaRecord = () => {
         </ul>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="mt-auto flex flex-wrap items-center gap-3">
         <Button
           size="sm"
           icon={Download}

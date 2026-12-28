@@ -20,7 +20,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useThemeColors } from '../../../hooks/useThemeColors';
-import { generateColorVariations, flowingGradient } from '../../../utils/colorUtils';
+import { flowingGradient } from '../../../utils/colorUtils';
 import Button from '../../ui/Button';
 import BaseAnnouncementCard from '../../cards/base/BaseAnnouncementCard';
 import { useLiveMode } from '../../../hooks/useLiveMode';
@@ -64,15 +64,6 @@ const LiveModeCard = ({ onClick, onShowActive, className }) => {
   }, [works]);
 
   const hasRegularWorks = regularWorks.length > 0;
-
-  const palette = useMemo(() => {
-    return generateColorVariations(colors.primary) || {
-      lighter: colors.primary,
-      base: colors.primary,
-      dark: colors.primaryDark,
-      darker: colors.primaryDark
-    };
-  }, [colors.primary, colors.primaryDark]);
 
   const gradient = flowingGradient(colors.primary);
 
@@ -294,15 +285,6 @@ const LiveModeCard = ({ onClick, onShowActive, className }) => {
               </Button>
             </div>
           </div>
-
-          <div className="hidden sm:flex flex-col items-center justify-center relative opacity-50 group-hover/card:opacity-100 transition-opacity">
-            <div
-              className="absolute -bottom-2 -left-4 w-12 h-12 rounded-xl backdrop-blur-sm border border-white/20 flex items-center justify-center transform -rotate-12 shadow-lg animate-pulse"
-              style={{ backgroundColor: palette.light }}
-            >
-              <Clock size={24} className="text-white" />
-            </div>
-          </div>
         </div>
       </BaseAnnouncementCard>
     );
@@ -401,15 +383,6 @@ const LiveModeCard = ({ onClick, onShowActive, className }) => {
               >
                 {ctaText}
               </Button>
-            </div>
-          </div>
-
-          <div className="hidden sm:flex flex-col items-center justify-center relative opacity-50 group-hover/card:opacity-100 transition-opacity">
-            <div
-              className="absolute -bottom-2 -left-4 w-12 h-12 rounded-xl backdrop-blur-sm border border-white/20 flex items-center justify-center transform -rotate-12 shadow-lg animate-pulse"
-              style={{ backgroundColor: palette.light }}
-            >
-              <Clock size={24} className="text-white" />
             </div>
           </div>
         </div>

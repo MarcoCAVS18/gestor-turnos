@@ -1104,10 +1104,6 @@
       "personalizeDesc": "Personaliza tu perfil con una foto.",
       "removePhoto": "Eliminar foto",
       "avatar": "Avatar de usuario",
-      "deletePhoto": "Eliminar foto de perfil",
-      "currentProfile": "Foto de perfil actual",
-      "defaultLogo": "Logo por defecto",
-      "deletePhotoConfirm": "¿Estás seguro de que querés eliminar tu foto de perfil? Será reemplazada por el logo por defecto.",
       "verify": {
         "notVerified": "Email sin verificar",
         "cta": "Enviar email de verificación",
@@ -1765,14 +1761,14 @@
     "confirmDeletion": "Confirmar",
     "clearAllData": "Borrar todos los datos",
     "clearDataDesc": "Esto borrará todos tus <strong>trabajos</strong>, <strong>turnos</strong> y <strong>ajustes</strong>. Tus credenciales de cuenta permanecerán intactas.",
-    "sessionWarning": "Tu sesión se cerrará después de borrar. Puedes iniciar sesión de nuevo con las mismas credenciales.",
+    "sessionWarning": "Tu sesión se cerrará después de borrar. Podés iniciar sesión de nuevo con las mismas credenciales.",
     "premiumWarning": "Tu <strong>suscripción Premium</strong> será cancelada automáticamente.",
     "deleteAccount": "Eliminar cuenta",
     "deleteAccountDesc": "<strong class=\"text-red-600\">Esta acción es irreversible.</strong> Todos tus datos, incluyendo trabajos, turnos e información de cuenta serán eliminados permanentemente.",
     "googleConfirm": "Hacé clic en el botón de abajo para confirmar con tu <strong>cuenta de Google</strong>.",
     "enterPassword": "Ingresá tu contraseña para confirmar",
     "passwordPlaceholder": "Tu contraseña",
-    "farewell": "¡Esperamos verte de nuevo! Puedes crear una nueva cuenta en cualquier momento.",
+    "farewell": "¡Esperamos verte de nuevo! Podés crear una nueva cuenta en cualquier momento.",
     "clearData": "Borrar datos",
     "clearing": "Borrando...",
     "deleteAccountConfirm": "Eliminar cuenta",
@@ -2478,8 +2474,7 @@
       "vehicle": "Vehículo",
       "jobType": "Tipo de trabajo",
       "variableEarnings": "Ganancias variables por entrega",
-      "baseRate": "Tarifa base",
-      "specialRates": "Tarifas especiales:"
+      "baseRate": "Tarifa base"
     },
     "weeklyGoal": {
       "none": "Todavía no tenés una meta semanal",
@@ -3386,12 +3381,17 @@
     },
     "forgotten": {
       "title": "¿Olvidaste terminar el turno?",
-      "body": "Tu sesión en vivo en {{work}} empezó el {{start}} y sigue abierta ({{hours}} h). ¿A qué hora terminaste realmente?",
-      "endLabel": "El turno terminó el",
+      "body": "Tu sesión en {{work}} lleva {{hours}} h abierta.",
+      "endLabel": "¿A qué hora terminaste?",
       "save": "Guardar turno",
-      "keep": "Dejarla abierta",
+      "keep": "Sigo trabajando",
       "discard": "Descartar esta sesión",
-      "invalid": "Elegí una hora posterior al inicio, que no sea futura y dentro de las 24 horas."
+      "invalid": "Elegí una hora que ya haya pasado y que no sea la de inicio.",
+      "started": "Empezaste",
+      "ended": "Terminaste",
+      "durationLabel": "O elegí cuánto trabajaste",
+      "discardConfirm": "¿Descartar la sesión? No se va a guardar ningún turno.",
+      "discardYes": "Sí, descartar"
     },
     "tooShort": "Menos de un minuto: esta sesión no se guardará como turno.",
     "discardShort": "Descartar"

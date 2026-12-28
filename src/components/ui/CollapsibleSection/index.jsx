@@ -57,12 +57,7 @@ const CollapsibleSection = ({ title, summary, icon: Icon, storageKey, defaultOpe
   const heading = (
     <>
       {Icon && (
-        <span
-          className={`${isCard ? 'w-10 h-10 rounded-xl' : 'w-8 h-8 rounded-lg'} flex items-center justify-center flex-shrink-0`}
-          style={{ backgroundColor: isCard ? colors.primary : `${colors.primary}15` }}
-        >
-          <Icon size={isCard ? 18 : 16} style={{ color: isCard ? '#fff' : colors.primary }} />
-        </span>
+        <Icon size={isCard ? 20 : 18} className="flex-shrink-0" style={{ color: colors.primary }} aria-hidden="true" />
       )}
       <span className="flex-1 min-w-0">
         <span className={`block font-semibold text-gray-800 dark:text-gray-100 ${isCard ? 'text-base' : 'text-sm'}`}>{title}</span>

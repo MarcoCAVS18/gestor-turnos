@@ -94,12 +94,6 @@ const DeliveryHourlyAnalysis = ({ shifts = [], className = "" }) => {
           </div>
 
           <div className="absolute inset-0 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 px-4 text-center sm:text-left bg-white/60 dark:bg-slate-800/60">
-            <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: PREMIUM_COLORS.lighter }}
-            >
-              <Crown size={24} style={{ color: PREMIUM_COLORS.gold }} />
-            </div>
             <p className="text-sm text-gray-700 dark:text-gray-200 max-w-xs leading-relaxed">
               {t('stats.deliveryHourlyAnalysis.premiumDesc')}
             </p>

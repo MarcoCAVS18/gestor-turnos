@@ -262,25 +262,25 @@ export const subscribeToLiveSession = (userId, callback) => {
 // UTILITY FUNCTIONS
 // ============================================================================
 
-export const calculateElapsedTime = (session) => {
+/** Worked time (pauses out) up to `at`, by default now. */
+export const calculateElapsedTime = (session, at = new Date()) => {
   if (!session || !session.startedAt) return 0;
 
-  const now = new Date();
   const start = session.startedAt instanceof Date
     ? session.startedAt
     : new Date(session.startedAt);
 
-  let elapsed = now.getTime() - start.getTime();
+  let elapsed = at.getTime() - start.getTime();
 
   // Subtract total pause duration
   elapsed -= (session.totalPauseDuration || 0);
 
-  // If currently paused, subtract current pause duration
+  // If currently paused, subtract the part of that pause before `at`
   if (session.status === 'paused' && session.pausedAt) {
     const pauseStart = session.pausedAt instanceof Date
       ? session.pausedAt
       : new Date(session.pausedAt);
-    elapsed -= (now.getTime() - pauseStart.getTime());
+    elapsed -= Math.max(0, at.getTime() - pauseStart.getTime());
   }
 
   return Math.max(0, elapsed);

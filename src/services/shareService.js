@@ -10,8 +10,7 @@ import {
 } from 'firebase/firestore';
 import { db } from './firebase';
 import { AppError } from '../utils/userError';
-import { Share } from '@capacitor/share';
-import { Capacitor } from '@capacitor/core';
+import { shareLink } from './share/shareLink';
 
 /**
  * Generates a cryptographically secure token to share a work
@@ -59,6 +58,9 @@ const cleanWorkData = (work) => {
     }
     if (work.rates.sunday !== undefined && work.rates.sunday !== null) {
       cleanData.rates.sunday = work.rates.sunday;
+    }
+    if (work.rates.holidays !== undefined && work.rates.holidays !== null) {
+      cleanData.rates.holidays = work.rates.holidays;
     }
     
     // If no valid rates, remove the rates object
@@ -171,43 +173,14 @@ export const shareWorkNative = async (userId, work) => {
     
     const shareText = `${message}\n\nVisit this link for more info:\n${link}`;
 
-    // On native (iOS/Android), use @capacitor/share — navigator.share is NOT available in Capacitor WebView.
-    // On web, fall back to Web Share API, then clipboard.
-    if (Capacitor.isNativePlatform()) {
-      try {
-        await Share.share({
-          title: `Work: ${work.name}`,
-          text: message,
-          url: link,
-          dialogTitle: 'Share work', // Android only
-        });
-        return true;
-      } catch (error) {
-        // User cancelled the share sheet — treat as non-error
-        const cancelled =
-          error?.message === 'Share canceled' ||
-          error?.message?.toLowerCase().includes('cancel') ||
-          error?.message?.toLowerCase().includes('dismiss');
-        return cancelled ? false : await copyToClipboard(shareText);
-      }
-    } else if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `Work: ${work.name}`,
-          text: message,
-          url: link
-        });
-        return true;
-      } catch (error) {
-        if (error.name !== 'AbortError') {
-          return await copyToClipboard(shareText);
-        }
-        return false;
-      }
-    } else {
-      // Fallback for browsers without Web Share API
-      return await copyToClipboard(shareText);
-    }
+    const result = await shareLink({
+      title: `Work: ${work.name}`,
+      text: message,
+      url: link,
+      dialogTitle: 'Share work', // Android only
+      copyText: shareText,
+    });
+    return result === 'shared' || result === 'copied';
   } catch (error) {
     throw error;
   }
@@ -325,47 +298,5 @@ export const acceptSharedWork = async (userId, token, prefetchedData = null) => 
 
   } catch (error) {
     throw error;
-  }
-};
-
-/**
- * Copies text to clipboard and shows a notification
- * @param {string} text - Text to copy
- * @returns {Promise<boolean>} - true if copied successfully
- */
-export const copyToClipboard = async (text) => {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      // Use modern clipboard API
-      await navigator.clipboard.writeText(text);
-      
-      // Show optional visual notification
-      if (window.showToast) {
-        window.showToast('Link copied to clipboard');
-      } else {
-      }
-      
-      return true;
-    } else {
-      // Fallback for older browsers
-      const textArea = document.createElement('textarea');
-      textArea.value = text;
-      textArea.style.position = 'fixed';
-      textArea.style.left = '-999999px';
-      textArea.style.top = '-999999px';
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      
-      const result = document.execCommand('copy');
-      document.body.removeChild(textArea);
-      
-      if (result) {
-      }
-      
-      return result;
-    }
-  } catch (error) {
-    return false;
   }
 };

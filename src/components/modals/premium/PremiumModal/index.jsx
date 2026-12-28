@@ -5,7 +5,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Crown, X, Check, ArrowRight } from 'lucide-react';
+import { Crown, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Flex from '../../../ui/Flex';
 import Button from '../../../ui/Button';
@@ -38,8 +38,6 @@ const PremiumModal = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const benefits = PREMIUM_BENEFIT_KEYS;
-
   return (
     <AnimatePresence>
       {/* Inject circular reflection animation */}
@@ -56,8 +54,8 @@ const PremiumModal = ({ isOpen, onClose }) => {
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: 'spring', stiffness: 400, damping: 30 }}
           className={`
-            relative overflow-x-hidden overflow-y-auto max-h-[calc(100dvh-2rem)] w-full
-            ${isMobile ? 'max-w-none mx-2 rounded-2xl' : 'max-w-md rounded-2xl'}
+            relative flex flex-col overflow-hidden max-h-[calc(100dvh-2rem)] w-full rounded-2xl
+            ${isMobile ? 'max-w-none mx-2' : 'max-w-md'}
           `}
           style={{
             background: `linear-gradient(
@@ -68,6 +66,8 @@ const PremiumModal = ({ isOpen, onClose }) => {
             )`,
           }}
         >
+          {/* The decorations are bigger than the card. They sit outside the
+              scrolling list: inside it they stretched the scroll to twice the content. */}
           {/* Decorative background logo */}
           <img
             src="/assets/SVG/logo.svg"
@@ -104,122 +104,53 @@ const PremiumModal = ({ isOpen, onClose }) => {
             style={{ backgroundColor: 'white', opacity: 0.1 }}
           />
 
-          {/* Content */}
-          <div className="relative z-10">
-            {/* Header */}
-            <div className="p-6 pb-4">
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  {/* Badge */}
-                  <div
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md text-xs font-bold tracking-wide uppercase shadow-sm mb-4"
-                    style={{
-                      backgroundColor: 'rgba(255, 215, 0, 0.3)',
-                      border: '1px solid rgba(255, 215, 0, 0.4)',
-                      color: PREMIUM_COLORS.text,
-                    }}
-                  >
-                    <Crown size={12} style={{ color: PREMIUM_COLORS.gold }} />
-                    <span>Premium</span>
-                  </div>
+          {/* Header */}
+          <div className="relative z-10 flex items-start justify-between gap-4 px-6 pt-6 pb-4">
+            <div className="min-w-0" style={{ color: PREMIUM_COLORS.text }}>
+              <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold">
+                <Crown size={16} aria-hidden="true" />
+                Premium
+              </p>
+              <h2 className="text-2xl font-bold leading-tight">{t('premium.modal.title')}</h2>
+              <p className="mt-2 text-sm" dangerouslySetInnerHTML={{ __html: t('premium.modal.subtitle') }} />
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t('common.close')}
+              className="flex-shrink-0 rounded-xl bg-black/5 p-2 transition-colors hover:bg-black/10"
+            >
+              <X size={20} style={{ color: PREMIUM_COLORS.text }} />
+            </button>
+          </div>
 
-                  <h2
-                    className="text-2xl font-bold mb-2"
-                    style={{ color: PREMIUM_COLORS.text }}
-                  >
-                    {t('premium.modal.title')}
-                  </h2>
-                  <p
-                    className="text-sm"
-                    style={{ color: `${PREMIUM_COLORS.text}cc` }}
-                    dangerouslySetInnerHTML={{ __html: t('premium.modal.subtitle') }}
-                  />
+          {/* Benefits: the only part that scrolls, on very short screens */}
+          <ul className="relative z-10 min-h-0 flex-1 overflow-y-auto px-6" style={{ color: PREMIUM_COLORS.text }}>
+            {PREMIUM_BENEFIT_KEYS.map(({ key, icon: Icon }) => (
+              <li key={key} className="flex items-start gap-3 border-t border-black/10 py-2.5">
+                <Icon size={18} className="mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold">{t(`premium.benefits.${key}`)}</p>
+                  <p className="text-xs opacity-80">{t(`premium.benefits.${key}Desc`)}</p>
                 </div>
+              </li>
+            ))}
+          </ul>
 
-                {/* Close button */}
-                <button
-                  onClick={onClose}
-                  aria-label={t('common.close')}
-                  className="p-2 rounded-xl transition-colors"
-                  style={{
-                    backgroundColor: `${PREMIUM_COLORS.text}10`,
-                  }}
-                  onMouseEnter={(e) => e.target.style.backgroundColor = `${PREMIUM_COLORS.text}20`}
-                  onMouseLeave={(e) => e.target.style.backgroundColor = `${PREMIUM_COLORS.text}10`}
-                >
-                  <X size={20} style={{ color: PREMIUM_COLORS.text }} />
-                </button>
-              </div>
-            </div>
-
-            {/* Benefits list */}
-            <div className="px-6 pb-6 space-y-4">
-              <div className="space-y-3">
-                {benefits.map((benefit, index) => {
-                  const Icon = benefit.icon;
-                  return (
-                    <motion.div
-                      key={benefit.key}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex items-start gap-3 p-3 rounded-xl backdrop-blur-sm"
-                      style={{
-                        backgroundColor: `${PREMIUM_COLORS.text}08`,
-                        border: `1px solid ${PREMIUM_COLORS.text}15`,
-                      }}
-                    >
-                      <div
-                        className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${PREMIUM_COLORS.gold}30` }}
-                      >
-                        <Icon size={20} style={{ color: PREMIUM_COLORS.text }} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <p
-                            className="font-semibold"
-                            style={{ color: PREMIUM_COLORS.text }}
-                          >
-                            {t(`premium.benefits.${benefit.key}`)}
-                          </p>
-                          <Check
-                            size={16}
-                            className="flex-shrink-0"
-                            style={{ color: PREMIUM_COLORS.gold }}
-                          />
-                        </div>
-                        <p
-                          className="text-xs mt-0.5"
-                          style={{ color: `${PREMIUM_COLORS.text}99` }}
-                        >
-                          {t(`premium.benefits.${benefit.key}Desc`)}
-                        </p>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-
-              {/* CTA Button */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="pt-2"
-              >
-                <Button
-                  onClick={handleLetsGo}
-                  variant="premium"
-                  size="lg"
-                  icon={ArrowRight}
-                  iconPosition="right"
-                  className="w-full justify-center"
-                >
-                  {t('premium.modal.ctaButton')}
-                </Button>
-              </motion.div>
-            </div>
+          {/* CTA: always in view */}
+          <div className="relative z-10 px-6 pt-4 pb-6">
+            <Button
+              onClick={handleLetsGo}
+              variant="secondary"
+              bgColor={PREMIUM_COLORS.text}
+              textColor="#ffffff"
+              size="lg"
+              icon={ArrowRight}
+              iconPosition="right"
+              className="w-full"
+            >
+              {t('premium.modal.ctaButton')}
+            </Button>
           </div>
         </motion.div>
       </Flex>

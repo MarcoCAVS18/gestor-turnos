@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink, AlertTriangle, Settings, CreditCard, FileText, ChevronRight } from 'lucide-react';
+import { ExternalLink, AlertTriangle, CreditCard, FileText, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import Card from '../ui/Card';
@@ -53,15 +53,7 @@ const ManageSubscriptionCard = ({ subscription, onOpenBillingPortal, portalLoadi
 
   return (
     <Card className="p-5 h-full flex flex-col">
-      <div className="flex items-center gap-2.5 mb-4">
-        <div
-          className="w-8 h-8 rounded-lg flex items-center justify-center"
-          style={{ backgroundColor: `${colors.primary}15` }}
-        >
-          <Settings size={16} style={{ color: colors.primary }} />
-        </div>
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{t('common.manage')}</h2>
-      </div>
+      <h2 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">{t('common.manage')}</h2>
 
       <div className="space-y-2 flex-1">
         {actions.map((action, index) => (

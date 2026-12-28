@@ -3,3 +3,4 @@
 
 export * from './timeCalculations';
 export * from './dateFormatters';
+export * from './shiftEnd';

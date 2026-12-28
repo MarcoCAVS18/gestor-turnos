@@ -76,7 +76,7 @@ const DeleteAlert = ({
           )}
 
           {warning && (
-            <div className="flex gap-2.5 rounded-lg border-l-4 border-red-400 bg-red-50 dark:bg-red-500/10 px-3 py-2.5 mb-5">
+            <div className="flex gap-2.5 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2.5 mb-5">
               <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-500 dark:text-red-400" aria-hidden="true" />
               <p className="text-sm leading-snug text-red-900 dark:text-red-100">{warningText}</p>
             </div>

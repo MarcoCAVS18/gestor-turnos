@@ -1,145 +1,97 @@
 // src/components/shared/WorkPreviewCard/index.jsx
+// The job someone shared with you, before you add it. Reads like a pay sheet:
+// one line per rate, amounts aligned on the right so they compare at a glance.
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Briefcase, Truck, Bike, Car, User, Package } from 'lucide-react';
+import { Briefcase, Truck } from 'lucide-react';
 import { formatCurrencyExact } from '../../../utils/currency';
+import { getVehicleIcon, resolveVehicleId } from '../../delivery/vehicles';
 import Card from '../../ui/Card';
 import Badge from '../../ui/Badge';
 import Flex from '../../ui/Flex';
 
+const RATE_LABELS = [
+  ['day', 'common.day'],
+  ['afternoon', 'common.afternoon'],
+  ['night', 'common.night'],
+  ['saturday', 'common.saturday'],
+  ['sunday', 'common.sunday'],
+  ['holidays', 'shifts.holiday'],
+];
+
+const Line = ({ label, children }) => (
+  <div className="flex items-baseline justify-between gap-4 py-2.5">
+    <dt className="text-sm text-gray-600 dark:text-gray-400">{label}</dt>
+    <dd className="min-w-0 break-words text-right font-semibold tabular-nums text-gray-900 dark:text-gray-100">{children}</dd>
+  </div>
+);
+
+const HourlyRates = ({ work }) => {
+  const { t } = useTranslation();
+  const perHour = (amount) => `${formatCurrencyExact(amount)}/${t('common.perHour')}`;
+  const rates = RATE_LABELS.filter(([key]) => work.rates?.[key]);
+
+  return (
+    <>
+      {work.baseRate ? (
+        <div className="flex items-baseline justify-between gap-4 pb-3">
+          <dt className="text-sm text-gray-600 dark:text-gray-400">{t('shared.workPreview.baseRate')}</dt>
+          <dd className="text-2xl font-bold tabular-nums text-gray-900 dark:text-gray-100">{perHour(work.baseRate)}</dd>
+        </div>
+      ) : null}
+      {rates.map(([key, label]) => <Line key={key} label={t(label)}>{perHour(work.rates[key])}</Line>)}
+    </>
+  );
+};
+
+const DeliveryDetails = ({ work }) => {
+  const { t } = useTranslation();
+  const vehicleId = resolveVehicleId(work.vehicle);
+  const VehicleIcon = getVehicleIcon(work.vehicle);
+
+  return (
+    <>
+      {work.platform && <Line label={t('shared.workPreview.platform')}>{work.platform}</Line>}
+      {work.vehicle && (
+        <Line label={t('shared.workPreview.vehicle')}>
+          <span className="inline-flex items-center gap-2">
+            {vehicleId && <VehicleIcon size={16} aria-hidden="true" />}
+            {vehicleId ? t(`stats.vehicleEfficiency.vehicles.${vehicleId}`) : work.vehicle}
+          </span>
+        </Line>
+      )}
+      <Line label={t('shared.workPreview.jobType')}>{t('shared.workPreview.variableEarnings')}</Line>
+    </>
+  );
+};
+
 const WorkPreviewCard = ({ work }) => {
   const { t } = useTranslation();
-  
   if (!work) return null;
 
   const isDelivery = work.type === 'delivery';
-
-  // Get vehicle icon for delivery
-  const getVehicleIcon = (vehicle) => {
-    switch (vehicle) {
-      case 'Bicycle': return <Bike size={16} className="text-green-600 dark:text-green-400" />;
-      case 'Motorcycle': return <Truck size={16} className="text-orange-600 dark:text-orange-400" />;
-      case 'Car': return <Car size={16} className="text-blue-500" />;
-      case 'On foot': return <User size={16} className="text-gray-500" />;
-      default: return <Package size={16} className="text-gray-400" />;
-    }
-  };
+  const JobIcon = isDelivery ? Truck : Briefcase;
 
   return (
-    <Card>
-      <Flex variant="start-between" className="mb-4">
-        <div className="flex items-center">
-          <Flex variant="center"
-            className="w-12 h-12 rounded-lg mr-4"
-            style={{ backgroundColor: work.color }}
-          >
-            {isDelivery ? (
-              <Truck className="h-6 w-6 text-white" />
-            ) : (
-              <Briefcase className="h-6 w-6 text-white" />
-            )}
-          </Flex>
-          <div>
-            <Flex className="gap-2 mb-1">
-              <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{work.name}</h2>
-              {isDelivery && (
-                <Badge variant="success" size="xs" rounded>
-                  {t('nav.delivery')}
-                </Badge>
-              )}
-            </Flex>
-            {work.description && (
-              <p className="text-gray-600 dark:text-gray-400 text-sm">{work.description}</p>
-            )}
+    <Card padding="lg">
+      <div className="mb-5 flex items-center gap-4">
+        {/* The job's own colour, the same one it gets in the app once added */}
+        <Flex variant="center" className="h-12 w-12 flex-shrink-0 rounded-lg" style={{ backgroundColor: work.color }}>
+          <JobIcon className="h-6 w-6 text-white" aria-hidden="true" />
+        </Flex>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="min-w-0 break-words text-xl font-bold text-gray-800 dark:text-gray-100">{work.name}</h2>
+            {isDelivery && <Badge variant="success" size="xs" rounded>{t('nav.delivery')}</Badge>}
           </div>
+          {work.description && <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-400">{work.description}</p>}
         </div>
-      </Flex>
-      
-      {isDelivery ? (
-        // Specific information for delivery works
-        <div className="space-y-3">
-          {work.platform && (
-            <Flex>
-              <Package className="h-5 w-5 text-blue-500 mr-2" />
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{t('shared.workPreview.platform')}</p>
-                <p className="font-semibold dark:text-gray-200">{work.platform}</p>
-              </div>
-            </Flex>
-          )}          
-          {work.vehicle && (
-            <Flex>
-              {getVehicleIcon(work.vehicle)}
-              <div className="ml-2">
-                <p className="text-sm text-gray-600 dark:text-gray-400">{t('shared.workPreview.vehicle')}</p>
-                <p className="font-semibold dark:text-gray-200">{work.vehicle}</p>
-              </div>
-            </Flex>
-          )}          
-          <Flex>
-            <Package className="h-5 w-5 text-green-600 dark:text-green-400 mr-2" />
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">{t('shared.workPreview.jobType')}</p>
-              <p className="font-semibold dark:text-gray-200">{t('shared.workPreview.variableEarnings')}</p>
-            </div>
-          </Flex>
-        </div>
-      ) : (
-        // Information for traditional works
-        <div className="space-y-3">
-          {work.baseRate && (
-            <Flex>
-              <Briefcase className="h-5 w-5 text-green-600 dark:text-green-400 mr-2" />
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{t('shared.workPreview.baseRate')}</p>
-                <p className="font-semibold dark:text-gray-200">{formatCurrencyExact(work.baseRate)}/hour</p>
-              </div>
-            </Flex>
-          )}          
-          {work.rates && (
-            <div className="space-y-3 mt-3">
-              <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('shared.workPreview.specialRates')}</p>
-              <div className="grid grid-cols-2 gap-2">
-                {work.rates.day && (
-                  <div className="text-center p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border dark:border-yellow-900/30">
-                    <p className="text-xs text-gray-600 dark:text-gray-400">{t('common.day')}</p>
-                    <p className="font-semibold text-sm dark:text-gray-200">{formatCurrencyExact(work.rates.day)}/h</p>
-                  </div>
-                )}
-                
-                {work.rates.afternoon && (
-                  <div className="text-center p-2 bg-orange-50 dark:bg-orange-900/20 rounded-lg border dark:border-orange-900/30">
-                    <p className="text-xs text-gray-600 dark:text-gray-400">{t('common.afternoon')}</p>
-                    <p className="font-semibold text-sm dark:text-gray-200">{formatCurrencyExact(work.rates.afternoon)}/h</p>
-                  </div>
-                )}
-                
-                {work.rates.night && (
-                  <div className="text-center p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg border dark:border-blue-900/30">
-                    <p className="text-xs text-gray-600 dark:text-gray-400">{t('common.night')}</p>
-                    <p className="font-semibold text-sm dark:text-gray-200">{formatCurrencyExact(work.rates.night)}/h</p>
-                  </div>
-                )}
-                
-                {work.rates.saturday && (
-                  <div className="text-center p-2 bg-purple-50 dark:bg-purple-900/20 rounded-lg border dark:border-purple-900/30">
-                    <p className="text-xs text-gray-600 dark:text-gray-400">{t('common.saturday')}</p>
-                    <p className="font-semibold text-sm dark:text-gray-200">{formatCurrencyExact(work.rates.saturday)}/h</p>
-                  </div>
-                )}
-                
-                {work.rates.sunday && (
-                  <div className="text-center p-2 bg-red-50 dark:bg-red-900/20 rounded-lg border dark:border-red-900/30">
-                    <p className="text-xs text-gray-600 dark:text-gray-400">{t('common.sunday')}</p>
-                    <p className="font-semibold text-sm dark:text-gray-200">{formatCurrencyExact(work.rates.sunday)}/h</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+      </div>
+
+      <dl className="divide-y divide-gray-200 dark:divide-slate-700">
+        {isDelivery ? <DeliveryDetails work={work} /> : <HourlyRates work={work} />}
+      </dl>
     </Card>
   );
 };

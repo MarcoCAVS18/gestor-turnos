@@ -51,7 +51,6 @@ const RecentInvoices = () => {
         <div className="space-y-3">
           {[1, 2, 3].map(i => (
             <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 animate-pulse">
-              <div className="w-10 h-10 rounded-lg bg-gray-200" />
               <div className="flex-1 space-y-2">
                 <div className="h-3 bg-gray-200 rounded w-24" />
                 <div className="h-2 bg-gray-200 rounded w-16" />
@@ -103,12 +102,6 @@ const RecentInvoices = () => {
             transition={{ delay: index * 0.05 }}
             className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors group"
           >
-            <div
-              className="premium-bg-light w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: PREMIUM_COLORS.lighter }}
-            >
-              <Receipt size={18} style={{ color: PREMIUM_COLORS.primary }} />
-            </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-gray-900 truncate">
                 {invoice.number || t('premium.invoices.invoiceNumber', { number: index + 1 })}

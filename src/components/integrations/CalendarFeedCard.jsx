@@ -9,8 +9,6 @@ import { useThemeColors } from '../../hooks/useThemeColors';
 import Card from '../ui/Card';
 import Button from '../ui/Button';
 
-const CAL_COLOR = '#3B82F6';
-
 const CalendarFeedCard = ({ feed, onSubscribe, onCopy }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -20,14 +18,9 @@ const CalendarFeedCard = ({ feed, onSubscribe, onCopy }) => {
     <section>
       <h2 className="px-1 mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('integrations.groups.calendar')}</h2>
       <Card padding="none" className="overflow-hidden">
-        <div className="p-4 flex items-start gap-3" style={{ background: `linear-gradient(135deg, ${CAL_COLOR}14 0%, ${CAL_COLOR}03 100%)` }}>
-          <span className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${CAL_COLOR}1A`, color: CAL_COLOR }}>
-            <Calendar size={20} />
-          </span>
-          <div className="min-w-0">
-            <p className="font-semibold text-gray-900 dark:text-gray-100">{t('integrations.calendar.title')}</p>
-            <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{t('integrations.calendar.description')}</p>
-          </div>
+        <div className="p-4">
+          <p className="font-semibold text-gray-900 dark:text-gray-100">{t('integrations.calendar.title')}</p>
+          <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{t('integrations.calendar.description')}</p>
         </div>
 
         <ol className="px-4 pt-2 space-y-2.5">

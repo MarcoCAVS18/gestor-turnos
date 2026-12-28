@@ -14,14 +14,15 @@ const VisaWhat = ({ id, lang }) => {
   return (
     <PublicSection id={id} title={t('australia88Page.what.title')}>
       <p className="text-slate-600 leading-relaxed">{t('australia88Page.what.body1')}</p>
-      <p className="mt-4 rounded-2xl border-l-4 border-pink-500 bg-pink-50 px-4 py-4 font-medium leading-relaxed text-slate-700">
+      {/* The key point stands out by size alone: no tinted box, no side stripe */}
+      <p className="mt-6 text-lg font-medium leading-snug text-slate-900 sm:text-xl sm:leading-snug">
         {t('australia88Page.what.body2')}
       </p>
 
-      <div className="mt-6 rounded-2xl bg-slate-50 p-5">
+      <div className="mt-8">
         <h3 className="font-semibold text-slate-900">{t('australia88Page.rules2027.title')}</h3>
-        <ul className="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-pink-500">
-          {RULES_2027.map((key) => <li key={key}>{t(`australia88Page.rules2027.${key}`)}</li>)}
+        <ul className="mt-3 divide-y divide-slate-200 border-y border-slate-200 text-sm leading-relaxed text-slate-700">
+          {RULES_2027.map((key) => <li key={key} className="py-3">{t(`australia88Page.rules2027.${key}`)}</li>)}
         </ul>
       </div>
       <GuideLink lang={lang} slug={WHM_RULES_POST_SLUG}>{t('australia88Page.rules2027.link')}</GuideLink>

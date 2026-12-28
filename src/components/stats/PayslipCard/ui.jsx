@@ -97,12 +97,7 @@ export const Accordion = ({
       className="w-full flex items-center gap-3 p-3 text-left transition-colors hover:bg-gray-50 dark:hover:bg-slate-800/50"
       aria-expanded={expanded}
     >
-      <div
-        className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-        style={{ backgroundColor: `${primaryColor}15` }}
-      >
-        {Icon && <Icon size={15} style={{ color: primaryColor }} />}
-      </div>
+      {Icon && <Icon size={18} className="flex-shrink-0" style={{ color: primaryColor }} aria-hidden="true" />}
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
           {title}

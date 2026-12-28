@@ -46,9 +46,7 @@ const EmptyState = ({ icon: Icon, title, text }) => {
   const { t } = useTranslation();
   return (
     <Card className="py-10 px-6 text-center flex flex-col items-center gap-3">
-      <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${colors.primary}14`, color: colors.primaryText }}>
-        <Icon size={26} />
-      </div>
+      <Icon size={36} strokeWidth={1.5} style={{ color: colors.primaryText }} aria-hidden="true" />
       {title && <p className="font-semibold text-gray-800 dark:text-gray-100">{title}</p>}
       <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm">{text}</p>
       <Link

@@ -29,16 +29,11 @@ const HeroCard = ({ localPrice, checkoutId }) => {
       <Crown className="absolute -right-6 -bottom-8 text-white/10" size={160} strokeWidth={1} style={{ transform: 'rotate(-15deg)' }} aria-hidden="true" />
 
       <div className="relative z-10">
-        <div className="flex items-center gap-2 mb-4">
-          <span className="w-11 h-11 rounded-xl flex items-center justify-center bg-white shadow-md">
-            <Crown size={22} style={{ color: PREMIUM_COLORS.primary }} />
+        {!hasUsedTrial && (
+          <span className="mb-3 inline-block px-2.5 py-1 rounded-full text-xs font-semibold" style={{ backgroundColor: PREMIUM_COLORS.lighter, color: PREMIUM_COLORS.text }}>
+            {t('premium.hero.freeTrial')}
           </span>
-          {!hasUsedTrial && (
-            <span className="px-2.5 py-1 rounded-full text-xs font-semibold" style={{ backgroundColor: PREMIUM_COLORS.lighter, color: PREMIUM_COLORS.text }}>
-              {t('premium.hero.freeTrial')}
-            </span>
-          )}
-        </div>
+        )}
 
         <h1 className="text-2xl font-bold">{t('premium.hero.unlockPremium')}</h1>
 

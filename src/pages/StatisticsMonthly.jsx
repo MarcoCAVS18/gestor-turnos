@@ -9,9 +9,6 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import {
   CalendarRange,
-  Clock,
-  DollarSign,
-  Briefcase,
   TrendingUp,
   TrendingDown,
   Minus,
@@ -24,27 +21,20 @@ import Button from '../components/ui/Button';
 import PremiumModal from '../components/modals/premium/PremiumModal';
 import { useMonthlyStats } from '../hooks/useMonthlyStats';
 import { usePremium, PREMIUM_COLORS } from '../contexts/PremiumContext';
-import { useThemeColors } from '../hooks/useThemeColors';
 import { formatCurrency } from '../utils/currency';
 import AnimatedNumber from '../components/ui/AnimatedNumber';
 import { useDateLocale } from '../hooks/useDateLocale';
 import { useFormatHours } from '../hooks/useFormatHours';
 
-const StatCard = ({ icon: Icon, label, value, colors, delay = 0 }) => (
+const StatCard = ({ label, value, delay = 0 }) => (
   <motion.div
     initial={{ opacity: 0, y: 12 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.25, delay }}
     className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm p-4"
   >
-    <div
-      className="w-9 h-9 rounded-lg flex items-center justify-center mb-2"
-      style={{ backgroundColor: colors.transparent10, color: colors.primaryText }}
-    >
-      <Icon size={18} />
-    </div>
-    <p className="text-xl font-bold text-gray-900 dark:text-white truncate">{value}</p>
     <p className="text-xs text-gray-500 dark:text-slate-400">{label}</p>
+    <p className="mt-1 text-2xl font-bold tabular-nums text-gray-900 dark:text-white truncate">{value}</p>
   </motion.div>
 );
 
@@ -73,7 +63,6 @@ const DeltaRow = ({ label, current, previous, formatter }) => {
 const StatisticsMonthly = () => {
   const { t } = useTranslation();
   const fmtHours = useFormatHours();
-  const colors = useThemeColors();
   const { isPremium } = usePremium();
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
   const {
@@ -110,12 +99,7 @@ const StatisticsMonthly = () => {
             transition={{ duration: 0.25 }}
             className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm p-8 text-center space-y-4"
           >
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto"
-              style={{ backgroundColor: PREMIUM_COLORS.lighter }}
-            >
-              <Crown size={26} style={{ color: PREMIUM_COLORS.gold }} />
-            </div>
+            <Crown size={36} strokeWidth={1.5} className="mx-auto" style={{ color: PREMIUM_COLORS.primary }} aria-hidden="true" />
             <h2 className="text-lg font-bold text-gray-900 dark:text-white">
               {t('monthlySummary.premiumTitle')}
             </h2>
@@ -169,30 +153,22 @@ const StatisticsMonthly = () => {
         {/* Cards del mes */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
-            icon={Clock}
             label={t('monthlySummary.hours')}
             value={<AnimatedNumber value={monthlyData?.totalHours || 0} format="hours" suffix="h" />}
-            colors={colors}
           />
           <StatCard
-            icon={DollarSign}
             label={t('monthlySummary.earnings')}
             value={<AnimatedNumber value={monthlyData?.totalEarnings || 0} format="currency" />}
-            colors={colors}
             delay={0.05}
           />
           <StatCard
-            icon={Briefcase}
             label={t('monthlySummary.shifts')}
             value={<AnimatedNumber value={monthlyData?.shiftsCount || 0} />}
-            colors={colors}
             delay={0.1}
           />
           <StatCard
-            icon={TrendingUp}
             label={t('monthlySummary.perHour')}
             value={<AnimatedNumber value={monthlyData?.averageEarningsPerHour || 0} format="currency" />}
-            colors={colors}
             delay={0.15}
           />
         </div>
