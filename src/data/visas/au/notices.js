@@ -13,7 +13,7 @@ const REGISTRATION_DEADLINE = AU_NEXT_VISA.registration.deadline;
 
 const guide = { type: 'post', slug: WHM_RULES_POST_SLUG };
 
-const auNotices = ({ works, visaYear, secondVisaRule, subclass, todayKey }) => {
+const auNotices = ({ works, visaYear, secondVisaRule, subclass, lodgeOutOfReach, todayKey }) => {
   if (!works.some((w) => w.type === 'regular' && w.australia88Eligible === true)) return [];
 
   const { notCounting, missingData, needsSubclass } = getSpecifiedWorkIssues(works, subclass);
@@ -43,7 +43,16 @@ const auNotices = ({ works, visaYear, secondVisaRule, subclass, todayKey }) => {
       blocksVisaDays: true,
       action: { type: 'route', to: '/settings' },
     },
-    lodgesWith88 && {
+    // The 88 days no longer fit before the date to lodge: the user decides on
+    // the visa page. They may have days not logged, so it can be dismissed.
+    lodgesWith88 && lodgeOutOfReach && {
+      id: 'au-88-out-of-reach',
+      key: 'auOutOfReach',
+      urgent: true,
+      dismissible: true,
+      action: { type: 'route', to: '/statistics/australia88' },
+    },
+    lodgesWith88 && !lodgeOutOfReach && {
       id: `au-lodge-${SECOND_VISA_TRANSITION_DEADLINE}`,
       key: 'auLodgeDeadline',
       urgent: true,

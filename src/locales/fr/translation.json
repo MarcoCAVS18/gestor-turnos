@@ -1859,6 +1859,13 @@
       "rosterShort": "Vos services planifiés ajoutent +{{days}} jours, insuffisants à eux seuls.",
       "bringForward": "Ajoutez des services pour avancer cette date.",
       "noData": "Ajoutez vos prochains services pour voir quand vous atteindrez {{goal}}.",
+      "deadline": {
+        "onTime": "Vous serez dans les temps pour déposer avec 88 jours, au plus tard le 28/02/2027.",
+        "needs": "Pour déposer avec 88 jours au plus tard le 28/02/2027, il vous faut {{pace}} jours de visa par semaine.",
+        "outTitle": "Les 88 jours ne tiennent plus avant le 28/02/2027",
+        "outText": "D'après ce que vous avez enregistré, même à temps plein chaque semaine restante, vous arriveriez à {{max}}. Avec l'objectif de 120, les jours déjà faits comptent toujours. Vous devrez aussi vous inscrire et recevoir une invitation.",
+        "change": "Passer mon objectif à {{days}} jours"
+      },
       "legendWorked": "Travaillés",
       "legendRostered": "Planifiés",
       "week": {
@@ -3801,6 +3808,10 @@
         "title": "Déposez votre deuxième visa à temps",
         "text_one": "Il reste {{count}} jour pour la règle des 88 jours (jusqu'au 28/2/2027)",
         "text_other": "Il reste {{count}} jours pour la règle des 88 jours (jusqu'au 28/2/2027)"
+      },
+      "auOutOfReach": {
+        "title": "Vérifiez votre objectif pour le deuxième visa",
+        "text": "88 jours ne tiennent plus avant le 28/02/2027. Vous pouvez passer à 120 et garder les jours déjà faits"
       },
       "auRegistrationDeadline": {
         "title": "L'inscription pour le visa ferme le 30 juin",

@@ -76,6 +76,10 @@ export const isCountingVisaWork = (work, subclass = null) => work?.type === 'reg
 /** The jobs whose days count for the visa (tracker, projection and record). */
 export const getCountingVisaWorks = (works = [], subclass = null) => works.filter((w) => isCountingVisaWork(w, subclass));
 
+/** Any marked job, archived ones too, that can't be checked yet (missing data or subclass)? */
+export const hasUncheckedVisaWork = (works = [], subclass = null) => works.some((w) =>
+  w.type === 'regular' && w.australia88Eligible === true && ['unknown', 'mixed'].includes(getSpecifiedWorkStatus(w, subclass)));
+
 /**
  * Marked jobs whose days don't count (F-3): they fail the check, can't be
  * checked yet, or (without a subclass) count for only one of 417 and 462.

@@ -17,6 +17,7 @@ const mockApp = {
 };
 let mockLive = {};
 
+jest.mock('../../../hooks/useLodgeDeadline', () => ({ useLodgeDeadline: () => null }));
 jest.mock('react-router-dom', () => ({ useNavigate: () => mockNavigate }), { virtual: true });
 jest.mock('../../../contexts/AppContext', () => ({ useApp: () => mockApp }));
 jest.mock('../../../contexts/LiveModeContext', () => ({ useLiveModeContext: () => mockLive }));

@@ -1859,6 +1859,13 @@
       "rosterShort": "Tus turnos programados suman +{{days}} días, no alcanzan por sí solos.",
       "bringForward": "Cargá más turnos para adelantar esta fecha.",
       "noData": "Cargá tus próximos turnos para ver cuándo llegás a {{goal}}.",
+      "deadline": {
+        "onTime": "Llegás a tiempo para presentar con 88 días, hasta el 28/2/2027.",
+        "needs": "Para presentar con 88 días hasta el 28/2/2027, necesitás sumar {{pace}} días de visa por semana.",
+        "outTitle": "Los 88 días ya no entran antes del 28/2/2027",
+        "outText": "Con lo que tenés cargado, aunque trabajes a tiempo completo todas las semanas que quedan llegarías a {{max}}. Con la meta de 120, los días que ya hiciste siguen contando. También vas a tener que registrarte y recibir una invitación.",
+        "change": "Cambiar mi meta a {{days}} días"
+      },
       "legendWorked": "Trabajados",
       "legendRostered": "Programados",
       "week": {
@@ -3801,6 +3808,10 @@
         "title": "Presentá tu segunda visa a tiempo",
         "text_one": "Queda {{count}} día para usar la regla de 88 días (hasta el 28/2/2027)",
         "text_other": "Quedan {{count}} días para usar la regla de 88 días (hasta el 28/2/2027)"
+      },
+      "auOutOfReach": {
+        "title": "Revisá tu meta para la segunda visa",
+        "text": "88 días ya no entran antes del 28/2/2027. Podés pasar a 120 sin perder los que hiciste"
       },
       "auRegistrationDeadline": {
         "title": "El registro para la visa cierra el 30 de junio",

@@ -1927,6 +1927,13 @@
       "rosterShort": "Your rostered shifts add +{{days}} days, not enough on their own.",
       "bringForward": "Log more shifts to bring this date forward.",
       "noData": "Add your upcoming shifts to see when you'll reach {{goal}}.",
+      "deadline": {
+        "onTime": "You'll make it in time to lodge with 88 days, by 28 February 2027.",
+        "needs": "To lodge with 88 days by 28 February 2027, you need to add {{pace}} visa days a week.",
+        "outTitle": "88 days no longer fit before 28 February 2027",
+        "outText": "With what you've logged, even working full time every week left you'd reach {{max}}. With the 120 goal, the days you've already done still count. You'll also have to register and be invited.",
+        "change": "Change my goal to {{days}} days"
+      },
       "legendWorked": "Worked",
       "legendRostered": "Rostered",
       "week": {
@@ -3805,6 +3812,10 @@
         "title": "Lodge your second visa in time",
         "text_one": "{{count}} day left to use the 88-day rule (until 28 Feb 2027)",
         "text_other": "{{count}} days left to use the 88-day rule (until 28 Feb 2027)"
+      },
+      "auOutOfReach": {
+        "title": "Check your goal for the second visa",
+        "text": "88 days no longer fit before 28 Feb 2027. You can move to 120 and keep the days you've done"
       },
       "auRegistrationDeadline": {
         "title": "Visa registration closes on 30 June",

@@ -1,7 +1,7 @@
 // Timezone-sensitive: run with `npm run test:tz`. Before 2026-11 the week key
 // came from toISOString(), so ahead of UTC every week was keyed (and labelled)
 // from Sunday instead of Monday.
-import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap, getWorkVisaThresholds, buildVisaShareStats, getYear1TargetDays, isSecondVisaTransitionOpen, needsVisaRegistration, SECOND_VISA_RULES } from '../australia88Service';
+import { getLodgeDeadlineOutlook, calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap, getWorkVisaThresholds, buildVisaShareStats, getYear1TargetDays, isSecondVisaTransitionOpen, needsVisaRegistration, SECOND_VISA_RULES } from '../australia88Service';
 import { toLocalDateKey } from '../../utils/time';
 
 const works = [
@@ -293,5 +293,46 @@ describe('getYear1TargetDays (2nd visa: 88 → 120 days from 1 March 2027)', () 
     expect(needsVisaRegistration({ rule }, '2027-03-01')).toBe(true);
     expect(needsVisaRegistration({ rule: undefined }, '2026-12-28')).toBe(true);
     expect(needsVisaRegistration({ rule, year2Active: true }, '2026-12-28')).toBe(true);
+  });
+});
+
+describe('lodging with 88 days by 28 Feb 2027', () => {
+  const farm = [works[0]];
+  const outlook = (currentDays, todayKey, { shifts = [], jobs = farm, ...extra } = {}) => {
+    const now = new Date(`${todayKey}T20:00:00`);
+    const projection = projectVisaProgress({ shifts, works: jobs, currentDays, target: 88, now });
+    return getLodgeDeadlineOutlook(projection, { works: jobs, todayKey, ...extra });
+  };
+
+  test('on Monday 28 Dec 2026 nine full weeks fit: 25 days is the least you can have', () => {
+    expect(outlook(25, '2026-12-28')).toEqual({ status: 'behind', maxDays: 88, neededPerWeek: 7 });
+    expect(outlook(24.9, '2026-12-28')).toMatchObject({ status: 'outOfReach', maxDays: 87.9 });
+  });
+
+  test('days already counted this week leave less room in it', () => {
+    // Mon–Fri worked: the week is full, 8 weeks left = 56
+    const shifts = ['28', '29', '30', '31'].map((d) => shift('farm', `2026-12-${d}`)).concat(shift('farm', '2027-01-01'));
+    expect(outlook(31.9, '2027-01-01', { shifts })).toMatchObject({ status: 'outOfReach', maxDays: 87.9 });
+    expect(outlook(32, '2027-01-01', { shifts }).status).not.toBe('outOfReach');
+  });
+
+  test('the last days: a day adds 1.4, or more where full time is three days', () => {
+    expect(outlook(86.6, '2027-02-28').status).toBe('behind');
+    expect(outlook(86.5, '2027-02-28').status).toBe('outOfReach');
+    const nurse = [{ ...works[0], australia88FullTimeDays: 3, australia88StandardDayHours: 12 }];
+    expect(outlook(86, '2027-02-28', { jobs: nurse }).status).toBe('behind');
+  });
+
+  test('on time with the roster or at the current pace; behind when it lands later', () => {
+    expect(outlook(87, '2027-02-20', { shifts: [shift('farm', '2027-02-28')] }).status).toBe('onTime');
+    const week = (monday) => [0, 1, 2, 3, 4].map((i) => shift('farm', `2026-12-${monday + i}`));
+    expect(outlook(60, '2026-12-28', { shifts: [...week(14), ...week(21)] })).toMatchObject({ status: 'onTime' });
+    expect(outlook(60, '2026-12-28', { shifts: [shift('farm', '2026-12-21')] })).toMatchObject({ status: 'behind', neededPerWeek: 3.2 });
+  });
+
+  test('never ruled out while a job is unchecked; nothing once met or after the date', () => {
+    expect(outlook(5, '2026-12-28', { daysMayBeMissing: true }).status).toBe('behind');
+    expect(outlook(88, '2026-12-28')).toBeNull();
+    expect(outlook(50, '2027-03-01')).toBeNull();
   });
 });

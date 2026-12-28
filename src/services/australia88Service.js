@@ -365,6 +365,7 @@ export const getFullWeekGap = (entries = []) => {
  *   scheduledDays: number, projectedDays: number,
  *   rosterFinishDate: string|null, lastScheduledDate: string|null,
  *   paceDaysPerWeek: number|null, paceWeeks: number, paceFinishDate: string|null,
+ *   countedThisWeek: number,  // visa days already worked this week
  *   currentWeek: ReturnType<typeof getFullWeekGap> & { weekKey: string, freeDaysLeft: number, reachable: boolean }
  * }} null when no job counts for the visa
  */
@@ -471,8 +472,59 @@ export const projectVisaProgress = ({
     paceDaysPerWeek,
     paceWeeks,
     paceFinishDate,
+    countedThisWeek: workedWeekDays.get(thisWeekKey) || 0,
     currentWeek,
   };
+};
+
+/**
+ * Most visa days that can still be added up to a date: every day left worked
+ * full time. Generous on purpose (today counts as free), because it is used to
+ * tell someone they can't make it.
+ */
+const getMaxDaysUntil = (untilKey, { works, countedThisWeek, todayKey }) => {
+  const fullTimeDays = Math.min(DEFAULT_FULL_TIME_DAYS, ...works.map((w) => getWorkVisaThresholds(w).fullTimeDays));
+  const perDay = FULL_TIME_WEEK_VISA_DAYS / fullTimeDays;
+  const thisWeekKey = getWeekKey(createSafeDate(todayKey));
+  let total = 0;
+  for (let week = thisWeekKey; week <= untilKey; week = addDaysToDateKey(week, 7)) {
+    const left = [0, 1, 2, 3, 4, 5, 6].map((i) => addDaysToDateKey(week, i)).filter((d) => d >= todayKey && d <= untilKey).length;
+    const room = FULL_TIME_WEEK_VISA_DAYS - (week === thisWeekKey ? countedThisWeek : 0);
+    total += Math.min(room, left * perDay);
+  }
+  return total;
+};
+
+/**
+ * Whether someone lodging with 88 days gets there by the last day to lodge.
+ *
+ * @param {object} projection - projectVisaProgress result, toward the 88
+ * @param {object} p
+ * @param {Array} p.works - jobs that count
+ * @param {boolean} [p.daysMayBeMissing] - some job couldn't be checked, so the
+ *   count may be short: never 'outOfReach'
+ * @param {string} [p.todayKey]
+ * @returns {null | { status: 'onTime' | 'behind' | 'outOfReach', maxDays: number, neededPerWeek: number }}
+ *   onTime: roster or pace reaches the goal by then · behind: still possible,
+ *   working more than now · outOfReach: not even full time every week left.
+ *   null once the goal is met or the date has passed.
+ */
+export const getLodgeDeadlineOutlook = (projection, {
+  works = [], daysMayBeMissing = false, todayKey = toLocalDateKey(new Date()),
+}) => {
+  const deadline = SECOND_VISA_TRANSITION_DEADLINE;
+  if (!projection || projection.complete || !isSecondVisaTransitionOpen(todayKey)) return null;
+  const { currentDays, target, countedThisWeek, rosterFinishDate, paceFinishDate } = projection;
+
+  const maxDays = roundVisaDays(currentDays + getMaxDaysUntil(deadline, { works, countedThisWeek, todayKey }));
+  const weeksLeft = (Math.round((Date.parse(deadline) - Date.parse(todayKey)) / 86400000) + 1) / 7;
+  const neededPerWeek = Math.min(FULL_TIME_WEEK_VISA_DAYS, Math.ceil(((target - currentDays) / weeksLeft) * 10 - 1e-6) / 10);
+  const finish = rosterFinishDate || paceFinishDate;
+
+  let status = 'behind';
+  if (maxDays < target && !daysMayBeMissing) status = 'outOfReach';
+  else if (finish && finish <= deadline) status = 'onTime';
+  return { status, maxDays, neededPerWeek };
 };
 
 // ---------------------------------------------------------------------------

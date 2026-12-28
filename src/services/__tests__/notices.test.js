@@ -72,6 +72,16 @@ test('phone reminders: only those still to come, none once dismissed', () => {
   expect(getDeadlineReminders({ ...context, todayKey: '2027-02-01', dismissed: ['au-lodge-2027-02-28'] }, now)).toEqual([]);
 });
 
+test('88 days out of reach: replaces the reminder to lodge, on the bell and on the phone', () => {
+  const context = { ...base, secondVisaRule: 'transitional', lodgeOutOfReach: true };
+  const [notice] = getNotices(context);
+  expect(notice).toMatchObject({ key: 'auOutOfReach', urgent: true, action: { to: '/statistics/australia88' } });
+  expect(keys(context)).not.toContain('auLodgeDeadline');
+  expect(getDeadlineReminders(context, new Date(2026, 11, 28))).toEqual([]);
+  expect(keys({ ...context, secondVisaRule: 'new' })).not.toContain('auOutOfReach');
+  expect(keys({ ...context, todayKey: '2027-03-01' })).not.toContain('auOutOfReach');
+});
+
 const liveShift = (n, date) => ({ id: `s${n}`, workId: 'w1', isLive: true, liveSessionId: `l${n}`, startDate: date, endDate: date, startTime: '09:00' });
 
 test('a finished Live shift is a notice that opens the shift and can be removed', () => {
@@ -101,7 +111,7 @@ test('a session left running is urgent, unread and stays until it ends', () => {
 test('every notice has its texts in the three languages', () => {
   const src = fs.readFileSync(path.join(__dirname, '../../data/visas/au/notices.js'), 'utf8');
   const used = [...new Set(src.match(/\bau[A-Z]\w+/g))].filter((k) => k !== 'auNotices');
-  expect(used).toHaveLength(7);
+  expect(used).toHaveLength(8);
   ['en', 'es', 'fr'].forEach((lang) => {
     const { items } = JSON.parse(fs.readFileSync(path.join(__dirname, `../../locales/${lang}/translation.json`), 'utf8')).notices;
     used.forEach((k) => {

@@ -4,6 +4,7 @@
 //   - the exact date the roster gets them to the goal, or an estimate at their
 //     recent pace when it doesn't (clearly marked as an estimate);
 //   - a track: worked (solid) + rostered (striped) against the goal;
+//   - for whoever lodges with 88 days, whether they make it by 28 Feb 2027;
 //   - what this week still needs to count as a full-time week (7 days).
 // Self-contained: reads useAustralia88Projection. Hidden once the goal is met.
 
@@ -15,6 +16,8 @@ import Card from '../../ui/Card';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 import { useAustralia88Projection } from '../../../hooks/useAustralia88Projection';
+import { useLodgeDeadline } from '../../../hooks/useLodgeDeadline';
+import { LodgeOutlookLine, LodgeOutOfReach } from './LodgeDeadline';
 import { createSafeDate } from '../../../utils/time';
 
 const formatDay = (dateKey, locale) =>
@@ -22,7 +25,7 @@ const formatDay = (dateKey, locale) =>
 
 const pct = (value, goal) => `${Math.max(0, Math.min(100, (value / goal) * 100))}%`;
 
-const Track = ({ current, scheduled, goal, color, fmt, t }) => (
+const Track = ({ current, scheduled, goal, color, textColor, fmt, t }) => (
   <div>
     <div className="relative h-3 rounded-full bg-gray-100 dark:bg-slate-800 overflow-hidden" aria-hidden="true">
       <motion.div
@@ -59,7 +62,7 @@ const Track = ({ current, scheduled, goal, color, fmt, t }) => (
           </span>
         )}
       </div>
-      <span className="flex items-center gap-1 font-medium" style={{ color }}>
+      <span className="flex items-center gap-1 font-medium" style={{ color: textColor }}>
         <Flag size={11} /> {goal}
       </span>
     </div>
@@ -109,6 +112,7 @@ const Australia88FinishLine = () => {
   const colors = useThemeColors();
   const fmt = useFormatDecimal();
   const projection = useAustralia88Projection();
+  const outlook = useLodgeDeadline();
   if (!projection || projection.complete) return null;
 
   const { target: goal, currentDays, scheduledDays, projectedDays, rosterFinishDate, paceFinishDate, paceDaysPerWeek, currentWeek, year } = projection;
@@ -140,16 +144,19 @@ const Australia88FinishLine = () => {
         <p className="text-xs text-gray-500 dark:text-slate-400">{t('australia88.finishLine.subtitle', { year, goal })}</p>
       </div>
 
-      <div>
-        <p className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-slate-400">
-          <CalendarClock size={13} />
-          {label}
-        </p>
-        <p className="text-3xl font-bold mt-1 capitalize" style={{ color: colors.primary }}>{headline}</p>
-        <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{detail}</p>
-      </div>
+      {outlook?.status === 'outOfReach' ? <LodgeOutOfReach outlook={outlook} /> : (
+        <div>
+          <p className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-slate-400">
+            <CalendarClock size={13} />
+            {label}
+          </p>
+          <p className="text-3xl font-bold mt-1 capitalize" style={{ color: colors.primary }}>{headline}</p>
+          <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{detail}</p>
+          {outlook && <LodgeOutlookLine outlook={outlook} />}
+        </div>
+      )}
 
-      <Track current={currentDays} scheduled={scheduledDays} goal={goal} color={colors.primary} fmt={fmt} t={t} />
+      <Track current={currentDays} scheduled={scheduledDays} goal={goal} color={colors.primary} textColor={colors.primaryText} fmt={fmt} t={t} />
 
       <WeekBooster week={currentWeek} colors={colors} fmt={fmt} t={t} />
 

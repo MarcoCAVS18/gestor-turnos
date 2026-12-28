@@ -7,7 +7,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Info, ArrowRight } from 'lucide-react';
-import { useApp } from '../../../contexts/AppContext';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import {
   SECOND_VISA_RULES,
@@ -17,23 +16,15 @@ import {
 } from '../../../services/australia88Service';
 import { WHM_RULES_POST_SLUG } from '../../../utils/blog';
 import { useBlogLink } from '../../../hooks/useBlogLink';
-import logger from '../../../utils/logger';
+import { useSecondVisaRule } from '../../../hooks/useSecondVisaRule';
 
 const SecondVisaRuleField = ({ className = '' }) => {
   const { t } = useTranslation();
   const blogLink = useBlogLink();
   const colors = useThemeColors();
-  const { australia88SecondVisaRule, savePreferences } = useApp();
+  const { rule, setRule } = useSecondVisaRule();
   const transitionOpen = isSecondVisaTransitionOpen();
-  const rule = australia88SecondVisaRule || SECOND_VISA_RULES.NEW;
   const guide = blogLink(WHM_RULES_POST_SLUG);
-
-  const choose = (value) => {
-    if (value === rule) return;
-    savePreferences({ australia88SecondVisaRule: value }).catch((err) =>
-      logger.error('Error saving second visa rule:', err)
-    );
-  };
 
   const options = [
     { value: SECOND_VISA_RULES.NEW, days: SECOND_VISA_DAYS, title: t('australia88.rule.newTitle'), desc: t('australia88.rule.newDesc') },
@@ -70,7 +61,7 @@ const SecondVisaRuleField = ({ className = '' }) => {
               type="button"
               role="radio"
               aria-checked={selected}
-              onClick={() => choose(opt.value)}
+              onClick={() => setRule(opt.value)}
               className={`w-full flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                 selected ? '' : 'border-gray-200 dark:border-slate-700 hover:border-gray-300'
               }`}

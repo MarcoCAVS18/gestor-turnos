@@ -10,6 +10,7 @@ import { useLiveModeContext } from './LiveModeContext';
 import { useBlogLink } from '../hooks/useBlogLink';
 import { useBroadcasts } from '../hooks/useBroadcasts';
 import { useFinishedShiftArrival } from '../hooks/useFinishedShiftArrival';
+import { useLodgeDeadline } from '../hooks/useLodgeDeadline';
 import { useFormatHours } from '../hooks/useFormatHours';
 import { getNotices, getDeadlineReminders } from '../services/notices';
 import { syncDeadlineReminders } from '../services/native/deadlineReminderService';
@@ -36,6 +37,7 @@ export const NoticesProvider = ({ onEditWork, onEditShift, children }) => {
   const { liveSession, selectedWork: liveWork, isLongRunning, isForgotten, setPostponedPromptId } = useLiveModeContext();
   const formatHours = useFormatHours();
   const broadcasts = useBroadcasts();
+  const lodgeOutOfReach = useLodgeDeadline()?.status === 'outOfReach';
   const [isOpen, setIsOpen] = useState(false);
   const [isLiveOpen, setIsLiveOpen] = useState(false);
   const todayKey = toLocalDateKey(new Date());
@@ -57,10 +59,11 @@ export const NoticesProvider = ({ onEditWork, onEditShift, children }) => {
     visaYear: australia88VisaYear,
     secondVisaRule: australia88SecondVisaRule,
     subclass: australia88Subclass,
+    lodgeOutOfReach,
     dismissed: noticesDismissed,
     read: noticesRead,
     todayKey,
-  }), [holidayCountry, works, shifts, describeShift, broadcasts, longSessionId, liveWork?.name, australia88VisaYear, australia88SecondVisaRule, australia88Subclass, noticesDismissed, noticesRead, todayKey]);
+  }), [holidayCountry, works, shifts, describeShift, broadcasts, longSessionId, liveWork?.name, australia88VisaYear, australia88SecondVisaRule, australia88Subclass, lodgeOutOfReach, noticesDismissed, noticesRead, todayKey]);
 
   const notices = useMemo(() => getNotices(context), [context]);
   const { arriving, landings, land } = useFinishedShiftArrival(notices, liveSession?.id);
