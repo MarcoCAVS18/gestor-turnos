@@ -1162,7 +1162,7 @@ export const BLOG_POSTS = [
     description:
       'From 1 March 2027 a second Working Holiday visa needs 120 days of specified work and an invitation. Who can still apply with 88 days, how registration works and what to do now.',
     date: '2026-11-11',
-    updated: '2026-12-14',
+    updated: '2026-12-28',
     readingTime: 6,
     topic: 'visa',
     countries: ['AU'],
@@ -1199,7 +1199,7 @@ export const BLOG_POSTS = [
         type: 'steps',
         items: [
           { title: 'Register', text: 'Registration for second and third visas opened on 1 December 2026, from inside or outside Australia. You can register before you finish your specified work.' },
-          { title: 'Wait for a selection round', text: 'Home Affairs picks registrants at random in monthly rounds. The first round is in mid-January 2027, with invitations expected in mid-February. If you are not picked, your registration stays in the next rounds until 30 June.' },
+          { title: 'Wait for a selection round', text: 'Home Affairs picks registrants at random in monthly rounds. The first two are on 18 January and 15 February 2027; the March to June dates are still to be confirmed. If you are not picked, your registration stays in the next rounds until 30 June 2027. After that you have to register again from 1 July.' },
           { title: 'Get invited', text: 'An invitation (the "Next Year Regional Work Guarantee") gives you 12 months to apply. You can only lodge once your specified work is done, so the 120 days have to be finished within that time. If you are invited in January or February 2027, you can only lodge from 1 March 2027.' },
           { title: 'Lodge your application', text: 'Apply in ImmiAccount with your evidence. You must be in the same place (in Australia or overseas) when you lodge and when the visa is granted. Being invited does not guarantee the visa.' },
         ],
@@ -1257,7 +1257,7 @@ export const BLOG_POSTS = [
       },
       {
         type: 'note',
-        text: 'Last checked 14 December 2026. This is general information, not migration advice. Confirm on immi.homeaffairs.gov.au or with a registered migration agent before you make plans.',
+        text: 'Last checked 14 December 2026; round dates, 28 December 2026. This is general information, not migration advice. Confirm on immi.homeaffairs.gov.au or with a registered migration agent before you make plans.',
       },
     ],
     related: ['second-third-working-holiday-visa-application-guide', 'working-holiday-visa-evidence-payslips', 'subclass-417-vs-462-working-holiday', 'working-holiday-visa-new-zealand-guide'],
@@ -1287,7 +1287,7 @@ export const BLOG_POSTS = [
             type: 'steps',
             items: [
               { title: 'Registrate', text: 'El registro para la segunda y tercera visa abrió el 1 de diciembre de 2026, desde dentro o fuera de Australia. Te podés registrar antes de terminar tu trabajo especificado.' },
-              { title: 'Esperá una ronda de selección', text: 'Home Affairs elige a los registrados al azar en rondas mensuales. La primera es a mediados de enero de 2027 y las invitaciones se esperan para mediados de febrero. Si no salís elegido, tu registro sigue en las próximas rondas hasta el 30 de junio.' },
+              { title: 'Esperá una ronda de selección', text: 'Home Affairs elige a los registrados al azar en rondas mensuales. Las dos primeras son el 18 de enero y el 15 de febrero de 2027; las fechas de marzo a junio están por confirmarse. Si no salís elegido, tu registro sigue en las próximas rondas hasta el 30 de junio de 2027. Después tenés que registrarte de nuevo desde el 1 de julio.' },
               { title: 'Recibí la invitación', text: 'La invitación (la "Next Year Regional Work Guarantee") te da 12 meses para aplicar. Solo podés presentar cuando terminaste el trabajo especificado, así que los 120 días tienen que estar hechos dentro de ese plazo. Si te invitan en enero o febrero de 2027, recién podés presentar desde el 1 de marzo de 2027.' },
               { title: 'Presentá la solicitud', text: 'Aplicá en ImmiAccount con tu evidencia. Tenés que estar en el mismo lugar (en Australia o afuera) cuando presentás y cuando te otorgan la visa. La invitación no te garantiza la visa.' },
             ],
@@ -1323,7 +1323,7 @@ export const BLOG_POSTS = [
               { label: 'Department of Home Affairs — Trabajo especificado para la Work and Holiday visa (subclase 462)', url: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/specified-462-work' },
             ],
           },
-          { type: 'note', text: 'Revisado por última vez el 14 de diciembre de 2026. Esto es información general, no asesoramiento migratorio. Confirmá en immi.homeaffairs.gov.au o con un agente de migración registrado antes de hacer planes.' },
+          { type: 'note', text: 'Revisado por última vez el 14 de diciembre de 2026; fechas de las rondas, el 28 de diciembre de 2026. Esto es información general, no asesoramiento migratorio. Confirmá en immi.homeaffairs.gov.au o con un agente de migración registrado antes de hacer planes.' },
         ],
       },
       fr: {
@@ -1351,7 +1351,7 @@ export const BLOG_POSTS = [
             type: 'steps',
             items: [
               { title: "Inscris-toi", text: "L'inscription pour les deuxième et troisième visas est ouverte depuis le 1er décembre 2026, depuis l'Australie ou l'étranger. Tu peux t'inscrire avant d'avoir fini ton travail spécifié." },
-              { title: 'Attends un tour de sélection', text: "Home Affairs tire au sort les inscrits chaque mois. Le premier tour a lieu mi-janvier 2027, avec des invitations attendues mi-février. Si tu n'es pas choisi, ton inscription reste valable pour les tours suivants jusqu'au 30 juin." },
+              { title: 'Attends un tour de sélection', text: "Home Affairs tire au sort les inscrits chaque mois. Les deux premiers tours ont lieu le 18 janvier et le 15 février 2027 ; les dates de mars à juin restent à confirmer. Si tu n'es pas choisi, ton inscription reste valable pour les tours suivants jusqu'au 30 juin 2027. Ensuite, il faut t'inscrire à nouveau à partir du 1er juillet." },
               { title: "Reçois l'invitation", text: "L'invitation (la « Next Year Regional Work Guarantee ») te donne 12 mois pour déposer. Tu ne peux déposer qu'une fois ton travail spécifié terminé, donc les 120 jours doivent être faits dans ce délai. Si tu es invité en janvier ou février 2027, tu ne peux déposer qu'à partir du 1er mars 2027." },
               { title: 'Dépose ta demande', text: "Dépose sur ImmiAccount avec tes preuves. Tu dois être au même endroit (en Australie ou à l'étranger) au moment du dépôt et de l'octroi du visa. L'invitation ne garantit pas le visa." },
             ],
@@ -1387,7 +1387,7 @@ export const BLOG_POSTS = [
               { label: 'Department of Home Affairs — Travail spécifié pour le Work and Holiday visa (sous-classe 462)', url: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/specified-462-work' },
             ],
           },
-          { type: 'note', text: "Dernière vérification le 14 décembre 2026. Ceci est une information générale, pas un conseil en immigration. Vérifie sur immi.homeaffairs.gov.au ou auprès d'un agent de migration agréé avant de faire des plans." },
+          { type: 'note', text: "Dernière vérification le 14 décembre 2026 ; dates des tours, le 28 décembre 2026. Ceci est une information générale, pas un conseil en immigration. Vérifie sur immi.homeaffairs.gov.au ou auprès d'un agent de migration agréé avant de faire des plans." },
         ],
       },
     },
