@@ -20,6 +20,9 @@ Disallow: /clear-everything
 Disallow: /share/
 Disallow: /error
 
+# Firebase sign-in helper pages, no content
+Disallow: /__/
+
 # Decorative background video — not real content; keep it out of video indexing
 Disallow: /assets/videos/
 
@@ -43,6 +46,9 @@ Disallow: /delete-account
 Disallow: /clear-everything
 Disallow: /share/
 Disallow: /error
+
+# Firebase sign-in helper pages, no content
+Disallow: /__/
 
 # Decorative background video — not real content; keep it out of video indexing
 Disallow: /assets/videos/
