@@ -7,6 +7,7 @@
 
 import { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
+import SocialImage from '../components/seo/SocialImage';
 import { useTranslation } from 'react-i18next';
 import PublicTopBar from '../components/layout/PublicTopBar';
 import TocLayout from '../components/layout/TocLayout';
@@ -102,11 +103,11 @@ const Australia88 = () => {
         <meta property="og:description" content="Track your 88 days (120 from March 2027) for the Australian Working Holiday Visa automatically. Free calculator included." />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://orary.app/assets/images/logo2.png" />
 
         <script type="application/ld+json">{HOWTO_JSON_LD}</script>
         {Array.isArray(faqItems) && <script type="application/ld+json">{faqJsonLd(faqItems)}</script>}
       </Helmet>
+      <SocialImage path="/australia-88" title={TITLE} topic="visa" />
 
       <PublicTopBar>
         <LangSwitcher />

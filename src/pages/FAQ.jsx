@@ -8,6 +8,7 @@
 import { useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import SocialImage from '../components/seo/SocialImage';
 import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import PublicTopBar from '../components/layout/PublicTopBar';
@@ -53,9 +54,9 @@ const FAQ = () => {
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:title" content={t('seoTitle')} />
         <meta property="og:description" content={t('seoDescription')} />
-        <meta property="og:image" content="https://orary.app/assets/images/logo2.png" />
         <script type="application/ld+json">{faqJsonLd(allItems)}</script>
       </Helmet>
+      <SocialImage path="/faq" title={t('seoTitle')} />
 
       <PublicTopBar>
         <LangSwitcher />

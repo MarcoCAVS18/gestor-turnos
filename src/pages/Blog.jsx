@@ -5,6 +5,7 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
+import SocialImage from '../components/seo/SocialImage';
 import { Search, X } from 'lucide-react';
 import GetStartedLink from '../components/ui/GetStartedLink';
 import BlogHeader from '../components/blog/BlogHeader';
@@ -108,9 +109,9 @@ const Blog = ({ lang = 'en' }) => {
         <meta property="og:url" content={url} />
         <meta property="og:title" content={ui.seoTitle} />
         <meta property="og:description" content={ui.seoDesc} />
-        <meta property="og:image" content="https://orary.app/assets/images/logo2.png" />
         <script type="application/ld+json">{jsonLd}</script>
       </Helmet>
+      <SocialImage path={blogPath(lang)} title={ui.seoTitle} />
       <BlogHeader lang={lang} languages={LANGS.map((l) => ({ lang: l, to: blogPath(l) }))}>
         <GetStartedLink
           className="hidden items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:flex"

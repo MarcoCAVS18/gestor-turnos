@@ -23,7 +23,7 @@ const mallory = () => db('mallory', { email: 'mallory@x.test' });
 const anon = () => db(null);
 
 const OWNED = ['works', 'shifts', 'payslips', 'liveSessions'];
-const SERVER_ONLY = ['oauth_states', 'processed_webhooks', 'admin_audit', 'announcements', 'rate_limits', 'subscription_locks', 'config'];
+const SERVER_ONLY = ['oauth_states', 'processed_webhooks', 'admin_audit', 'announcements', 'rate_limits', 'subscription_locks', 'config', 'blog_likes'];
 
 before(async () => {
   env = await initializeTestEnvironment({

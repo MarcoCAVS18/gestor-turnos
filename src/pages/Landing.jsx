@@ -8,6 +8,7 @@ import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
+import SocialImage from '../components/seo/SocialImage';
 import { useAuth } from '../contexts/AuthContext';
 import { motion } from 'framer-motion';
 import { TrendingUp, Zap, ArrowRight, ChevronDown } from 'lucide-react';
@@ -150,18 +151,15 @@ const Landing = ({ lang }) => {
         <meta property="og:url"         content={meta.url} />
         <meta property="og:title"       content={meta.title} />
         <meta property="og:description" content={meta.ogDescription} />
-        <meta property="og:image"       content="https://orary.app/assets/images/logo2.png" />
-        <meta property="og:site_name"   content="Orary" />
 
         {/* Twitter Card */}
-        <meta name="twitter:card"        content="summary" />
         <meta name="twitter:title"       content={meta.title} />
         <meta name="twitter:description" content={meta.ogDescription} />
-        <meta name="twitter:image"       content="https://orary.app/assets/images/logo2.png" />
 
         {/* JSON-LD structured data */}
         <script type="application/ld+json">{buildJsonLd(lang || 'en')}</script>
       </Helmet>
+      <SocialImage path={lang ? `/${lang}` : '/'} title={meta.title} />
 
       <main>
         {/* ── First screen: video + sign-up ── */}

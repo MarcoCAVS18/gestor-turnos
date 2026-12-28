@@ -13,7 +13,7 @@
 //   { type: 'p',    text }                  → paragraph (supports <strong> via **bold**)
 //   { type: 'h2',   text }                  → section heading
 //   { type: 'ul',   items: [] }             → bullet list
-//   { type: 'note', text }                  → highlighted callout
+//   { type: 'note', text }                  → key point in larger text; as the last block, the disclaimer in small print
 //   { type: 'cta',  text, label, to }       → call-to-action block
 //   { type: 'steps', items: [{ title, text }] } → animated numbered step timeline
 
@@ -467,7 +467,8 @@ export const BLOG_POSTS = [
     title: "Getting Your Super Back When You Leave Australia: The DASP on a Working Holiday Visa",
     description: "When your Working Holiday visa ends and you leave Australia you can claim your super back with the DASP. How much you really get (about 35%), the online and paper options, the documents and what to expect after you apply.",
     date: "2026-12-25",
-    readingTime: 7,
+    updated: "2026-12-27",
+    readingTime: 10,
     topic: "tax",
     countries: ["AU"],
     content: [
@@ -514,6 +515,47 @@ export const BLOG_POSTS = [
       },
       {
         type: "h2",
+        text: "Where to start: who do you ask?",
+      },
+      {
+        type: "p",
+        text: "The DASP isn't an office you call: it's the name of the payment. The money is held by your super fund, or by the ATO (the tax office) if the fund has already handed it over. So the first step is finding out **where your super is**, in myGov or by asking your funds. Then:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**It's in one or more funds:** apply on the [ATO's DASP online system](https://applicant.tr.super.ato.gov.au/applicants/default.aspx?pid=1), which passes your claim to each fund. If you prefer paper, write to your fund and ask for its DASP form.",
+          "**The ATO already holds it:** use the same online system, or send the ATO the paper form [NAT 74880 (PDF)](https://www.ato.gov.au/api/public/content/c1c575c9-d553-475b-901a-548a4759a6f9_831b2175_954d_4fcf_88ae_28ede02fee95_pdf).",
+          "**You don't know:** start with the online system. If you enter your tax file number, it looks for your accounts and shows them.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Before you leave Australia",
+      },
+      {
+        type: "steps",
+        items: [
+          {
+            title: "Find all your funds",
+            text: "In myGov (ATO online services) you can see every super account in your name, including ones opened by jobs you'd forgotten.",
+          },
+          {
+            title: "Merge them into one (optional)",
+            text: "Fewer accounts means fewer fees and fewer forms. Sign in to **myGov → Australian Taxation Office → Super → Manage → Transfer super**, choose the account you're closing and the one you're keeping. The option only shows up if you have more than one account that can be moved. It transfers the whole balance, usually in about 3 days. Before you do, check whether the account you're closing has insurance you'd lose, and if you're still working give your employer the details of the one you keep. If you're going to claim online you can skip this: one application covers all your funds.",
+          },
+          {
+            title: "Make sure everything's been paid",
+            text: "Check your last payslips and your fund. Since July 2026, super is paid with every pay, so it should arrive soon after your last shift.",
+          },
+          {
+            title: "Save your details",
+            text: "Fund names and member numbers, your tax file number, passport and visa details. Keep an Australian bank account open if you can, or have an overseas one ready.",
+          },
+        ],
+      },
+      {
+        type: "h2",
         text: "Two ways to apply",
       },
       {
@@ -528,6 +570,60 @@ export const BLOG_POSTS = [
             "Certified copies of the documents the form lists",
           ],
           ["One claim for", "All your funds at once", "One form per fund"],
+        ],
+      },
+      {
+        type: "h2",
+        text: "Online, step by step",
+      },
+      {
+        type: "steps",
+        items: [
+          {
+            title: "Open the DASP system",
+            text: "Go to the [DASP online application system](https://applicant.tr.super.ato.gov.au/applicants/default.aspx?pid=1) on the ATO website. It's free and you don't need an agent.",
+          },
+          {
+            title: "Start a new application",
+            text: "Enter your personal, passport and visa details. Write them down exactly as you typed them: you need the same ones every time you come back. The tax file number is optional, but with it the system finds your accounts for you.",
+          },
+          {
+            title: "Add each fund",
+            text: "Check that every fund you worked with is there. For any that's missing you need its name and your member number. You can save the application and finish it later.",
+          },
+          {
+            title: "Leave Australia and let the visa end",
+            text: "You can prepare everything before you fly, but it only lets you submit once you've left and the visa is no longer active. If you've left and the visa is still running, you can ask Home Affairs to cancel it.",
+          },
+          {
+            title: "Submit and watch your email",
+            text: "The ATO checks your visa status with Home Affairs and each fund handles its own payment. The standard is 28 days from a complete application. The fund may ask for certified copies of your ID, and any change after submitting goes through the fund.",
+          },
+        ],
+      },
+      {
+        type: "h2",
+        text: "On paper, step by step",
+      },
+      {
+        type: "steps",
+        items: [
+          {
+            title: "Write to your fund",
+            text: "Tell them you've left Australia on a Working Holiday visa and want to claim the DASP. Ask which form they take, which documents they need and where to send them.",
+          },
+          {
+            title: "Fill in the form",
+            text: "It's either the fund's own or the ATO's [NAT 7204](https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form). One form per fund.",
+          },
+          {
+            title: "Attach certified copies",
+            text: "See below who can sign them. It's easier to get them done before you leave Australia.",
+          },
+          {
+            title: "Send it to the fund, not the ATO",
+            text: "The ATO only takes paper claims for super it already holds, and that's a different form: NAT 74880.",
+          },
         ],
       },
       {
@@ -548,31 +644,13 @@ export const BLOG_POSTS = [
       },
       {
         type: "p",
-        text: "If you don't claim it, your fund can transfer your super to the ATO **six months** after you've left and your visa has ended. It isn't lost: you claim it from the ATO instead of the fund, with the same online system or the ATO's own paper form (NAT 74880).",
+        text: "If you don't claim it, your fund can transfer your super to the ATO **six months** after you've left and your visa has ended. It isn't lost: you claim it from the ATO instead of the fund, with the same online system or on paper.",
       },
       {
-        type: "h2",
-        text: "Before you leave Australia",
-      },
-      {
-        type: "steps",
+        type: "ul",
         items: [
-          {
-            title: "Find all your funds",
-            text: "In myGov (ATO online services) you can see every super account in your name, including ones opened by jobs you'd forgotten.",
-          },
-          {
-            title: "Merge them into one",
-            text: "Fewer accounts means fewer fees, fewer claims and fewer forms.",
-          },
-          {
-            title: "Make sure everything's been paid",
-            text: "Check your last payslips and your fund. Since July 2026, super is paid with every pay, so it should arrive soon after your last shift.",
-          },
-          {
-            title: "Save your details",
-            text: "Fund names and member numbers, your tax file number, passport and visa details. Keep an Australian bank account open if you can, or have an overseas one ready.",
-          },
+          "**Paper form:** [download NAT 74880 (PDF)](https://www.ato.gov.au/api/public/content/c1c575c9-d553-475b-901a-548a4759a6f9_831b2175_954d_4fcf_88ae_28ede02fee95_pdf), \"Application for payment of ATO-held superannuation money\". It goes straight to the ATO and costs nothing.",
+          "If the PDF doesn't open, get it from the [form's page on the ATO website](https://www.ato.gov.au/forms-and-instructions/superannuation-application-for-payment-of-ato-held-super).",
         ],
       },
       {
@@ -598,6 +676,14 @@ export const BLOG_POSTS = [
             url: "https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form",
           },
           {
+            label: "ATO — Application for payment of ATO-held super (NAT 74880)",
+            url: "https://www.ato.gov.au/forms-and-instructions/superannuation-application-for-payment-of-ato-held-super",
+          },
+          {
+            label: "ATO — Transferring or consolidating your super",
+            url: "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/keeping-track-of-your-super/transferring-or-consolidating-your-super",
+          },
+          {
             label: "ATO — DASP withholding rates",
             url: "https://www.ato.gov.au/tax-and-super-professionals/for-superannuation-professionals/apra-regulated-funds/paying-benefits/departing-australia-superannuation-payment/dasp-withholding-and-reporting",
           },
@@ -605,7 +691,7 @@ export const BLOG_POSTS = [
       },
       {
         type: "note",
-        text: "Last checked 25 December 2026. General information, not tax or financial advice: confirm the current rules at ato.gov.au/dasp or with your fund.",
+        text: "Last checked 27 December 2026. General information, not tax or financial advice: confirm the current rules at ato.gov.au/dasp or with your fund.",
       },
     ],
     related: [
@@ -661,6 +747,47 @@ export const BLOG_POSTS = [
           },
           {
             type: "h2",
+            text: "Por dónde empezar: ¿a quién se lo pedís?",
+          },
+          {
+            type: "p",
+            text: "El DASP no es una oficina a la que llamás: es el nombre del pago. El dinero lo tiene tu fondo de super, o la ATO (la oficina de impuestos) si el fondo ya se lo pasó. Así que lo primero es averiguar **dónde está tu super**, en myGov o preguntándoles a tus fondos. Después:",
+          },
+          {
+            type: "ul",
+            items: [
+              "**Está en uno o más fondos:** pedilo en el [sistema online del DASP](https://applicant.tr.super.ato.gov.au/applicants/default.aspx?pid=1) de la ATO, que le pasa tu pedido a cada fondo. Si preferís el papel, escribile a tu fondo y pedile su formulario DASP.",
+              "**Ya lo tiene la ATO:** usá el mismo sistema online, o mandale a la ATO el formulario en papel [NAT 74880 (PDF)](https://www.ato.gov.au/api/public/content/c1c575c9-d553-475b-901a-548a4759a6f9_831b2175_954d_4fcf_88ae_28ede02fee95_pdf).",
+              "**No sabés dónde está:** empezá por el sistema online. Si ponés tu tax file number, busca tus cuentas y te las muestra.",
+            ],
+          },
+          {
+            type: "h2",
+            text: "Antes de irte de Australia",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Encontrá todos tus fondos",
+                text: "En myGov (servicios online de la ATO) ves todas las cuentas de super a tu nombre, también las que abrieron trabajos que ya olvidaste.",
+              },
+              {
+                title: "Juntalos en uno (opcional)",
+                text: "Menos cuentas es menos comisiones y menos formularios. Entrá a **myGov → Australian Taxation Office → Super → Manage → Transfer super** y elegí la cuenta que cerrás y la que te quedás. La opción solo aparece si tenés más de una cuenta que se pueda mover. Pasa el saldo completo, en general en unos 3 días. Antes, fijate si la cuenta que cerrás tiene un seguro que perderías y, si seguís trabajando, pasale a tu empleador los datos de la que queda. Si vas a hacer el pedido online podés saltear este paso: un solo pedido sirve para todos tus fondos.",
+              },
+              {
+                title: "Fijate que esté todo pagado",
+                text: "Revisá tus últimos recibos y tu fondo. Desde julio de 2026 el super se paga con cada sueldo, así que debería llegar poco después de tu último turno.",
+              },
+              {
+                title: "Guardá tus datos",
+                text: "Nombre de cada fondo y número de miembro, tu tax file number, pasaporte y visa. Si podés, dejá abierta una cuenta bancaria australiana, o tené lista una del exterior.",
+              },
+            ],
+          },
+          {
+            type: "h2",
             text: "Dos formas de pedirlo",
           },
           {
@@ -675,6 +802,60 @@ export const BLOG_POSTS = [
                 "Copias certificadas de los documentos que pide el formulario",
               ],
               ["Un pedido para", "Todos tus fondos juntos", "Un formulario por fondo"],
+            ],
+          },
+          {
+            type: "h2",
+            text: "Online, paso a paso",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Entrá al sistema DASP",
+                text: "Abrí el [sistema online del DASP](https://applicant.tr.super.ato.gov.au/applicants/default.aspx?pid=1) en la web de la ATO. Es gratis y no necesitás un agente.",
+              },
+              {
+                title: "Empezá un pedido nuevo",
+                text: "Completá tus datos personales, de pasaporte y de visa. Anotalos tal cual los escribiste: te los pide iguales cada vez que volvés a entrar. El tax file number es opcional, pero con él el sistema encuentra tus cuentas solo.",
+              },
+              {
+                title: "Agregá cada fondo",
+                text: "Fijate que estén todos los fondos que tuviste. Si falta alguno, necesitás su nombre y tu número de miembro. Podés guardar el pedido y terminarlo más tarde.",
+              },
+              {
+                title: "Salí de Australia y esperá a que termine la visa",
+                text: "Podés dejar todo listo antes de volar, pero recién te deja enviarlo cuando ya te fuiste y la visa no está activa. Si te fuiste y la visa sigue vigente, podés pedirle a Home Affairs que la cancele.",
+              },
+              {
+                title: "Envialo y revisá tu correo",
+                text: "La ATO confirma el estado de tu visa con Home Affairs y cada fondo hace su propio pago. El plazo estándar es de 28 días desde que el pedido está completo. El fondo puede pedirte copias certificadas de tu documento, y cualquier cambio después de enviarlo se habla con el fondo.",
+              },
+            ],
+          },
+          {
+            type: "h2",
+            text: "En papel, paso a paso",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Escribile a tu fondo",
+                text: "Contales que te fuiste de Australia, que tenías una visa Working Holiday y que querés pedir el DASP. Preguntá qué formulario usan, qué documentos necesitan y a dónde se mandan.",
+              },
+              {
+                title: "Completá el formulario",
+                text: "Puede ser el del propio fondo o el [NAT 7204](https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form) de la ATO. Va uno por fondo.",
+              },
+              {
+                title: "Sumá las copias certificadas",
+                text: "Más abajo está quién las puede firmar. Es más fácil hacerlas antes de irte de Australia.",
+              },
+              {
+                title: "Mandalo al fondo, no a la ATO",
+                text: "La ATO solo recibe en papel los pedidos del super que ya tiene ella, y ese es otro formulario: el NAT 74880.",
+              },
             ],
           },
           {
@@ -695,31 +876,13 @@ export const BLOG_POSTS = [
           },
           {
             type: "p",
-            text: "Si no lo reclamás, tu fondo puede pasar tu super a la ATO **seis meses** después de que te fuiste y terminó tu visa. No se pierde: lo pedís a la ATO en lugar del fondo, con el mismo sistema online o con el formulario en papel de la ATO (NAT 74880).",
+            text: "Si no lo reclamás, tu fondo puede pasar tu super a la ATO **seis meses** después de que te fuiste y terminó tu visa. No se pierde: lo pedís a la ATO en lugar del fondo, con el mismo sistema online o en papel.",
           },
           {
-            type: "h2",
-            text: "Antes de irte de Australia",
-          },
-          {
-            type: "steps",
+            type: "ul",
             items: [
-              {
-                title: "Encontrá todos tus fondos",
-                text: "En myGov (servicios online de la ATO) ves todas las cuentas de super a tu nombre, también las que abrieron trabajos que ya olvidaste.",
-              },
-              {
-                title: "Juntalos en uno",
-                text: "Menos cuentas es menos comisiones, menos pedidos y menos formularios.",
-              },
-              {
-                title: "Fijate que esté todo pagado",
-                text: "Revisá tus últimos recibos y tu fondo. Desde julio de 2026 el super se paga con cada sueldo, así que debería llegar poco después de tu último turno.",
-              },
-              {
-                title: "Guardá tus datos",
-                text: "Nombre de cada fondo y número de miembro, tu tax file number, pasaporte y visa. Si podés, dejá abierta una cuenta bancaria australiana, o tené lista una del exterior.",
-              },
+              "**Formulario en papel:** [descargar el NAT 74880 (PDF)](https://www.ato.gov.au/api/public/content/c1c575c9-d553-475b-901a-548a4759a6f9_831b2175_954d_4fcf_88ae_28ede02fee95_pdf), \"Application for payment of ATO-held superannuation money\". Se manda directo a la ATO y no tiene costo.",
+              "Si el PDF no abre, bajalo desde la [página del formulario en la web de la ATO](https://www.ato.gov.au/forms-and-instructions/superannuation-application-for-payment-of-ato-held-super).",
             ],
           },
           {
@@ -745,6 +908,14 @@ export const BLOG_POSTS = [
                 url: "https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form",
               },
               {
+                label: "ATO — Application for payment of ATO-held super (NAT 74880)",
+                url: "https://www.ato.gov.au/forms-and-instructions/superannuation-application-for-payment-of-ato-held-super",
+              },
+              {
+                label: "ATO — Transferring or consolidating your super",
+                url: "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/keeping-track-of-your-super/transferring-or-consolidating-your-super",
+              },
+              {
                 label: "ATO — DASP withholding rates",
                 url: "https://www.ato.gov.au/tax-and-super-professionals/for-superannuation-professionals/apra-regulated-funds/paying-benefits/departing-australia-superannuation-payment/dasp-withholding-and-reporting",
               },
@@ -752,7 +923,7 @@ export const BLOG_POSTS = [
           },
           {
             type: "note",
-            text: "Revisado el 25 de diciembre de 2026. Información general, no asesoramiento impositivo ni financiero: confirmá las reglas vigentes en ato.gov.au/dasp o con tu fondo.",
+            text: "Revisado el 27 de diciembre de 2026. Información general, no asesoramiento impositivo ni financiero: confirmá las reglas vigentes en ato.gov.au/dasp o con tu fondo.",
           },
         ],
       },
@@ -803,6 +974,47 @@ export const BLOG_POSTS = [
           },
           {
             type: "h2",
+            text: "Par où commencer : à qui s'adresser ?",
+          },
+          {
+            type: "p",
+            text: "Le DASP n'est pas un bureau que tu appelles : c'est le nom du paiement. L'argent est chez ton fonds de super, ou à l'ATO (le fisc australien) si le fonds le lui a déjà transféré. La première étape est donc de savoir **où se trouve ta super**, sur myGov ou en demandant à tes fonds. Ensuite :",
+          },
+          {
+            type: "ul",
+            items: [
+              "**Elle est dans un ou plusieurs fonds :** fais la demande sur le [système DASP en ligne](https://applicant.tr.super.ato.gov.au/applicants/default.aspx?pid=1) de l'ATO, qui la transmet à chaque fonds. Si tu préfères le papier, écris à ton fonds et demande son formulaire DASP.",
+              "**L'ATO l'a déjà :** utilise le même système en ligne, ou envoie à l'ATO le formulaire papier [NAT 74880 (PDF)](https://www.ato.gov.au/api/public/content/c1c575c9-d553-475b-901a-548a4759a6f9_831b2175_954d_4fcf_88ae_28ede02fee95_pdf).",
+              "**Tu ne sais pas :** commence par le système en ligne. Si tu donnes ton tax file number, il cherche tes comptes et te les affiche.",
+            ],
+          },
+          {
+            type: "h2",
+            text: "Avant de quitter l'Australie",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Retrouve tous tes fonds",
+                text: "Sur myGov (services en ligne de l'ATO), tu vois tous les comptes de super à ton nom, y compris ceux ouverts par des jobs que tu avais oubliés.",
+              },
+              {
+                title: "Regroupe-les (facultatif)",
+                text: "Moins de comptes, c'est moins de frais et moins de formulaires. Va sur **myGov → Australian Taxation Office → Super → Manage → Transfer super** et choisis le compte à fermer et celui que tu gardes. L'option n'apparaît que si tu as plus d'un compte transférable. Tout le solde est transféré, en général en 3 jours environ. Avant, vérifie si le compte à fermer comprend une assurance que tu perdrais et, si tu travailles encore, donne à ton employeur les infos de celui que tu gardes. Si tu fais la demande en ligne, tu peux sauter cette étape : une seule demande couvre tous tes fonds.",
+              },
+              {
+                title: "Vérifie que tout a été versé",
+                text: "Regarde tes dernières fiches de paie et ton fonds. Depuis juillet 2026, la super est versée à chaque paie, elle devrait donc arriver peu après ton dernier shift.",
+              },
+              {
+                title: "Garde tes infos",
+                text: "Nom de chaque fonds et numéro de membre, ton tax file number, passeport et visa. Si tu peux, garde un compte bancaire australien ouvert, ou prépare un compte à l'étranger.",
+              },
+            ],
+          },
+          {
+            type: "h2",
             text: "Deux façons de faire la demande",
           },
           {
@@ -817,6 +1029,60 @@ export const BLOG_POSTS = [
                 "Copies certifiées des documents listés sur le formulaire",
               ],
               ["Une demande pour", "Tous tes fonds d'un coup", "Un formulaire par fonds"],
+            ],
+          },
+          {
+            type: "h2",
+            text: "En ligne, étape par étape",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Ouvre le système DASP",
+                text: "Va sur le [système DASP en ligne](https://applicant.tr.super.ato.gov.au/applicants/default.aspx?pid=1) de l'ATO. C'est gratuit et tu n'as pas besoin d'un agent.",
+              },
+              {
+                title: "Commence une nouvelle demande",
+                text: "Remplis tes informations personnelles, de passeport et de visa. Note-les exactement comme tu les as saisies : il faut les mêmes à chaque connexion. Le tax file number est facultatif, mais avec lui le système trouve tes comptes tout seul.",
+              },
+              {
+                title: "Ajoute chaque fonds",
+                text: "Vérifie que tous tes fonds sont là. S'il en manque un, il te faut son nom et ton numéro de membre. Tu peux enregistrer la demande et la finir plus tard.",
+              },
+              {
+                title: "Quitte l'Australie et attends la fin du visa",
+                text: "Tu peux tout préparer avant de partir, mais l'envoi n'est possible qu'une fois l'Australie quittée et le visa terminé. Si tu es parti et que le visa court encore, tu peux demander à Home Affairs de l'annuler.",
+              },
+              {
+                title: "Envoie et surveille tes e-mails",
+                text: "L'ATO vérifie ton visa auprès de Home Affairs et chaque fonds fait son propre paiement. Le délai standard est de 28 jours à partir d'une demande complète. Le fonds peut demander des copies certifiées de ta pièce d'identité, et toute modification après l'envoi se règle avec lui.",
+              },
+            ],
+          },
+          {
+            type: "h2",
+            text: "Sur papier, étape par étape",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Écris à ton fonds",
+                text: "Explique que tu as quitté l'Australie, que tu avais un visa Working Holiday et que tu veux demander le DASP. Demande quel formulaire ils utilisent, quels documents il faut et où les envoyer.",
+              },
+              {
+                title: "Remplis le formulaire",
+                text: "C'est celui du fonds ou le [NAT 7204](https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form) de l'ATO. Un par fonds.",
+              },
+              {
+                title: "Joins les copies certifiées",
+                text: "Tu verras plus bas qui peut les signer. C'est plus simple de les faire avant de quitter l'Australie.",
+              },
+              {
+                title: "Envoie-le au fonds, pas à l'ATO",
+                text: "L'ATO ne prend sur papier que les demandes pour la super qu'elle détient déjà, et c'est un autre formulaire : le NAT 74880.",
+              },
             ],
           },
           {
@@ -837,31 +1103,13 @@ export const BLOG_POSTS = [
           },
           {
             type: "p",
-            text: "Si tu ne la réclames pas, ton fonds peut transférer ta super à l'ATO **six mois** après ton départ et la fin de ton visa. Elle n'est pas perdue : tu la demandes à l'ATO au lieu du fonds, avec le même système en ligne ou le formulaire papier de l'ATO (NAT 74880).",
+            text: "Si tu ne la réclames pas, ton fonds peut transférer ta super à l'ATO **six mois** après ton départ et la fin de ton visa. Elle n'est pas perdue : tu la demandes à l'ATO au lieu du fonds, avec le même système en ligne ou sur papier.",
           },
           {
-            type: "h2",
-            text: "Avant de quitter l'Australie",
-          },
-          {
-            type: "steps",
+            type: "ul",
             items: [
-              {
-                title: "Retrouve tous tes fonds",
-                text: "Sur myGov (services en ligne de l'ATO), tu vois tous les comptes de super à ton nom, y compris ceux ouverts par des jobs que tu avais oubliés.",
-              },
-              {
-                title: "Regroupe-les",
-                text: "Moins de comptes, c'est moins de frais, moins de demandes et moins de formulaires.",
-              },
-              {
-                title: "Vérifie que tout a été versé",
-                text: "Regarde tes dernières fiches de paie et ton fonds. Depuis juillet 2026, la super est versée à chaque paie, elle devrait donc arriver peu après ton dernier shift.",
-              },
-              {
-                title: "Garde tes infos",
-                text: "Nom de chaque fonds et numéro de membre, ton tax file number, passeport et visa. Si tu peux, garde un compte bancaire australien ouvert, ou prépare un compte à l'étranger.",
-              },
+              "**Formulaire papier :** [télécharger le NAT 74880 (PDF)](https://www.ato.gov.au/api/public/content/c1c575c9-d553-475b-901a-548a4759a6f9_831b2175_954d_4fcf_88ae_28ede02fee95_pdf), « Application for payment of ATO-held superannuation money ». Il s'envoie directement à l'ATO et c'est gratuit.",
+              "Si le PDF ne s'ouvre pas, prends-le sur la [page du formulaire sur le site de l'ATO](https://www.ato.gov.au/forms-and-instructions/superannuation-application-for-payment-of-ato-held-super).",
             ],
           },
           {
@@ -887,6 +1135,14 @@ export const BLOG_POSTS = [
                 url: "https://www.ato.gov.au/forms-and-instructions/departing-australia-super-payment-application/completing-this-form",
               },
               {
+                label: "ATO — Application for payment of ATO-held super (NAT 74880)",
+                url: "https://www.ato.gov.au/forms-and-instructions/superannuation-application-for-payment-of-ato-held-super",
+              },
+              {
+                label: "ATO — Transferring or consolidating your super",
+                url: "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/keeping-track-of-your-super/transferring-or-consolidating-your-super",
+              },
+              {
                 label: "ATO — DASP withholding rates",
                 url: "https://www.ato.gov.au/tax-and-super-professionals/for-superannuation-professionals/apra-regulated-funds/paying-benefits/departing-australia-superannuation-payment/dasp-withholding-and-reporting",
               },
@@ -894,7 +1150,7 @@ export const BLOG_POSTS = [
           },
           {
             type: "note",
-            text: "Vérifié le 25 décembre 2026. Information générale, pas un conseil fiscal ou financier : vérifie les règles en vigueur sur ato.gov.au/dasp ou auprès de ton fonds.",
+            text: "Vérifié le 27 décembre 2026. Information générale, pas un conseil fiscal ou financier : vérifie les règles en vigueur sur ato.gov.au/dasp ou auprès de ton fonds.",
           },
         ],
       },
@@ -1004,7 +1260,7 @@ export const BLOG_POSTS = [
         text: 'Last checked 14 December 2026. This is general information, not migration advice. Confirm on immi.homeaffairs.gov.au or with a registered migration agent before you make plans.',
       },
     ],
-    related: ['second-third-working-holiday-visa-application-guide', 'working-holiday-visa-evidence-payslips', 'subclass-417-vs-462-working-holiday'],
+    related: ['second-third-working-holiday-visa-application-guide', 'working-holiday-visa-evidence-payslips', 'subclass-417-vs-462-working-holiday', 'working-holiday-visa-new-zealand-guide'],
     translations: {
       es: {
         title: 'Segunda y tercera Working Holiday Visa en 2027: 120 días, registro y sorteo',
@@ -1903,7 +2159,7 @@ export const BLOG_POSTS = [
         text: 'Prices and positioning are as of 2026 and change often — check each provider’s current site before deciding.',
       },
     ],
-    related: ['is-delivery-driving-worth-it', 'track-88-days-working-holiday-visa'],
+    related: ['is-delivery-driving-worth-it', 'track-88-days-working-holiday-visa', 'budgeting-irregular-income', 'how-orary-calculates-earnings'],
   },
 
   {
@@ -1989,7 +2245,7 @@ export const BLOG_POSTS = [
         text: 'General information only, not tax advice. Rates and rules change — confirm at ato.gov.au or speak to a registered tax agent before lodging.',
       },
     ],
-    related: ['working-holiday-visa-days-calculator', 'track-88-days-working-holiday-visa'],
+    related: ['working-holiday-visa-days-calculator', 'track-88-days-working-holiday-visa', 'claim-super-dasp-working-holiday'],
     translations: {
       es: {
         title: 'Impuestos del Working Holiday Maker en Australia (y cómo pedir el reembolso)',
@@ -2080,6 +2336,7 @@ export const BLOG_POSTS = [
     description:
       'The app says $25/hour, but that is not what you keep. Here is the simple formula to work out your real delivery hourly rate after fuel and dead time — with a worked Friday-night example.',
     date: '2026-06-15',
+    updated: '2026-12-28',
     readingTime: 7,
     topic: 'delivery',
     countries: [],
@@ -2113,7 +2370,7 @@ export const BLOG_POSTS = [
       { type: 'h2', text: 'The tax flip side — claim your kilometres' },
       {
         type: 'p',
-        text: 'Those costs aren’t all bad news. In Australia you can deduct work kilometres at the ATO cents-per-km rate (around **$0.88/km**). That 80 km Friday night is roughly **80 × $0.88 = $70** of deductions — money off your taxable income. Over a year of driving, logging every kilometre can be worth thousands at tax time, so track km from day one.',
+        text: 'Those costs aren’t all bad news. If you deliver by car in Australia, you can deduct work kilometres at the ATO rate (**$0.91/km** in 2026–27, up to 5,000 km a year). That 80 km Friday night is **80 × $0.91 = $73** off your taxable income. On a motorbike you deduct the work share of your actual costs instead. Either way the kilometres are your proof, so track them from day one.',
       },
       { type: 'h2', text: 'So, is it worth it?' },
       {
@@ -2136,7 +2393,7 @@ export const BLOG_POSTS = [
         text: 'Figures are illustrative examples. Fuel, rates and the ATO cents-per-km amount change — confirm current figures at ato.gov.au.',
       },
     ],
-    related: ['best-apps-casual-workers-2026', 'working-holiday-maker-tax-refund-australia'],
+    related: ['best-apps-casual-workers-2026', 'working-holiday-maker-tax-refund-australia', 'best-vehicle-for-delivery', 'delivery-rider-tax-deductions'],
   },
 
   {
@@ -2852,7 +3109,7 @@ export const BLOG_POSTS = [
         text: 'Multipliers are illustrative — your real penalty rates come from your industry award. Check yours at fairwork.gov.au.',
       },
     ],
-    related: ['understand-australian-payslip', 'how-to-track-work-shifts'],
+    related: ['understand-australian-payslip', 'how-to-track-work-shifts', 'orary-vs-generic-time-tracking-apps', 'how-orary-calculates-earnings', 'budgeting-irregular-income'],
     translations: {
       es: {
         title: 'Cómo calcular tu sueldo: tarifa por hora, horas extra y recargos',
@@ -2974,7 +3231,7 @@ export const BLOG_POSTS = [
         text: 'General information only. Confirm current rates at ato.gov.au and your pay rate at fairwork.gov.au.',
       },
     ],
-    related: ['how-to-calculate-your-pay', 'working-holiday-maker-tax-refund-australia'],
+    related: ['how-to-calculate-your-pay', 'working-holiday-maker-tax-refund-australia', 'penalty-rates-australia-explained', 'export-shift-data-tax-time'],
   },
 
   {
@@ -2983,6 +3240,7 @@ export const BLOG_POSTS = [
     description:
       'Delivery and gig work means you are a contractor — with an ABN, your own tax to set aside, and deductions to claim. Here is how it works, with a worked example of a rider’s return.',
     date: '2026-06-15',
+    updated: '2026-12-28',
     readingTime: 7,
     topic: 'tax',
     countries: ['AU'],
@@ -3005,9 +3263,9 @@ export const BLOG_POSTS = [
       {
         type: 'ul',
         items: [
-          'Vehicle running costs — fuel, servicing, or cents-per-km (see our mileage guide).',
+          'By car: cents per km, or a logbook with your actual costs. By motorbike or bike: the work share of your actual costs (see our mileage guide).',
           'Phone and data (the work-use portion).',
-          'Bags, helmet, bike maintenance and equipment.',
+          'Bags, helmet and other equipment.',
           'Platform/service fees taken by the app.',
         ],
       },
@@ -3032,109 +3290,200 @@ export const BLOG_POSTS = [
         text: 'General information only, not tax advice. Confirm current thresholds and rules at ato.gov.au.',
       },
     ],
-    related: ['mileage-deduction-delivery-riders', 'is-delivery-driving-worth-it'],
+    related: ['mileage-deduction-delivery-riders', 'is-delivery-driving-worth-it', 'delivery-rider-tax-deductions', 'export-shift-data-tax-time'],
   },
 
   {
     slug: 'mileage-deduction-delivery-riders',
     title: 'Mileage Deductions for Delivery Riders (AU, UK, US, Canada & Ireland)',
     description:
-      'Every kilometre you drive for delivery can lower your tax. Here are the official cents-per-km rates for Australia, the UK, the US, Canada and Ireland, with a worked example of what 200 km a week is worth.',
+      'What delivery riders can claim per kilometre in 2026–27: the ATO’s 91c rate and its 5,000 km cap, why motorbikes and e-bikes work differently, the rules in the UK, US, Canada and Ireland, and a worked example.',
     date: '2026-06-15',
-    readingTime: 6,
+    updated: '2026-12-28',
+    readingTime: 7,
     topic: 'tax',
     countries: ['AU', 'GB', 'US', 'CA', 'IE'],
     content: [
-      {
-        type: 'p',
-        text: "If you deliver, the kilometres you drive are money — at tax time. Most tax offices let you claim a set amount per kilometre (or mile) of work driving, no receipts for fuel needed. Riders who don't log their distance leave real money on the table every single week.",
-      },
-      { type: 'h2', text: 'How the cents-per-km method works' },
-      {
-        type: 'p',
-        text: 'You multiply your **work kilometres** by the official rate to get a deduction that lowers your taxable income. It bundles fuel, wear and running costs into one simple number — you just need an honest record of how far you drove for work.',
-      },
-      { type: 'h2', text: 'Official rates by country' },
+      { type: 'p', text: 'If you deliver as a contractor, the distance you ride or drive for work lowers the income you pay tax on. How much depends on two things people often miss: **your country’s method** and **your vehicle**. The per-kilometre rate everyone quotes in Australia, for example, is only for cars.' },
+      { type: 'h2', text: 'Rates and methods by country' },
       {
         type: 'table',
-        headers: ['Country', 'Rate', 'Notes'],
+        headers: ['Country', 'If you are self-employed', 'Watch out for'],
         rows: [
-          ['Australia (ATO)', '~$0.88 / km', 'Cents-per-km method'],
-          ['United Kingdom (HMRC)', '45p / mile', 'First 10,000 miles, then 25p'],
-          ['United States (IRS)', '76¢ / mile (2026)', 'Standard business mileage, rose from 72.5¢ in Jan–Jun'],
-          ['Canada (CRA)', '72¢ / km', 'First 5,000 km, then 66¢'],
-          ['Ireland (Revenue)', '14.48c / km', 'Motorcycle up to 150cc, first tier — rate varies by vehicle'],
+          ['Australia', '**91c/km** in 2026–27 (88c in 2025–26), or a logbook', 'Cars only, up to 5,000 km per car'],
+          ['United Kingdom', '**55p/mile** for the first 10,000 miles, then 25p. Motorcycles: **24p/mile**', '55p applies from 6 April 2026; it was 45p before'],
+          ['United States', '**76¢/mile** from 1 July 2026, 72.5¢ from January to June, or actual costs', 'For cars, vans, pickups and panel trucks'],
+          ['Canada', 'The business share of your actual costs', 'The 73¢/km rate is for allowances employers pay, not a deduction for the self-employed'],
+          ['Ireland', 'The business share of your actual costs', 'The civil service rates are for employees, not sole traders'],
         ],
       },
-      { type: 'h2', text: 'Worked example — 200 km a week' },
+      { type: 'h2', text: 'Australia by car: cents per kilometre' },
+      { type: 'p', text: 'Multiply your **work kilometres** by the rate. The rate already includes fuel, servicing, registration, insurance and loss of value, so you can’t claim any of those on top. You don’t need receipts, but you do need to show how you worked out the kilometres: a record of each session is the simplest way.' },
+      { type: 'p', text: 'The limit is **5,000 km per car per year**. At 91c, the most you can claim this way in 2026–27 is **$4,550**.' },
+      { type: 'h2', text: 'Australia by car: the logbook' },
+      { type: 'p', text: 'You record every trip, work and private, for **at least 12 weeks in a row**. That gives your work-use percentage, which you apply to everything the car cost you in the year. There’s no kilometre limit, and the same logbook works for five years unless your situation changes. You need the receipts and the odometer readings.' },
+      { type: 'h2', text: 'Motorbike, scooter or e-bike in Australia' },
+      { type: 'note', text: 'A motorbike is not a car for the ATO: you can’t use the cents-per-kilometre rate.' },
+      { type: 'p', text: 'You claim the work share of what you **actually spent**: fuel, repairs, registration, insurance. The ATO’s own example is a rider who logs 800 km, 600 of them for work, and claims 75% of the costs. Bicycles and e-bikes aren’t cars either, so keep the receipts for repairs, tyres and batteries, and ask the ATO or a tax agent how to claim the bike itself. In every case the kilometres still matter: they prove your work share.' },
+      { type: 'h2', text: 'Worked example: 200 km a week by car' },
+      { type: 'p', text: 'You deliver by car in Sydney, **200 km a week for 40 weeks**: 8,000 work kilometres. Your car cost you $9,000 in the year and the logbook shows 60% work use.' },
       {
-        type: 'p',
-        text: 'An Uber Eats rider in Sydney drives about **200 km/week** for work. At the ATO rate of $0.88/km that’s **$176/week** in deductions. Over a 40-week year, that’s **~$7,040** off taxable income — at the 15% working holiday rate, roughly **$1,056** saved in tax. From kilometres you were driving anyway.',
+        type: 'table',
+        headers: ['Method', 'Calculation', 'Deduction', 'Tax saved at 15%'],
+        rows: [
+          ['Cents per km', '5,000 km (the cap) × $0.91', '$4,550', '$682.50'],
+          ['Logbook', '60% of $9,000', '$5,400', '$810'],
+        ],
       },
-      { type: 'h2', text: 'Logbook vs cents-per-km' },
+      { type: 'p', text: 'The 15% is the working holiday maker rate on the first $45,000. Below 5,000 km a year the per-kilometre rate is usually the easy choice. Above it, every extra kilometre is worth nothing without a logbook.' },
+      { type: 'h2', text: 'What to write down each session' },
       {
-        type: 'p',
-        text: 'The cents-per-km method is simplest and usually has a cap on claimable distance. A logbook (tracking actual costs and business-use percentage) can be worth more if you drive a lot — but it’s more work. For most part-time riders, cents-per-km wins on effort vs reward.',
+        type: 'ul',
+        items: [
+          'The date and the app you worked for.',
+          'Kilometres driven for work, from the odometer or your phone.',
+          'What you spent: fuel, tolls, repairs. Keep the receipt.',
+          'The odometer on 1 July and 30 June, if you use a logbook.',
+        ],
+      },
+      { type: 'cta', text: 'Log kilometres and fuel with each delivery session, and have the record ready at tax time.', label: 'Try Orary free', to: '/register' },
+      { type: 'h2', text: 'Common questions' },
+      {
+        type: 'faq',
+        items: [
+          { q: 'Can I claim fuel as well as the cents-per-kilometre rate?', a: 'No. The rate already includes fuel and every other running cost of the car. To claim fuel by its receipts, use the logbook method.' },
+          { q: 'I drove more than 5,000 km. Can I claim the rest?', a: 'Not with cents per kilometre: it stops at 5,000 km per car. With a logbook there is no kilometre limit.' },
+          { q: 'I use two cars. Is the cap shared?', a: 'No, the 5,000 km limit is per car.' },
+          { q: 'Do I need receipts?', a: 'For cents per kilometre, no, only a record of how you got to your kilometres. For the logbook, a motorbike or a bike, yes.' },
+        ],
       },
       {
-        type: 'cta',
-        text: 'Log your kilometres per shift and see your estimated deduction add up.',
-        label: 'Try Orary free',
-        to: '/register',
+        type: 'sources',
+        title: 'Sources',
+        items: [
+          { label: 'ATO: cents per kilometre method', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/cents-per-kilometre-method' },
+          { label: 'ATO: logbook method', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/logbook-method' },
+          { label: 'ATO: expenses for a vehicle that isn’t a car', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-vehicle-that-isn-t-yours-or-isn-t-a-car' },
+          { label: 'GOV.UK: simplified expenses for vehicles', url: 'https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles' },
+          { label: 'IRS: standard mileage rates', url: 'https://www.irs.gov/tax-professionals/standard-mileage-rates' },
+          { label: 'CRA: calculating motor vehicle expenses', url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/calculating-motor-vehicle-expenses.html' },
+          { label: 'Revenue: claiming a deduction for expenses', url: 'https://www.revenue.ie/en/starting-a-business/claiming-a-deduction-for-expenses/index.aspx' },
+        ],
       },
-      {
-        type: 'note',
-        text: 'Rates change every year and have conditions/caps. Confirm current figures with your tax office (ato.gov.au, gov.uk, irs.gov, canada.ca, revenue.ie).',
-      },
+      { type: 'note', text: 'General information, not tax advice. Rates checked in December 2026; they change every year, so confirm them with your tax office before you lodge.' },
     ],
-    related: ['tax-delivery-gig-workers-australia', 'is-delivery-driving-worth-it'],
+    related: ['tax-delivery-gig-workers-australia', 'is-delivery-driving-worth-it', 'track-delivery-earnings-multiple-apps', 'how-to-calculate-your-pay', 'delivery-rider-tax-deductions', 'best-vehicle-for-delivery'],
     translations: {
       es: {
         title: 'Deducción por kilómetros para riders de delivery (AU, UK, US, Canadá e Irlanda)',
         description:
-          'Cada kilómetro que manejás para delivery puede bajar tus impuestos. Acá están las tasas oficiales de centavos por km de Australia, Reino Unido, EE.UU., Canadá e Irlanda, con un ejemplo de cuánto valen 200 km por semana.',
+          'Cuánto podés deducir por kilómetro en 2026–27 si hacés delivery: la tasa de 91c de la ATO y su tope de 5.000 km, por qué las motos y e-bikes van por otro lado, las reglas de otros cuatro países y un ejemplo con números.',
         content: [
-          { type: 'p', text: 'Si hacés delivery, los kilómetros que manejás son dinero — en la temporada de impuestos. La mayoría de las oficinas fiscales te dejan reclamar un monto fijo por kilómetro (o milla) de manejo laboral, sin necesidad de recibos de combustible. Los riders que no registran su distancia dejan dinero real sobre la mesa cada semana.' },
-          { type: 'h2', text: 'Cómo funciona el método de centavos por km' },
-          { type: 'p', text: 'Multiplicás tus **kilómetros laborales** por la tasa oficial para obtener una deducción que baja tu ingreso gravable. Junta combustible, desgaste y costos de operación en un solo número simple — solo necesitás un registro honesto de cuánto manejaste por trabajo.' },
-          { type: 'h2', text: 'Tasas oficiales por país' },
-          { type: 'table', headers: ['País', 'Tasa', 'Notas'], rows: [
-            ['Australia (ATO)', '~$0.88 / km', 'Método de centavos por km'],
-            ['Reino Unido (HMRC)', '45p / milla', 'Primeras 10,000 millas, luego 25p'],
-            ['Estados Unidos (IRS)', '76¢ / milla (2026)', 'Mileage estándar de negocio, subió de 72.5¢ en ene–jun'],
-            ['Canadá (CRA)', '72¢ / km', 'Primeros 5,000 km, luego 66¢'],
-            ['Irlanda (Revenue)', '14.48c / km', 'Moto hasta 150cc, primer tramo — la tasa varía según el vehículo'],
+          { type: 'p', text: 'Si hacés delivery como independiente, la distancia que recorrés por trabajo baja el ingreso sobre el que pagás impuestos. Cuánto depende de dos cosas que muchos pasan por alto: **el método de tu país** y **tu vehículo**. La tasa por kilómetro que todos citan en Australia, por ejemplo, es solo para autos.' },
+          { type: 'h2', text: 'Tasas y métodos por país' },
+          { type: 'table', headers: ['País', 'Si trabajás como independiente', 'Atención'], rows: [
+            ['Australia', '**91c/km** en 2026–27 (88c en 2025–26), o logbook', 'Solo autos, hasta 5.000 km por auto'],
+            ['Reino Unido', '**55p/milla** las primeras 10.000 millas, después 25p. Motos: **24p/milla**', 'Los 55p rigen desde el 6 de abril de 2026; antes eran 45p'],
+            ['Estados Unidos', '**76¢/milla** desde el 1 de julio de 2026, 72,5¢ de enero a junio, o costos reales', 'Para autos, vans, pickups y camionetas de reparto'],
+            ['Canadá', 'La parte laboral de tus costos reales', 'Los 73¢/km son para lo que reintegra un empleador, no una deducción para independientes'],
+            ['Irlanda', 'La parte laboral de tus costos reales', 'Las tasas del servicio civil son para empleados, no para independientes'],
           ] },
-          { type: 'h2', text: 'Ejemplo trabajado — 200 km por semana' },
-          { type: 'p', text: 'Un rider de Uber Eats en Sídney maneja unos **200 km/semana** por trabajo. A la tasa de la ATO de $0.88/km eso son **$176/semana** en deducciones. En un año de 40 semanas, son **~$7,040** menos de ingreso gravable — a la tasa del 15% de working holiday, unos **$1,056** ahorrados en impuestos. De kilómetros que ibas a manejar igual.' },
-          { type: 'h2', text: 'Logbook vs centavos por km' },
-          { type: 'p', text: 'El método de centavos por km es el más simple y suele tener un tope de distancia reclamable. Un logbook (registrar costos reales y porcentaje de uso laboral) puede valer más si manejás mucho — pero es más trabajo. Para la mayoría de los riders part-time, centavos por km gana en esfuerzo vs recompensa.' },
-          { type: 'cta', text: 'Registrá tus kilómetros por turno y mirá tu deducción estimada sumar.', label: 'Probá Orary gratis', to: '/register' },
-          { type: 'note', text: 'Las tasas cambian cada año y tienen condiciones/topes. Confirmá las cifras vigentes con tu oficina fiscal (ato.gov.au, gov.uk, irs.gov, canada.ca, revenue.ie).' },
+          { type: 'h2', text: 'Australia en auto: centavos por kilómetro' },
+          { type: 'p', text: 'Multiplicás tus **kilómetros de trabajo** por la tasa. Ya incluye combustible, service, registración, seguro y pérdida de valor del auto, así que no podés sumar nada de eso aparte. No te piden recibos, pero sí que muestres cómo calculaste los kilómetros: anotarlos en cada sesión es lo más simple.' },
+          { type: 'p', text: 'El límite es de **5.000 km por auto por año**. A 91c, lo máximo que podés deducir así en 2026–27 son **$4.550**.' },
+          { type: 'h2', text: 'Australia en auto: el logbook' },
+          { type: 'p', text: 'Anotás todos los viajes, de trabajo y personales, durante **al menos 12 semanas seguidas**. De ahí sale tu porcentaje de uso laboral, que aplicás a todo lo que te costó el auto en el año. No hay límite de kilómetros y el mismo logbook sirve cinco años, salvo que cambie tu situación. Necesitás los recibos y las lecturas del odómetro.' },
+          { type: 'h2', text: 'Moto, scooter o e-bike en Australia' },
+          { type: 'note', text: 'Para la ATO una moto no es un auto: no podés usar la tasa de centavos por kilómetro.' },
+          { type: 'p', text: 'Deducís la parte laboral de lo que **gastaste de verdad**: combustible, reparaciones, registración, seguro. El ejemplo de la propia ATO es alguien que anota 800 km en moto, 600 de ellos por trabajo, y deduce el 75% de los costos. Las bicis y e-bikes tampoco son autos: guardá los recibos de reparaciones, cubiertas y baterías, y consultá con la ATO o un tax agent cómo deducir la bici en sí. En todos los casos los kilómetros importan, porque prueban tu parte laboral.' },
+          { type: 'h2', text: 'Ejemplo: 200 km por semana en auto' },
+          { type: 'p', text: 'Repartís en auto en Sídney, **200 km por semana durante 40 semanas**: 8.000 kilómetros de trabajo. El auto te costó $9.000 en el año y el logbook muestra un 60% de uso laboral.' },
+          { type: 'table', headers: ['Método', 'Cuenta', 'Deducción', 'Impuesto que ahorrás al 15%'], rows: [
+            ['Centavos por km', '5.000 km (el tope) × $0,91', '$4.550', '$682,50'],
+            ['Logbook', '60% de $9.000', '$5.400', '$810'],
+          ] },
+          { type: 'p', text: 'El 15% es la tasa de working holiday sobre los primeros $45.000. Por debajo de 5.000 km al año, la tasa por kilómetro suele ser lo más práctico. Por encima, cada kilómetro extra no vale nada sin un logbook.' },
+          { type: 'h2', text: 'Qué anotar en cada sesión' },
+          { type: 'ul', items: [
+            'La fecha y la app para la que trabajaste.',
+            'Los kilómetros de trabajo, del odómetro o del celular.',
+            'Lo que gastaste: combustible, peajes, reparaciones. Guardá el recibo.',
+            'El odómetro el 1 de julio y el 30 de junio, si usás logbook.',
+          ] },
+          { type: 'cta', text: 'Anotá kilómetros y combustible en cada sesión de delivery y tené el registro listo para los impuestos.', label: 'Probá Orary gratis', to: '/register' },
+          { type: 'h2', text: 'Preguntas frecuentes' },
+          { type: 'faq', items: [
+            { q: '¿Puedo deducir el combustible además de los centavos por kilómetro?', a: 'No. La tasa ya incluye el combustible y los demás costos del auto. Para deducir el combustible con recibos, usá el logbook.' },
+            { q: 'Hice más de 5.000 km. ¿Puedo deducir el resto?', a: 'Con centavos por kilómetro no: el tope es de 5.000 km por auto. Con logbook no hay límite de kilómetros.' },
+            { q: 'Uso dos autos. ¿El tope se comparte?', a: 'No, el límite de 5.000 km es por auto.' },
+            { q: '¿Necesito recibos?', a: 'Para centavos por kilómetro no, solo un registro de cómo llegaste a tus kilómetros. Para el logbook, una moto o una bici, sí.' },
+          ] },
+          { type: 'sources', title: 'Fuentes', items: [
+            { label: 'ATO: método de centavos por kilómetro', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/cents-per-kilometre-method' },
+            { label: 'ATO: método del logbook', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/logbook-method' },
+            { label: 'ATO: gastos de un vehículo que no es un auto', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-vehicle-that-isn-t-yours-or-isn-t-a-car' },
+            { label: 'GOV.UK: gastos simplificados de vehículos', url: 'https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles' },
+            { label: 'IRS: tasas estándar por milla', url: 'https://www.irs.gov/tax-professionals/standard-mileage-rates' },
+            { label: 'CRA: cálculo de gastos del vehículo', url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/calculating-motor-vehicle-expenses.html' },
+            { label: 'Revenue: deducción de gastos', url: 'https://www.revenue.ie/en/starting-a-business/claiming-a-deduction-for-expenses/index.aspx' },
+          ] },
+          { type: 'note', text: 'Información general, no asesoría fiscal. Tasas revisadas en diciembre de 2026; cambian cada año, así que confirmalas con tu oficina fiscal antes de presentar la declaración.' },
         ],
       },
       fr: {
         title: 'Déduction kilométrique pour les livreurs (AU, UK, US, Canada et Irlande)',
         description:
-          'Chaque kilomètre parcouru pour la livraison peut réduire ton impôt. Voici les taux officiels au kilomètre (ou au mile) pour l’Australie, le Royaume-Uni, les États-Unis, le Canada et l’Irlande, avec un exemple de ce que valent 200 km par semaine.',
+          'Ce qu’un livreur peut déduire au kilomètre en 2026–27 : le taux de 91c de l’ATO et son plafond de 5 000 km, pourquoi les motos et vélos électriques suivent d’autres règles, quatre autres pays et un exemple chiffré.',
         content: [
-          { type: 'p', text: "Si tu livres, les kilomètres que tu parcours, c'est de l'argent — à la période fiscale. La plupart des administrations fiscales te laissent réclamer un montant fixe par kilomètre (ou mile) parcouru pour le travail, sans reçus de carburant. Les livreurs qui ne notent pas leur distance laissent de l'argent réel sur la table chaque semaine." },
-          { type: 'h2', text: 'Comment fonctionne la méthode au kilomètre' },
-          { type: 'p', text: 'Tu multiplies tes **kilomètres professionnels** par le taux officiel pour obtenir une déduction qui réduit ton revenu imposable. Elle regroupe carburant, usure et frais de fonctionnement dans un seul chiffre simple — il te faut juste un relevé honnête de la distance parcourue pour le travail.' },
-          { type: 'h2', text: 'Taux officiels par pays' },
-          { type: 'table', headers: ['Pays', 'Taux', 'Notes'], rows: [
-            ['Australie (ATO)', '~$0.88 / km', 'Méthode au kilomètre'],
-            ['Royaume-Uni (HMRC)', '45p / mile', 'Premiers 10 000 miles, puis 25p'],
-            ['États-Unis (IRS)', '76¢ / mile (2026)', 'Mileage professionnel standard, en hausse depuis 72,5¢ (jan–juin)'],
-            ['Canada (CRA)', '72¢ / km', 'Premiers 5 000 km, puis 66¢'],
-            ['Irlande (Revenue)', '14,48c / km', "Moto jusqu'à 150cc, premier palier — le taux varie selon le véhicule"],
+          { type: 'p', text: 'Si tu livres comme indépendant, la distance que tu parcours pour le travail réduit le revenu sur lequel tu paies l’impôt. De combien ? Cela dépend de deux choses qu’on oublie souvent : **la méthode de ton pays** et **ton véhicule**. Le taux au kilomètre que tout le monde cite en Australie, par exemple, ne vaut que pour les voitures.' },
+          { type: 'h2', text: 'Taux et méthodes par pays' },
+          { type: 'table', headers: ['Pays', 'Si tu es indépendant', 'Attention'], rows: [
+            ['Australie', '**91c/km** en 2026–27 (88c en 2025–26), ou un carnet de bord', 'Voitures seulement, jusqu’à 5 000 km par voiture'],
+            ['Royaume-Uni', '**55p/mile** pour les 10 000 premiers miles, puis 25p. Motos : **24p/mile**', 'Les 55p s’appliquent depuis le 6 avril 2026 ; c’était 45p avant'],
+            ['États-Unis', '**76¢/mile** depuis le 1er juillet 2026, 72,5¢ de janvier à juin, ou les frais réels', 'Pour les voitures, vans, pick-up et fourgonnettes'],
+            ['Canada', 'La part professionnelle de tes frais réels', 'Les 73¢/km concernent ce que rembourse un employeur, pas une déduction pour indépendants'],
+            ['Irlande', 'La part professionnelle de tes frais réels', 'Les taux de la fonction publique sont pour les salariés, pas pour les indépendants'],
           ] },
-          { type: 'h2', text: 'Exemple chiffré — 200 km par semaine' },
-          { type: 'p', text: 'Un livreur Uber Eats à Sydney parcourt environ **200 km/semaine** pour le travail. Au taux ATO de $0.88/km, cela fait **$176/semaine** de déductions. Sur une année de 40 semaines, c’est **~$7,040** de moins sur le revenu imposable — au taux working holiday de 15%, environ **$1,056** d’impôt économisés. À partir de kilomètres que tu parcourais de toute façon.' },
-          { type: 'h2', text: 'Carnet de bord vs méthode au kilomètre' },
-          { type: 'p', text: 'La méthode au kilomètre est la plus simple et a généralement un plafond de distance réclamable. Un carnet de bord (suivi des coûts réels et du pourcentage d’usage professionnel) peut valoir plus si tu roules beaucoup — mais c’est plus de travail. Pour la plupart des livreurs à temps partiel, la méthode au kilomètre l’emporte sur le rapport effort/récompense.' },
-          { type: 'cta', text: 'Note tes kilomètres par quart et regarde ta déduction estimée s’accumuler.', label: 'Essaie Orary gratuitement', to: '/register' },
-          { type: 'note', text: 'Les taux changent chaque année et ont des conditions/plafonds. Confirme les chiffres en vigueur auprès de ton administration fiscale (ato.gov.au, gov.uk, irs.gov, canada.ca, revenue.ie).' },
+          { type: 'h2', text: 'L’Australie en voiture : le taux au kilomètre' },
+          { type: 'p', text: 'Tu multiplies tes **kilomètres professionnels** par le taux. Il comprend déjà le carburant, l’entretien, l’immatriculation, l’assurance et la perte de valeur : tu ne peux rien ajouter de tout cela. Pas besoin de reçus, mais tu dois pouvoir montrer comment tu as calculé tes kilomètres. Les noter à chaque session reste le plus simple.' },
+          { type: 'p', text: 'La limite est de **5 000 km par voiture et par an**. À 91c, le maximum déductible ainsi en 2026–27 est de **$4 550**.' },
+          { type: 'h2', text: 'L’Australie en voiture : le carnet de bord' },
+          { type: 'p', text: 'Tu notes tous tes trajets, professionnels et privés, pendant **au moins 12 semaines d’affilée**. Tu obtiens ta part d’usage professionnel, que tu appliques à tout ce que la voiture t’a coûté dans l’année. Il n’y a pas de limite de kilomètres, et le même carnet sert cinq ans sauf si ta situation change. Il te faut les reçus et les relevés du compteur.' },
+          { type: 'h2', text: 'Moto, scooter ou vélo électrique en Australie' },
+          { type: 'note', text: 'Pour l’ATO, une moto n’est pas une voiture : tu ne peux pas utiliser le taux au kilomètre.' },
+          { type: 'p', text: 'Tu déduis la part professionnelle de ce que tu as **réellement dépensé** : carburant, réparations, immatriculation, assurance. L’exemple de l’ATO est celui d’un motard qui note 800 km, dont 600 pour le travail, et déduit 75 % des frais. Les vélos, électriques ou non, ne sont pas des voitures non plus : garde les reçus des réparations, pneus et batteries, et demande à l’ATO ou à un tax agent comment déduire le vélo lui-même. Dans tous les cas, les kilomètres comptent : ils prouvent ta part professionnelle.' },
+          { type: 'h2', text: 'Exemple : 200 km par semaine en voiture' },
+          { type: 'p', text: 'Tu livres en voiture à Sydney, **200 km par semaine pendant 40 semaines** : 8 000 kilomètres professionnels. La voiture t’a coûté $9 000 dans l’année et le carnet de bord montre 60 % d’usage professionnel.' },
+          { type: 'table', headers: ['Méthode', 'Calcul', 'Déduction', 'Impôt économisé à 15 %'], rows: [
+            ['Taux au km', '5 000 km (le plafond) × $0,91', '$4 550', '$682,50'],
+            ['Carnet de bord', '60 % de $9 000', '$5 400', '$810'],
+          ] },
+          { type: 'p', text: 'Les 15 % sont le taux working holiday sur les premiers $45 000. En dessous de 5 000 km par an, le taux au kilomètre est en général le plus pratique. Au-dessus, chaque kilomètre de plus ne vaut rien sans carnet de bord.' },
+          { type: 'h2', text: 'Quoi noter à chaque session' },
+          { type: 'ul', items: [
+            'La date et l’appli pour laquelle tu as travaillé.',
+            'Les kilomètres professionnels, au compteur ou avec ton téléphone.',
+            'Ce que tu as dépensé : carburant, péages, réparations. Garde le reçu.',
+            'Le compteur au 1er juillet et au 30 juin, si tu tiens un carnet de bord.',
+          ] },
+          { type: 'cta', text: 'Note kilomètres et carburant à chaque session de livraison, et garde le relevé prêt pour les impôts.', label: 'Essaie Orary gratuitement', to: '/register' },
+          { type: 'h2', text: 'Questions fréquentes' },
+          { type: 'faq', items: [
+            { q: 'Puis-je déduire le carburant en plus du taux au kilomètre ?', a: 'Non. Le taux comprend déjà le carburant et tous les autres frais de la voiture. Pour déduire le carburant avec des reçus, utilise le carnet de bord.' },
+            { q: 'J’ai fait plus de 5 000 km. Puis-je déduire le reste ?', a: 'Pas avec le taux au kilomètre : il s’arrête à 5 000 km par voiture. Avec un carnet de bord, il n’y a pas de limite.' },
+            { q: 'J’utilise deux voitures. Le plafond est-il partagé ?', a: 'Non, la limite de 5 000 km est par voiture.' },
+            { q: 'Faut-il des reçus ?', a: 'Pour le taux au kilomètre, non, seulement un relevé qui explique tes kilomètres. Pour le carnet de bord, une moto ou un vélo, oui.' },
+          ] },
+          { type: 'sources', title: 'Sources', items: [
+            { label: 'ATO : méthode au kilomètre', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/cents-per-kilometre-method' },
+            { label: 'ATO : méthode du carnet de bord', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-car-you-own-or-lease/logbook-method' },
+            { label: 'ATO : frais d’un véhicule qui n’est pas une voiture', url: 'https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/cars-transport-and-travel/motor-vehicle-and-car-expenses/expenses-for-a-vehicle-that-isn-t-yours-or-isn-t-a-car' },
+            { label: 'GOV.UK : frais simplifiés pour les véhicules', url: 'https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles' },
+            { label: 'IRS : taux standard au mile', url: 'https://www.irs.gov/tax-professionals/standard-mileage-rates' },
+            { label: 'ARC : calcul des frais de véhicule', url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125/calculating-motor-vehicle-expenses.html' },
+            { label: 'Revenue : déduction des frais', url: 'https://www.revenue.ie/en/starting-a-business/claiming-a-deduction-for-expenses/index.aspx' },
+          ] },
+          { type: 'note', text: 'Information générale, pas un conseil fiscal. Taux vérifiés en décembre 2026 ; ils changent chaque année, alors confirme-les auprès de ton administration fiscale avant ta déclaration.' },
         ],
       },
     },
@@ -3302,7 +3651,7 @@ export const BLOG_POSTS = [
         text: 'Figures are illustrative examples — your real rates depend on your city and shifts.',
       },
     ],
-    related: ['is-delivery-driving-worth-it', 'best-apps-casual-workers-2026'],
+    related: ['is-delivery-driving-worth-it', 'best-apps-casual-workers-2026', 'mileage-deduction-delivery-riders', 'how-to-track-work-shifts'],
     translations: {
       es: {
         title: 'Cómo registrar tus ganancias de delivery entre Uber Eats, DoorDash y Menulog',
@@ -3463,6 +3812,7 @@ export const BLOG_POSTS = [
     description:
       'Tracking your own shifts is the simplest way to catch underpayment and know your real earnings. Here is what to record, why spreadsheets break, and a real example of an error they hide.',
     date: '2026-06-15',
+    updated: '2026-12-28',
     readingTime: 6,
     topic: 'shifts',
     countries: [],
@@ -3496,6 +3846,37 @@ export const BLOG_POSTS = [
         type: 'p',
         text: 'Maya logs a Sunday shift but forgets to apply the 1.5× rate in her sheet, recording it at the base $28 instead of $42. Her spreadsheet "balances" and looks correct — so when the employer also underpays that shift, nothing flags it. She’s out **$84** and never notices. A system that knows your Sunday rate would have caught it instantly.',
       },
+      { type: 'h2', text: 'What a good record looks like' },
+      {
+        type: 'table',
+        headers: ['Day', 'Time', 'Unpaid break', 'Hours', 'Rate', 'Expected pay'],
+        rows: [
+          ['Friday', '09:00–17:30', '30 min', '8', '$28', '$224'],
+          ['Saturday', '10:00–16:30', '30 min', '6', '$35', '$210'],
+          ['Sunday', '09:00–15:00', 'None', '6', '$42', '$252'],
+          ['Total', '', '', '20', '', '$686'],
+        ],
+      },
+      { type: 'p', text: 'With the week written down like this, checking takes a minute: the payslip should say **20 hours and $686 gross**. If it says $602, you know straight away that Sunday was paid at the base rate ($84 less).' },
+      { type: 'h2', text: 'When your record and the payslip don’t match' },
+      {
+        type: 'steps',
+        items: [
+          { title: 'Find the shift', text: 'Compare hours first, then rates. A difference in hours is usually a break or a finish time; a difference in rate is usually a weekend, a night or a public holiday.' },
+          { title: 'Ask in writing', text: 'Send a short message with the date, your hours, your rate and the amount missing. Most differences are mistakes and get fixed in the next pay.' },
+          { title: 'Know what they must keep', text: 'In Australia your employer has to give you a payslip within one working day of paying you, keep time and wage records for seven years, and show you yours if you ask.' },
+          { title: 'Get help', text: 'If it isn’t fixed, the Fair Work Ombudsman helps for free, whatever your visa. The clearer your record, the easier the conversation.' },
+        ],
+      },
+      { type: 'h2', text: 'Three habits that keep it going' },
+      {
+        type: 'ul',
+        items: [
+          '**Write it down when you finish**, not on Sunday night. After three days nobody remembers whether it was 16:30 or 17:00.',
+          '**Note the break even when you didn’t get one.** An unpaid half hour deducted every day adds up to 2.5 hours a week.',
+          '**Check every payslip**, not only the odd-looking ones. Small differences are the ones that go unnoticed for months.',
+        ],
+      },
       { type: 'h2', text: 'A better system' },
       {
         type: 'p',
@@ -3512,7 +3893,7 @@ export const BLOG_POSTS = [
         text: 'Check your correct pay rates and entitlements at fairwork.gov.au.',
       },
     ],
-    related: ['best-apps-casual-workers-2026', 'how-to-calculate-your-pay'],
+    related: ['best-apps-casual-workers-2026', 'how-to-calculate-your-pay', 'track-delivery-earnings-multiple-apps', 'orary-vs-spreadsheet-shift-tracking'],
     translations: {
       es: {
         title: 'Cómo registrar tus turnos de trabajo (y por qué las planillas fallan)',
@@ -3536,6 +3917,27 @@ export const BLOG_POSTS = [
           ] },
           { type: 'h2', text: 'Ejemplo — el error que esconde una planilla' },
           { type: 'p', text: 'Maya registra un turno de domingo pero se olvida de aplicar la tarifa 1.5× en su planilla, anotándolo al base de $28 en vez de $42. Su planilla "cuadra" y parece correcta — así que cuando el empleador también le paga de menos ese turno, nada lo marca. Pierde **$84** y nunca se entera. Un sistema que conoce tu tarifa de domingo lo habría detectado al instante.' },
+          { type: 'h2', text: 'Cómo se ve un buen registro' },
+          { type: 'table', headers: ['Día', 'Horario', 'Pausa no paga', 'Horas', 'Tarifa', 'Pago esperado'], rows: [
+            ['Viernes', '09:00–17:30', '30 min', '8', '$28', '$224'],
+            ['Sábado', '10:00–16:30', '30 min', '6', '$35', '$210'],
+            ['Domingo', '09:00–15:00', 'Ninguna', '6', '$42', '$252'],
+            ['Total', '', '', '20', '', '$686'],
+          ] },
+          { type: 'p', text: 'Con la semana anotada así, revisarla lleva un minuto: el payslip tiene que decir **20 horas y $686 brutos**. Si dice $602, enseguida sabés que el domingo se pagó a la tarifa base ($84 menos).' },
+          { type: 'h2', text: 'Cuando tu registro y el payslip no coinciden' },
+          { type: 'steps', items: [
+            { title: 'Encontrá el turno', text: 'Compará primero las horas y después las tarifas. Una diferencia de horas suele ser una pausa o la hora de salida; una de tarifa, un fin de semana, una noche o un feriado.' },
+            { title: 'Preguntá por escrito', text: 'Mandá un mensaje corto con la fecha, tus horas, tu tarifa y el monto que falta. La mayoría son errores y se corrigen en el próximo pago.' },
+            { title: 'Conocé lo que tienen que guardar', text: 'En Australia tu empleador tiene que darte el payslip dentro de un día hábil después de pagarte, guardar los registros de horas y sueldo durante siete años y mostrarte los tuyos si los pedís.' },
+            { title: 'Pedí ayuda', text: 'Si no lo corrigen, el Fair Work Ombudsman ayuda gratis, tengas la visa que tengas. Cuanto más claro sea tu registro, más fácil es la conversación.' },
+          ] },
+          { type: 'h2', text: 'Tres hábitos para sostenerlo' },
+          { type: 'ul', items: [
+            '**Anotalo cuando terminás**, no el domingo a la noche. A los tres días nadie se acuerda si fue 16:30 o 17:00.',
+            '**Anotá la pausa aunque no la hayas tenido.** Media hora descontada por día son 2,5 horas por semana.',
+            '**Revisá todos los payslips**, no solo los que parecen raros. Las diferencias chicas son las que pasan meses sin que nadie las vea.',
+          ] },
           { type: 'h2', text: 'Un sistema mejor' },
           { type: 'p', text: 'La solución es una herramienta que conoce tus tarifas, aplica los recargos automáticamente, suma tus semanas y meses, y vive en tu celular. Registrás el turno una vez y las cuentas — y el cruce contra tu payslip — pasan solas.' },
           { type: 'cta', text: 'Registrá cada turno en segundos y detectá errores de pago automáticamente.', label: 'Probá Orary gratis', to: '/register' },
@@ -3564,6 +3966,27 @@ export const BLOG_POSTS = [
           ] },
           { type: 'h2', text: 'Exemple — l’erreur qu’un tableur cache' },
           { type: 'p', text: 'Maya note un quart du dimanche mais oublie d’appliquer le taux 1,5× dans sa feuille, l’enregistrant au taux de base de $28 au lieu de $42. Son tableur « tombe juste » et a l’air correct — alors quand l’employeur sous-paie aussi ce quart, rien ne le signale. Elle perd **$84** sans jamais s’en rendre compte. Un système qui connaît ton taux du dimanche l’aurait détecté instantanément.' },
+          { type: 'h2', text: 'À quoi ressemble un bon relevé' },
+          { type: 'table', headers: ['Jour', 'Horaire', 'Pause non payée', 'Heures', 'Taux', 'Paie attendue'], rows: [
+            ['Vendredi', '09:00–17:30', '30 min', '8', '$28', '$224'],
+            ['Samedi', '10:00–16:30', '30 min', '6', '$35', '$210'],
+            ['Dimanche', '09:00–15:00', 'Aucune', '6', '$42', '$252'],
+            ['Total', '', '', '20', '', '$686'],
+          ] },
+          { type: 'p', text: 'Avec la semaine notée ainsi, la vérifier prend une minute : la fiche de paie doit indiquer **20 heures et $686 brut**. Si elle indique $602, tu sais tout de suite que le dimanche a été payé au taux de base ($84 de moins).' },
+          { type: 'h2', text: 'Quand ton relevé et la fiche de paie ne concordent pas' },
+          { type: 'steps', items: [
+            { title: 'Trouve le quart', text: 'Compare d’abord les heures, puis les taux. Un écart d’heures vient souvent d’une pause ou de l’heure de fin ; un écart de taux, d’un week-end, d’une nuit ou d’un jour férié.' },
+            { title: 'Demande par écrit', text: 'Envoie un court message avec la date, tes heures, ton taux et le montant manquant. La plupart des écarts sont des erreurs, corrigées à la paie suivante.' },
+            { title: 'Sache ce qu’ils doivent conserver', text: 'En Australie, ton employeur doit te remettre la fiche de paie dans le jour ouvrable qui suit le paiement, conserver les relevés d’heures et de salaire pendant sept ans et te montrer les tiens si tu les demandes.' },
+            { title: 'Fais-toi aider', text: 'Si rien n’est corrigé, le Fair Work Ombudsman aide gratuitement, quel que soit ton visa. Plus ton relevé est clair, plus la discussion est simple.' },
+          ] },
+          { type: 'h2', text: 'Trois habitudes pour tenir dans la durée' },
+          { type: 'ul', items: [
+            '**Note-le en finissant**, pas le dimanche soir. Au bout de trois jours, personne ne sait plus si c’était 16:30 ou 17:00.',
+            '**Note la pause même si tu ne l’as pas eue.** Une demi-heure déduite chaque jour, ce sont 2,5 heures par semaine.',
+            '**Vérifie toutes les fiches de paie**, pas seulement celles qui semblent bizarres. Les petits écarts passent inaperçus pendant des mois.',
+          ] },
           { type: 'h2', text: 'Un meilleur système' },
           { type: 'p', text: 'La solution, c’est un outil qui connaît tes taux, applique les majorations automatiquement, additionne tes semaines et tes mois, et vit sur ton téléphone. Enregistre le quart une fois et les calculs — ainsi que le recoupement avec ta fiche de paie — se font pour toi.' },
           { type: 'cta', text: 'Suis chaque quart en quelques secondes et repère les erreurs de paie automatiquement.', label: 'Essaie Orary gratuitement', to: '/register' },
@@ -3687,7 +4110,7 @@ export const BLOG_POSTS = [
         text: 'General guidance only. Quotas, ages and costs change every year — confirm the current rules for your nationality at immigration.govt.nz before applying.',
       },
     ],
-    related: ['track-88-days-working-holiday-visa', 'new-zealand-ird-tax-backpackers'],
+    related: ['track-88-days-working-holiday-visa', 'new-zealand-ird-tax-backpackers', 'canada-iec-working-holiday-guide'],
     translations: {
       es: {
         title: 'Working Holiday Visa en Nueva Zelanda: países, cupos y la extensión de 3 meses',
@@ -3844,7 +4267,7 @@ export const BLOG_POSTS = [
         text: 'General guidance only. The 2026 pools and rules are set by IRCC — confirm at canada.ca.',
       },
     ],
-    related: ['working-holiday-visa-new-zealand-guide', 'track-88-days-working-holiday-visa'],
+    related: ['working-holiday-visa-new-zealand-guide', 'track-88-days-working-holiday-visa', 'uk-ireland-tax-working-holiday'],
   },
 
   {
@@ -3901,7 +4324,7 @@ export const BLOG_POSTS = [
         text: 'Income tax only — excludes NI, USC and PRSI. General information, not advice. Confirm at gov.uk and revenue.ie.',
       },
     ],
-    related: ['working-holiday-maker-tax-refund-australia', 'understand-australian-payslip'],
+    related: ['working-holiday-maker-tax-refund-australia', 'understand-australian-payslip', 'new-zealand-ird-tax-backpackers', 'canada-iec-working-holiday-guide'],
   },
 
   {
@@ -3960,7 +4383,7 @@ export const BLOG_POSTS = [
         text: 'General information only. Confirm current rates and the IETC at ird.govt.nz.',
       },
     ],
-    related: ['working-holiday-maker-tax-refund-australia', 'working-holiday-visa-new-zealand-guide'],
+    related: ['working-holiday-maker-tax-refund-australia', 'working-holiday-visa-new-zealand-guide', 'uk-ireland-tax-working-holiday'],
   },
 
   {
@@ -4014,7 +4437,7 @@ export const BLOG_POSTS = [
         text: 'Multipliers are illustrative — your exact rates come from your award. Check fairwork.gov.au.',
       },
     ],
-    related: ['how-to-calculate-your-pay', 'am-i-being-underpaid-australia'],
+    related: ['how-to-calculate-your-pay', 'am-i-being-underpaid-australia', 'casual-vs-part-time-pay-australia'],
   },
 
   {
@@ -4073,7 +4496,7 @@ export const BLOG_POSTS = [
         text: 'Loading and entitlements depend on your award/agreement. Check fairwork.gov.au.',
       },
     ],
-    related: ['how-to-calculate-your-pay', 'am-i-being-underpaid-australia'],
+    related: ['how-to-calculate-your-pay', 'am-i-being-underpaid-australia', 'penalty-rates-australia-explained'],
   },
 
   {
@@ -4127,7 +4550,7 @@ export const BLOG_POSTS = [
         text: 'Check your correct pay and get help at fairwork.gov.au.',
       },
     ],
-    related: ['how-to-calculate-your-pay', 'penalty-rates-australia-explained'],
+    related: ['how-to-calculate-your-pay', 'penalty-rates-australia-explained', 'casual-vs-part-time-pay-australia'],
   },
 
   {
@@ -4185,6 +4608,7 @@ export const BLOG_POSTS = [
     description:
       'As a delivery contractor, the right deductions can save you hundreds at tax time. Here is the full checklist with example amounts, and a worked total for a typical rider.',
     date: '2026-06-15',
+    updated: '2026-12-28',
     readingTime: 6,
     topic: 'delivery',
     countries: ['AU'],
@@ -4198,22 +4622,22 @@ export const BLOG_POSTS = [
         type: 'table',
         headers: ['Deduction', 'Example/year'],
         rows: [
-          ['Vehicle (cents-per-km, ~$0.88/km in AU)', '$3,000+'],
+          ['Car: 3,300 work km × $0.91 (2026–27)', '$3,003'],
           ['Phone & data (work-use portion)', '$300'],
           ['Bags, helmet, hi-vis, equipment', '$200'],
-          ['Bike maintenance / servicing', '$250'],
+          ['Motorbike or bike: work share of fuel and servicing', 'instead of the car rate'],
           ['Platform service fees', 'varies'],
         ],
       },
       { type: 'h2', text: 'Cents-per-km vs logbook' },
       {
         type: 'p',
-        text: 'You can claim vehicle costs two ways: the simple **cents-per-km** method (multiply work km by the set rate, up to a cap), or a **logbook** (track actual costs and your business-use percentage). For most part-time riders, cents-per-km is the easiest and gives a solid deduction.',
+        text: 'By car you have two ways: the simple **cents-per-km** method (work km × the set rate, up to 5,000 km a year; it already includes fuel and servicing), or a **logbook** (12 weeks of trips to get your work-use percentage, applied to your actual costs). On a motorbike or bike neither applies: you claim the work share of what you actually spent.',
       },
       { type: 'h2', text: 'Worked example — the total' },
       {
         type: 'p',
-        text: 'A rider claims $3,000 (kilometres) + $300 (phone) + $200 (equipment) + $250 (maintenance) = **$3,750** in deductions. On a 15% working holiday tax rate, that’s about **$562 less tax** — money that would otherwise have gone to the ATO.',
+        text: 'You deliver by car and claim $3,003 (kilometres) + $300 (phone) + $200 (equipment) = **$3,503** in deductions. On a 15% working holiday tax rate, that’s about **$525 less tax** — money that would otherwise have gone to the ATO.',
       },
       { type: 'h2', text: 'Keep the records' },
       {

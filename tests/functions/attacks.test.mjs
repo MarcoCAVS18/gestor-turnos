@@ -217,6 +217,29 @@ describe('CORS: other sites cannot call the HTTP functions from a browser', () =
   });
 });
 
+describe('blog likes: public, but one per visitor and rate limited', () => {
+  const slug = `test-post-${Date.now()}`;
+  const like = (body) => fetch(`${FN}/blogLikes`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const visitor = (n) => `visitor-0000-0000-${String(n).padStart(4, '0')}`;
+
+  test('repeating a like or an unlike does not move the count', async () => {
+    const counts = [];
+    for (const [n, liked] of [[1, true], [1, true], [2, true], [1, false], [1, false], [3, false]]) {
+      counts.push((await json(await like({ slug, visitorId: visitor(n), liked }))).count);
+    }
+    assert.deepStrictEqual(counts, [1, 1, 2, 1, 1, 1]);
+    assert.strictEqual((await json(await fetch(`${FN}/blogLikes?slug=${slug}`))).count, 1);
+  });
+
+  test('bad input is refused, and a flood of fake visitors hits the limit', async () => {
+    assert.strictEqual((await like({ slug: '../users/x', visitorId: visitor(1), liked: true })).status, 400);
+    assert.strictEqual((await like({ slug, visitorId: visitor(1), liked: 999 })).status, 400);
+    let last;
+    for (let n = 10; n < 55; n += 1) last = await like({ slug, visitorId: visitor(n), liked: true });
+    assert.strictEqual(last.status, 429);
+  });
+});
+
 describe('support form: input limits hold', () => {
   test('oversized or wrong-typed fields are refused before anything is sent', async () => {
     const bad = [

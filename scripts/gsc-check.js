@@ -21,7 +21,8 @@
 const path  = require('path');
 const fs    = require('fs');
 const http  = require('http');
-const { google } = require('../functions/node_modules/googleapis');
+// Comes with firebase-admin (the full googleapis package was dropped from functions)
+const { OAuth2Client } = require('google-auth-library');
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
@@ -83,7 +84,7 @@ if (!CLIENT_ID || !CLIENT_SECRET) {
 
 // ─── OAuth client ─────────────────────────────────────────────────────────────
 
-const oauth2Client = new google.auth.OAuth2(CLIENT_ID, CLIENT_SECRET, REDIRECT);
+const oauth2Client = new OAuth2Client(CLIENT_ID, CLIENT_SECRET, REDIRECT);
 
 // ─── Token helpers ────────────────────────────────────────────────────────────
 
@@ -170,23 +171,34 @@ async function authenticate() {
   console.log('Authorization successful. Token saved.\n');
 }
 
+// ─── Search Console REST API ──────────────────────────────────────────────────
+
+const api = async (url, options = {}) => (await oauth2Client.request({ url, ...options })).data;
+const WEBMASTERS = 'https://www.googleapis.com/webmasters/v3/sites';
+const SITEMAPS   = `${WEBMASTERS}/${encodeURIComponent(SITE_URL)}/sitemaps`;
+const inspect    = (inspectionUrl) => api('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
+  method: 'POST',
+  data: { inspectionUrl, siteUrl: SITE_URL },
+});
+
 // ─── GSC operations ───────────────────────────────────────────────────────────
 
 async function inspectUrls(urls = URLS_TO_CHECK) {
-  const sc  = google.searchconsole({ version: 'v1', auth: oauth2Client });
-
   console.log(`═══ URL Inspection (${urls.length} URLs) ═══════════════════════════════\n`);
 
   let indexed = 0;
   const notIndexed = []; // { url, state }
 
-  for (const inspectionUrl of urls) {
-    try {
-      const res = await sc.urlInspection.index.inspect({
-        requestBody: { inspectionUrl, siteUrl: SITE_URL },
-      });
+  // Eight at a time (the quota is 600 a minute), printed in sitemap order
+  const results = [];
+  for (let i = 0; i < urls.length; i += 8) {
+    results.push(...await Promise.allSettled(urls.slice(i, i + 8).map(inspect)));
+  }
 
-      const idx = res.data.inspectionResult?.indexStatusResult;
+  for (const [i, inspectionUrl] of urls.entries()) {
+    try {
+      if (results[i].status === 'rejected') throw results[i].reason;
+      const idx = results[i].value.inspectionResult?.indexStatusResult;
       const verdict = idx?.verdict ?? 'UNKNOWN';
       const coverage = idx?.coverageState ?? 'N/A';
       const icon = verdict === 'PASS' ? '✅' : verdict === 'NEUTRAL' ? '⚠️ ' : '❌';
@@ -224,12 +236,9 @@ async function inspectUrls(urls = URLS_TO_CHECK) {
 }
 
 async function listSitemaps() {
-  const wm = google.webmasters({ version: 'v3', auth: oauth2Client });
-
   console.log('═══ Sitemaps ══════════════════════════════════════════════════\n');
   try {
-    const res = await wm.sitemaps.list({ siteUrl: SITE_URL });
-    const maps = res.data.sitemap;
+    const maps = (await api(SITEMAPS)).sitemap;
 
     if (!maps || maps.length === 0) {
       console.log('⚠️   No sitemaps found for', SITE_URL);
@@ -255,10 +264,9 @@ async function listSitemaps() {
 }
 
 async function submitSitemap() {
-  const wm = google.webmasters({ version: 'v3', auth: oauth2Client });
   console.log(`Submitting ${SITEMAP_URL} ...`);
   try {
-    await wm.sitemaps.submit({ siteUrl: SITE_URL, feedpath: SITEMAP_URL });
+    await api(`${SITEMAPS}/${encodeURIComponent(SITEMAP_URL)}`, { method: 'PUT' });
     console.log('✅  Sitemap submitted successfully.\n');
     console.log('    Google may take a few days to process it.');
   } catch (err) {
@@ -332,11 +340,9 @@ async function submitIndexNow() {
 }
 
 async function listSites() {
-  const wm = google.webmasters({ version: 'v3', auth: oauth2Client });
   console.log('═══ Verified Sites in GSC ══════════════════════════════════════\n');
   try {
-    const res = await wm.sites.list();
-    const sites = res.data.siteEntry;
+    const sites = (await api(WEBMASTERS)).siteEntry;
     if (!sites || sites.length === 0) {
       console.log('No verified sites found for this account.\n');
       return;

@@ -11,6 +11,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import SocialImage from '../../components/seo/SocialImage';
 import PublicTopBar from '../../components/layout/PublicTopBar';
 import PublicHero from '../../components/layout/PublicHero';
 import TocLayout from '../../components/layout/TocLayout';
@@ -42,7 +43,13 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [],
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <link rel="canonical" href={seo.canonical} />
+        {/* The pre-render takes the page's <title> from og:title */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={seo.canonical} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
       </Helmet>
+      <SocialImage path={currentPath} title={seo.title} />
 
       <PublicTopBar>
         <Link
@@ -73,7 +80,7 @@ const LegalPageShell = ({ seo, badge, title, lastUpdated, currentPath, toc = [],
             className="-mt-20 relative bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-9"
           >
             {!lng.startsWith('en') && (
-              <p className="mb-6 text-sm text-slate-500 dark:text-slate-400 border-l-2 border-slate-200 dark:border-slate-700 pl-3">
+              <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">
                 {t('legal.translationNote')}
               </p>
             )}

@@ -14,9 +14,13 @@ import AURegionExplorer from '../components/blog/AURegionExplorer';
 import Accordion from '../components/ui/Accordion';
 import BlogHeader from '../components/blog/BlogHeader';
 import BlogPostMeta from '../components/blog/BlogPostMeta';
+import BlogPostActions from '../components/blog/BlogPostActions';
+import SocialImage from '../components/seo/SocialImage';
 import BlogTableOfContents from '../components/blog/BlogTableOfContents';
 import { BLOG_ACCENT as ACCENT, blogPath, blogHeadingId, blogTopicLabel, WHM_RULES_POST_SLUG } from '../utils/blog';
 import { useLanguageLoaded } from '../i18n';
+import { useBlogLikes } from '../hooks/useBlogLikes';
+import { ogImageUrl } from '../utils/ogImage';
 
 // Interactive components that posts can embed via { type: 'embed', component: '<key>' }.
 const EMBEDS = {
@@ -140,7 +144,7 @@ const renderCell = (cell, lang) => {
   return renderText(cell, lang);
 };
 
-const Block = ({ block, lang }) => {
+const Block = ({ block, lang, isLast }) => {
   switch (block.type) {
     case 'h2':
       return <h2 id={blogHeadingId(block.text)} className="scroll-mt-24 text-xl sm:text-2xl font-bold text-slate-800 mt-8 mb-3">{block.text}</h2>;
@@ -262,11 +266,13 @@ const Block = ({ block, lang }) => {
           </ul>
         </div>
       );
+    // A note that closes the article is its disclaimer: small print. Anywhere
+    // else it is a point worth stopping at, set larger than the text around it.
     case 'note':
-      return (
-        <div className="my-5 rounded-xl border-l-4 bg-slate-50 px-4 py-3 text-sm text-slate-600" style={{ borderColor: ACCENT }}>
-          {renderText(block.text, lang)}
-        </div>
+      return isLast ? (
+        <p className="mt-8 text-xs leading-relaxed text-slate-500">{renderText(block.text, lang)}</p>
+      ) : (
+        <p className="my-7 text-lg font-medium leading-snug text-slate-900">{renderText(block.text, lang)}</p>
       );
     case 'cta':
       return (
@@ -283,7 +289,7 @@ const Block = ({ block, lang }) => {
       );
     case 'p':
     default:
-      return <p className="text-slate-600 leading-relaxed my-3">{renderText(block.text)}</p>;
+      return <p className="text-slate-600 leading-relaxed my-3">{renderText(block.text, lang)}</p>;
   }
 };
 
@@ -295,6 +301,7 @@ const BlogPost = ({ lang = 'en' }) => {
   const tl = i18n.getFixedT(lang);
   const post = getPost(slug);
   const L = post ? getLocalizedPost(slug, lang) : null;
+  const likes = useBlogLikes(post?.slug);
   // Section titles for the sidebar index (memoised by article, not by render).
   const headings = useMemo(
     () => (getPost(slug) ? getLocalizedPost(slug, lang).content.filter((b) => b.type === 'h2').map((b) => b.text) : []),
@@ -308,6 +315,7 @@ const BlogPost = ({ lang = 'en' }) => {
   const ui = UI[lang] || UI.en;
   const langs = postLangs(post);
   const url = `${BASE}${blogPath(lang, slug)}`;
+  const actions = { likes, title: L.title, url, lang };
   const dateLocale = lang === 'en' ? 'en-US' : lang;
   const formatDate = (d) => new Date(d).toLocaleDateString(dateLocale, { month: 'long', day: 'numeric', year: 'numeric' });
 
@@ -332,7 +340,7 @@ const BlogPost = ({ lang = 'en' }) => {
       name: 'Orary',
       logo: { '@type': 'ImageObject', url: 'https://orary.app/assets/images/logo2.png' },
     },
-    image: 'https://orary.app/assets/images/logo2.png',
+    image: ogImageUrl(blogPath(lang, slug)),
   });
   // Strip inline markdown (**bold**, [label](url)) so schema text stays plain.
   const plain = (s) => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[(.+?)\]\((.+?)\)/g, '$1');
@@ -374,13 +382,13 @@ const BlogPost = ({ lang = 'en' }) => {
         <meta property="og:url" content={url} />
         <meta property="og:title" content={L.title} />
         <meta property="og:description" content={L.description} />
-        <meta property="og:image" content="https://orary.app/assets/images/logo2.png" />
         <meta property="article:published_time" content={post.date} />
         <meta property="article:modified_time" content={post.updated || post.date} />
         <script type="application/ld+json">{articleJsonLd}</script>
         <script type="application/ld+json">{breadcrumbJsonLd}</script>
         {faqJsonLd && <script type="application/ld+json">{faqJsonLd}</script>}
       </Helmet>
+      <SocialImage path={blogPath(lang, slug)} title={L.title} topic={post.topic} topicLabel={blogTopicLabel(post.topic, lang)} />
 
       <BlogHeader lang={lang} languages={langs.map((l) => ({ lang: l, to: blogPath(l, slug) }))}>
         <Link to={blogPath(lang)} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
@@ -396,6 +404,7 @@ const BlogPost = ({ lang = 'en' }) => {
             {formatDate(post.date)}
             {post.updated && <> · {ui.updated} {formatDate(post.updated)}</>}
           </p>
+          <BlogPostActions {...actions} className="mt-3" />
         </div>
 
         {/* Desktop: the article takes the width, with a sticky sidebar (sections + related).
@@ -403,7 +412,8 @@ const BlogPost = ({ lang = 'en' }) => {
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-10 xl:grid-cols-[minmax(0,1fr)_19rem] xl:gap-14">
           <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-9 lg:p-10">
             {post.rulesNotice && <RulesNotice notice={post.rulesNotice} lang={lang} />}
-            {L.content.map((block, i) => <Block key={i} block={block} lang={lang} />)}
+            {L.content.map((block, i) => <Block key={i} block={block} lang={lang} isLast={i === L.content.length - 1} />)}
+            <BlogPostActions {...actions} className="mt-8 border-t border-slate-200 pt-4" />
           </article>
 
           <aside className="mt-10 space-y-8 lg:sticky lg:top-20 lg:mt-0 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pb-4">

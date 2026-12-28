@@ -8,6 +8,7 @@
 //  3. Blocks all Firebase/Google API requests so auth never hangs
 //  4. Waits for React to fully render (#root > *)
 //  5. Saves the resulting HTML to build/<route>/index.html
+//     and notes the page's title for its preview image (scripts/og-images.js)
 //  6. Firebase Hosting serves static files before applying rewrites,
 //     so these pre-rendered files are served to Google on the first crawl.
 
@@ -16,6 +17,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
+const { renderOgImages, readOgImage } = require('./og-images');
 
 // ─── Configuration ─────────────────────────────────────────────────────────
 const BUILD_DIR = path.join(__dirname, '..', 'build');
@@ -50,6 +52,7 @@ const ROUTES = ['/', '/es', '/fr', '/login', '/register', '/forgot-password', '/
 const BLOCKED_DOMAINS = [
   'firebaseio.com',
   'firestore.googleapis.com',
+  'cloudfunctions.net',
   'identitytoolkit.googleapis.com',
   'securetoken.googleapis.com',
   'googleapis.com',
@@ -140,6 +143,14 @@ function startServer() {
 // canonical/title/description always wins over any base/fallback values.
 
 function deduplicateHead(html) {
+  // robots (the shell says "index", /login says "noindex"), og:image and the
+  // other share tags — keep last (a second prerender over the
+  // same build starts from a landing that is already rendered)
+  const seen = [...html.matchAll(/<meta (?:property|name)="((?:og:image|og:site_name|twitter:|article:section|robots(?="))[^"]*)"[^>]*>/g)];
+  seen.forEach((m, i) => {
+    if (seen.slice(i + 1).some((later) => later[1] === m[1])) html = html.replace(m[0], '');
+  });
+
   // <title> — keep last (handles both plain <title> and <title data-rh="true">)
   const titles = [...html.matchAll(/<title[^>]*>[^<]*<\/title>/g)];
   for (let i = 0; i < titles.length - 1; i++) {
@@ -233,8 +244,12 @@ async function prerender() {
 
   let successCount = 0;
   let failCount = 0;
+  const ogImages = [];
 
-  for (const route of ROUTES) {
+  // '/' goes last: its output overwrites build/index.html, the shell every other
+  // route loads. Rendered first, all pages inherited the landing's head tags
+  // (its og:image came first, so every shared link showed the landing's card).
+  for (const route of [...ROUTES.filter((r) => r !== '/'), '/']) {
     let page;
     try {
       page = await browser.newPage();
@@ -295,6 +310,9 @@ async function prerender() {
       // Small stabilization delay for animations to settle
       await new Promise((r) => setTimeout(r, 300));
 
+      const ogImage = await readOgImage(page);
+      if (ogImage) ogImages.push(ogImage);
+
       const rawHtml = await page.content();
       const html = deduplicateHead(rawHtml);
 
@@ -323,6 +341,9 @@ async function prerender() {
       if (page) await page.close().catch(() => {});
     }
   }
+
+  console.log('\n🖼   Drawing preview images...');
+  console.log(`✅  ${await renderOgImages(browser, ogImages, BUILD_DIR)} images in build/og/`);
 
   await browser.close();
   server.close();

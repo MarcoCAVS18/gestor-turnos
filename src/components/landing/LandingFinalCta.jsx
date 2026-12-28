@@ -14,8 +14,16 @@ import { blogPath } from '../../utils/blog';
 // Fazier's own embed (featured, dark theme): 182×43 SVG shown at 250 px wide
 const FAZIER_BADGE = 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=dark';
 
+// Real links, so search engines reach /es and /fr from the other pages. "/"
+// follows the app language, hence the change of language on click.
+const LANDINGS = [
+  { code: 'en', to: '/', label: 'English' },
+  { code: 'es', to: '/es', label: 'Español' },
+  { code: 'fr', to: '/fr', label: 'Français' },
+];
+
 const LandingFinalCta = ({ lang, title, text, currentPath, launchBadge = false }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const links = [
     { to: '/australia-88', label: t('legal.footer.visa88') },
     { to: blogPath(lang), label: 'Blog' },
@@ -38,6 +46,13 @@ const LandingFinalCta = ({ lang, title, text, currentPath, launchBadge = false }
       <nav className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
         {links.filter((l) => l.to !== currentPath).map((l) => (
           <Link key={l.to} to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
+        ))}
+      </nav>
+      <nav aria-label="Language" className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
+        {LANDINGS.map((l) => (
+          <Link key={l.code} to={l.to} hrefLang={l.code} lang={l.code} onClick={() => i18n.changeLanguage(l.code)} className="hover:text-white transition-colors">
+            {l.label}
+          </Link>
         ))}
       </nav>
       {launchBadge && (

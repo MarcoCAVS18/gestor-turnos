@@ -24,6 +24,7 @@ const {
   subscriptionStateUpdates,
 } = require('./stripeUtils');
 const { isValidTimeZone, generateICS } = require('./calendarUtils');
+const blogLikes = require('./blogLikes');
 const allowedOrigins = [
   'https://gestionturnos-7ec99.web.app',
   'https://gestionturnos-7ec99.firebaseapp.com',
@@ -1791,6 +1792,37 @@ exports.cleanupDeletedUser = functions.auth.user().onDelete(async (user) => {
 
   console.log(`cleanupDeletedUser ${uid}: ${JSON.stringify(deleted)}`);
   return null;
+});
+
+// ============================================
+// BLOG LIKES
+// ============================================
+// Public on purpose (blog readers have no account).
+//   GET  ?slug=…                     → { count }
+//   POST { slug, visitorId, liked }  → { count }
+exports.blogLikes = functions.https.onRequest((req, res) => {
+  cors(req, res, async () => {
+    res.set('Cache-Control', 'no-store');
+    try {
+      if (req.method === 'GET') {
+        const { slug } = req.query;
+        if (!blogLikes.isValidSlug(slug)) return res.status(400).json({ error: 'Invalid slug' });
+        return res.json({ count: await blogLikes.getLikes(db, slug) });
+      }
+      if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+
+      const like = blogLikes.parseLike(req.body);
+      if (!like) return res.status(400).json({ error: 'Invalid request' });
+      const ipKey = blogLikes.hash(blogLikes.clientIp(req));
+      if (!(await checkRateLimit(ipKey, 'blogLikes', 40, 10 * 60 * 1000))) {
+        return res.status(429).json({ error: 'Too many requests' });
+      }
+      return res.json({ count: await blogLikes.setLike(db, like) });
+    } catch (err) {
+      console.error('blogLikes failed:', err);
+      return res.status(500).json({ error: 'Internal error' });
+    }
+  });
 });
 
 // ============================================
