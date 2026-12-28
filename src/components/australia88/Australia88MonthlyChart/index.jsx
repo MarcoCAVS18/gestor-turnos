@@ -8,6 +8,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 import { useAustralia88 } from '../../../hooks/useAustralia88';
 import Card from '../../ui/Card';
 import BaseChart from '../../charts/BaseChart';
@@ -21,6 +22,7 @@ const formatMonthLabel = (monthStart, locale) =>
 const Australia88MonthlyChart = () => {
   const { t, i18n } = useTranslation();
   const colors = useThemeColors();
+  const fmt = useFormatDecimal();
   const { year2Active, year1MonthlyBreakdown, year2MonthlyBreakdown } = useAustralia88();
 
   // Defaults to the active year, but the user can flip back to see Year 1.
@@ -42,7 +44,7 @@ const Australia88MonthlyChart = () => {
     return (
       <div className="p-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 text-xs">
         <p className="font-bold text-gray-800 dark:text-gray-100">{row.fullLabel}</p>
-        <p style={{ color: colors.primaryText }}>{row.visaDays} {t('australia88.daysUnit')}</p>
+        <p style={{ color: colors.primaryText }}>{fmt(row.visaDays)} {t('australia88.daysUnit')}</p>
       </div>
     );
   };
@@ -109,7 +111,7 @@ const Australia88MonthlyChart = () => {
                   {formatMonthLabel(month.monthStart, i18n.language)}
                 </span>
                 <span className="text-xs font-bold tabular-nums" style={{ color: colors.primaryText }}>
-                  {month.visaDays}{t('australia88.daysUnit')}
+                  {fmt(month.visaDays)}{t('australia88.daysUnit')}
                 </span>
               </div>
             ))}

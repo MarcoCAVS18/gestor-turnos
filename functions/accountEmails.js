@@ -57,7 +57,7 @@ const T = {
     fr: {
       subject: 'Confirme ton e-mail – Orary', preheader: 'Un clic et ton compte est prêt.',
       eyebrow: 'Ton compte', title: 'Confirme ton e-mail',
-      body: 'C’est presque fini. Appuie sur le bouton pour confirmer que cet e-mail est le tien et commencer à noter tes quarts.',
+      body: 'C’est presque fini. Appuie sur le bouton pour confirmer que cet e-mail est le tien et commencer à noter tes services.',
       cta: 'Confirmer mon e-mail', note: 'Si tu n’as pas créé de compte Orary, ignore cet e-mail : il ne se passe rien.',
     },
   },
@@ -125,7 +125,7 @@ const T = {
     fr: {
       subject: 'Tu as activé la validation en deux étapes – Orary', preheader: 'Ton compte demande maintenant une deuxième étape pour te connecter.',
       eyebrow: 'Sécurité', title: 'Tu as activé la validation en deux étapes',
-      body: 'Désormais, pour te connecter à Orary, une deuxième étape est demandée en plus de ton mot de passe. Tes quarts, bulletins et jours de visa sont mieux protégés.',
+      body: 'Désormais, pour te connecter à Orary, une deuxième étape est demandée en plus de ton mot de passe. Tes services, bulletins et jours de visa sont mieux protégés.',
       status: 'Validation en deux étapes', statusValue: 'Activée', keep: 'Garde à portée', keepValue: 'Ton appli d’authentification',
       cta: 'Ouvrir Orary', note: 'Si ce n’est pas toi qui l’as activée, change ton mot de passe tout de suite et écris à support@orary.app.',
     },

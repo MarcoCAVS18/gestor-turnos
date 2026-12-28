@@ -32,7 +32,7 @@ export const BLOG_TOPICS = {
   earnings: { en: 'Earnings', es: 'Sueldo y ganancias', fr: 'Revenus' },
   tax: { en: 'Tax & refunds', es: 'Impuestos y devoluciones', fr: 'Impôts et remboursements' },
   delivery: { en: 'Delivery & gig', es: 'Delivery y apps', fr: 'Livraison' },
-  shifts: { en: 'Shift work', es: 'Trabajo por turnos', fr: 'Travail en quarts' },
+  shifts: { en: 'Shift work', es: 'Trabajo por turnos', fr: 'Travail en horaires variables' },
 };
 
 export const blogTopicLabel = (topic, lang = 'en') =>

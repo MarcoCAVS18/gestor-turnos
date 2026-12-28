@@ -81,13 +81,17 @@ export const hexToRgb = (hex) => {
     return rgbToHex(m(x.r, y.r), m(x.g, y.g), m(x.b, y.b));
   };
 
+  // Grey of the light pages, seen through the cards without a background
+  const LIGHT_PAGE = '#f3f4f6';
+
   /**
    * Coloured text on a light page: the colour darkened until it reads at 4.5:1
-   * on white and on the colour's own pale tint (chips, selected options).
+   * on white and on the colour's own pale tint (chips, selected options),
+   * also when that tint sits straight on the grey page.
    * @param {string} hex
    * @returns {string} hex
    */
-  export const readableOnLight = (hex) => ensureContrast(hex, { against: mixHex(hex, '#ffffff', 0.88) });
+  export const readableOnLight = (hex) => ensureContrast(hex, { against: mixHex(LIGHT_PAGE, hex, 0.1) });
 
   // Dark cards (slate-800) and their tinted headers
   const DARK_SURFACE = '#1e293b';
@@ -110,7 +114,7 @@ export const hexToRgb = (hex) => {
   // Coloured text that follows the theme: the darker accent in light mode,
   // the accent itself in dark mode (it already reads at 5:1 on slate-900).
   // ConfigContext keeps the two CSS variables up to date; index.css switches.
-  export const ACCENT_TEXT = 'var(--orary-accent-text, #BA3979)';
+  export const ACCENT_TEXT = 'var(--orary-accent-text, #B33774)';
 
   /**
    * Style for text in a colour that isn't the theme accent (a job's colour):

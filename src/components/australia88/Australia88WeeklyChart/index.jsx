@@ -14,13 +14,13 @@ import { formatWeekRange } from '../../../services/australia88Service';
 import Card from '../../ui/Card';
 import BaseChart from '../../charts/BaseChart';
 import VisaDots from '../VisaDots';
-import { useFormatHours } from '../../../hooks/useFormatHours';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 
 const RECENT_WEEKS_IN_CHART = 12;
 
 const Australia88WeeklyChart = () => {
   const { t, i18n } = useTranslation();
-  const fmtHours = useFormatHours();
+  const fmt = useFormatDecimal();
   const colors = useThemeColors();
   const { year2Active, year1WeeklyBreakdown, year2WeeklyBreakdown } = useAustralia88();
 
@@ -43,7 +43,7 @@ const Australia88WeeklyChart = () => {
     return (
       <div className="p-2 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 text-xs">
         <p className="font-bold text-gray-800 dark:text-gray-100">{label}</p>
-        <p style={{ color: colors.primaryText }}>{payload[0].value} {t('australia88.daysUnit')}</p>
+        <p style={{ color: colors.primaryText }}>{fmt(payload[0].value)} {t('australia88.daysUnit')}</p>
       </div>
     );
   };
@@ -111,14 +111,14 @@ const Australia88WeeklyChart = () => {
                     {formatWeekRange(week.weekStart, week.weekEnd, i18n.language)}
                   </span>
                   <span className="text-xs font-medium text-gray-600 dark:text-gray-300 w-12 flex-shrink-0 tabular-nums">
-                    {fmtHours(week.hours)}h
+                    {fmt(week.hours)}h
                   </span>
                   <VisaDots days={week.visaDays} color={colors.primary} />
                   <span
                     className="text-xs font-bold ml-auto flex-shrink-0 tabular-nums"
                     style={{ color: week.visaDays > 0 ? colors.primary : colors.textSecondary }}
                   >
-                    {week.visaDays}{t('australia88.daysUnit')}
+                    {fmt(week.visaDays)}{t('australia88.daysUnit')}
                   </span>
                 </div>
               ))}

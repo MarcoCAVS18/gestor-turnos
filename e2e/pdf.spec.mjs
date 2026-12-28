@@ -140,9 +140,15 @@ test('jsPDF builds the report a Premium user downloads', async ({ page }) => {
   await signIn(page, USERS.premium);
   await page.goto('/dashboard');
   await settle(page);
-  // on phones "Más de tu trabajo" starts closed
+  // The card opens on last month, which the seed (26 days back) doesn't reach
+  // at the end of a month: pick every shift instead.
   const button = page.getByRole('button', { name: /descargar reporte/i });
-  if (!(await button.isVisible())) await page.getByRole('button', { name: /más de tu trabajo/i }).click();
+  const period = page.locator('select:has(option[value="lastFinancialYear"])');
+  // on phones "Más de tu trabajo" starts closed
+  const more = page.getByRole('button', { name: /más de tu trabajo/i });
+  await expect(more).toBeVisible();
+  if ((await more.getAttribute('aria-expanded')) === 'false') await more.click();
+  await period.selectOption('all');
   await button.scrollIntoViewIfNeeded();
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30_000 }), button.click()]);
   const bytes = readFileSync(await download.path());

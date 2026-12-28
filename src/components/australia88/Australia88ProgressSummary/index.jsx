@@ -9,6 +9,7 @@ import React, { Suspense, lazy, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe, CalendarDays, Target, CheckCircle2, Share2 } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 import { useAustralia88 } from '../../../hooks/useAustralia88';
 import Card from '../../ui/Card';
 import ProgressBar from '../../ui/ProgressBar';
@@ -44,6 +45,7 @@ const StatBox = ({ icon: Icon, label, value, highlight, colors }) => (
 const Australia88ProgressSummary = () => {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const fmt = useFormatDecimal();
   const {
     totalVisaDays,
     currentWeekVisaDays,
@@ -112,7 +114,7 @@ const Australia88ProgressSummary = () => {
         <StatBox
           icon={year1Complete ? CheckCircle2 : Target}
           label={t('australia88.stats.year1Label')}
-          value={`${y1Days}/${year1Target}`}
+          value={`${fmt(y1Days)}/${year1Target}`}
           highlight={false}
           colors={colors}
         />

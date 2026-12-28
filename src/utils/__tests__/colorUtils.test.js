@@ -58,6 +58,7 @@ describe('readable text on light pages', () => {
       const text = readableOnLight(value);
       expect(contrastRatio(text, '#ffffff')).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
       expect(contrastRatio(text, mixHex(value, '#ffffff', 0.88))).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+      expect(contrastRatio(text, mixHex('#f3f4f6', value, 0.1))).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
     });
   });
 

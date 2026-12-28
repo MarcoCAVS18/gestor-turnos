@@ -13,6 +13,7 @@ import { motion } from 'framer-motion';
 import { Flag, Zap, CheckCircle2, CalendarClock } from 'lucide-react';
 import Card from '../../ui/Card';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 import { useAustralia88Projection } from '../../../hooks/useAustralia88Projection';
 import { createSafeDate } from '../../../utils/time';
 
@@ -21,7 +22,7 @@ const formatDay = (dateKey, locale) =>
 
 const pct = (value, goal) => `${Math.max(0, Math.min(100, (value / goal) * 100))}%`;
 
-const Track = ({ current, scheduled, goal, color, t }) => (
+const Track = ({ current, scheduled, goal, color, fmt, t }) => (
   <div>
     <div className="relative h-3 rounded-full bg-gray-100 dark:bg-slate-800 overflow-hidden" aria-hidden="true">
       <motion.div
@@ -46,7 +47,7 @@ const Track = ({ current, scheduled, goal, color, t }) => (
       <div className="flex items-center gap-3">
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />
-          {t('australia88.finishLine.legendWorked')} {current}
+          {t('australia88.finishLine.legendWorked')} {fmt(current)}
         </span>
         {scheduled > 0 && (
           <span className="flex items-center gap-1.5">
@@ -54,7 +55,7 @@ const Track = ({ current, scheduled, goal, color, t }) => (
               className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundImage: `repeating-linear-gradient(135deg, ${color}99 0 2px, ${color}33 2px 4px)` }}
             />
-            {t('australia88.finishLine.legendRostered')} +{scheduled}
+            {t('australia88.finishLine.legendRostered')} +{fmt(scheduled)}
           </span>
         )}
       </div>
@@ -65,7 +66,7 @@ const Track = ({ current, scheduled, goal, color, t }) => (
   </div>
 );
 
-const WeekBooster = ({ week, colors, t }) => {
+const WeekBooster = ({ week, colors, fmt, t }) => {
   if (week.isFullTime) {
     return (
       <div className="flex items-start gap-3 rounded-xl p-3 bg-emerald-50 dark:bg-emerald-900/20">
@@ -80,7 +81,7 @@ const WeekBooster = ({ week, colors, t }) => {
   if (!week.reachable || week.gain <= 0 || week.daysWorked === 0) return null;
   if (week.daysMissing === 0 && week.hoursMissing === 0) return null;
 
-  const params = { count: week.daysMissing, hours: week.hoursMissing, gain: week.gain };
+  const params = { count: week.daysMissing, hours: fmt(week.hoursMissing), gain: fmt(week.gain) };
   const message = week.daysMissing > 0 && week.hoursMissing > 0
     ? t('australia88.finishLine.week.daysAndHours', params)
     : week.daysMissing > 0
@@ -96,7 +97,7 @@ const WeekBooster = ({ week, colors, t }) => {
         </p>
         <p className="text-xs text-gray-600 dark:text-slate-300 mt-0.5">{message}</p>
         <p className="text-[11px] text-gray-500 dark:text-slate-500 mt-1">
-          {t('australia88.finishLine.week.sofar', { days: week.visaDays })}
+          {t('australia88.finishLine.week.sofar', { days: fmt(week.visaDays) })}
         </p>
       </div>
     </div>
@@ -106,6 +107,7 @@ const WeekBooster = ({ week, colors, t }) => {
 const Australia88FinishLine = () => {
   const { t, i18n } = useTranslation();
   const colors = useThemeColors();
+  const fmt = useFormatDecimal();
   const projection = useAustralia88Projection();
   if (!projection || projection.complete) return null;
 
@@ -118,12 +120,12 @@ const Australia88FinishLine = () => {
   if (rosterFinishDate) {
     label = t('australia88.finishLine.withRoster', { goal });
     headline = formatDay(rosterFinishDate, locale);
-    detail = t('australia88.finishLine.rosterAdds', { days: scheduledDays, projected: projectedDays, goal });
+    detail = t('australia88.finishLine.rosterAdds', { days: fmt(scheduledDays), projected: fmt(projectedDays), goal });
   } else if (paceFinishDate) {
-    label = t('australia88.finishLine.atPace', { goal, pace: paceDaysPerWeek });
+    label = t('australia88.finishLine.atPace', { goal, pace: fmt(paceDaysPerWeek) });
     headline = `≈ ${formatDay(paceFinishDate, locale)}`;
     detail = scheduledDays > 0
-      ? t('australia88.finishLine.rosterShort', { days: scheduledDays })
+      ? t('australia88.finishLine.rosterShort', { days: fmt(scheduledDays) })
       : t('australia88.finishLine.bringForward');
   } else {
     label = t('australia88.finishLine.noDataLabel');
@@ -147,9 +149,9 @@ const Australia88FinishLine = () => {
         <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">{detail}</p>
       </div>
 
-      <Track current={currentDays} scheduled={scheduledDays} goal={goal} color={colors.primary} t={t} />
+      <Track current={currentDays} scheduled={scheduledDays} goal={goal} color={colors.primary} fmt={fmt} t={t} />
 
-      <WeekBooster week={currentWeek} colors={colors} t={t} />
+      <WeekBooster week={currentWeek} colors={colors} fmt={fmt} t={t} />
 
       <p className="text-[11px] text-gray-500 dark:text-slate-500 leading-relaxed">{t('australia88.finishLine.footnote')}</p>
     </Card>

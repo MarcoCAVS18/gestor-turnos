@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Calendar, Target, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 import { useApp } from '../../../contexts/AppContext';
 import { getLocaleFromI18n } from '../../../utils/locale';
 import Card from '../../ui/Card';
@@ -40,6 +41,7 @@ const weekStartLabel = (locale, now = new Date()) => {
 const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
   const { t, i18n } = useTranslation();
   const colors = useThemeColors();
+  const fmt = useFormatDecimal();
   const { weeklyHoursGoal } = useApp();
   const [phraseIndex, setPhraseIndex] = useState(0);
 
@@ -96,7 +98,7 @@ const ThisWeekSummaryCard = memo(({ stats, className = '' }) => {
                   : <Target size={14} className="text-gray-400" />}
                 {goalReached
                   ? t('dashboard.thisWeek.goalReached', { goal: weeklyHoursGoal })
-                  : t('dashboard.thisWeek.goalLeft', { left: (weeklyHoursGoal - hours).toFixed(1), goal: weeklyHoursGoal })}
+                  : t('dashboard.thisWeek.goalLeft', { left: fmt(weeklyHoursGoal - hours), goal: weeklyHoursGoal })}
               </span>
               {progress >= 50 && (
                 <button type="button" onClick={nextPhrase} className="text-xs font-medium" style={{ color: colors.primaryText }}>

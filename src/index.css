@@ -275,7 +275,7 @@ input[type="month"]:focus {
 
   /* Accent as text: darker in light mode so it reads at 4.5:1 (ConfigContext
      sets both values from the user's accent) */
-  --orary-accent-text: var(--orary-accent-text-light, #BA3979);
+  --orary-accent-text: var(--orary-accent-text-light, #B33774);
 }
 
 /* Text in a job's own colour (readableTextVars in utils/colorUtils) */

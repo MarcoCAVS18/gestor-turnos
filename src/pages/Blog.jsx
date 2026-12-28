@@ -43,12 +43,12 @@ const UI = {
   fr: {
     getStarted: 'Commence gratuitement', min: 'min',
     title: 'Guides pour les travailleurs en mouvement',
-    subtitle: 'Revenus, impôts et jours de Working Holiday Visa, expliqués simplement par ceux qui ont fait les quarts.',
+    subtitle: 'Revenus, impôts et jours de Working Holiday Visa, expliqués simplement par ceux qui ont fait les services.',
     search: 'Rechercher un article', country: 'Pays', topic: 'Thème', all: 'Tous', anyCountry: 'Tous pays',
     articles: (n) => `${n} ${n === 1 ? 'article' : 'articles'}`, clear: 'Effacer les filtres',
     noResults: 'Aucun article ne correspond à ces filtres.', latest: 'À la une', updated: 'Mis à jour',
     seoTitle: 'Blog — Orary | Travail, revenus et guides Working Holiday Visa',
-    seoDesc: 'Guides pratiques pour les travailleurs en quarts, livreurs et backpackers en Working Holiday Visa : compter tes 88 ou 120 jours de visa, calculer ta vraie paie et suivre tes revenus.',
+    seoDesc: 'Guides pratiques pour les travailleurs aux horaires variables, livreurs et backpackers en Working Holiday Visa : compter tes 88 ou 120 jours de visa, calculer ta vraie paie et suivre tes revenus.',
   },
 };
 

@@ -44,9 +44,9 @@ export const ANNOUNCEMENT_TEMPLATES = [
         subject: '2 minutes pour voir ce que tu gagnes cette semaine',
         title: 'Ton premier emploi se crée en 2 minutes',
         body:
-          "Tu as créé ton compte Orary mais tu n'as encore saisi aucun quart. La première étape est la plus rapide : ajoute l'emploi où tu travailles.\n\n" +
+          "Tu as créé ton compte Orary mais tu n'as encore saisi aucun service. La première étape est la plus rapide : ajoute l'emploi où tu travailles.\n\n" +
           "**Un nom et ton taux horaire, c'est tout.** Les taux du week-end, de nuit et des jours fériés sont facultatifs, tu peux les ajouter plus tard.\n\n" +
-          "Ensuite, chaque quart saisi te montre ce que tu as gagné ce jour-là et cette semaine, et combien d'heures tu as faites, pour vérifier ta fiche de paie d'un coup d'œil.\n\n" +
+          "Ensuite, chaque service saisi te montre ce que tu as gagné ce jour-là et cette semaine, et combien d'heures tu as faites, pour vérifier ta fiche de paie d'un coup d'œil.\n\n" +
           "Tu as un visa Working Holiday en Australie ? Marque l'emploi comme éligible et Orary compte aussi tes jours de visa.",
         ctaLabel: 'Ajouter mon premier emploi',
         ctaUrl: FIRST_JOB_URL,
@@ -85,7 +85,7 @@ export const ANNOUNCEMENT_TEMPLATES = [
         body:
           'À partir du **1er mars 2027**, un deuxième visa Working Holiday (sous-classes 417 et 462) demande **120 jours** de travail spécifié au lieu de 88.\n\n' +
           "Si tu termines tes 88 jours et déposes ta demande avant le **28 février 2027** inclus, l'ancienne règle s'applique encore. Les jours déjà travaillés comptent pour les 120.\n\n" +
-          "Nous avons aussi changé la façon dont Orary compte tes jours pour suivre la méthode de Home Affairs : on compte des jours calendaires, pas des quarts. Avec une semaine à temps plein de 5 jours, chaque journée normale travaillée vaut 1,4 jour (le week-end est inclus au prorata), jusqu'à 7 par semaine, et un long quart reste une journée. Le travail occasionnel et à temps partiel compte pareil. Si le temps plein à ton poste compte moins de jours, comme trois quarts de 12 heures, règle-le sur l'emploi. Ton total peut changer, mais **aucun de tes quarts n'a été perdu**.\n\n" +
+          "Nous avons aussi changé la façon dont Orary compte tes jours pour suivre la méthode de Home Affairs : on compte des jours calendaires, pas des services. Avec une semaine à temps plein de 5 jours, chaque journée normale travaillée vaut 1,4 jour (le week-end est inclus au prorata), jusqu'à 7 par semaine, et un long service reste une journée. Le travail occasionnel et à temps partiel compte pareil. Si le temps plein à ton poste compte moins de jours, comme trois services de 12 heures, règle-le sur l'emploi. Ton total peut changer, mais **aucun de tes services n'a été perdu**.\n\n" +
           "Les deuxième et troisième visas demandent aussi une inscription et une invitation. Orary compte déjà jusqu'à 120. Si tu déposes avant le 28 février avec 88 jours, choisis cette option dans Paramètres → Working Holiday Visa.",
         ctaLabel: 'Voir ce qui change',
         ctaUrl: blogUrl('fr'),

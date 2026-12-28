@@ -85,7 +85,7 @@ const SecondVisaRuleField = ({ className = '' }) => {
               </span>
               <span className="min-w-0">
                 <span className="block text-sm font-semibold text-gray-800 dark:text-gray-100">{opt.title}</span>
-                <span className="block text-xs text-gray-500 dark:text-gray-400">{opt.desc}</span>
+                <span className={`block text-xs dark:text-gray-400 ${selected ? 'text-gray-600' : 'text-gray-500'}`}>{opt.desc}</span>
               </span>
             </button>
           );

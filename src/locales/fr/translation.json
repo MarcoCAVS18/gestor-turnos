@@ -37,8 +37,8 @@
     "today": "Aujourd'hui",
     "yesterday": "Hier",
     "tomorrow": "Demain",
-    "shift": "quart",
-    "shifts": "quarts",
+    "shift": "service",
+    "shifts": "services",
     "work": "Travail",
     "hourlyRate": "Taux horaires",
     "day": "Jour",
@@ -48,7 +48,7 @@
     "manage": "Gérer",
     "off": "OFF",
     "on": "ON",
-    "perShift": "par quart",
+    "perShift": "par service",
     "keepPlan": "Garder le Plan",
     "tip": "Conseil",
     "view": "Voir",
@@ -97,16 +97,16 @@
   "nav": {
     "home": "Accueil",
     "dashboard": "Tableau de bord",
-    "shifts": "Quarts",
+    "shifts": "Services",
     "works": "Travaux",
     "statistics": "Statistiques",
     "settings": "Paramètres",
     "integrations": "Intégrations",
     "calendar": "Calendrier",
-    "tagline": "Votre gestionnaire de travail et de quarts",
-    "newShift": "Nouveau quart",
+    "tagline": "Votre gestionnaire de travail et de services",
+    "newShift": "Nouveau service",
     "newWork": "Nouveau travail",
-    "shiftsDisabledTooltip": "Créez d'abord un travail pour ajouter des quarts",
+    "shiftsDisabledTooltip": "Créez d'abord un travail pour ajouter des services",
     "calculationsDisabledTooltip": "Ajoutez d'abord un bulletin pour voir les calculs",
     "paused": "En pause",
     "liveMode": "Mode Live",
@@ -163,10 +163,10 @@
       "position": "{{n}} sur {{count}}"
     },
     "check": {
-      "title": "Votre paie face à vos quarts",
+      "title": "Votre paie face à vos services",
       "verdict": {
         "match": {
-          "title": "Votre paie correspond à vos quarts",
+          "title": "Votre paie correspond à vos services",
           "body": "Le travail de ce bulletin a été payé comme vous l’avez noté."
         },
         "under": {
@@ -176,8 +176,8 @@
           "title": "Vous avez été payé {{amount}} de plus"
         },
         "noShifts": {
-          "title": "Aucun quart sur cette période",
-          "body": "Notez vos quarts de ces dates pour les comparer au bulletin."
+          "title": "Aucun service sur cette période",
+          "body": "Notez vos services de ces dates pour les comparer au bulletin."
         },
         "noLines": {
           "title": "Importez de nouveau ce bulletin pour comparer la paie",
@@ -188,7 +188,7 @@
           "body": "Ce bulletin a été saisi à la main, Orary ne sait donc pas quelle partie paie le travail. Importez le bulletin (PDF ou photo) pour comparer la paie."
         }
       },
-      "addShifts": "Ajouter les quarts dans Documents",
+      "addShifts": "Ajouter les services dans Documents",
       "others": {
         "unread": "Autres éléments",
         "summary": "En plus, {{amount}} pour d’autres éléments"
@@ -199,7 +199,7 @@
       "downloading": "Création du PDF…",
       "downloadError": "Le PDF n’a pas pu être créé. Réessayez.",
       "paidLabel": "Vous avez reçu",
-      "shiftsLabel": "Selon vos quarts"
+      "shiftsLabel": "Selon vos services"
     },
     "super": {
       "title": "Super de ce bulletin",
@@ -223,7 +223,7 @@
     "totalLabel": "Heures travaillées",
     "prevMonth": "Heures du mois précédent",
     "difference": "Différence d'heures",
-    "note": "Les heures reflètent les quarts enregistrés dans la période sélectionnée et peuvent changer si vous ajoutez ou modifiez des quarts.",
+    "note": "Les heures reflètent les services enregistrés dans la période sélectionnée et peuvent changer si vous ajoutez ou modifiez des services.",
     "goalLabel": "Objectif mensuel",
     "goalMet": "Objectif atteint",
     "goalNotMet": "Sous l'objectif",
@@ -236,7 +236,7 @@
     "subtitle": "Votre mois en un coup d'œil",
     "hours": "Heures",
     "earnings": "Gains",
-    "shifts": "Quarts",
+    "shifts": "Services",
     "perHour": "Par heure",
     "vsPrevious": "vs mois précédent",
     "trend": "6 derniers mois",
@@ -413,7 +413,7 @@
   "auth": {
     "login": {
       "title": "Orary",
-      "subtitle": "Gérez vos quarts de travail facilement.",
+      "subtitle": "Gérez vos services de travail facilement.",
       "email": "Adresse e-mail",
       "emailPlaceholder": "votre@email.com",
       "password": "Mot de passe",
@@ -521,9 +521,9 @@
   "landing": {
     "brandName": "Orary",
     "tagline": "Sache exactement combien tu as gagné",
-    "description": "Conçu pour les travailleurs occasionnels, en livraison et en Working Holiday. Enregistre un quart et vois ta vraie paie — et compte tes jours pour un deuxième visa.",
+    "description": "Conçu pour les travailleurs occasionnels, en livraison et en Working Holiday. Enregistre un service et vois ta vraie paie — et compte tes jours pour un deuxième visa.",
     "features": {
-      "trackShifts": "Suivi des quarts",
+      "trackShifts": "Suivi des services",
       "analytics": "Calculateur de revenus",
       "liveMode": "Chrono en direct",
       "delivery": "Livraison & gig",
@@ -753,20 +753,20 @@
       "blockedByBrowser": "Les notifications sont bloquées par le navigateur",
       "blockedHelp": "Les notifications sont bloquées. Veuillez les activer dans les paramètres de votre navigateur.",
       "enabledTitle": "Notifications activées !",
-      "enabledMessage": "Vous recevrez désormais des rappels de quarts de travail.",
+      "enabledMessage": "Vous recevrez désormais des rappels de services de travail.",
       "enabledSuccess": "Notifications activées",
-      "enabledSuccessDesc": "Vous recevrez des rappels de quarts"
+      "enabledSuccessDesc": "Vous recevrez des rappels de services"
     },
     "reminders": {
-      "title": "Rappels de Quarts",
-      "description": "Soyez notifié avant le début de vos quarts de travail pour ne jamais en manquer un.",
+      "title": "Rappels de Services",
+      "description": "Soyez notifié avant le début de vos services de travail pour ne jamais en manquer un.",
       "enable": "Activer les rappels",
       "remindMe": "Me rappeler",
       "minutes": "{{count}} minutes avant",
       "hour": "1 heure avant",
       "nativeOnly": "Fonctionne dans l'app native iOS/Android",
       "enableNotificationsFirst": "Activez d'abord les notifications",
-      "noUpcoming": "Aucun quart à venir trouvé",
+      "noUpcoming": "Aucun service à venir trouvé",
       "scheduled_one": "{{count}} rappel programmé",
       "scheduled_other": "{{count}} rappels programmés"
     },
@@ -781,12 +781,12 @@
     },
     "mobile": {
       "title": "App Mobile",
-      "description": "Recevez des notifications push et gérez vos quarts de travail en déplacement avec notre app mobile.",
+      "description": "Recevez des notifications push et gérez vos services de travail en déplacement avec notre app mobile.",
       "platforms": "iOS et Android"
     },
     "calendar": {
       "title": "Abonnement au Calendrier",
-      "description": "Abonnez-vous à vos quarts de travail dans n'importe quelle app de calendrier — Google Calendar, Apple Calendar, Outlook et plus. Se met à jour automatiquement toutes les quelques heures.",
+      "description": "Abonnez-vous à vos services de travail dans n'importe quelle app de calendrier — Google Calendar, Apple Calendar, Outlook et plus. Se met à jour automatiquement toutes les quelques heures.",
       "subscribe": "S'abonner au Calendrier",
       "subscribeButton": "S'abonner au calendrier",
       "opening": "Ouverture...",
@@ -800,7 +800,7 @@
     "howItWorks": {
       "title": "Comment fonctionne l'abonnement au calendrier",
       "step1": "Générez votre lien personnel et ajoutez-le à n'importe quelle app de calendrier",
-      "step2": "Vos quarts de travail apparaissent automatiquement et se rafraîchissent toutes les quelques heures",
+      "step2": "Vos services de travail apparaissent automatiquement et se rafraîchissent toutes les quelques heures",
       "step3": "Le lien est permanent — ajoutez-le une fois et il reste toujours synchronisé"
     },
     "install": {
@@ -862,7 +862,7 @@
       }
     },
     "shiftReminders": {
-      "description": "Recevez des rappels avant vos quarts de travail",
+      "description": "Recevez des rappels avant vos services de travail",
       "enableReminders": "Activer les rappels",
       "hourBefore": "1 heure avant",
       "minutesBefore": "minutes avant",
@@ -870,7 +870,7 @@
       "minutesBefore_15": "15 minutes avant",
       "minutesBefore_30": "30 minutes avant",
       "remindMe": "Me rappeler",
-      "title": "Rappels de quarts"
+      "title": "Rappels de services"
     },
     "groups": {
       "notifications": "Notifications",
@@ -908,7 +908,7 @@
     },
     "quickActions": {
       "title": "Actions rapides",
-      "newShift": "Nouveau quart",
+      "newShift": "Nouveau service",
       "newWork": "Nouveau travail"
     },
     "welcome": {
@@ -924,14 +924,14 @@
       "title": "Travaux favoris",
       "empty": "Pas encore de travaux favoris",
       "viewMore": "Voir plus",
-      "shiftLabel": "quarts",
+      "shiftLabel": "services",
       "totalLabel": "Total des top {{count}}"
     },
     "topWork": {
       "title": "Travail le plus rentable"
     },
     "nextShift": {
-      "title": "Prochain quart"
+      "title": "Prochain service"
     },
     "recentActivity": {
       "title": "Activité récente",
@@ -940,7 +940,7 @@
     },
     "projection": {
       "title": "Projection",
-      "quietMonth": "Aucun quart enregistré ce mois-ci pour l'instant.",
+      "quietMonth": "Aucun service enregistré ce mois-ci pour l'instant.",
       "quietMonthLink": "En enregistrer un",
       "firstMonth": "Votre premier mois enregistré",
       "moreThanLast": "{{amount}} de plus que le mois dernier (+{{percent}}%)",
@@ -959,9 +959,9 @@
       "title": "Cette semaine",
       "earned": "Gagné",
       "hours": "Heures",
-      "shiftsDays_one": "{{shifts}} quart · {{days}} jour travaillé",
-      "shiftsDays_other": "{{shifts}} quarts · {{days}} jours travaillés",
-      "empty": "Aucun quart enregistré cette semaine.",
+      "shiftsDays_one": "{{shifts}} service · {{days}} jour travaillé",
+      "shiftsDays_other": "{{shifts}} services · {{days}} jours travaillés",
+      "empty": "Aucun service enregistré cette semaine.",
       "goalReached": "Objectif de {{goal}} h atteint",
       "goalLeft": "Encore {{left}} h pour votre objectif de {{goal}} h"
     },
@@ -970,7 +970,7 @@
       "newFeature": "Nouvelle fonction",
       "liveActive": "Live actif",
       "paused": "En pause",
-      "liveShift": "Quart en direct",
+      "liveShift": "Service en direct",
       "resume": "Reprendre",
       "pause": "Pause",
       "finish": "Terminer",
@@ -978,7 +978,7 @@
       "addWork": "Nouveau",
       "needsWork": "Pour utiliser le Mode Live, vous devez d'abord ajouter un travail traditionnel à votre profil.",
       "deliveryComingSoon": "Support des travaux de livraison bientôt disponible",
-      "description": "Contrôle total de vos quarts en temps réel. Enregistrez, mettez en pause et surveillez vos gains instantanément.",
+      "description": "Contrôle total de vos services en temps réel. Enregistrez, mettez en pause et surveillez vos gains instantanément.",
       "freeTrial": "Essai gratuit 15 jours",
       "unlimitedSessions": "Sessions illimitées",
       "sessionsThisMonth": "utilisations ce mois",
@@ -987,7 +987,7 @@
     },
     "quickStats": {
       "works": "Travaux",
-      "shifts": "Quarts",
+      "shifts": "Services",
       "hours": "Heures",
       "average": "Moyenne",
       "active": "actifs",
@@ -1010,15 +1010,15 @@
       "description": "Partagez votre expérience et aidez-nous à nous améliorer"
     },
     "today": {
-      "nextShift": "Prochain quart",
-      "inProgress": "En quart",
+      "nextShift": "Prochain service",
+      "inProgress": "En service",
       "until": "Jusqu'à {{time}}",
-      "shift": "Quart",
+      "shift": "Service",
       "nothingScheduled": "Rien de prévu",
-      "nothingScheduledDesc": "Enregistrez un quart ou suivez-le en direct.",
-      "noWorksDesc": "Ajoutez votre premier emploi pour enregistrer des quarts.",
+      "nothingScheduledDesc": "Enregistrez un service ou suivez-le en direct.",
+      "noWorksDesc": "Ajoutez votre premier emploi pour enregistrer des services.",
       "startLive": "En direct",
-      "logShift": "Ajouter un quart",
+      "logShift": "Ajouter un service",
       "greeting": {
         "morning": "Bonjour, {{name}} !",
         "afternoon": "Bon après-midi, {{name}} !",
@@ -1034,7 +1034,7 @@
       "subtitle": "Quelques étapes et Orary travaille pour vous.",
       "work": "Ajoutez votre premier emploi",
       "workDesc": "Nom et taux horaire",
-      "shift": "Notez votre premier quart",
+      "shift": "Notez votre premier service",
       "shiftDesc": "À la main ou avec le mode Live",
       "visa": "Ajoutez code postal et secteur",
       "visaDesc": "Pour vérifier que votre emploi compte pour le visa",
@@ -1110,8 +1110,8 @@
     },
     "notifications": {
       "title": "Notifications",
-      "dailyReminder": "Rappel quotidien des quarts",
-      "dailyReminderDesc": "Un rappel quotidien pour enregistrer tes quarts et garder tes gains à jour.",
+      "dailyReminder": "Rappel quotidien des services",
+      "dailyReminderDesc": "Un rappel quotidien pour enregistrer tes services et garder tes gains à jour.",
       "time": "Heure du rappel",
       "emailNews": "Actualités par e-mail",
       "emailNewsDesc": "Les changements importants, comme les règles du visa, et les nouveautés. Quelques e-mails par an.",
@@ -1121,7 +1121,7 @@
     "smoko": {
       "title": "Smoko (Pauses)",
       "whatIsThis": "C'est quoi ?",
-      "description": "Configurez le temps de pause non rémunéré qui sera automatiquement déduit de vos quarts.",
+      "description": "Configurez le temps de pause non rémunéré qui sera automatiquement déduit de vos services.",
       "enableDeduction": "Activer la déduction",
       "autoDeduct": "Déduire automatiquement le temps de pause",
       "breakDuration": "Durée de la pause",
@@ -1147,20 +1147,20 @@
     },
     "turnRange": {
       "title": "Plages horaires",
-      "description": "Configurez les plages horaires pour la détection automatique du type de quart. Les quarts existants seront mis à jour automatiquement.",
+      "description": "Configurez les plages horaires pour la détection automatique du type de service. Les services existants seront mis à jour automatiquement.",
       "liveModeWarning": "Le Mode Live est actif — les modifications ne peuvent pas être enregistrées pendant une session active.",
-      "dayShift": "Quart de jour",
-      "afternoonShift": "Quart d'après-midi",
-      "nightShift": "Quart de nuit",
+      "dayShift": "Service de jour",
+      "afternoonShift": "Service d'après-midi",
+      "nightShift": "Service de nuit",
       "startTime": "Heure de début",
       "endTime": "Heure de fin",
-      "nightNote": "Le quart de nuit dure jusqu’au début du quart de jour",
+      "nightNote": "Le service de nuit dure jusqu’au début du service de jour",
       "save": "Enregistrer les plages horaires",
       "blockedByLive": "Bloqué par le mode en direct",
-      "validationDay": "L'heure de début du quart de jour doit être antérieure à l'heure de fin",
-      "validationAfternoon": "L'heure de début du quart d'après-midi doit être antérieure à l'heure de fin",
-      "validationAfternoonAfterDay": "Le quart d'après-midi doit commencer après ou en même temps que se termine le quart de jour",
-      "validationNightAfterAfternoon": "Le quart de nuit doit commencer après ou en même temps que se termine le quart d'après-midi"
+      "validationDay": "L'heure de début du service de jour doit être antérieure à l'heure de fin",
+      "validationAfternoon": "L'heure de début du service d'après-midi doit être antérieure à l'heure de fin",
+      "validationAfternoonAfterDay": "Le service d'après-midi doit commencer après ou en même temps que se termine le service de jour",
+      "validationNightAfterAfternoon": "Le service de nuit doit commencer après ou en même temps que se termine le service d'après-midi"
     },
     "holidays": {
       "title": "Localisation",
@@ -1189,9 +1189,9 @@
       "errorMessage": "Erreur lors du changement du paramètre de livraison",
       "disableInfo": "En désactivant cette option, l'interface se simplifiera pour les emplois horaires:",
       "disablePoint1": "Seules les statistiques des <strong>emplois traditionnels</strong> seront affichées sur le tableau de bord.",
-      "disablePoint2": "Vos quarts de livraison précédents <strong>resteront visibles</strong> dans l'historique, mais vous <strong>ne pourrez pas en ajouter de nouveaux</strong> jusqu'à réactivation.",
+      "disablePoint2": "Vos services de livraison précédents <strong>resteront visibles</strong> dans l'historique, mais vous <strong>ne pourrez pas en ajouter de nouveaux</strong> jusqu'à réactivation.",
       "enablePoint1": "Les emplois <strong>ne nécessitent pas</strong> de taux horaire fixe.",
-      "enablePoint2": "Vous enregistrez <strong>les gains totaux</strong> pour chaque quart.",
+      "enablePoint2": "Vous enregistrez <strong>les gains totaux</strong> pour chaque service.",
       "enablePoint3": "Champs pour <strong>pourboires</strong> et nombre de commandes.",
       "enablePoint4": "Suivi détaillé des <strong>km et carburant</strong>."
     },
@@ -1272,10 +1272,10 @@
       "off": "Désactivé",
       "start": "Début",
       "end": "Fin",
-      "smokoExample": "Exemple : un quart de {{shift}} est payé {{paid}}.",
+      "smokoExample": "Exemple : un service de {{shift}} est payé {{paid}}.",
       "goalDaily": "≈ {{hours}} h par jour",
       "goalWeekday": "≈ {{hours}} h par jour ouvré (lun–ven)",
-      "smokoDefault": "Pause par défaut des nouveaux quarts",
+      "smokoDefault": "Pause par défaut des nouveaux services",
       "platformsOff": "Activez la livraison pour utiliser vos plateformes",
       "visaYear": "Année de visa",
       "subclassHint": "Quels emplois comptent pour vos jours",
@@ -1346,8 +1346,8 @@
       "import_other": "Importer {{count}} services",
       "importing": "Importation…",
       "cancel": "Annuler",
-      "done_one": "{{count}} service importé. Vous le trouverez dans Quarts.",
-      "done_other": "{{count}} services importés. Vous les trouverez dans Quarts.",
+      "done_one": "{{count}} service importé. Vous le trouverez dans Services.",
+      "done_other": "{{count}} services importés. Vous les trouverez dans Services.",
       "noJobs": "Créez d'abord un emploi, pour que les services importés aient une destination.",
       "createJob": "Créer un emploi",
       "errors": {
@@ -1360,36 +1360,36 @@
     "saveError": "Impossible d'enregistrer cette modification. Réessayez."
   },
   "shifts": {
-    "title": "Quarts",
-    "subtitle": "Gérez et visualisez vos quarts",
-    "addShift": "Ajouter un Quart",
-    "editShift": "Modifier le Quart",
-    "deleteShift": "Supprimer le Quart",
+    "title": "Services",
+    "subtitle": "Gérez et visualisez vos services",
+    "addShift": "Ajouter un Service",
+    "editShift": "Modifier le Service",
+    "deleteShift": "Supprimer le Service",
     "tips": "Pourboires",
     "orderCount": "Nombre de commandes",
     "kilometers": "Kilomètres parcourus",
     "fuelExpenses": "Dépenses de carburant",
-    "noShifts": "Aucun quart pour l'instant",
+    "noShifts": "Aucun service pour l'instant",
     "date": "Date",
     "startTime": "Heure de début",
     "endTime": "Heure de fin",
     "work": "Travail",
     "notes": "Notes",
     "smoko": "Pause (smoko)",
-    "noMatchingFilters": "Aucun quart ne correspond",
+    "noMatchingFilters": "Aucun service ne correspond",
     "noMatchingFiltersDesc": "Essayez d'ajuster les filtres",
     "clearFilters": "Effacer les filtres",
     "upcoming": "À venir",
     "firstAddWork": "D'abord, ajoutez un travail",
-    "needWorkDesc": "Avant de pouvoir suivre des quarts, vous devez créer au moins un travail. Cela peut être un emploi, une plateforme de livraison ou toute autre source de revenus.",
+    "needWorkDesc": "Avant de pouvoir suivre des services, vous devez créer au moins un travail. Cela peut être un emploi, une plateforme de livraison ou toute autre source de revenus.",
     "goToWorks": "Aller aux Travaux",
-    "noShiftsYet": "Aucun quart pour l'instant",
+    "noShiftsYet": "Aucun service pour l'instant",
     "startTrackingDesc": "Commencez à suivre vos heures de travail pour voir vos gains et statistiques.",
     "addManually": "Ajouter manuellement",
-    "enterShiftDetails": "Entrez les détails du quart comme la date, l'heure de début et de fin",
+    "enterShiftDetails": "Entrez les détails du service comme la date, l'heure de début et de fin",
     "useLiveMode": "Utiliser le Mode Live",
-    "liveModeDesc": "Lancez un chronomètre et suivez votre quart en temps réel",
-    "addFirstShift": "Ajoutez votre premier quart",
+    "liveModeDesc": "Lancez un chronomètre et suivez votre service en temps réel",
+    "addFirstShift": "Ajoutez votre premier service",
     "jobDeleted": "Travail supprimé",
     "financialDetails": "Détails Financiers",
     "grossEarnings": "Gains Bruts",
@@ -1413,12 +1413,12 @@
     "moreInfo": "Plus d'informations",
     "created": "Créé",
     "holiday": "Jour férié",
-    "finishLiveShift": "Terminer le Quart en Direct?",
-    "finishShiftDesc": "Votre quart sera enregistré avec ces détails",
+    "finishLiveShift": "Terminer le Service en Direct?",
+    "finishShiftDesc": "Votre service sera enregistré avec ces détails",
     "deductSmoko": "Déduire le smoko?",
     "noBreaks": "Aucune pause enregistrée",
     "smokoDeduct": "-{{minutes}} min",
-    "liveShiftNote": "Ce quart sera enregistré dans votre historique et marqué comme un quart suivi en direct.",
+    "liveShiftNote": "Ce service sera enregistré dans votre historique et marqué comme un service suivi en direct.",
     "smokoWillDeduct": "{{minutes}} minutes seront déduites pour le temps de pause.",
     "schedule": "Horaire",
     "createdWithLiveMode": "Créé avec le Mode en Direct",
@@ -1435,7 +1435,7 @@
     "traditionalWorksGroup": "Travaux traditionnels",
     "earningsWithoutTips": "Gains de base",
     "notesOptional": "Notes (optionnel)",
-    "notesPlaceholder": "Notes supplémentaires sur le quart...",
+    "notesPlaceholder": "Notes supplémentaires sur le service...",
     "errors": {
       "workRequired": "Sélectionnez un travail",
       "dateRequired": "La date est requise",
@@ -1470,7 +1470,7 @@
     },
     "limitReached": "Seuls vos {{count}} derniers services sont chargés. Les plus anciens sont conservés, mais ne sont pas inclus dans les totaux sur cet appareil.",
     "createdWithImport": "Importé depuis un tableur",
-    "notFound": "Quart introuvable"
+    "notFound": "Service introuvable"
   },
   "works": {
     "title": "Travaux",
@@ -1497,7 +1497,7 @@
     "trackDeliveries": "Suivez vos livraisons",
     "addAnotherPlatform": "Ajouter une autre plateforme",
     "multipleApps": "Plusieurs applications prises en charge",
-    "deleteWarning": "Si vous avez simplement arrêté d’y travailler, archivez-le pour garder ses quarts.",
+    "deleteWarning": "Si vous avez simplement arrêté d’y travailler, archivez-le pour garder ses services.",
     "traditionalBadge": "Traditionnel",
     "deliveryBadge": "Delivery",
     "platform": "Plateforme",
@@ -1506,13 +1506,13 @@
     "selectTypeTitle": "Quel type de travail voulez-vous ajouter ?",
     "selectTypeSubtitle": "Sélectionnez le type qui décrit le mieux votre travail",
     "hourlyWork": "Travail horaire",
-    "hourlyWorkDesc": "Pour les emplois avec un taux horaire fixe et différents types de quarts",
-    "hourlyFeature1": "Taux par type de quart (jour, après-midi, nuit)",
+    "hourlyWorkDesc": "Pour les emplois avec un taux horaire fixe et différents types de services",
+    "hourlyFeature1": "Taux par type de service (jour, après-midi, nuit)",
     "hourlyFeature2": "Taux spéciaux le week-end",
     "hourlyFeature3": "Calcul automatique avec déductions",
     "deliveryWork": "Delivery Work",
-    "deliveryWorkDesc": "Pour les travaux de livraison avec des gains variables par quart",
-    "deliveryFeature1": "Enregistrement des gains totaux par quart",
+    "deliveryWorkDesc": "Pour les travaux de livraison avec des gains variables par service",
+    "deliveryFeature1": "Enregistrement des gains totaux par service",
     "deliveryFeature2": "Suivi des commandes et kilomètres",
     "deliveryFeature3": "Contrôle des pourboires et dépenses de carburant",
     "notSureWhich": "Pas sûr de quel type choisir ?",
@@ -1535,7 +1535,7 @@
     "totalEarned": "Total gagné",
     "totalHours": "Total des heures",
     "averagePerHour": "Moyenne par heure",
-    "shiftsCount": "Quarts",
+    "shiftsCount": "Services",
     "weekly": "Hebdomadaire",
     "monthly": "Mensuel",
     "daily": "Quotidien",
@@ -1545,8 +1545,8 @@
       "tab": "Livraison",
       "title": "Statistiques de livraison",
       "subtitle": "Vos gains, KPIs et efficacité de livraison par période",
-      "empty": "Aucun quart de livraison enregistré pour l'instant. Ajoutes-en un pour voir tes stats ici.",
-      "emptyPeriod": "Aucun quart de livraison sur cette période. Essaie une période plus longue.",
+      "empty": "Aucun service de livraison enregistré pour l'instant. Ajoutes-en un pour voir tes stats ici.",
+      "emptyPeriod": "Aucun service de livraison sur cette période. Essaie une période plus longue.",
       "periods": {
         "today": "Aujourd'hui",
         "week": "Cette semaine",
@@ -1554,13 +1554,13 @@
         "year": "Cette année"
       },
       "periodLabel": "Période",
-      "goToShifts": "Voir les quarts"
+      "goToShifts": "Voir les services"
     },
-    "shiftTypes": "Types de quart"
+    "shiftTypes": "Types de service"
   },
   "forms": {
     "shift": {
-      "title": "Quart",
+      "title": "Service",
       "work": "Travail",
       "selectWork": "Sélectionner un travail",
       "traditionalWorks": "Travaux traditionnels",
@@ -1573,7 +1573,7 @@
       "breakDuration": "Durée de la pause :",
       "paidTime": "Temps payé :",
       "notes": "Notes (optionnel)",
-      "notesPlaceholder": "Ajoutez des notes sur ce quart...",
+      "notesPlaceholder": "Ajoutez des notes sur ce service...",
       "validation": {
         "selectWork": "Sélectionnez un travail",
         "dateRequired": "La date est obligatoire",
@@ -1584,10 +1584,10 @@
         "sameAsStart": "L’heure de fin ne peut pas être identique à l’heure de début"
       },
       "bulk": {
-        "title": "Création multiple de quarts",
-        "enable": "Créer plusieurs quarts",
-        "newFeatureTitle": "Créer plusieurs quarts à la fois",
-        "newFeatureDescription": "Gagnez du temps en créant des quarts pour plusieurs jours en une seule étape. Sélectionnez votre modèle à l'écran suivant.",
+        "title": "Création multiple de services",
+        "enable": "Créer plusieurs services",
+        "newFeatureTitle": "Créer plusieurs services à la fois",
+        "newFeatureDescription": "Gagnez du temps en créant des services pour plusieurs jours en une seule étape. Sélectionnez votre modèle à l'écran suivant.",
         "enableBulkCreation": "Activer la création en masse",
         "selectDays": "Sélectionnez les jours de la semaine",
         "repeatFor": "Répéter pendant",
@@ -1595,11 +1595,11 @@
         "weeks": "semaines",
         "selectAtLeastOne": "Sélectionnez au moins un jour",
         "preview": "Aperçu",
-        "preview_one": "{{count}} quart à créer",
-        "preview_other": "{{count}} quarts à créer",
-        "shiftsWillBeCreated": "quarts seront créés",
-        "shiftsWillBeCreated_one": "{{count}} quart sera créé",
-        "shiftsWillBeCreated_other": "{{count}} quarts seront créés",
+        "preview_one": "{{count}} service à créer",
+        "preview_other": "{{count}} services à créer",
+        "shiftsWillBeCreated": "services seront créés",
+        "shiftsWillBeCreated_one": "{{count}} service sera créé",
+        "shiftsWillBeCreated_other": "{{count}} services seront créés",
         "selectDates": "Sélectionner des dates",
         "pressEnterHint": "Appuyez sur Entrée pour confirmer",
         "selectedDates": "Dates sélectionnées",
@@ -1608,7 +1608,7 @@
         "startDate": "Date de début",
         "endDate": "Date de fin",
         "skipWeekends": "Ignorer les week-ends",
-        "skipWeekendsDesc": "Ne pas créer de quarts le samedi et dimanche",
+        "skipWeekendsDesc": "Ne pas créer de services le samedi et dimanche",
         "fromToDate": "Du {{from}} au {{to}}",
         "weekdaysOnly": "Jours ouvrables seulement",
         "endDateAfterStart": "La date de fin doit être postérieure à la date de début",
@@ -1624,14 +1624,14 @@
           "Sun": "Dim"
         }
       },
-      "shift": "Quart"
+      "shift": "Service"
     },
     "work": {
       "companyName": "Nom de l'entreprise",
       "workColor": "Couleur du travail",
       "customColor": "ou choisissez une couleur personnalisée",
       "baseHourlyRate": "Taux horaire de base",
-      "ratesByShiftType": "Taux par type de quart",
+      "ratesByShiftType": "Taux par type de service",
       "descriptionOptional": "Description (optionnel)",
       "descriptionPlaceholder": "Détails supplémentaires sur ce travail...",
       "name": "Nom",
@@ -1686,7 +1686,7 @@
       "yesterday": "Hier",
       "tomorrow": "Demain",
       "pickDate": "Autre date",
-      "duration": "Quart de {{hours}} h",
+      "duration": "Service de {{hours}} h",
       "nextDay": "se termine le lendemain",
       "noBreak": "Sans pause",
       "minutes": "{{n}} min",
@@ -1699,7 +1699,7 @@
       "deliveryDetailsHint": "Pour vos statistiques par commande et par km",
       "orders": "Commandes",
       "fuel": "Carburant",
-      "overlap": "Ce créneau chevauche un autre quart : {{job}}, {{start}}–{{end}}. Vous pouvez quand même l'enregistrer."
+      "overlap": "Ce créneau chevauche un autre service : {{job}}, {{start}}–{{end}}. Vous pouvez quand même l'enregistrer."
     },
     "validation": {
       "nameRequired": "Indiquez un nom",
@@ -1721,30 +1721,30 @@
   },
   "modals": {
     "bulkShift": {
-      "title": "Créer des Quarts Multiples",
+      "title": "Créer des Services Multiples",
       "subtitle": "Configurer le modèle pour : {{workName}}",
       "repetitionPattern": "Modèle de Répétition",
       "weekly": "Hebdomadaire",
       "specificDates": "Dates Spécifiques",
       "dateRange": "Plage de Dates",
-      "selectDay": "Sélectionnez au moins un jour pour créer des quarts",
-      "addDates": "Ajoutez des dates pour créer des quarts",
+      "selectDay": "Sélectionnez au moins un jour pour créer des services",
+      "addDates": "Ajoutez des dates pour créer des services",
       "selectDates": "Sélectionnez les dates de début et de fin",
-      "createShifts_one": "Créer {{count}} Quart",
-      "createShifts_other": "Créer {{count}} Quarts"
+      "createShifts_one": "Créer {{count}} Service",
+      "createShifts_other": "Créer {{count}} Services"
     },
-    "createMultipleShifts": "Créer des Quarts Multiples",
+    "createMultipleShifts": "Créer des Services Multiples",
     "configurePattern": "Configurer le motif pour: {{workName}}",
     "repetitionPattern": "Motif de Répétition",
     "weekly": "Hebdomadaire",
     "specificDates": "Dates Spécifiques",
     "dateRange": "Plage de Dates",
-    "selectAtLeastOneDay": "Sélectionnez au moins un jour pour créer des quarts",
-    "addDates": "Ajoutez des dates pour créer des quarts",
+    "selectAtLeastOneDay": "Sélectionnez au moins un jour pour créer des services",
+    "addDates": "Ajoutez des dates pour créer des services",
     "selectStartEnd": "Sélectionnez les dates de début et fin",
     "creating": "Création...",
-    "createShifts": "Créer {{count}} Quart",
-    "createShifts_plural": "Créer {{count}} Quarts",
+    "createShifts": "Créer {{count}} Service",
+    "createShifts_plural": "Créer {{count}} Services",
     "back": "Retour",
     "deletePhotoTitle": "Supprimer la Photo de Profil",
     "currentPhoto": "Photo actuelle",
@@ -1753,11 +1753,11 @@
     "deleting": "Suppression...",
     "confirmDeletion": "Confirmer la Suppression",
     "clearAllData": "Effacer Toutes les Données",
-    "clearDataDesc": "Cela effacera tous vos <strong>travaux</strong>, <strong>quarts</strong> et <strong>paramètres</strong>. Vos identifiants de compte resteront intacts.",
+    "clearDataDesc": "Cela effacera tous vos <strong>travaux</strong>, <strong>services</strong> et <strong>paramètres</strong>. Vos identifiants de compte resteront intacts.",
     "sessionWarning": "Votre session sera fermée après l'effacement. Vous pourrez vous reconnecter avec les mêmes identifiants.",
     "premiumWarning": "Votre <strong>abonnement Premium</strong> sera automatiquement annulé.",
     "deleteAccount": "Supprimer le Compte",
-    "deleteAccountDesc": "<strong class=\"text-red-600\">Cette action est irréversible.</strong> Toutes vos données, y compris les travaux, quarts et informations de compte seront définitivement supprimées.",
+    "deleteAccountDesc": "<strong class=\"text-red-600\">Cette action est irréversible.</strong> Toutes vos données, y compris les travaux, services et informations de compte seront définitivement supprimées.",
     "googleConfirm": "Cliquez sur le bouton ci-dessous pour confirmer avec votre <strong>compte Google</strong>.",
     "enterPassword": "Entrez votre mot de passe pour confirmer",
     "passwordPlaceholder": "Votre mot de passe",
@@ -1779,11 +1779,11 @@
       "noFuelNeeded": "Pas de carburant nécessaire pour ce véhicule"
     },
     "duplicateWarning": {
-      "title": "Quarts en double",
-      "existsMessage": "{{duplicate}} quarts sur {{total}} existent déjà",
-      "existsDescription": "Un quart de ce travail existe déjà à ces dates et horaires.",
-      "uniqueCanCreate_one": "Vous pouvez créer {{count}} nouveau quart",
-      "uniqueCanCreate_other": "Vous pouvez créer {{count}} nouveaux quarts",
+      "title": "Services en double",
+      "existsMessage": "{{duplicate}} services sur {{total}} existent déjà",
+      "existsDescription": "Un service de ce travail existe déjà à ces dates et horaires.",
+      "uniqueCanCreate_one": "Vous pouvez créer {{count}} nouveau service",
+      "uniqueCanCreate_other": "Vous pouvez créer {{count}} nouveaux services",
       "clickHint": "Les doublons sont ignorés.",
       "createUnique": "Créer seulement les nouveaux"
     }
@@ -1806,7 +1806,7 @@
       "holiday": "Jour férié"
     },
     "deliveryWork": {
-      "shifts": "Quarts",
+      "shifts": "Services",
       "vehicle": "Véhicule"
     }
   },
@@ -1855,10 +1855,10 @@
       "withRoster": "Avec votre planning, vous atteignez {{goal}} le",
       "atPace": "À votre rythme (≈{{pace}} jours/semaine), vous atteindriez {{goal}} vers le",
       "noDataLabel": "Quand vous y serez",
-      "rosterAdds": "Vos shifts planifiés ajoutent +{{days}} jours ({{projected}} sur {{goal}}).",
-      "rosterShort": "Vos shifts planifiés ajoutent +{{days}} jours, insuffisant à eux seuls.",
-      "bringForward": "Ajoutez des shifts pour avancer cette date.",
-      "noData": "Ajoutez vos prochains shifts pour voir quand vous atteindrez {{goal}}.",
+      "rosterAdds": "Vos services planifiés ajoutent +{{days}} jours ({{projected}} sur {{goal}}).",
+      "rosterShort": "Vos services planifiés ajoutent +{{days}} jours, insuffisants à eux seuls.",
+      "bringForward": "Ajoutez des services pour avancer cette date.",
+      "noData": "Ajoutez vos prochains services pour voir quand vous atteindrez {{goal}}.",
       "legendWorked": "Travaillés",
       "legendRostered": "Planifiés",
       "week": {
@@ -1872,7 +1872,7 @@
         "hours": "Avec {{hours}} h de plus cette semaine, elle compte comme une semaine complète : +{{gain}} jours de visa.",
         "sofar": "Compte {{days}} jours pour l'instant (travaillés et planifiés)."
       },
-      "footnote": "Estimation selon la méthode de Home Affairs : chaque journée normale compte 1,4 jour calendaire avec une semaine de 5 jours, jusqu’à 7 par semaine. Les shifts planifiés comptent une fois travaillés."
+      "footnote": "Estimation selon la méthode de Home Affairs : chaque journée normale compte 1,4 jour calendaire avec une semaine de 5 jours, jusqu’à 7 par semaine. Les services planifiés comptent une fois travaillés."
     },
     "share": {
       "open": "Partager ma progression",
@@ -1927,7 +1927,7 @@
         },
         "hunter": {
           "title": "Chasseur de jours",
-          "desc": "Chaque shift compte, et vous les comptez tous."
+          "desc": "Chaque service compte, et vous les comptez tous."
         }
       },
       "stats": {
@@ -1993,7 +1993,7 @@
       "businessNamePlaceholder": "Comme sur votre fiche de paie",
       "abnLabel": "ABN de l'employeur (facultatif)",
       "invalidAbn": "Cet ABN n'est pas valide. Il compte 11 chiffres, vérifiez-les sur votre fiche de paie.",
-      "hint": "Ils figurent sur votre relevé pour le visa (PDF) et sur le Form 1263. Vous trouverez les deux sur votre fiche de paie."
+      "hint": "Ils figurent sur votre relevé pour le visa (PDF). Vous trouverez les deux sur votre fiche de paie."
     },
     "record": {
       "title": "Relevé pour le visa (PDF)",
@@ -2056,8 +2056,8 @@
   },
   "about": {
     "hero": {
-      "phrase1": "Votre gestionnaire de travail et de quarts",
-      "phrase2": "Gestion professionnelle des quarts et horaires",
+      "phrase1": "Votre gestionnaire de travail et de services",
+      "phrase2": "Gestion professionnelle des services et horaires",
       "phrase3": "Parce que les maths ne devraient pas être si difficiles",
       "phrase4": "Suivez intelligemment, pas plus difficile",
       "phrase5": "Construit par un travailleur, pour les travailleurs"
@@ -2131,12 +2131,12 @@
       "warning": "Cette action est irréversible.",
       "titles": {
         "work": "Supprimer le travail ?",
-        "shift": "Supprimer le quart ?",
+        "shift": "Supprimer le service ?",
         "payslip": "Supprimer le bulletin ?"
       },
       "baseRate": "Base",
-      "shiftsGoing_one": "quart supprimé avec lui",
-      "shiftsGoing_other": "quarts supprimés avec lui"
+      "shiftsGoing_one": "service supprimé avec lui",
+      "shiftsGoing_other": "services supprimés avec lui"
     }
   },
   "errors": {
@@ -2159,14 +2159,14 @@
       "earnings": "Gains",
       "hoursWorked": "Heures travaillées",
       "avgPerHour": "Moy. par heure",
-      "shifts": "Quarts",
+      "shifts": "Services",
       "daysWorked": "Jours travaillés",
       "thisWeek": "Cette semaine",
       "lastWeek": "Semaine dernière",
       "tapHint": "Appuyez sur une ligne pour voir cette semaine vs la précédente",
       "partialHint": "Mêmes jours des deux semaines.",
-      "shiftsUnit_one": "quart",
-      "shiftsUnit_other": "quarts",
+      "shiftsUnit_one": "service",
+      "shiftsUnit_other": "services",
       "daysUnit_one": "jour",
       "daysUnit_other": "jours"
     },
@@ -2181,12 +2181,12 @@
       "title": "Jour le plus productif",
       "empty": "Données insuffisantes cette semaine.",
       "hours": "Heures",
-      "shifts": "Quarts"
+      "shifts": "Services"
     },
     "weeklyStatsGrid": {
       "totalEarned": "Total gagné",
       "hoursWorked": "Heures travaillées",
-      "totalShifts": "Total des quarts",
+      "totalShifts": "Total des services",
       "daysWorked": "Jours travaillés"
     },
     "progressBar": {
@@ -2214,7 +2214,7 @@
       "tapHint": "Appuyez pour configurer"
     },
     "shiftTypeStats": {
-      "emptyText": "Ajoutez des quarts pour voir cette statistique."
+      "emptyText": "Ajoutez des services pour voir cette statistique."
     },
     "charts": {
       "noData": "Pas de données pour les graphiques",
@@ -2268,7 +2268,7 @@
     "deliverySummary": {
       "title": "Résumé livraison",
       "totalEarnings": "Total gagné :",
-      "totalShifts": "Total des quarts",
+      "totalShifts": "Total des services",
       "totalHours": "Total des heures",
       "totalOrders": "Total des commandes",
       "totalTips": "Total des pourboires",
@@ -2285,8 +2285,8 @@
       "fuel": "carburant",
       "perHour": "Net / heure",
       "perOrder": "Net / commande",
-      "shiftsCount_one": "{{count}} quart",
-      "shiftsCount_other": "{{count}} quarts"
+      "shiftsCount_one": "{{count}} service",
+      "shiftsCount_other": "{{count}} services"
     },
     "platformComparison": {
       "title": "Comparaison des plateformes",
@@ -2299,8 +2299,8 @@
       "mostProfitable": "Plus rentable",
       "totalEarned": "Total gagné",
       "noData": "Pas de données de plateforme",
-      "noDataDesc": "Les données apparaîtront lors de l'enregistrement des quarts",
-      "shifts": "quarts",
+      "noDataDesc": "Les données apparaîtront lors de l'enregistrement des services",
+      "shifts": "services",
       "perOrder": "/commande",
       "orders": "commandes",
       "perHour": "/heure",
@@ -2311,8 +2311,8 @@
       "tabPerHour": "Par heure",
       "tabTips": "Pourboires",
       "sortBy": "Trier les plateformes par",
-      "shiftsCount_one": "{{count}} quart",
-      "shiftsCount_other": "{{count}} quarts",
+      "shiftsCount_one": "{{count}} service",
+      "shiftsCount_other": "{{count}} services",
       "top": "Meilleure plateforme"
     },
     "vehicleEfficiency": {
@@ -2330,8 +2330,8 @@
       "fuelSpent": "{{amount}} de carburant",
       "noFuel": "Aucun frais de carburant",
       "best": "Meilleur",
-      "shiftsCount_one": "{{count}} quart",
-      "shiftsCount_other": "{{count}} quarts",
+      "shiftsCount_one": "{{count}} service",
+      "shiftsCount_other": "{{count}} services",
       "netPerHour": "net / heure"
     },
     "fuelEfficiency": {
@@ -2340,8 +2340,8 @@
       "totalFuel": "Total carburant",
       "percentEarnings": "% gains",
       "kmPerDollar": "km / $",
-      "emptyText": "Enregistrez vos dépenses de carburant dans vos quarts pour voir le graphique",
-      "emptyMin": "Ajoutez au moins 2 quarts avec des données de carburant pour afficher le graphique",
+      "emptyText": "Enregistrez vos dépenses de carburant dans vos services pour voir le graphique",
+      "emptyMin": "Ajoutez au moins 2 services avec des données de carburant pour afficher le graphique",
       "earnings": "Gains",
       "earningsDollar": "Gains ({{currency}})",
       "fuel": "Carburant",
@@ -2384,14 +2384,14 @@
     "monthlyProjection": {
       "title": "Projection Mensuelle",
       "empty": "Aucune donnée d'activité récente",
-      "emptyDesc": "Enregistrez des quarts pour voir votre projection mensuelle",
+      "emptyDesc": "Enregistrez des services pour voir votre projection mensuelle",
       "description": "Si vous maintenez ce rythme tout au long du mois",
       "hours": "heures"
     },
     "dailyBreakdown": {
       "title": "Répartition Quotidienne",
-      "empty": "Aucun quart enregistré cette semaine",
-      "emptyDesc": "Les quarts apparaîtront ici une fois que vous en ajouterez"
+      "empty": "Aucun service enregistré cette semaine",
+      "emptyDesc": "Les services apparaîtront ici une fois que vous en ajouterez"
     },
     "smokoTimeCard": {
       "title": "Durée",
@@ -2427,13 +2427,13 @@
     }
   },
   "calendarDaySummary": {
-    "noShifts": "Aucun quart pour",
+    "noShifts": "Aucun service pour",
     "theDate": "{{date}}",
     "thisDate": "cette date",
-    "addShift": "Ajouter un quart"
+    "addShift": "Ajouter un service"
   },
   "calendar": {
-    "subtitle": "Visualisez et gérez vos quarts de travail par date",
+    "subtitle": "Visualisez et gérez vos services de travail par date",
     "noWorksMessage": "Pour utiliser le calendrier, vous devez d'abord créer au moins un travail dans la section \"Travaux\".",
     "todayDate": "Aujourd'hui, {{date}}",
     "yesterdayDate": "Hier, {{date}}",
@@ -2441,7 +2441,7 @@
     "today": "Aujourd'hui",
     "selectWork": "Sélectionner un travail",
     "startTracking": "Commencer le suivi",
-    "selectWorkDesc": "Sélectionnez votre travail et commencez à suivre votre quart en temps réel",
+    "selectWorkDesc": "Sélectionnez votre travail et commencez à suivre votre service en temps réel",
     "noWorksAvailable": "Aucun travail disponible",
     "createWorkFirst": "Veuillez d'abord créer un travail",
     "liveMode": "Mode Live",
@@ -2520,11 +2520,11 @@
   "clearEverything": {
     "title": "Tout Effacer",
     "subtitle": "Recommencer à zéro tout en gardant votre compte.",
-    "intro": "Si vous souhaitez recommencer à zéro avec <strong>Orary</strong> sans supprimer votre compte, vous pouvez effacer toutes vos données de travail et de quarts tout en conservant vos identifiants de connexion.",
+    "intro": "Si vous souhaitez recommencer à zéro avec <strong>Orary</strong> sans supprimer votre compte, vous pouvez effacer toutes vos données de travail et de services tout en conservant vos identifiants de connexion.",
     "whatWillBeDeleted": {
       "title": "Ce Qui Sera Supprimé",
       "works": "Tous vos <strong>travaux</strong> enregistrés (emplois et plateformes de livraison)",
-      "shifts": "Tous vos <strong>quarts</strong> enregistrés et leurs données associées",
+      "shifts": "Tous vos <strong>services</strong> enregistrés et leurs données associées",
       "earnings": "Tout votre <strong>historique de gains</strong> et statistiques",
       "preferences": "Vos <strong>préférences</strong> et paramètres",
       "premium": "Votre <strong>abonnement Premium</strong> sera annulé"
@@ -2546,7 +2546,7 @@
       "title": "Ce Qui Sera Supprimé",
       "account": "Votre <strong>compte</strong> et identifiants de connexion",
       "works": "Tous vos <strong>travaux</strong> enregistrés (emplois et plateformes de livraison)",
-      "shifts": "Tous vos <strong>quarts</strong> enregistrés et leurs données associées",
+      "shifts": "Tous vos <strong>services</strong> enregistrés et leurs données associées",
       "earnings": "Tout votre <strong>historique de gains</strong> et statistiques",
       "profile": "Votre <strong>profil</strong> et toutes les informations personnelles",
       "premium": "Votre <strong>abonnement Premium</strong> sera annulé"
@@ -2720,7 +2720,7 @@
       "subtitle": "Home Affairs ne te croit pas sur parole. Tes jours ne comptent que si tu peux les prouver, et c'est bien plus simple de réunir les preuves pendant que tu es encore dans le job.",
       "items": [
         "Les fiches de paie de chaque semaine de travail spécifié.",
-        "Le Form 1263, signé par chaque employeur.",
+        "Une lettre signée par chaque employeur : dates, tâches et code postal.",
         "Les relevés bancaires où l'on voit le salaire arriver.",
         "L'ABN et les coordonnées de l'entreprise.",
         "Ton propre relevé des dates, des heures et du lieu."
@@ -2746,7 +2746,7 @@
         ],
         [
           "Garder les papiers pour la fin",
-          "Demande le Form 1263 avant de quitter le job, tant que l'employeur se souvient encore de toi."
+          "Demande une lettre signée avant de quitter le job, tant que l'employeur se souvient encore de toi."
         ],
         [
           "Terminer les jours et oublier l'inscription",
@@ -2824,7 +2824,7 @@
         ],
         [
           "working-holiday-visa-evidence-payslips",
-          "Les preuves nécessaires pour ta deuxième année de visa (fiches de paie et Form 1263)"
+          "Preuves pour ton deuxième visa Working Holiday : fiches de paie, lettre de l’employeur et Form 1263"
         ],
         [
           "second-third-working-holiday-visa-application-guide",
@@ -2851,7 +2851,7 @@
     "allDays": "Tous les jours",
     "daysLabel": "Jours",
     "workLabel": "Travail",
-    "shiftTypeLabel": "Type de quart",
+    "shiftTypeLabel": "Type de service",
     "typeLabel": "Type",
     "filteredBy": "Filtré par",
     "activeFilters": "Filtres actifs",
@@ -2872,7 +2872,7 @@
     "editTitle": "Modifier le bulletin",
     "newTitle": "Nouveau bulletin",
     "title": "Bulletins et Registres",
-    "subtitle": "Détectez les données de vos bulletins et enregistrez les shifts passés",
+    "subtitle": "Détectez les données de vos bulletins et enregistrez les services passés",
     "upload": "Envoyer un bulletin",
     "uploadHint": "Nous essaierons de lire votre bulletin automatiquement. Sinon, vous pourrez saisir les valeurs manuellement.",
     "parsing": "Lecture du bulletin…",
@@ -2931,26 +2931,26 @@
       "tapToToggle": "Touchez pour changer de vue"
     },
     "coverage": {
-      "title": "Shifts vs. bulletin",
-      "empty": "Aucun quart noté sur cette période",
+      "title": "Services vs. bulletin",
+      "empty": "Aucun service noté sur cette période",
       "loggedHours": "Heures enregistrées",
       "payslipHours": "Heures du bulletin",
       "dayByDay": "Jour par jour",
-      "noShiftThisDay": "Aucun shift",
+      "noShiftThisDay": "Aucun service",
       "addMissing": "Ajouter les {{hours}} manquantes",
       "pay": {
         "under": "de moins que ce que vous avez noté",
         "over": "de plus que ce que vous avez noté",
-        "match": "La paie correspond à vos quarts"
+        "match": "La paie correspond à vos services"
       },
       "onPayslip": "sur le bulletin",
-      "inShifts": "dans vos quarts",
-      "daysWithShift": "{{n}} jours sur {{count}} avec un quart",
+      "inShifts": "dans vos services",
+      "daysWithShift": "{{n}} jours sur {{count}} avec un service",
       "seeCalculations": "voir Calculs"
     },
-    "fillGapsTitle": "Compléter les shifts manquants",
-    "generateShifts": "Générer des shifts à partir de ce bulletin",
-    "shiftsExist": "Des shifts existent déjà sur cette période — génération ignorée.",
+    "fillGapsTitle": "Compléter les services manquants",
+    "generateShifts": "Générer des services à partir de ce bulletin",
+    "shiftsExist": "Des services existent déjà sur cette période — génération ignorée.",
     "selectWork": "Sélectionnez un emploi",
     "noWorks": "Vous n'avez pas encore de travail : nous le créons avec l'employeur et le taux du bulletin.",
     "createWork": "Créer un nouveau travail",
@@ -2969,11 +2969,11 @@
     },
     "startTime": "Heure de début",
     "endTime": "Heure de fin",
-    "shiftsPreviewAdjusted": "Le dernier shift est ajusté à {{lastHours}}h pour atteindre {{total}}h au total",
+    "shiftsPreviewAdjusted": "Le dernier service est ajusté à {{lastHours}}h pour atteindre {{total}}h au total",
     "shiftsPreviewEmpty": "Sélectionnez au moins un jour pour voir l'aperçu.",
-    "confirmGenerate": "Créer les shifts",
-    "generating": "Création des shifts…",
-    "generateError": "Impossible de créer les shifts. Réessayez.",
+    "confirmGenerate": "Créer les services",
+    "generating": "Création des services…",
+    "generateError": "Impossible de créer les services. Réessayez.",
     "australia88Question": "Cet emploi compte-t-il pour l'extension Working Holiday Visa (travail spécifié) ?",
     "australia88Yes": "Oui",
     "australia88No": "Non",
@@ -2994,7 +2994,7 @@
       "edit": "Modifier",
       "duplicate": "Doublon ignoré",
       "overlap": "Chevauche un autre bulletin",
-      "removeWarning": "Le fichier enregistré est aussi supprimé, de cet appareil et de votre compte. Les quarts que vous avez générés restent.",
+      "removeWarning": "Le fichier enregistré est aussi supprimé, de cet appareil et de votre compte. Les services que vous avez générés restent.",
       "complete": "Complet"
     },
     "addManual": "Manuel",
@@ -3031,12 +3031,12 @@
     "newWorkTitle": "Nouveau travail",
     "fillGapsHint_one": "Seul le jour manquant sera complété, avec les mêmes jours et horaires ci-dessous.",
     "fillGapsHint_other": "Seuls les {{count}} jours manquants seront complétés, avec les mêmes jours et horaires ci-dessous.",
-    "shiftsPreview_one": "{{count}} quart sera généré, ~{{hours}}h",
-    "shiftsPreview_other": "{{count}} quarts seront générés, ~{{hours}}h chacun",
-    "generateSuccess_one": "{{count}} quart créé.",
-    "generateSuccess_other": "{{count}} quarts créés.",
-    "shiftsTotal_one": "{{count}} quart sera créé sur {{periods}} périodes",
-    "shiftsTotal_other": "{{count}} quarts seront créés sur {{periods}} périodes",
+    "shiftsPreview_one": "{{count}} service sera généré, ~{{hours}}h",
+    "shiftsPreview_other": "{{count}} services seront générés, ~{{hours}}h chacun",
+    "generateSuccess_one": "{{count}} service créé.",
+    "generateSuccess_other": "{{count}} services créés.",
+    "shiftsTotal_one": "{{count}} service sera créé sur {{periods}} périodes",
+    "shiftsTotal_other": "{{count}} services seront créés sur {{periods}} périodes",
     "uploadCheck": {
       "rejected": {
         "type_one": "{{names}} n'est ni un PDF ni une photo : il n'a été ni lu ni enregistré.",
@@ -3371,26 +3371,26 @@
   },
   "notifications": {
     "shiftReminder": {
-      "title": "Quart bientôt{{work}}",
-      "body": "Ton quart commence à {{time}} (rappel {{minutes}} min avant)."
+      "title": "Service bientôt{{work}}",
+      "body": "Ton service commence à {{time}} (rappel {{minutes}} min avant)."
     },
     "reengagement": {
       "title7": "Tu nous manques ! 👋",
-      "body7": "Tu n'as pas enregistré de quart depuis un moment. Prêt à reprendre ?",
+      "body7": "Tu n'as pas enregistré de service depuis un moment. Prêt à reprendre ?",
       "title14": "En vacances ? 🏖️",
-      "body14": "On sera là à ton retour ! Tes quarts t'attendent.",
+      "body14": "On sera là à ton retour ! Tes services t'attendent.",
       "title21": "Tes statistiques t'attendent 📊",
-      "body21": "Enregistre tes quarts récents pour garder ton historique à jour.",
+      "body21": "Enregistre tes services récents pour garder ton historique à jour.",
       "title30": "Ça fait longtemps ! ⏰",
-      "body30": "Ne perds pas le fil de ton travail. Ouvre Orary et ajoute tes derniers quarts."
+      "body30": "Ne perds pas le fil de ton travail. Ouvre Orary et ajoute tes derniers services."
     },
     "australia88": {
       "title": "Working Holiday Visa 🇦🇺",
       "body": "Tu as atteint {{days}} jours de visa — plus que {{remaining}} pour ton objectif de {{milestone}} jours !"
     },
     "dailyReminder": {
-      "title": "Enregistre le quart d'aujourd'hui ⏱️",
-      "body": "N'oublie pas d'enregistrer tes quarts dans Orary pour garder tes gains à jour."
+      "title": "Enregistre le service d'aujourd'hui ⏱️",
+      "body": "N'oublie pas d'enregistrer tes services dans Orary pour garder tes gains à jour."
     }
   },
   "offline": {
@@ -3462,7 +3462,7 @@
       "title": "Pourquoi utilisez-vous Orary ?",
       "subtitle": "Choisissez tout ce qui s'applique",
       "shifts": {
-        "title": "Mes quarts et ma paie",
+        "title": "Mes services et ma paie",
         "desc": "Notez vos heures et voyez ce que vous gagnez chaque semaine"
       },
       "visa": {
@@ -3700,19 +3700,19 @@
     "unlockTitle": "Connexion biométrique"
   },
   "meta": {
-    "defaultTitle": "Orary — Suivi des quarts et des revenus",
+    "defaultTitle": "Orary — Suivi des services et des revenus",
     "integrations": "Connectez Orary aux notifications, au calendrier, à la biométrie et plus.",
-    "dashboard": "Vos quarts, revenus et chiffres clés en un coup d'œil.",
+    "dashboard": "Vos services, revenus et chiffres clés en un coup d'œil.",
     "weekly": "Vos revenus, heures et gains par semaine, avec graphiques.",
     "settings": "Vos préférences Orary, tarifs, devise et compte.",
     "resetPassword": "Choisissez un nouveau mot de passe pour votre compte Orary.",
     "works": "Vos travaux : ajoutez-les, modifiez-les et organisez-les.",
-    "login": "Connectez-vous à Orary pour suivre vos quarts et vos revenus.",
-    "calendar": "Vos quarts dans un calendrier : planifiez et consultez votre emploi du temps.",
+    "login": "Connectez-vous à Orary pour suivre vos services et vos revenus.",
+    "calendar": "Vos services dans un calendrier : planifiez et consultez votre emploi du temps.",
     "premium": "Orary Premium : plus de travaux, exports, Mode Live illimité et plus.",
     "forgotPassword": "Réinitialisez votre mot de passe Orary pour retrouver l'accès à votre compte.",
-    "register": "Créez votre compte Orary gratuit et suivez vos quarts et revenus automatiquement.",
-    "shifts": "Tous vos quarts : revenus, heures travaillées et historique."
+    "register": "Créez votre compte Orary gratuit et suivez vos services et revenus automatiquement.",
+    "shifts": "Tous vos services : revenus, heures travaillées et historique."
   },
   "a11y": {
     "previousMonth": "Mois précédent",
@@ -3726,7 +3726,7 @@
   },
   "payslipRates": {
     "whyTitle": "Pourquoi il y a un écart",
-    "weekendMissing": "Le bulletin paie {{payslip}} de week-end ; vos quarts de cette période en ont {{shifts}}.",
+    "weekendMissing": "Le bulletin paie {{payslip}} de week-end ; vos services de cette période en ont {{shifts}}.",
     "offerTitle": "Le bulletin paie des taux que {{name}} n’a pas dans Orary",
     "apply": "Utiliser ces taux pour {{name}}",
     "newWorkTitle": "Utiliser les taux du bulletin",
@@ -3735,12 +3735,12 @@
     "missingRates": "Il manque à {{name}} des taux du bulletin",
     "weekendFix": {
       "action": "Aligner sur le bulletin",
-      "title": "Aligner vos quarts sur le bulletin",
-      "intro": "Le bulletin paie {{hours}} de week-end. Orary les place sur les samedis et dimanches libres de la période, pour que vos quarts correspondent au bulletin.",
-      "added": "Nouveaux quarts",
-      "shortened": "Quarts raccourcis",
-      "note": "Rien ne change tant que vous ne confirmez pas. Vous pourrez modifier ces quarts ensuite dans le calendrier.",
-      "confirm": "Ajuster les quarts",
+      "title": "Aligner vos services sur le bulletin",
+      "intro": "Le bulletin paie {{hours}} de week-end. Orary les place sur les samedis et dimanches libres de la période, pour que vos services correspondent au bulletin.",
+      "added": "Nouveaux services",
+      "shortened": "Services raccourcis",
+      "note": "Rien ne change tant que vous ne confirmez pas. Vous pourrez modifier ces services ensuite dans le calendrier.",
+      "confirm": "Ajuster les services",
       "applying": "Ajustement…",
       "error": "Impossible d'enregistrer les modifications. Réessayez."
     }
@@ -3752,7 +3752,7 @@
     "tapHint": "Touchez une zone marquée pour voir ce qu’Orary a lu ou le corriger.",
     "legend": {
       "title": "Ce que signifie chaque marque",
-      "compared": "Comparé à vos quarts",
+      "compared": "Comparé à vos services",
       "notCompared": "Non comparé",
       "totals": "Totaux"
     },

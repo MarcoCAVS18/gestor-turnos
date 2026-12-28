@@ -4,6 +4,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BarChart3, ArrowRight, CalendarClock } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 import { formatCurrency } from '../../../utils/currency';
 import { useApp } from '../../../contexts/AppContext';
 import Card from '../../ui/Card';
@@ -13,6 +14,7 @@ import { Link } from 'react-router-dom';
 const ProjectionCard = memo(({ monthlyProjection, projectedHours, className = '' }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const fmt = useFormatDecimal();
   const { calculateMonthlyStats } = useApp();
 
   const renderContent = () => {
@@ -45,12 +47,12 @@ const ProjectionCard = memo(({ monthlyProjection, projectedHours, className = ''
       }
 
       const diff = monthlyProjection - previousMonthStats.netEarnings;
-      const percent = ((diff / previousMonthStats.netEarnings) * 100).toFixed(1);
+      const percent = fmt(Math.abs(diff / previousMonthStats.netEarnings) * 100);
 
       if (diff > 0) {
         return t('dashboard.projection.moreThanLast', { amount: formatCurrency(Math.abs(diff)), percent });
       } else if (diff < 0) {
-        return t('dashboard.projection.lessThanLast', { amount: formatCurrency(Math.abs(diff)), percent: Math.abs(percent) });
+        return t('dashboard.projection.lessThanLast', { amount: formatCurrency(Math.abs(diff)), percent });
       } else {
         return t('dashboard.projection.sameAsLast');
       }

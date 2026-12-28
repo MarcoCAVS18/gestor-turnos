@@ -11,6 +11,7 @@ import {
   SECOND_VISA_DAYS, SECOND_VISA_DAYS_LEGACY, YEAR2_TARGET_DAYS, isSecondVisaTransitionOpen,
   estimateVisaDaysFromWeekTotals, roundVisaDays,
 } from '../../services/australia88Service';
+import { useFormatDecimal } from '../../hooks/useFormatDecimal';
 import AnimatedNumber from '../ui/AnimatedNumber';
 import ProgressBar from '../ui/ProgressBar';
 import { APP_PINK } from '../landing/AppPreview';
@@ -18,11 +19,11 @@ import { PINK } from '../landing/landingFormat';
 
 const INPUT_CLASS = 'w-full rounded-xl border border-slate-200 px-3 py-2.5 text-base text-slate-800 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-pink-300 bg-white';
 
-const Goal = ({ label, value, max, color, reachedText }) => (
+const Goal = ({ label, value, max, color, reachedText, fmt }) => (
   <div>
     <div className="flex justify-between text-xs text-slate-500 mb-1.5">
       <span>{label}</span>
-      <span className="tabular-nums">{Math.min(value, max)} / {max}</span>
+      <span className="tabular-nums">{fmt(Math.min(value, max))} / {max}</span>
     </div>
     <ProgressBar value={(value / max) * 100} color={color} height="h-2.5" />
     {value >= max && (
@@ -36,6 +37,7 @@ const Goal = ({ label, value, max, color, reachedText }) => (
 
 const VisaCalculator = () => {
   const { t } = useTranslation();
+  const fmt = useFormatDecimal();
   const [weeks, setWeeks] = useState([{ id: 1, days: '', hours: '' }]);
   const nextId = useRef(2);
 
@@ -83,7 +85,7 @@ const VisaCalculator = () => {
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold ${visaDays > 0 ? 'bg-pink-50' : 'bg-slate-100 text-slate-500'}`}
                       style={visaDays > 0 ? { color: PINK } : undefined}
                     >
-                      +{visaDays} {visaDays === 1 ? t('australia88Page.demo.visaDays') : t('australia88Page.demo.visaDaysPlural')}
+                      +{fmt(visaDays)} {visaDays === 1 ? t('australia88Page.demo.visaDays') : t('australia88Page.demo.visaDaysPlural')}
                     </span>
                   )}
                   {weeks.length > 1 && (
@@ -146,6 +148,7 @@ const VisaCalculator = () => {
             value={totalDays}
             max={SECOND_VISA_DAYS}
             color={APP_PINK}
+            fmt={fmt}
             reachedText={t('australia88Page.demo.milestone88', { days: SECOND_VISA_DAYS })}
           />
           {legacyReached && (
@@ -157,6 +160,7 @@ const VisaCalculator = () => {
               value={year3Days}
               max={YEAR2_TARGET_DAYS}
               color={APP_PINK}
+              fmt={fmt}
               reachedText={t('australia88Page.demo.milestone176')}
             />
           )}

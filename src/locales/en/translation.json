@@ -2061,7 +2061,7 @@
       "businessNamePlaceholder": "As on your payslip",
       "abnLabel": "Employer's ABN (optional)",
       "invalidAbn": "That ABN isn't valid. It has 11 digits, check them on your payslip.",
-      "hint": "They go on your visa record (PDF) and on Form 1263. You'll find both on your payslip."
+      "hint": "They go on your visa record (PDF). You'll find both on your payslip."
     },
     "record": {
       "title": "Visa record (PDF)",
@@ -2744,7 +2744,7 @@
       "subtitle": "Home Affairs doesn't take your word for it. Your days only count if you can prove them, and it's much easier to collect the proof while you're still in the job.",
       "items": [
         "Payslips for every week of specified work.",
-        "Form 1263, signed by each employer.",
+        "A signed letter from each employer: dates, tasks and postcode.",
         "Bank statements showing the wages coming in.",
         "The employer's ABN and business details.",
         "Your own record of dates, hours and place."
@@ -2770,7 +2770,7 @@
         ],
         [
           "Leaving the paperwork for the end",
-          "Ask for Form 1263 before you leave the job, while the employer still remembers you."
+          "Ask for a signed letter before you leave the job, while the employer still remembers you."
         ],
         [
           "Finishing the days and forgetting to register",
@@ -2848,7 +2848,7 @@
         ],
         [
           "working-holiday-visa-evidence-payslips",
-          "Evidence You Need for Your Second-Year Visa (Payslips & Form 1263)"
+          "Evidence for Your Second Working Holiday Visa: Payslips, Employer Letter and Form 1263"
         ],
         [
           "working-holiday-visa-mistakes",

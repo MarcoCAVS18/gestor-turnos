@@ -11,6 +11,7 @@ import { Share2, Download } from 'lucide-react';
 import Modal from '../../ui/Modal';
 import Button from '../../ui/Button';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 import { useVisaShareStats } from '../../../hooks/useVisaShareStats';
 import { useImageDataUri } from '../../../hooks/useImageDataUri';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -48,6 +49,7 @@ const Preview = ({ story, props, selected, onSelect, label, color }) => (
 const ShareVisaProgressModal = ({ isOpen, onClose }) => {
   const { t, i18n } = useTranslation();
   const colors = useThemeColors();
+  const fmt = useFormatDecimal();
   const stats = useVisaShareStats();
   // The user's own photo goes in the stories (embedded); the default one is just the logo
   const { profilePhotoURL } = useAuth();
@@ -68,7 +70,7 @@ const ShareVisaProgressModal = ({ isOpen, onClose }) => {
     try {
       const blob = await renderStoryToPng(<selected.Component {...storyProps} />);
       if (mode === 'download') downloadImage(blob, filename);
-      else await shareImage(blob, filename, { title: 'Orary', text: t('australia88.share.message', { days: stats.days, goal: stats.goal }) });
+      else await shareImage(blob, filename, { title: 'Orary', text: t('australia88.share.message', { days: fmt(stats.days), goal: stats.goal }) });
     } catch (err) {
       logger.error('share visa story failed', err);
       setError(t('australia88.share.error'));

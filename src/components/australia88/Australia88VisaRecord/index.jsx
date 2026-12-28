@@ -10,11 +10,13 @@ import Card from '../../ui/Card';
 import Button from '../../ui/Button';
 import SegmentedControl from '../../ui/SegmentedControl';
 import { useThemeColors } from '../../../hooks/useThemeColors';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 import { useVisaDossier } from '../../../hooks/useVisaDossier';
 
 const Australia88VisaRecord = () => {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const fmt = useFormatDecimal();
   const { dossier, year, setYear, canChooseYear, status, download } = useVisaDossier();
   const k = (key, opts) => t(`australia88.record.${key}`, opts);
   const empty = dossier.weeks.length === 0;
@@ -40,7 +42,7 @@ const Australia88VisaRecord = () => {
       {!empty && dossier.warnings.length > 0 && (
         <ul className="space-y-1.5 rounded-xl bg-gray-50 dark:bg-slate-700/50 p-3 text-sm text-gray-700 dark:text-gray-300">
           {dossier.warnings.map((w) => (
-            <li key={w.code}>{k(`warnings.${w.code}`, { employers: w.employers?.join(', '), days: w.days })}</li>
+            <li key={w.code}>{k(`warnings.${w.code}`, { employers: w.employers?.join(', '), days: w.days === undefined ? undefined : fmt(w.days) })}</li>
           ))}
           {dossier.warnings.some((w) => ['notCounting', 'missingLocation', 'missingAbn'].includes(w.code)) && (
             <li>
@@ -64,7 +66,7 @@ const Australia88VisaRecord = () => {
           {k('download')}
         </Button>
         <span className="text-xs text-gray-500 dark:text-gray-400">
-          {empty ? k('empty') : k('summary', { days: dossier.totalDays, goal: dossier.goal, count: dossier.weeks.length })}
+          {empty ? k('empty') : k('summary', { days: fmt(dossier.totalDays), goal: dossier.goal, count: dossier.weeks.length })}
         </span>
       </div>
       {status.state === 'error' && <p className="text-xs text-red-600 dark:text-red-400" role="alert">{k('error')}</p>}

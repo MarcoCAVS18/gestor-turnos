@@ -28,7 +28,7 @@ import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
 import VisaDots from '../VisaDots';
 import { YEAR2_TARGET_DAYS } from '../../../services/australia88Service';
-import { useFormatHours } from '../../../hooks/useFormatHours';
+import { useFormatDecimal } from '../../../hooks/useFormatDecimal';
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
@@ -70,7 +70,7 @@ const StatBox = ({ icon: Icon, label, value, suffix, color, highlight }) => (
 
 const Australia88StatsCard = ({ className = '' }) => {
   const { t, i18n } = useTranslation();
-  const fmtHours = useFormatHours();
+  const fmt = useFormatDecimal();
   const colors = useThemeColors();
   const isMobile = useIsMobile();
   const {
@@ -144,7 +144,7 @@ const Australia88StatsCard = ({ className = '' }) => {
         <StatBox
           icon={CalendarDays}
           label={year2Active ? t('australia88.statsCard.year', { year: 2 }) : t('australia88.statsCard.total')}
-          value={displayDays}
+          value={fmt(displayDays)}
           suffix={t('australia88.statsCard.daysSuffix')}
           color={colors.primary}
           highlight
@@ -153,7 +153,7 @@ const Australia88StatsCard = ({ className = '' }) => {
         <StatBox
           icon={CalendarDays}
           label={t('australia88.thisWeek')}
-          value={`+${currentWeekVisaDays}`}
+          value={`+${fmt(currentWeekVisaDays)}`}
           suffix={t('australia88.statsCard.daysSuffix')}
           color={colors.primary}
           highlight={false}
@@ -162,7 +162,7 @@ const Australia88StatsCard = ({ className = '' }) => {
         <StatBox
           icon={isComplete ? CheckCircle2 : Target}
           label={isComplete ? t('australia88.statsCard.done') : t('australia88.statsCard.left')}
-          value={isComplete ? '✓' : daysRemaining}
+          value={isComplete ? '✓' : fmt(daysRemaining)}
           suffix={isComplete ? '' : t('australia88.statsCard.daysSuffix')}
           color={colors.primary}
           highlight={isComplete}
@@ -202,7 +202,7 @@ const Australia88StatsCard = ({ className = '' }) => {
 
                   {/* Hours worked */}
                   <span className="text-xs font-medium text-gray-600 dark:text-gray-300 w-12 flex-shrink-0 tabular-nums">
-                    {fmtHours(week.hours)}h
+                    {fmt(week.hours)}h
                   </span>
 
                   {/* Dot grid — the visual centerpiece of the ledger */}
@@ -225,7 +225,7 @@ const Australia88StatsCard = ({ className = '' }) => {
                     className="text-xs font-bold ml-auto flex-shrink-0 tabular-nums"
                     style={{ color: week.visaDays > 0 ? colors.primary : colors.textSecondary }}
                   >
-                    {t('australia88.statsCard.daysValue', { count: week.visaDays })}
+                    {t('australia88.statsCard.daysValue', { count: fmt(week.visaDays) })}
                   </span>
                 </div>
               );
