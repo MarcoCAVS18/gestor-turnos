@@ -22,6 +22,7 @@ const OWNER = { Authorization: 'Bearer owner' }; // emulator admin access, setup
 const CALLABLES = [
   'sendVerificationEmail', 'sendEmailChangeNotification', 'sendMFAEnrollmentNotification', 'sendSupportRequest',
   'adminSetPremiumStatus', 'adminGetReport', 'adminSetAutomation', 'adminModerateFeedback', 'adminSendAnnouncement',
+  'adminSendBroadcast',
 ];
 const ADMIN_CALLABLES = {
   adminSetPremiumStatus: { targetUserId: 'x', grant: true },
@@ -29,6 +30,7 @@ const ADMIN_CALLABLES = {
   adminSetAutomation: { key: 'fileRetention', enabled: true },
   adminModerateFeedback: { feedbackId: 'x', status: 'approved' },
   adminSendAnnouncement: { mode: 'count' },
+  adminSendBroadcast: { mode: 'send', content: { en: { title: 'x', text: 'x' } } },
 };
 const BEARER_ENDPOINTS = {
   createSubscription: 'POST', activateExistingSubscription: 'POST', cancelSubscription: 'POST',
@@ -134,6 +136,18 @@ describe('a normal user cannot use admin functions', () => {
     assert.strictEqual(bad.status, 'INVALID_ARGUMENT');
     const path = await call('adminModerateFeedback', { feedbackId: '../users/x', status: 'approved' }, admin.token);
     assert.strictEqual(path.status, 'INVALID_ARGUMENT');
+  });
+
+  test('a notice to everyone: sent, no outside links, withdrawn', async () => {
+    const content = { en: { title: 'Thanks', text: 'New tools soon' } };
+    const evil = await call('adminSendBroadcast', { mode: 'send', content, to: 'https://evil.test' }, admin.token);
+    assert.strictEqual(evil.status, 'INVALID_ARGUMENT');
+    const sent = await call('adminSendBroadcast', { mode: 'send', content }, admin.token);
+    assert.ok(sent.result?.id, sent.message);
+    const live = async () => JSON.stringify(await fsGet('app_notices/current')).includes(sent.result.id);
+    assert.ok(await live());
+    await call('adminSendBroadcast', { mode: 'withdraw', id: sent.result.id }, admin.token);
+    assert.ok(!(await live()));
   });
 });
 

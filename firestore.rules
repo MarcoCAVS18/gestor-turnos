@@ -197,6 +197,13 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Notices from the admin in every user's bell - written by adminSendBroadcast.
+    // Only the one document the app reads; nothing personal in it.
+    match /app_notices/current {
+      allow get: if request.auth != null;
+      allow list, write: if false;
+    }
+
     // Blog likes (counter + who liked) - read and written by the blogLikes function
     match /blog_likes/{document=**} {
       allow read, write: if false;

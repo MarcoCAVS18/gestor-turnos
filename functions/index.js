@@ -13,6 +13,7 @@ const announcements = require('./announcements');
 const { buildAdminReport } = require('./adminReport');
 const { adminDenial } = require('./adminGuard');
 const segments = require('./announcementSegments');
+const broadcasts = require('./broadcasts');
 const { runPayslipFileRetention, cancelPendingNotices, automationsRef } = require('./fileRetentionJob');
 const { isPremiumValid } = require('./fileRetention');
 const {
@@ -1054,6 +1055,40 @@ exports.adminSetAutomation = functions.https.onCall(async (data, context) => {
 
   await logAdminAction(context, `automation.${key}`, null, { enabled, cancelled });
   return { ...(await getAutomationsState())[key], cancelled };
+});
+
+/**
+ * adminSendBroadcast — a notice in every user's bell (no push, no email).
+ * data: { mode: 'send', content: { en, es?, fr? }, to? } | { mode: 'withdraw', id }
+ * Users read the result from app_notices/current. Returns { id }.
+ */
+exports.adminSendBroadcast = functions.https.onCall(async (data, context) => {
+  assertRecentAdmin(context);
+  const mode = data?.mode;
+  if (!['send', 'withdraw'].includes(mode)) {
+    throw new functions.https.HttpsError('invalid-argument', 'mode must be send or withdraw.');
+  }
+  const ref = db.collection('app_notices').doc('current');
+  let id = data.id;
+  let item = null;
+  if (mode === 'send') {
+    const checked = broadcasts.validateBroadcast(data);
+    if (!checked.ok) throw new functions.https.HttpsError('invalid-argument', checked.error);
+    id = db.collection('app_notices').doc().id;
+    item = { id, ...checked.broadcast, sentAt: Date.now() };
+  } else if (!id || typeof id !== 'string') {
+    throw new functions.https.HttpsError('invalid-argument', 'id is required.');
+  }
+  if (!(await checkRateLimit(context.auth.uid, `adminSendBroadcast_${mode}`, 5, 60 * 60 * 1000))) {
+    throw new functions.https.HttpsError('resource-exhausted', 'Too many requests. Please slow down.');
+  }
+
+  await db.runTransaction(async (tx) => {
+    const items = (await tx.get(ref)).get('items');
+    tx.set(ref, { items: item ? broadcasts.addBroadcast(items, item) : broadcasts.removeBroadcast(items, id) });
+  });
+  await logAdminAction(context, `broadcast.${mode}`, id, item ? { title: item.title.en } : {});
+  return { id };
 });
 
 exports.adminModerateFeedback = functions.https.onCall(async (data, context) => {

@@ -216,3 +216,15 @@ describe('server-only collections are closed to every client', () => {
     await assertFails(getDoc(doc(alice(), 'admins', 'alice')));
   });
 });
+
+describe('app_notices: everyone signed in reads them, only the server writes', () => {
+  test('read when signed in, never written, listed or read signed out', async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_notices', 'current'), { items: [] }));
+    await assertSucceeds(getDoc(doc(alice(), 'app_notices', 'current')));
+    await assertFails(getDoc(doc(anon(), 'app_notices', 'current')));
+    await assertFails(getDocs(collection(alice(), 'app_notices')));
+    await assertFails(getDoc(doc(alice(), 'app_notices', 'other')));
+    await assertFails(setDoc(doc(alice(), 'app_notices', 'current'), { items: [{ id: 'x' }] }));
+    await assertFails(deleteDoc(doc(alice(), 'app_notices', 'current')));
+  });
+});
