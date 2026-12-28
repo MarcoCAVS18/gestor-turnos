@@ -120,6 +120,9 @@ const defaultUserSettings = (detectedLanguage = 'en') => ({
   australia88Year2StartDate: null,
   australia88SecondVisaRule: 'new',
   emailAnnouncements: true,
+  noticesRead: [],
+  noticesDismissed: [],
+  deadlineReminders: false,
   australia88Subclass: null,
   currencyCode: null,
 });
@@ -190,6 +193,9 @@ export const savePreferences = async (userUid, preferences) => {
     australia88Year2StartDate: 'settings.australia88Year2StartDate',
     australia88SecondVisaRule: 'settings.australia88SecondVisaRule',
     emailAnnouncements: 'settings.emailAnnouncements',
+    noticesRead: 'settings.noticesRead',
+    noticesDismissed: 'settings.noticesDismissed',
+    deadlineReminders: 'settings.deadlineReminders',
     australia88Subclass: 'settings.australia88Subclass',
     currencyCode: 'settings.currencyCode',
   };

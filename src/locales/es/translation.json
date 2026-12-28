@@ -950,15 +950,6 @@
       "lostHelp": "¿No sabés ni por dónde empezar?",
       "lostHelpLink": "Conocé más sobre el proyecto"
     },
-    "updates": {
-      "title": "Novedades",
-      "upcomingTitle": "Próximamente",
-      "badge": "Nuevo",
-      "seeUpcoming": "Mirá lo que se viene",
-      "back": "Volver a novedades",
-      "important": "Importante",
-      "readMore": "Leer la guía"
-    },
     "common": {
       "noDataYet": "Aún no hay datos",
       "deletedWork": "Trabajo eliminado",
@@ -1036,7 +1027,7 @@
     },
     "more": {
       "title": "Más de tu trabajo",
-      "summary": "Totales, proyección, mejor trabajo, exportar y novedades"
+      "summary": "Totales, proyección, mejor trabajo y exportar"
     },
     "gettingStarted": {
       "title": "Empezá acá",
@@ -1123,7 +1114,9 @@
       "dailyReminderDesc": "Un aviso diario para registrar tus turnos y mantener tus ganancias al día.",
       "time": "Hora del recordatorio",
       "emailNews": "Novedades por email",
-      "emailNewsDesc": "Cambios importantes, como las reglas de la visa, y funciones nuevas. Pocos emails al año."
+      "emailNewsDesc": "Cambios importantes, como las reglas de la visa, y funciones nuevas. Pocos emails al año.",
+      "deadlines": "Fechas límite",
+      "deadlinesDesc": "Algunos avisos en tu teléfono antes de una fecha importante, como un vencimiento de la visa."
     },
     "smoko": {
       "title": "Smoko (descansos)",
@@ -1846,7 +1839,6 @@
       "monthlySubtitle": "Historial completo",
       "daysShort": "Días",
       "empty": "Todavía no hay datos — registrá un turno para empezar a contar tus días de visa.",
-      "allComplete": "179 días completos. Ya tenés tus 6 meses para el tercer año. Revisá las reglas vigentes en Home Affairs antes de aplicar.",
       "daysToGoal": "Te faltan {{days}} días",
       "learnTitle": "Más información",
       "learnTrackTitle": "Cómo se cuentan tus días de visa",
@@ -1952,11 +1944,11 @@
     "rule": {
       "label": "Segunda visa",
       "newTitle": "Regla nueva",
-      "newDesc": "Para solicitudes desde el 1 de marzo de 2027.",
+      "newDesc": "Para solicitudes desde el 1 de marzo de 2027. También tenés que registrarte y recibir una invitación.",
       "legacyTitle": "Presento hasta el 28/2/2027",
       "legacyDesc": "Si terminás 88 días y presentás hasta el 28 de febrero de 2027, rige la regla vieja.",
       "readGuide": "Qué cambió",
-      "closedNote": "La segunda visa ahora pide {{days}} días de trabajo especificado."
+      "closedNote": "La segunda visa ahora pide {{days}} días de trabajo especificado, además de registro e invitación."
     },
     "fullTimeDaysLabel": "Días de jornada completa por semana",
     "fullTimeDaysOption_one": "{{count}} día",
@@ -1994,16 +1986,7 @@
         "bushfire": "zonas declaradas por incendios",
         "disaster": "zonas declaradas por desastres naturales"
       },
-      "source": "Tablas de postcodes de Home Affairs, revisadas el {{date}}. Confirmá en immi.homeaffairs.gov.au.",
-      "warningTitle_one": "{{count}} trabajo no cuenta para tu visa",
-      "warningTitle_other": "{{count}} trabajos no cuentan para tu visa",
-      "warningText": "Por postcode y tipo de trabajo, {{jobs}} no coincide con las tablas de Home Affairs, así que sus días quedan afuera de tu total. Si los datos están mal, corregilos en el trabajo.",
-      "missingText_one": "Los días de {{jobs}} todavía no se cuentan: agregá el postcode y el tipo de trabajo para que Orary lo verifique.",
-      "missingText_other": "Los días de {{jobs}} todavía no se cuentan: agregá el postcode y el tipo de trabajo para que Orary los verifique.",
-      "reviewJobs": "Revisar trabajos",
-      "subclassText_one": "{{jobs}} cuenta solo para una de las dos visas (417 o 462). Elegí la tuya para que se cuenten sus días.",
-      "subclassText_other": "{{jobs}} cuentan solo para una de las dos visas (417 o 462). Elegí la tuya para que se cuenten sus días.",
-      "chooseSubclass": "Elegir mi visa"
+      "source": "Tablas de postcodes de Home Affairs, revisadas el {{date}}. Confirmá en immi.homeaffairs.gov.au."
     },
     "employer": {
       "businessNameLabel": "Razón social del empleador (opcional)",
@@ -2065,6 +2048,10 @@
         "without": "Recibos sin super",
         "note": "Estimación"
       }
+    },
+    "uncounted": {
+      "text": "Hay días que no se están contando.",
+      "why": "Ver por qué"
     }
   },
   "about": {
@@ -2471,7 +2458,9 @@
     "startLive": "Iniciar Live",
     "now": "AHORA",
     "upcoming": "Próximos",
-    "yesterday": "Ayer"
+    "yesterday": "Ayer",
+    "liveSince": "Live activo desde las {{time}}",
+    "livePaused": "Pausado, empezó a las {{time}}"
   },
   "shared": {
     "workPreview": {
@@ -2667,8 +2656,9 @@
       "title": "Qué cambia en 2027",
       "item1": "Desde el 1 de marzo de 2027 la segunda visa pide 120 días de trabajo especificado en vez de 88. Aplica a la 417 y a la 462.",
       "item2": "Si terminás tus 88 días y presentás hasta el 28 de febrero de 2027, se mantiene la regla anterior.",
-      "item3": "La segunda y la tercera visa ahora requieren registro e invitación. El registro abrió el 1 de diciembre de 2026 y las invitaciones salen en rondas mensuales.",
-      "item4": "Los días trabajados antes del 1 de marzo de 2027 cuentan para los 120. La tercera visa sigue en 6 meses (179 días). Los pasaportes del Reino Unido están exentos.",
+      "item3": "Desde esa fecha, la segunda y la tercera visa también piden registro e invitación. Home Affairs elige por sorteo en rondas mensuales. El registro abrió el 1 de diciembre de 2026 y podés registrarte antes de terminar tus días.",
+      "item4": "El registro de la segunda visa no sirve para la tercera: hay que registrarse de nuevo. Si no salís elegido hasta el 30 de junio de 2027, también te registrás de nuevo desde el 1 de julio.",
+      "item5": "Los días trabajados antes del 1 de marzo de 2027 cuentan para los 120. La tercera visa sigue en 6 meses (179 días). Los pasaportes del Reino Unido están exentos.",
       "link": "Leé la guía completa"
     },
     "formula": {
@@ -2697,7 +2687,7 @@
       "addWeek": "Agregar semana",
       "removeWeek": "Eliminar",
       "totalDays": "Total días de visa",
-      "milestone88": "Meta de {{days}} días — elegibilidad Año 2",
+      "milestone88": "{{days}} días completos: ahora, registro e invitación",
       "milestone176": "179 días: requisito del tercer año",
       "progress88": "Progreso hacia {{days}} días",
       "progress176": "Progreso hacia 179 días",
@@ -2757,6 +2747,10 @@
         [
           "Dejar los papeles para el final",
           "Pedí el Form 1263 antes de irte del trabajo, mientras el empleador todavía se acuerda de vos."
+        ],
+        [
+          "Terminar los días y olvidarse del registro",
+          "Desde el 1 de marzo de 2027 los días solos no alcanzan para aplicar. Registrate temprano: cada mes que estás en la lista es una ronda más en la que podés salir."
         ]
       ]
     },
@@ -2794,6 +2788,10 @@
         [
           "¿Los días del primer año cuentan para la tercera visa?",
           "No. La tercera visa necesita 6 meses (179 días) hechos con la segunda. Es una cuenta nueva."
+        ],
+        [
+          "¿Tengo que entrar en un sorteo para la segunda o tercera visa?",
+          "Sí, salvo que termines tus días y presentes hasta el 28 de febrero de 2027, o que tengas pasaporte del Reino Unido. Te registrás en Home Affairs, esperás a salir en el sorteo y aplicás cuando tenés la invitación y los días hechos. La tercera visa pide un registro nuevo."
         ],
         [
           "¿Cambia algo con la 462?",
@@ -3319,6 +3317,10 @@
           },
           "report": {
             "view": "Abrió el reporte"
+          },
+          "broadcast": {
+            "send": "Aviso a todos",
+            "withdraw": "Retiró un aviso"
           }
         }
       }
@@ -3344,6 +3346,27 @@
         "name": "Borrado de archivos de recibos",
         "description": "Avisa y, 30 días después, borra los archivos en la nube de quien no usa Orary hace 6 meses o lleva 90 días sin Premium."
       }
+    },
+    "broadcast": {
+      "heading": "Aviso a todos",
+      "note": "Aparece en los avisos de cada usuario, dentro de la app. No manda notificación al teléfono ni email.",
+      "title": "Título",
+      "text": "Mensaje",
+      "opens": "Al tocarlo abre",
+      "links": {
+        "feedback": "Opiniones y ayuda",
+        "calendar": "Calendario",
+        "premium": "Premium",
+        "none": "Nada"
+      },
+      "send": "Enviar a todos…",
+      "confirm": "Lo van a ver todos los usuarios.",
+      "confirmSend": "Sí, enviarlo",
+      "sent": "Enviado: ya aparece en los avisos.",
+      "live": "A la vista ahora (30 días, 3 como máximo)",
+      "withdraw": "Retirar",
+      "withdrawn": "Retirado: ya nadie lo ve.",
+      "error": "No se pudo hacer: {{message}}"
     }
   },
   "notifications": {
@@ -3752,5 +3775,54 @@
     "tooLarge": "El archivo es demasiado grande (máximo 2 MB en PDF, 10 MB en foto).",
     "download": "Descargar",
     "downloadError": "No se pudo descargar el archivo. Probá de nuevo."
+  },
+  "notices": {
+    "title": "Avisos",
+    "markAllRead": "Marcar todos como leídos",
+    "empty": "No hay avisos por ahora.",
+    "unread": "sin leer",
+    "dismiss": "Eliminar: {{title}}",
+    "openUnread_one": "Avisos, {{count}} sin leer",
+    "openUnread_other": "Avisos, {{count}} sin leer",
+    "items": {
+      "auNotCounting": {
+        "title": "{{job}} no cuenta para tu visa",
+        "text": "Revisá el postcode y el tipo de trabajo"
+      },
+      "auMissingData": {
+        "title": "Faltan datos en {{job}}",
+        "text": "Agregá el postcode y el tipo de trabajo para que cuente"
+      },
+      "auChooseSubclass": {
+        "title": "Elegí tu visa: 417 o 462",
+        "text": "Algunos trabajos cuentan solo para una de las dos"
+      },
+      "auLodgeDeadline": {
+        "title": "Presentá tu segunda visa a tiempo",
+        "text_one": "Queda {{count}} día para usar la regla de 88 días (hasta el 28/2/2027)",
+        "text_other": "Quedan {{count}} días para usar la regla de 88 días (hasta el 28/2/2027)"
+      },
+      "auRegistrationDeadline": {
+        "title": "El registro para la visa cierra el 30 de junio",
+        "text_one": "Queda {{count}} día para registrarte en Home Affairs",
+        "text_other": "Quedan {{count}} días para registrarte en Home Affairs"
+      },
+      "auBallotSecond": {
+        "title": "La segunda visa ahora pide registro",
+        "text": "Desde el 1 de marzo de 2027 son 120 días y también hay un sorteo"
+      },
+      "auBallotThird": {
+        "title": "Registrate de nuevo para la tercera visa",
+        "text": "Desde el 1 de marzo de 2027 también hay un sorteo"
+      },
+      "liveForgotten": {
+        "title": "¿Te olvidaste de terminarlo?",
+        "text": "Tu sesión en {{job}} sigue abierta"
+      },
+      "liveFinished": {
+        "title": "Terminó tu turno en {{job}}",
+        "text": "{{time}} h de trabajo, {{earnings}}"
+      }
+    }
   }
 }

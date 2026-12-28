@@ -76,6 +76,32 @@ describe('visa rule wording', () => {
     expect(wrong).toEqual([]);
   });
 
+  // From 1 March 2027 a 2nd or 3rd visa also needs registration and an
+  // invitation. A text about applying from then on must say so.
+  it('locales mention registration wherever they talk about applying from March 2027', () => {
+    const FROM_MARCH = /(?:from|desde el|à partir du) (?:1 March|1 de marzo de|1er mars) 2027/i;
+    const APPLYING = /\bappl(?:y|ications?)\b|aplicar|solicitud|demandes\b|déposer/i;
+    const REGISTRATION = /regist|inscri/i;
+    const wrong = files(path.join(SRC, 'locales'), /\.json$/).flatMap((file) =>
+      strings(JSON.parse(fs.readFileSync(file, 'utf8')))
+        .filter(([, text]) => FROM_MARCH.test(text) && APPLYING.test(text) && !REGISTRATION.test(text))
+        .map(([key, text]) => `${rel(file)} ${key}: ${text}`));
+    expect(wrong).toEqual([]);
+  });
+
+  it('the visa page and the tracker tell people to register, again for the third visa', () => {
+    files(path.join(SRC, 'locales'), /^translation\.json$/).forEach((file) => {
+      const { australia88, australia88Page, notices } = JSON.parse(fs.readFileSync(file, 'utf8'));
+      [
+        notices.items.auBallotSecond.title, notices.items.auBallotThird.title,
+        australia88.rule.newDesc, australia88.rule.closedNote,
+        australia88Page.rules2027.item3, australia88Page.rules2027.item4,
+      ].forEach((text) => expect(text).toMatch(/regist|inscri/i));
+      [notices.items.auBallotThird.title, australia88Page.rules2027.item4]
+        .forEach((text) => expect(text).toMatch(/again|de nuevo|à nouveau/i));
+    });
+  });
+
   // Fails on purpose once the transition closes: every "88 if you lodge by
   // 28 Feb 2027" text is then out of date and has to say 120 only.
   it('the 88-day transition is still open (else: reword the 88-day texts)', () => {

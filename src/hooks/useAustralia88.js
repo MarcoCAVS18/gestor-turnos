@@ -61,7 +61,7 @@ export const useAustralia88 = () => {
 
   // Only jobs verified as specified work count: marked for the 88 AND with a
   // postcode + industry that qualify for the user's subclass (F-3). Marked
-  // jobs that fail or can't be checked are flagged by SpecifiedWorkWarning.
+  // jobs that fail or can't be checked are flagged by the notices (data/notices/au.js).
   const countingWorks = useMemo(
     () => getCountingVisaWorks(works, australia88Subclass),
     [works, australia88Subclass]

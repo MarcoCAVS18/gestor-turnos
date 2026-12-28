@@ -66,7 +66,7 @@ const Australia88ProgressSummary = () => {
   const progressPercent = Math.min(100, Math.round((displayDays / activeGoal) * 100));
 
   return (
-    <Card className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-6 lg:gap-8">
+    <Card variant="transparent" className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-6 lg:gap-8">
       {/* Big number + progress */}
       <div className="flex flex-col items-center lg:items-start lg:flex-1 text-center lg:text-left gap-3">
         <div className="flex items-center gap-2">

@@ -7,7 +7,7 @@ import Card from '../../ui/Card';
 import CalendarHeader from '../CalendarHeader';
 import CalendarGrid from '../CalendarGrid';
 
-const Calendar = ({ onSelectedDay, initialDate = null }) => {
+const Calendar = ({ onSelectedDay, initialDate = null, liveSession = null }) => {
   const { shiftsByDate, allJobs, thematicColors } = useApp();
   
   // Get all combined shifts from context
@@ -53,6 +53,7 @@ const Calendar = ({ onSelectedDay, initialDate = null }) => {
         currentDate={currentDate}
         currentSelectedDay={selectedDay}
         jobs={allJobs || []}
+        liveSession={liveSession}
         thematicColors={thematicColors}
         onDayClick={goToDay}
       />

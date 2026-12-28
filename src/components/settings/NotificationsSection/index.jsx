@@ -1,13 +1,14 @@
 // src/components/settings/NotificationsSection/index.jsx
 //
-// Opt-in daily "log your shift" reminder, plus the opt-out for product news
+// Opt-in daily "log your shift" reminder, the opt-in for deadline reminders
+// (NoticesContext schedules them), and the opt-out for product news
 // emails (settings.emailAnnouncements, also set by the email's unsubscribe
 // link). The schedule is native-only (iOS/Android via Capacitor); on web the
 // preference is saved but no notification fires (the web has no persistent
 // scheduling API).
 
 import { useState, useEffect } from 'react';
-import { Bell, Mail } from 'lucide-react';
+import { Bell, CalendarClock, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../../contexts/AppContext';
 import SettingsRow, { SettingsSwitchLine } from '../SettingsRow';
@@ -25,6 +26,7 @@ const NotificationsSection = () => {
     dailyReminderEnabled = false,
     dailyReminderTime = '19:00',
     emailAnnouncements = true,
+    deadlineReminders = false,
     savePreferences,
   } = useApp();
 
@@ -48,6 +50,11 @@ const NotificationsSection = () => {
       await cancelDailyReminder();
     }
     save({ dailyReminderEnabled: next, dailyReminderTime: time });
+  };
+
+  const handleDeadlines = async (next) => {
+    if (next) await requestNotificationPermission();
+    save({ deadlineReminders: next });
   };
 
   const handleTimeChange = async (next) => {
@@ -81,6 +88,12 @@ const NotificationsSection = () => {
             )}
           </div>
         )}
+      />
+      <SettingsRow
+        icon={CalendarClock}
+        title={t('settings.notifications.deadlines')}
+        description={t('settings.notifications.deadlinesDesc')}
+        control={<Switch checked={deadlineReminders} onChange={handleDeadlines} label={t('settings.notifications.deadlines')} />}
       />
       <SettingsRow
         icon={Mail}

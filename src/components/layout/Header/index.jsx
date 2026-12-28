@@ -8,6 +8,7 @@ import { useApp } from '../../../contexts/AppContext';
 import { useAuth } from '../../../contexts/AuthContext';
 import { usePremium } from '../../../contexts/PremiumContext';
 import Flex from '../../ui/Flex';
+import NoticesBell from '../../notices/NoticesBell';
 
 const Header = () => {
   const { t } = useTranslation();
@@ -87,8 +88,9 @@ const Header = () => {
         </button>
       </Flex>
 
-      {/* Profile/Settings button on the right */}
+      {/* Notices and profile/settings on the right */}
       <div className="flex gap-2 relative z-10">
+        <NoticesBell />
         <button
           onClick={handleSettingsClick}
           aria-label={t('nav.goToSettings')}

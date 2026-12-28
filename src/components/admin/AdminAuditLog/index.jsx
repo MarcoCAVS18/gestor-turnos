@@ -16,6 +16,7 @@ const detailText = (e) => {
   const d = e.details || {};
   if (e.action.startsWith('premium.')) return d.email || '';
   if (e.action.startsWith('announcement.')) return [d.subject, d.sent !== undefined ? `${d.sent}/${d.recipients}` : null].filter(Boolean).join(' · ');
+  if (e.action.startsWith('broadcast.')) return d.title || '';
   if (e.action.startsWith('feedback.')) return [d.previous && `← ${d.previous}`, d.rating && `${d.rating}★`].filter(Boolean).join(' · ');
   if (e.action === 'report.view') return d.durationMs ? `${d.durationMs} ms` : '';
   return '';

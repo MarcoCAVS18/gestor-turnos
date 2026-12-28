@@ -7,6 +7,8 @@ import { motion } from 'framer-motion';
 import { CalendarDays, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../contexts/AppContext';
+import { useLiveModeContext } from '../contexts/LiveModeContext';
+import { useNotices } from '../contexts/NoticesContext';
 import { useThemeColors } from '../hooks/useThemeColors';
 import PageHeader from '../components/layout/PageHeader';
 import { localDateToISO } from '../utils/calendarUtils';
@@ -35,6 +37,12 @@ const CalendarView = () => {
     [deleteDeliveryShift, deleteShift]
   );
   const colors = useThemeColors();
+  const { isActive: isLive, liveSession, selectedWork: liveWork } = useLiveModeContext();
+  const { openLive } = useNotices();
+  const liveStartedAt = isLive ? liveSession?.startedAt : null;
+  const liveDay = useMemo(() => (liveStartedAt
+    ? { date: localDateToISO(new Date(liveStartedAt)), workId: liveWork?.id }
+    : null), [liveStartedAt, liveWork?.id]);
   
   const hasWorks = allWorks && allWorks.length > 0;
 
@@ -54,6 +62,9 @@ const CalendarView = () => {
     selectedDate ? (shiftsByDate[selectedDate] || []) : [], 
     [shiftsByDate, selectedDate]
   );
+
+  // From the day it started until today, for sessions past midnight
+  const showsLive = liveDay && selectedDate >= liveDay.date && selectedDate <= localDateToISO(new Date());
 
   const { 
     isModalOpen, 
@@ -182,7 +193,7 @@ const CalendarView = () => {
         initial="hidden"
         animate="visible"
       >
-        <Calendario onSelectedDay={selectDay} initialDate={deepLinkDate} />
+        <Calendario onSelectedDay={selectDay} initialDate={deepLinkDate} liveSession={liveDay} />
       </motion.div>
       
       <motion.div
@@ -200,6 +211,7 @@ const CalendarView = () => {
           formatDate={formatDate}
           onEdit={openEditModal}
           onDelete={startDeletion}
+          onOpenLive={showsLive ? openLive : null}
         />
         </div>
       </motion.div>

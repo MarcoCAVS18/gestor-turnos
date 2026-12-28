@@ -10,6 +10,7 @@ const CalendarGrid = ({
   currentDate, 
   currentSelectedDay, 
   jobs, 
+  liveSession, 
   thematicColors, 
   onDayClick 
 }) => {
@@ -78,12 +79,15 @@ const CalendarGrid = ({
           const isSelected = dayDateISO === currentSelectedDay;
           
           // Get colors correctly
-          const workColors = getJobColors(day.shiftsOfDay, jobs);
+          // The running Live session counts as a shift of the day it started
+          const isLive = liveSession?.date === dayDateISO;
+          const shiftsOfDay = isLive ? [liveSession, ...(day.shiftsOfDay || [])] : day.shiftsOfDay;
+          const workColors = getJobColors(shiftsOfDay, jobs);
 
           return (
             <CalendarDayCell
               key={index}
-              day={day}
+              day={isLive ? { ...day, hasShifts: true } : day}
               isToday={isToday}
               isSelected={isSelected}
               workColors={workColors}

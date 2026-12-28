@@ -1,7 +1,7 @@
 // Timezone-sensitive: run with `npm run test:tz`. Before 2026-11 the week key
 // came from toISOString(), so ahead of UTC every week was keyed (and labelled)
 // from Sunday instead of Monday.
-import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap, getWorkVisaThresholds, buildVisaShareStats, getYear1TargetDays, isSecondVisaTransitionOpen, SECOND_VISA_RULES } from '../australia88Service';
+import { calculateTotalVisaDays, getMondayOfWeek, getMonthlyBreakdown, getVisaDaysForWeek, estimateVisaDaysFromWeekTotals, projectVisaProgress, getFullWeekGap, getWorkVisaThresholds, buildVisaShareStats, getYear1TargetDays, isSecondVisaTransitionOpen, needsVisaRegistration, SECOND_VISA_RULES } from '../australia88Service';
 import { toLocalDateKey } from '../../utils/time';
 
 const works = [
@@ -285,5 +285,13 @@ describe('getYear1TargetDays (2nd visa: 88 → 120 days from 1 March 2027)', () 
     expect(isSecondVisaTransitionOpen('2027-02-28')).toBe(true);
     expect(isSecondVisaTransitionOpen('2027-03-01')).toBe(false);
     expect(getYear1TargetDays(SECOND_VISA_RULES.TRANSITIONAL, '2027-03-01')).toBe(120);
+  });
+
+  test('registration is only skipped for a 2nd visa lodged under the open transition', () => {
+    const rule = SECOND_VISA_RULES.TRANSITIONAL;
+    expect(needsVisaRegistration({ rule }, '2027-02-28')).toBe(false);
+    expect(needsVisaRegistration({ rule }, '2027-03-01')).toBe(true);
+    expect(needsVisaRegistration({ rule: undefined }, '2026-12-28')).toBe(true);
+    expect(needsVisaRegistration({ rule, year2Active: true }, '2026-12-28')).toBe(true);
   });
 });

@@ -498,15 +498,6 @@
       "lostHelp": "Not sure where to even start?",
       "lostHelpLink": "Learn more about the project"
     },
-    "updates": {
-      "title": "What's new",
-      "upcomingTitle": "Coming soon",
-      "badge": "New",
-      "seeUpcoming": "See what's coming",
-      "back": "Back to updates",
-      "important": "Important",
-      "readMore": "Read the guide"
-    },
     "nextShift": {
       "title": "Next shift"
     },
@@ -578,7 +569,7 @@
     },
     "more": {
       "title": "More from your work",
-      "summary": "Totals, projection, top job, export and what's new"
+      "summary": "Totals, projection, top job and export"
     },
     "gettingStarted": {
       "title": "Get started",
@@ -624,7 +615,9 @@
     "startLive": "Start Live",
     "now": "NOW",
     "upcoming": "Upcoming",
-    "yesterday": "Yesterday"
+    "yesterday": "Yesterday",
+    "liveSince": "Live since {{time}}",
+    "livePaused": "Paused, started at {{time}}"
   },
   "integrations": {
     "title": "Integrations",
@@ -1165,7 +1158,9 @@
       "dailyReminderDesc": "A daily nudge to log your shifts so your earnings stay up to date.",
       "time": "Reminder time",
       "emailNews": "Product news by email",
-      "emailNewsDesc": "Important changes, like visa rules, and new features. A few emails a year."
+      "emailNewsDesc": "Important changes, like visa rules, and new features. A few emails a year.",
+      "deadlines": "Deadline reminders",
+      "deadlinesDesc": "A few reminders on your phone before a date that matters, like a visa deadline."
     },
     "smoko": {
       "title": "Smoko (Breaks)",
@@ -1912,7 +1907,6 @@
       "monthlySubtitle": "Full history",
       "daysShort": "Days",
       "empty": "No data yet — log a shift to start tracking your visa days.",
-      "allComplete": "179 days done. That's your 6 months for a third year. Check the current rules on Home Affairs before you apply.",
       "daysToGoal": "{{days}} days to go",
       "learnTitle": "Learn more",
       "learnTrackTitle": "How your visa days are counted",
@@ -2018,11 +2012,11 @@
     "rule": {
       "label": "Second visa",
       "newTitle": "New rule",
-      "newDesc": "For applications from 1 March 2027.",
+      "newDesc": "For applications from 1 March 2027. You also need to register and be invited.",
       "legacyTitle": "Applying by 28 Feb 2027",
       "legacyDesc": "If you finish 88 days and lodge by 28 February 2027, the old rule applies.",
       "readGuide": "What changed",
-      "closedNote": "A second visa now needs {{days}} days of specified work."
+      "closedNote": "A second visa now needs {{days}} days of specified work, plus registration and an invitation."
     },
     "fullTimeDaysLabel": "Full-time days per week",
     "fullTimeDaysOption_one": "{{count}} day",
@@ -2060,16 +2054,7 @@
         "bushfire": "bushfire declared areas",
         "disaster": "natural disaster declared areas"
       },
-      "source": "Home Affairs postcode tables, checked {{date}}. Confirm on immi.homeaffairs.gov.au.",
-      "warningTitle_one": "{{count}} job doesn't count for your visa",
-      "warningTitle_other": "{{count}} jobs don't count for your visa",
-      "warningText": "By postcode and type of work, {{jobs}} doesn't match the Home Affairs tables, so its days are left out of your total. If the details are wrong, fix them in the job.",
-      "missingText_one": "{{jobs}}'s days aren't counted yet: add its postcode and type of work so Orary can check it.",
-      "missingText_other": "The days of {{jobs}} aren't counted yet: add their postcode and type of work so Orary can check them.",
-      "reviewJobs": "Review jobs",
-      "subclassText_one": "{{jobs}} counts for only one of the two visas (417 or 462). Choose yours so its days are counted.",
-      "subclassText_other": "{{jobs}} count for only one of the two visas (417 or 462). Choose yours so their days are counted.",
-      "chooseSubclass": "Choose my visa"
+      "source": "Home Affairs postcode tables, checked {{date}}. Confirm on immi.homeaffairs.gov.au."
     },
     "employer": {
       "businessNameLabel": "Employer's legal name (optional)",
@@ -2131,6 +2116,10 @@
         "without": "Payslips without super",
         "note": "Estimate"
       }
+    },
+    "uncounted": {
+      "text": "Some days aren't being counted.",
+      "why": "See why"
     }
   },
   "about": {
@@ -2691,8 +2680,9 @@
       "title": "What changes in 2027",
       "item1": "From 1 March 2027 a second visa needs 120 days of specified work instead of 88. It applies to both 417 and 462.",
       "item2": "Finish your 88 days and lodge by 28 February 2027 and the old rule still applies.",
-      "item3": "Second and third visas now need registration and an invitation. Registration opened on 1 December 2026 and invitations go out in monthly rounds.",
-      "item4": "Days worked before 1 March 2027 count toward the 120. The third visa stays at 6 months (179 days). UK passport holders are exempt.",
+      "item3": "From that date, second and third visas also need registration and an invitation. Home Affairs picks people at random in monthly rounds. Registration opened on 1 December 2026 and you can register before you finish your days.",
+      "item4": "Registering for the second visa doesn't cover the third: you register again. If you aren't picked by 30 June 2027, you also register again from 1 July.",
+      "item5": "Days worked before 1 March 2027 count toward the 120. The third visa stays at 6 months (179 days). UK passport holders are exempt.",
       "link": "Read the full guide"
     },
     "formula": {
@@ -2721,7 +2711,7 @@
       "addWeek": "Add another week",
       "removeWeek": "Remove",
       "totalDays": "Total visa days",
-      "milestone88": "{{days}}-day goal reached — Year 2 eligibility",
+      "milestone88": "{{days}} days done: next, registration and an invitation",
       "milestone176": "179 days: third-year requirement",
       "progress88": "Progress to {{days}} days",
       "progress176": "Progress to 179 days",
@@ -2781,6 +2771,10 @@
         [
           "Leaving the paperwork for the end",
           "Ask for Form 1263 before you leave the job, while the employer still remembers you."
+        ],
+        [
+          "Finishing the days and forgetting to register",
+          "From 1 March 2027 the days alone don't let you apply. Register early: each month you're registered is one more round you can be picked in."
         ]
       ]
     },
@@ -2818,6 +2812,10 @@
         [
           "Do my first-year days count toward the third visa?",
           "No. The third visa needs 6 months (179 days) done on your second visa. It's a new count."
+        ],
+        [
+          "Do I have to enter a ballot for the second or third visa?",
+          "Yes, unless you finish your days and lodge by 28 February 2027 or hold a UK passport. You register with Home Affairs, wait to be picked at random and apply once you're invited and your days are done. The third visa needs a new registration."
         ],
         [
           "Is it different on a 462?",
@@ -3323,6 +3321,10 @@
           },
           "report": {
             "view": "Opened the report"
+          },
+          "broadcast": {
+            "send": "Notice to everyone",
+            "withdraw": "Withdrew a notice"
           }
         }
       }
@@ -3348,6 +3350,27 @@
         "name": "Payslip file deletion",
         "description": "Warns, then 30 days later deletes the cloud files of people who haven't used Orary for 6 months or have been 90 days without Premium."
       }
+    },
+    "broadcast": {
+      "heading": "Notice to everyone",
+      "note": "It shows in every user's notices, inside the app. It sends no phone notification and no email.",
+      "title": "Title",
+      "text": "Message",
+      "opens": "Opens when tapped",
+      "links": {
+        "feedback": "Feedback and help",
+        "calendar": "Calendar",
+        "premium": "Premium",
+        "none": "Nothing"
+      },
+      "send": "Send to everyone…",
+      "confirm": "Every user will see it.",
+      "confirmSend": "Yes, send it",
+      "sent": "Sent: it now shows in the notices.",
+      "live": "Showing now (30 days, 3 at most)",
+      "withdraw": "Withdraw",
+      "withdrawn": "Withdrawn: nobody sees it anymore.",
+      "error": "It could not be done: {{message}}"
     }
   },
   "notifications": {
@@ -3756,5 +3779,54 @@
     "tooLarge": "The file is too large (2 MB max for a PDF, 10 MB for a photo).",
     "download": "Download",
     "downloadError": "The file couldn't be downloaded. Try again."
+  },
+  "notices": {
+    "title": "Notices",
+    "markAllRead": "Mark all as read",
+    "empty": "Nothing new for now.",
+    "unread": "unread",
+    "dismiss": "Remove: {{title}}",
+    "openUnread_one": "Notices, {{count}} unread",
+    "openUnread_other": "Notices, {{count}} unread",
+    "items": {
+      "auNotCounting": {
+        "title": "{{job}} doesn't count for your visa",
+        "text": "Check its postcode and type of work"
+      },
+      "auMissingData": {
+        "title": "{{job}} is missing visa details",
+        "text": "Add its postcode and type of work so its days count"
+      },
+      "auChooseSubclass": {
+        "title": "Choose your visa: 417 or 462",
+        "text": "Some of your jobs only count for one of them"
+      },
+      "auLodgeDeadline": {
+        "title": "Lodge your second visa in time",
+        "text_one": "{{count}} day left to use the 88-day rule (until 28 Feb 2027)",
+        "text_other": "{{count}} days left to use the 88-day rule (until 28 Feb 2027)"
+      },
+      "auRegistrationDeadline": {
+        "title": "Visa registration closes on 30 June",
+        "text_one": "{{count}} day left to register with Home Affairs",
+        "text_other": "{{count}} days left to register with Home Affairs"
+      },
+      "auBallotSecond": {
+        "title": "The second visa now needs registration",
+        "text": "From 1 March 2027 it takes 120 days and there is also a random draw"
+      },
+      "auBallotThird": {
+        "title": "Register again for the third visa",
+        "text": "From 1 March 2027 there is also a random draw"
+      },
+      "liveForgotten": {
+        "title": "Did you forget to end it?",
+        "text": "Your session at {{job}} is still running"
+      },
+      "liveFinished": {
+        "title": "Your shift at {{job}} ended",
+        "text": "{{time}} h worked, {{earnings}}"
+      }
+    }
   }
 }

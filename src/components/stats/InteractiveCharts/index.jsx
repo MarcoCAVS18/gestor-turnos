@@ -112,7 +112,7 @@ const InteractiveCharts = () => {
   const CurrentIcon = currentChartConfig.icon;
 
   return (
-    <Card className="h-full flex flex-col">
+    <Card variant="transparent" className="h-full flex flex-col">
       <Flex variant="between" className="mb-4 flex-shrink-0">
         <Flex>
           <CurrentIcon size={18} style={{ color: thematicColors?.base }} className="mr-2" />

@@ -68,6 +68,11 @@ export const ConfigProvider = ({ children }) => {
   const [australia88SecondVisaRule, setAustralia88SecondVisaRule] = useState('new');
   // Product news emails (Admin announcements). Opt-out: false = unsubscribed
   const [emailAnnouncements, setEmailAnnouncements] = useState(true);
+  // Notices behind the bell: ids already read / dismissed (services/notices.js),
+  // and whether their deadlines are also reminded on the phone
+  const [noticesRead, setNoticesRead] = useState([]);
+  const [noticesDismissed, setNoticesDismissed] = useState([]);
+  const [deadlineReminders, setDeadlineReminders] = useState(false);
   // Working Holiday visa subclass: '417' | '462' | null (not chosen yet)
   const [australia88Subclass, setAustralia88Subclass] = useState(null);
   // ISO 4217 code chosen in Settings; null = the currency of holidayCountry
@@ -112,6 +117,9 @@ export const ConfigProvider = ({ children }) => {
       setAustralia88Year2StartDate(settings.australia88Year2StartDate ?? null);
       setAustralia88SecondVisaRule(settings.australia88SecondVisaRule ?? 'new');
       setEmailAnnouncements(settings.emailAnnouncements !== false);
+      setNoticesRead(settings.noticesRead || []);
+      setNoticesDismissed(settings.noticesDismissed || []);
+      setDeadlineReminders(settings.deadlineReminders === true);
       setAustralia88Subclass(settings.australia88Subclass ?? null);
       setCurrencyCode(settings.currencyCode ?? null);
     };
@@ -220,6 +228,9 @@ export const ConfigProvider = ({ children }) => {
       australia88Year2StartDate: setAustralia88Year2StartDate,
       australia88SecondVisaRule: setAustralia88SecondVisaRule,
       emailAnnouncements: setEmailAnnouncements,
+      noticesRead: setNoticesRead,
+      noticesDismissed: setNoticesDismissed,
+      deadlineReminders: setDeadlineReminders,
       australia88Subclass: setAustralia88Subclass,
       currencyCode: setCurrencyCode,
     };
@@ -283,6 +294,9 @@ export const ConfigProvider = ({ children }) => {
     australia88Year2StartDate,
     australia88SecondVisaRule,
     emailAnnouncements,
+    noticesRead,
+    noticesDismissed,
+    deadlineReminders,
     australia88Subclass,
     currencyCode,
   }), [
@@ -293,6 +307,9 @@ export const ConfigProvider = ({ children }) => {
     useAutoHolidays, australia88VisaYear, australia88ManualDays, australia88Year2StartDate,
     australia88SecondVisaRule,
     emailAnnouncements,
+    noticesRead,
+    noticesDismissed,
+    deadlineReminders,
     australia88Subclass,
     currencyCode,
   ]);
@@ -327,6 +344,9 @@ export const ConfigProvider = ({ children }) => {
     australia88Year2StartDate,
     australia88SecondVisaRule,
     emailAnnouncements,
+    noticesRead,
+    noticesDismissed,
+    deadlineReminders,
     australia88Subclass,
     currencyCode,
     activeCurrency,

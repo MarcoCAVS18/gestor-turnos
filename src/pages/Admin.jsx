@@ -25,6 +25,7 @@ import ConfirmActionModal from '../components/modals/ConfirmActionModal';
 import SegmentedControl from '../components/ui/SegmentedControl';
 import StatTile from '../components/ui/StatTile';
 import AnnouncementComposer from '../components/admin/AnnouncementComposer';
+import BroadcastComposer from '../components/admin/BroadcastComposer';
 import AdminPanel from '../components/admin/AdminPanel';
 import WeeklyBars from '../components/admin/WeeklyBars';
 import BreakdownList from '../components/admin/BreakdownList';
@@ -331,6 +332,9 @@ const Admin = () => {
       {r && tab === 'comms' && (
         <div className="grid items-start gap-4 xl:grid-cols-2">
           <div className="space-y-4">
+            <AdminPanel title={t('admin.broadcast.heading')} note={t('admin.broadcast.note')}>
+              <BroadcastComposer />
+            </AdminPanel>
             <AnnouncementComposer countryOptions={r.users.byCountry.map((c) => c.key)} />
             <AdminPanel title={t('admin.automations.title')} note={t('admin.automations.note')}>
               <AutomationSwitch automationKey="fileRetention" state={automations?.fileRetention} onChange={patchAutomation} />

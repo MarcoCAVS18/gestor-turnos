@@ -22,7 +22,6 @@ import GettingStartedCard from '../components/dashboard/GettingStartedCard';
 import TodayCard from '../components/dashboard/TodayCard';
 import CollapsibleSection from '../components/ui/CollapsibleSection';
 import ExportReportCard from '../components/dashboard/ExportReportCard';
-import NovedadesCard from '../components/dashboard/NovedadesCard';
 import FooterSection from '../components/settings/FooterSection';
 
 import LiveModeCard from '../components/dashboard/LiveModeCard';
@@ -87,7 +86,7 @@ const Dashboard = () => {
       {/*
         Order (UX-3): first steps (new users only) → what's next → this week →
         visa → recent activity. Totals,
-        projection, export and news live in a folded section below.
+        projection and export live in a folded section below.
           lg: ┌──────────── Today (3) ────────────┬──── This week (2) ────┐
               ├──────────── Visa / works (3) ─────┼──── Recent (2) ───────┤
               └──────────── More (folded, full width) ────────────────────┘
@@ -159,7 +158,6 @@ const Dashboard = () => {
               />
               <TopWorkCard className="flex-1" mostProfitableWork={stats.mostProfitableWork} />
             </div>
-            <NovedadesCard className="lg:col-span-3" />
           </div>
         </CollapsibleSection>
 

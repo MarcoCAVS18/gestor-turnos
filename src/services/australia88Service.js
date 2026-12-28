@@ -41,6 +41,13 @@ export const getYear1TargetDays = (rule, todayKey = toLocalDateKey(new Date())) 
     ? SECOND_VISA_DAYS_LEGACY
     : SECOND_VISA_DAYS;
 
+/**
+ * Should the user be told to register for the ballot? Everyone except whoever
+ * is lodging a 2nd visa under the transition (until 28 Feb 2027).
+ */
+export const needsVisaRegistration = ({ rule, year2Active = false }, todayKey = toLocalDateKey(new Date())) =>
+  year2Active || !(rule === SECOND_VISA_RULES.TRANSITIONAL && isSecondVisaTransitionOpen(todayKey));
+
 // ── How visa days are counted ────────────────────────────────────────────────
 // Home Affairs ("Specified work" pages, 417 and 462, checked 2026-12-14):
 // you must complete "the same number of normal work days or shifts as a

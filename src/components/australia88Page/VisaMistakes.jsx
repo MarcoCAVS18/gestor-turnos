@@ -1,5 +1,5 @@
 // src/components/australia88Page/VisaMistakes.jsx
-// The four mistakes that cost people days, numbered.
+// The mistakes that cost people days, numbered.
 
 import { useTranslation } from 'react-i18next';
 import PublicSection from '../layout/PublicSection';

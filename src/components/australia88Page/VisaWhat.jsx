@@ -7,7 +7,7 @@ import PublicSection from '../layout/PublicSection';
 import GuideLink from './GuideLink';
 import { WHM_RULES_POST_SLUG } from '../../utils/blog';
 
-const RULES_2027 = ['item1', 'item2', 'item3', 'item4'];
+const RULES_2027 = ['item1', 'item2', 'item3', 'item4', 'item5'];
 
 const VisaWhat = ({ id, lang }) => {
   const { t } = useTranslation();

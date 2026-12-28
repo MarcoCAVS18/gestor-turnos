@@ -17,7 +17,7 @@ import Australia88FinishLine from '../components/australia88/Australia88FinishLi
 import Australia88WeeklyChart from '../components/australia88/Australia88WeeklyChart';
 import Australia88MonthlyChart from '../components/australia88/Australia88MonthlyChart';
 import Australia88LearnMore from '../components/australia88/Australia88LearnMore';
-import SpecifiedWorkWarning from '../components/australia88/SpecifiedWorkWarning';
+import UncountedDaysLine from '../components/australia88/UncountedDaysLine';
 import Australia88VisaRecord from '../components/australia88/Australia88VisaRecord';
 import Australia88SuperCard from '../components/australia88/Australia88SuperCard';
 
@@ -42,7 +42,7 @@ const StatisticsAustralia88 = () => {
           subtitle={t('australia88.stats.pageSubtitle')}
         />
 
-        <SpecifiedWorkWarning />
+        <UncountedDaysLine />
         <Australia88ProgressSummary />
 
         <Australia88FinishLine />

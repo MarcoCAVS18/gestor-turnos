@@ -20,6 +20,8 @@ import UpdateBanner from './components/ui/UpdateBanner';
 import NativeSplash from './components/native/NativeSplash';
 import Header from './components/layout/Header';
 import Navigation from './components/layout/Navigation';
+import NoticesPanel from './components/notices/NoticesPanel';
+import { NoticesProvider } from './contexts/NoticesContext';
 import { usePremium } from './contexts/PremiumContext';
 import { hasSessionHint, endBootSplash } from './utils/sessionHint';
 import lazyWithPreload from './utils/lazyWithPreload';
@@ -176,6 +178,7 @@ function AppLayout() {
   // la URL bar del navegador móvil se oculta. En standalone/PWA dvh = vh, no
   // afecta. Mantengo min-h-screen como fallback para browsers viejos.
   return (
+    <NoticesProvider onEditWork={openEditWorkModal} onEditShift={openEditShiftModal}>
     <div className="min-h-screen min-h-dvh bg-gray-100 dark:bg-slate-950 font-poppins transition-colors duration-300 md:flex md:h-screen md:min-h-0">
       <OfflineBanner />
 
@@ -220,7 +223,10 @@ function AppLayout() {
         />
         <LiveModeForgottenModal />
       </Suspense>
+
+      <NoticesPanel />
     </div>
+    </NoticesProvider>
   );
 }
 

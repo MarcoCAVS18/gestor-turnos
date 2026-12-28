@@ -3,7 +3,7 @@
 // asks when the shift really ended and saves it with that end time, instead
 // of a 14-24 hour shift. Only the time is asked: the day follows from it (see
 // endFromTime). The user can also discard the session or keep it running (the
-// prompt then stays hidden until the app is reopened).
+// prompt then stays hidden until the app is reopened, or opened from the notices).
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -44,15 +44,14 @@ const LiveModeForgottenModal = () => {
   const { t, i18n } = useTranslation();
   const colors = useThemeColors();
   const live = useLiveModeContext();
-  const { liveSession, isForgotten, selectedWork, finishSession, cancelSession, estimateEarnings, loading } = live || {};
-  const [dismissedId, setDismissedId] = useState(null);
+  const { liveSession, isForgotten, selectedWork, finishSession, cancelSession, estimateEarnings, loading, postponedPromptId, setPostponedPromptId } = live || {};
   const [time, setTime] = useState('');
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [error, setError] = useState('');
 
   const sessionId = liveSession?.id;
   const start = toDate(liveSession?.startedAt);
-  const isOpen = !!(isForgotten && sessionId && start && dismissedId !== sessionId);
+  const isOpen = !!(isForgotten && sessionId && start && postponedPromptId !== sessionId);
 
   // Suggest a typical shift each time the prompt opens
   useEffect(() => {
@@ -63,7 +62,7 @@ const LiveModeForgottenModal = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, sessionId]);
 
-  const keepRunning = useCallback(() => setDismissedId(sessionId), [sessionId]);
+  const keepRunning = useCallback(() => setPostponedPromptId(sessionId), [sessionId, setPostponedPromptId]);
 
   if (!isOpen) return null;
 

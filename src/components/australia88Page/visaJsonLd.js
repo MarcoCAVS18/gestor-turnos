@@ -38,7 +38,7 @@ export const HOWTO_JSON_LD = JSON.stringify({
     {
       '@type': 'HowToStep',
       name: 'Reach 120 days to apply for a second year (88 if you lodge by 28 February 2027)',
-      text: 'From 1 March 2027 a second-year Working Holiday Visa needs 120 visa-accredited days. If you complete 88 days and lodge your application by 28 February 2027, the old 88-day rule still applies. Work done before 1 March 2027 counts toward the 120. For a third year you need a separate 6 months (179 days) of specified work done on your second visa.',
+      text: 'From 1 March 2027 a second-year Working Holiday Visa needs 120 visa-accredited days. If you complete 88 days and lodge your application by 28 February 2027, the old 88-day rule still applies. Work done before 1 March 2027 counts toward the 120. Applications from 1 March 2027 also need registration with Home Affairs and an invitation from a random selection round. For a third year you need a separate 6 months (179 days) of specified work done on your second visa.',
       position: 5,
     },
   ],

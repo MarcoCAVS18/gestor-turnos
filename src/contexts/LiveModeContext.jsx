@@ -15,6 +15,8 @@ import {
   updateLiveActivity,
   endLiveActivity,
 } from '../services/native/liveActivityService';
+import { syncForgottenReminder } from '../services/native/liveForgottenReminder';
+import { Capacitor } from '@capacitor/core';
 import logger from '../utils/logger';
 import { AppError, userErrorMessage } from '../utils/userError';
 import { useTranslation } from 'react-i18next';
@@ -46,6 +48,8 @@ export const LiveModeProvider = ({ children }) => {
   const { t } = useTranslation();
   const { shiftRanges, primaryColor, holidayCountry, holidayRegion, useAutoHolidays } = useConfigContext();
   const [isForgotten, setIsForgotten] = useState(false);
+  // Session whose "when did you finish?" prompt was put off (LiveModeForgottenModal)
+  const [postponedPromptId, setPostponedPromptId] = useState(null);
 
   // Public-holiday rate, same rule as calculatePayment (holiday beats weekend)
   const holidaysVersion = useHolidaysVersion(Boolean(useAutoHolidays && holidayCountry));
@@ -278,10 +282,13 @@ export const LiveModeProvider = ({ children }) => {
       // Check for 12h notification
       if (elapsed >= NOTIFICATION_MS && !notificationSentRef.current) {
         notificationSentRef.current = true;
-        sendNotification(
-          t('liveMode.notifications.forgotTitle'),
-          t('liveMode.notifications.forgotBody', { hours: NOTIFICATION_HOURS })
-        );
+        // On the phone it was scheduled when the session started (see below)
+        if (!Capacitor.isNativePlatform()) {
+          sendNotification(
+            t('liveMode.notifications.forgotTitle'),
+            t('liveMode.notifications.forgotBody', { hours: NOTIFICATION_HOURS })
+          );
+        }
       }
 
       // Forgotten session: ask for the real end time (LiveModeForgottenModal)
@@ -302,6 +309,17 @@ export const LiveModeProvider = ({ children }) => {
       }
     };
   }, [liveSession, calculateCurrentRate, calculateEarnings, sendNotification, t]);
+
+  // Phone reminder for a session left running: due when the worked time (pauses
+  // out) reaches the limit. Moved on resume, removed on pause or finish.
+  useEffect(() => {
+    const running = liveSession?.status === 'active';
+    const at = running
+      ? new Date(Date.now() + NOTIFICATION_MS - liveSessionService.calculateElapsedTime(liveSession))
+      : null;
+    syncForgottenReminder(at, NOTIFICATION_HOURS);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveSession?.id, liveSession?.status, liveSession?.totalPauseDuration]);
 
   // Subscribe to live session changes
   useEffect(() => {
@@ -656,6 +674,10 @@ export const LiveModeProvider = ({ children }) => {
     error,
     selectedWork,
     isForgotten,
+    postponedPromptId,
+    setPostponedPromptId,
+    // Past the hours at which the reminder is sent: the notices say so too
+    isLongRunning: !!liveSession && (isForgotten || elapsedTime >= NOTIFICATION_MS),
 
     // Formatted values
     formattedTime,

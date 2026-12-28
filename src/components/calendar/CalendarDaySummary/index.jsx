@@ -11,6 +11,7 @@ import { createSafeDate } from '../../../utils/time';
 import ShiftCard from '../../cards/shift/ShiftCard';
 import DeliveryShiftCard from '../../cards/shift/DeliveryShiftCard';
 import DeletedShiftCard from '../../cards/shift/DeletedShiftCard';
+import CalendarLiveCard from '../CalendarLiveCard';
 import Card from '../../ui/Card';
 import Flex from '../../ui/Flex';
 import { getShiftGrossEarnings } from '../../../utils/shiftUtils';
@@ -22,7 +23,8 @@ const CalendarDaySummary = ({
   shifts,
   formatDate,
   onEdit,
-  onDelete
+  onDelete,
+  onOpenLive // set when a Live session belongs to this day
 }) => {
   const { t, i18n } = useTranslation();
   const { allWorks, calculatePayment, thematicColors } = useApp();
@@ -92,9 +94,10 @@ const CalendarDaySummary = ({
   return (
     // On desktop the parent caps this at the calendar's height: the card
     // shrinks to its content, and a long day scrolls inside the list.
-    <div className="lg:h-full flex flex-col">
+    <div className="lg:h-full flex flex-col gap-3">
+      {onOpenLive && <CalendarLiveCard onOpen={onOpenLive} />}
       {safeShiftsOfDay.length > 0 ? (
-        <Card className="overflow-hidden flex flex-col lg:max-h-full" padding="none">
+        <Card className="overflow-hidden flex flex-col lg:max-h-full lg:min-h-0" padding="none">
           {/* Day header */}
           <div 
             className="px-4 py-3 border-b rounded-t-xl flex-shrink-0"
@@ -146,7 +149,7 @@ const CalendarDaySummary = ({
             })}
           </div>
         </Card>
-      ) : (
+      ) : !onOpenLive && (
         <Card variant="transparent" className="text-center py-6 lg:h-full lg:flex lg:flex-col lg:items-center lg:justify-center">
           {hasWorks ? (
             <>

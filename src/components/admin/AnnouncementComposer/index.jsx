@@ -13,11 +13,11 @@ import { Mail, Send, FlaskConical, FileText } from 'lucide-react';
 import logger from '../../../utils/logger';
 import { sendAdminAnnouncement } from '../../../services/firebaseService';
 import { ANNOUNCEMENT_TEMPLATES, EMPTY_ANNOUNCEMENT } from '../../../data/announcementTemplates';
+import LanguageTabs from '../LanguageTabs';
 import AnnouncementSegmentPicker from '../AnnouncementSegmentPicker';
 
 const ALL_USERS = { audience: 'all', countries: [], languages: [] };
 
-const LANGS = ['en', 'es', 'fr'];
 const FIELDS = [
   { key: 'subject', max: 120 },
   { key: 'title', max: 120 },
@@ -102,23 +102,7 @@ const AnnouncementComposer = ({ countryOptions = [] }) => {
 
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
-            {LANGS.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                className={`px-3 py-1 rounded-md text-xs font-semibold uppercase transition-colors ${
-                  lang === code
-                    ? 'bg-white dark:bg-slate-700 text-pink-600 dark:text-pink-400 shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400'
-                }`}
-              >
-                {code}
-                {code !== 'en' && !content[code].subject ? <span className="ml-1 opacity-50">↺</span> : null}
-              </button>
-            ))}
-          </div>
+          <LanguageTabs value={lang} onChange={setLang} isEmpty={(code) => !content[code].subject} />
           <label className="inline-flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
             <FileText size={14} />
             <select
