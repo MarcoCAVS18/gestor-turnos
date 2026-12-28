@@ -1,37 +1,78 @@
 // src/constants/mileageRates.js
 //
-// Official per-kilometre rates used to estimate tax-deductible vehicle costs
-// for delivery workers. Each rate is expressed PER KILOMETRE in the country's
-// local currency, because the delivery shift form stores distance in km.
-// Rates come from each country's tax authority — review annually.
+// Official flat rates a self-employed delivery worker can claim per work
+// kilometre (or mile) instead of actual costs. Checked in December 2026
+// against ato.gov.au, gov.uk, irs.gov and ird.govt.nz; review every year.
+//
+// Per country:
+//   yearStart  first day of the tax year (MM-DD), when the tiers start over
+//   unitKm     kilometres in the unit the rates are given in
+//   vehicles   vehicle id → rate periods, oldest first. Each one applies from
+//              its date until the next, and the last one until it's replaced.
+//              `tiers`: rate up to a distance in the tax year (`upTo`, in the
+//              same unit), then the next. Past the last `upTo`: nothing.
+// A vehicle that isn't listed has no flat rate: actual costs are claimed.
+//
+// Canada and Ireland are not here on purpose: their per-km rates are for what
+// an employer pays back, and the self-employed claim actual costs.
+
+const KM = 1;
+const MILE = 1.609344;
 
 export const MILEAGE_RATES = {
-  AU: { ratePerKm: 0.88, currency: 'AUD', authority: 'ATO', source: 'cents per km method 2024-25' },
-  NZ: { ratePerKm: 1.04, currency: 'NZD', authority: 'IRD', source: 'Tier 1 rate (first 14,000 km)' },
-  GB: { ratePerKm: 0.28, currency: 'GBP', authority: 'HMRC', source: '45p/mile, first 10,000 miles' },
-  CA: { ratePerKm: 0.72, currency: 'CAD', authority: 'CRA', source: '72c/km, first 5,000 km' },
-  // 76c/mile (IRS business rate, effective Jul 1 2026, up from 72.5c in H1) ÷ 1.609344 km/mile
-  US: { ratePerKm: 0.47, currency: 'USD', authority: 'IRS', source: '76c/mile business rate, effective Jul 1 2026' },
-  // Revenue civil service motor travel rates are banded by engine size AND
-  // cumulative annual km — no single flat rate truly represents them. This
-  // uses the motorcycle (up to 150cc) first-tier rate as the closest match
-  // for the app's typical delivery-rider audience on scooters/small bikes;
-  // riders on bicycles, larger engines, or cars will see a different real
-  // rate and should check revenue.ie directly.
-  IE: { ratePerKm: 0.1448, currency: 'EUR', authority: 'Revenue', source: 'Motorcycle up to 150cc, first 6,437 km/year' },
+  AU: {
+    authority: 'ATO',
+    yearStart: '07-01',
+    unitKm: KM,
+    // Per car. Motorbikes and bikes are not cars for the ATO.
+    vehicles: {
+      car: [
+        { from: '2022-07-01', tiers: [{ rate: 0.78, upTo: 5000 }] },
+        { from: '2023-07-01', tiers: [{ rate: 0.85, upTo: 5000 }] },
+        { from: '2024-07-01', tiers: [{ rate: 0.88, upTo: 5000 }] },
+        { from: '2026-07-01', tiers: [{ rate: 0.91, upTo: 5000 }] },
+      ],
+    },
+  },
+  GB: {
+    authority: 'HMRC',
+    yearStart: '04-06',
+    unitKm: MILE,
+    vehicles: {
+      car: [
+        { from: '2011-04-06', tiers: [{ rate: 0.45, upTo: 10000 }, { rate: 0.25 }] },
+        { from: '2026-04-06', tiers: [{ rate: 0.55, upTo: 10000 }, { rate: 0.25 }] },
+      ],
+      motorbike: [{ from: '2011-04-06', tiers: [{ rate: 0.24 }] }],
+    },
+  },
+  US: {
+    authority: 'IRS',
+    yearStart: '01-01',
+    unitKm: MILE,
+    vehicles: {
+      car: [
+        { from: '2025-01-01', tiers: [{ rate: 0.70 }] },
+        { from: '2026-01-01', tiers: [{ rate: 0.725 }] },
+        { from: '2026-07-01', tiers: [{ rate: 0.76 }] },
+      ],
+    },
+  },
+  NZ: {
+    authority: 'IRD',
+    yearStart: '04-01',
+    unitKm: KM,
+    // Petrol rates: the app doesn't know the fuel. IRD publishes each year's
+    // rates after it ends, so the current year uses the latest ones.
+    vehicles: {
+      car: [
+        { from: '2023-04-01', tiers: [{ rate: 1.04, upTo: 14000 }, { rate: 0.35 }] },
+        { from: '2024-04-01', tiers: [{ rate: 1.17, upTo: 14000 }, { rate: 0.37 }] },
+        { from: '2025-04-01', tiers: [{ rate: 1.20, upTo: 14000 }, { rate: 0.37 }] },
+      ],
+    },
+  },
 };
 
-// Some country codes vary between sources (e.g. UK vs GB). Normalise aliases.
-const COUNTRY_ALIASES = { UK: 'GB' };
-
-/**
- * Returns the mileage rate config for a country code, or null if unsupported.
- * @param {string} countryCode - ISO country code (e.g. 'AU', 'GB')
- * @returns {{ ratePerKm: number, currency: string, authority: string, source: string } | null}
- */
-export const getMileageRate = (countryCode) => {
-  if (!countryCode) return null;
-  const code = countryCode.toUpperCase();
-  const normalised = COUNTRY_ALIASES[code] || code;
-  return MILEAGE_RATES[normalised] || null;
-};
+// Where the self-employed claim actual vehicle costs, with no flat rate
+export const ACTUAL_COST_COUNTRIES = ['CA', 'IE'];

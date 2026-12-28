@@ -2286,8 +2286,13 @@
       "totalOrders": "Total des commandes",
       "totalTips": "Total des pourboires",
       "netEarnings": "Gains nets",
-      "mileageDeduction": "Déduction kilométrique estimée",
-      "mileageDeductionDisclaimer": "Estimation basée sur le taux officiel par km de votre pays. Ceci n'est pas un conseil fiscal — vérifiez avec votre comptable.",
+      "mileage": {
+        "title": "Déduction kilométrique estimée",
+        "rated": "{{km}} km au taux officiel {{authority}} selon la date et le véhicule.",
+        "overCap": "{{km}} km dépassent le plafond de {{cap}} km par an et ne comptent pas à ce taux. Un carnet de bord n'a pas de plafond.",
+        "actualCosts": "{{km}} km n'ont pas de taux au km : on déduit la part professionnelle des frais réels (carburant, réparations). Gardez les reçus.",
+        "notAdvice": "Une estimation, pas un conseil fiscal. À confirmer avec votre comptable."
+      },
       "gross": "Brut",
       "inTips": "pourboires",
       "fuel": "carburant",

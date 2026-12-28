@@ -2386,8 +2386,13 @@
       "totalOrders": "Total Orders",
       "totalTips": "Total Tips",
       "netEarnings": "Net Earnings",
-      "mileageDeduction": "Estimated mileage deduction",
-      "mileageDeductionDisclaimer": "Estimate based on your country's official per-km rate. Not tax advice — confirm with your accountant.",
+      "mileage": {
+        "title": "Estimated mileage deduction",
+        "rated": "{{km}} km at the official {{authority}} rate for each date and vehicle.",
+        "overCap": "{{km}} km over the {{cap}} km yearly limit don't count at this rate. A logbook has no limit.",
+        "actualCosts": "{{km}} km have no per-km rate: you claim the work share of your actual costs (fuel, repairs). Keep the receipts.",
+        "notAdvice": "An estimate, not tax advice. Confirm it with your accountant."
+      },
       "gross": "Gross",
       "inTips": "tips",
       "fuel": "fuel",

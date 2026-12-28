@@ -15,7 +15,7 @@ import PageHeader from '../components/layout/PageHeader';
 import { useApp } from '../contexts/AppContext';
 import { useDeliveryContext } from '../contexts/DeliveryContext';
 import { calculateDeliveryStats, getDeliveryPeriodRange } from '../services/calculationService';
-import { getMileageRate } from '../constants/mileageRates';
+import { calculateMileageDeduction } from '../services/mileageDeduction';
 import { useThemeColors } from '../hooks/useThemeColors';
 import { getLocaleFromI18n } from '../utils/locale';
 import Card from '../components/ui/Card';
@@ -79,16 +79,21 @@ const StatisticsDelivery = () => {
     });
   }, [deliveryShifts, range]);
 
-  const deliveryStats = useMemo(() => {
-    const mileageConfig = getMileageRate(holidayCountry);
-    return calculateDeliveryStats({
-      deliveryWork,
-      deliveryShifts,
-      startDate: range.start,
-      endDate: range.end,
-      mileageRate: mileageConfig?.ratePerKm || null,
-    });
-  }, [deliveryWork, deliveryShifts, range, holidayCountry]);
+  const deliveryStats = useMemo(() => calculateDeliveryStats({
+    deliveryWork,
+    deliveryShifts,
+    startDate: range.start,
+    endDate: range.end,
+  }), [deliveryWork, deliveryShifts, range]);
+
+  // Needs every shift, not only the period's: the yearly cap counts from the
+  // start of the tax year
+  const mileageDeduction = useMemo(() => calculateMileageDeduction({
+    shifts: deliveryShifts || [],
+    works: deliveryWork || [],
+    country: holidayCountry,
+    range,
+  }), [deliveryWork, deliveryShifts, range, holidayCountry]);
 
   // Gate: only reachable when delivery is enabled.
   if (!deliveryEnabled) return <Navigate to="/statistics" replace />;
@@ -126,7 +131,7 @@ const StatisticsDelivery = () => {
           <EmptyState icon={CalendarSearch} title={rangeLabel} text={t('statistics.delivery.emptyPeriod')} />
         ) : (
           <div className="space-y-6">
-            <DeliverySummary deliveryStats={deliveryStats} rangeLabel={rangeLabel} />
+            <DeliverySummary deliveryStats={deliveryStats} mileageDeduction={mileageDeduction} rangeLabel={rangeLabel} />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <PlatformComparison deliveryStats={deliveryStats} />

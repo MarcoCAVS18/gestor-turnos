@@ -4,14 +4,15 @@
 // then the volume behind them.
 
 import { useTranslation } from 'react-i18next';
-import { Package, Receipt } from 'lucide-react';
+import { Package } from 'lucide-react';
 import { useThemeColors } from '../../../hooks/useThemeColors';
 import { formatCurrency, formatHours } from '../../../utils/statsCalculations';
 import { formatCurrencyPrecise } from '../../../utils/currency';
 import Card from '../../ui/Card';
 import StatTile from '../../ui/StatTile';
+import DeliveryMileageDeduction from '../DeliveryMileageDeduction';
 
-const DeliverySummary = ({ deliveryStats, rangeLabel }) => {
+const DeliverySummary = ({ deliveryStats, mileageDeduction, rangeLabel }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
 
@@ -19,7 +20,7 @@ const DeliverySummary = ({ deliveryStats, rangeLabel }) => {
 
   const {
     totalEarned = 0, netEarnings = 0, totalExpenses = 0, totalTips = 0,
-    totalOrders = 0, totalHours = 0, shiftsCompleted = 0, mileageDeduction = 0,
+    totalOrders = 0, totalHours = 0, shiftsCompleted = 0,
   } = deliveryStats;
 
   const perHour = totalHours > 0 ? netEarnings / totalHours : null;
@@ -75,18 +76,7 @@ const DeliverySummary = ({ deliveryStats, rangeLabel }) => {
         </div>
       </div>
 
-      {mileageDeduction > 0 && (
-        <div className="flex items-start gap-3 rounded-xl px-3 py-2.5 border border-dashed border-emerald-300/70 dark:border-emerald-700/60">
-          <Receipt size={16} className="mt-0.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-baseline justify-between gap-2 text-sm">
-              <span className="text-gray-700 dark:text-gray-200">{t('stats.deliverySummary.mileageDeduction')}</span>
-              <span className="font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">{formatCurrency(mileageDeduction)}</span>
-            </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{t('stats.deliverySummary.mileageDeductionDisclaimer')}</p>
-          </div>
-        </div>
-      )}
+      <DeliveryMileageDeduction deduction={mileageDeduction} />
     </Card>
   );
 };

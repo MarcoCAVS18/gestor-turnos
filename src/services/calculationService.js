@@ -682,7 +682,7 @@ export const getDeliveryPeriodRange = (period = 'week') => {
  * Range/filtering lives here; the KPI math lives in aggregateDeliveryShifts,
  * so there is a single source of truth for delivery numbers.
  */
-export const calculateDeliveryStats = ({ deliveryWork, deliveryShifts, period = 'week', startDate = null, endDate = null, mileageRate = null }) => {
+export const calculateDeliveryStats = ({ deliveryWork, deliveryShifts, period = 'week', startDate = null, endDate = null }) => {
   const validDeliveryWork = Array.isArray(deliveryWork) ? deliveryWork : [];
   const validDeliveryShifts = Array.isArray(deliveryShifts) ? deliveryShifts : [];
 
@@ -693,15 +693,15 @@ export const calculateDeliveryStats = ({ deliveryWork, deliveryShifts, period = 
     return d && d >= range.start && d <= range.end;
   });
 
-  return aggregateDeliveryShifts(periodShifts, validDeliveryWork, mileageRate);
+  return aggregateDeliveryShifts(periodShifts, validDeliveryWork);
 };
 
 /**
  * Aggregates an already-filtered list of delivery shifts into KPIs. Single
  * source of truth for delivery math (totals, averages, by platform / vehicle /
- * day, best day/shift, mileage deduction). Returns a zeroed shape for [].
+ * day, best day/shift). Returns a zeroed shape for [].
  */
-export const aggregateDeliveryShifts = (periodShifts = [], validDeliveryWork = [], mileageRate = null) => {
+export const aggregateDeliveryShifts = (periodShifts = [], validDeliveryWork = []) => {
 
   let totalEarned = 0;
   let totalTips = 0;
@@ -859,7 +859,6 @@ export const aggregateDeliveryShifts = (periodShifts = [], validDeliveryWork = [
   });
 
   const netEarnings = totalEarned - totalExpenses;
-  const mileageDeduction = mileageRate ? totalKilometers * mileageRate : 0;
   const averagePerOrder = totalOrders > 0 ? totalEarned / totalOrders : 0;
   const averagePerKilometer = totalKilometers > 0 ? totalEarned / totalKilometers : 0;
   const averagePerHour = totalHours > 0 ? totalEarned / totalHours : 0;
@@ -874,7 +873,6 @@ export const aggregateDeliveryShifts = (periodShifts = [], validDeliveryWork = [
     totalKilometers,
     totalExpenses,
     netEarnings,
-    mileageDeduction,
     totalHours,
 
     averagePerOrder,

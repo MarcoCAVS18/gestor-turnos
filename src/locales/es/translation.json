@@ -2286,8 +2286,13 @@
       "totalOrders": "Total de pedidos",
       "totalTips": "Total de propinas",
       "netEarnings": "Ganancias netas",
-      "mileageDeduction": "Deducción estimada por kilometraje",
-      "mileageDeductionDisclaimer": "Estimación según la tasa oficial por km de tu país. No es asesoría fiscal — confirmá con tu contador.",
+      "mileage": {
+        "title": "Deducción estimada por kilometraje",
+        "rated": "{{km}} km a la tasa oficial de {{authority}} para cada fecha y vehículo.",
+        "overCap": "{{km}} km pasan el tope de {{cap}} km por año y no suman con esta tasa. Con un logbook no hay tope.",
+        "actualCosts": "{{km}} km no tienen tasa por km: se deduce la parte laboral de tus gastos reales (combustible, reparaciones). Guardá los recibos.",
+        "notAdvice": "Es una estimación, no asesoría fiscal. Confirmala con tu contador."
+      },
       "gross": "Bruto",
       "inTips": "propinas",
       "fuel": "combustible",
